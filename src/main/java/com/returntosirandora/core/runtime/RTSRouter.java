@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import com.badlogic.gdx.Gdx;
 import com.returntosirandora.Bootloader;
 import com.returntosirandora.core.protocol.ApplicationInterface;
 import com.returntosirandora.core.protocol.SceneInterface;
@@ -14,7 +13,8 @@ import com.returntosirandora.core.protocol.runtime.RouterInterface;
 
 public class RTSRouter implements RouterInterface {
 
-    private HashMap<String, Supplier<SceneInterface>> sceneDict = new HashMap<>();
+    private final HashMap<String, Supplier<SceneInterface>> sceneDict = new HashMap<>();
+    private final HashMap<String, String> sceneData = new HashMap<>();
     private SceneInterface currentScene;
 
     private final ApplicationInterface game;
@@ -39,18 +39,20 @@ public class RTSRouter implements RouterInterface {
             allScenes.add(key);
 
         } catch (ClassNotFoundException e) {
-            Gdx.app.error("ERROR", "Class not found", e);
+            System.out.println("Class not found");
         }
     }
 
     public RTSRouter(ApplicationInterface game) {
         this.game = game;
 
+        Bootloader.init();
+
         StartScene = Bootloader.START_SCENE;
 
-        Map<String, String> scenes = Bootloader.SCENES;
+        HashMap<String, String> scenes = Bootloader.SCENES;
 
-        for (Map.Entry<String, String> entry : scenes.entrySet()) {
+        for (HashMap.Entry<String, String> entry : scenes.entrySet()) {
             String key = entry.getKey();
             String value = entry.getValue();
 
@@ -69,9 +71,18 @@ public class RTSRouter implements RouterInterface {
         currentScene.create(currentName);
     }
 
+    // SCENE_INFORMATION [DICT] -> clear and restore
     @Override
     public void redirectingTo(String sceneName) {
         currentName = sceneName;
+        sceneData.clear();
+    }
+
+    @Override
+    public void redirectingTo(String sceneName, Map<String, String> dictInformation) {
+        currentName = sceneName;
+        sceneData.clear();
+        sceneData.putAll(dictInformation);
     }
 
     @Override
@@ -82,6 +93,11 @@ public class RTSRouter implements RouterInterface {
     @Override
     public List<String> getAllScenes() {
         return allScenes;
+    }
+
+    @Override
+    public Map<String, String> getSceneData() {
+        return sceneData;
     }
 
     public void update(float deltaTime) {

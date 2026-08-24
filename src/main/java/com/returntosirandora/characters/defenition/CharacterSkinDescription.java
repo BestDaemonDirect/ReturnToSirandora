@@ -1,27 +1,29 @@
 package com.returntosirandora.characters.defenition;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import com.returntosirandora.characters.enums.SkinCategory;
-import com.returntosirandora.characters.defenition.CharacterAsset.SkinAsset;
 
 public class CharacterSkinDescription {
+    private static int count = 0;
+    private final int chrSkinId;
+
     private String chrSkinName;
     private int chrSkinCost;
 
-    private Boolean isExclusive = false;
-
-    private List<SkinCategory> chrSkinCategories;
-    private SkinAsset chrSkinAsset;
+    private String chrAtlasPath;
+    private SkinCategory chrSkinCategory;
 
     public CharacterSkinDescription(Builder builder) {
+        this.chrSkinId = count++;
+
         this.chrSkinName = builder.chrSkinName;
         this.chrSkinCost = builder.chrSkinCost;
-        this.isExclusive = builder.isExclusive;
 
-        this.chrSkinCategories = builder.chrSkinCategories;
-        this.chrSkinAsset = builder.chrSkinAsset;
+        this.chrSkinCategory = builder.chrSkinCategory;
+        this.chrAtlasPath = builder.chrAtlasPath;
+    }
+
+    public int getId() {
+        return chrSkinId;
     }
 
     public String getSkinName() {
@@ -32,26 +34,24 @@ public class CharacterSkinDescription {
         return chrSkinCost;
     }
 
-    public Boolean IsExclusive() {
-        return isExclusive;
+    public SkinCategory getCategory() {
+        return chrSkinCategory;
     }
 
-    public List<SkinCategory> getCategories() {
-        return chrSkinCategories;
+    public String getAtlasPath() {
+        return chrAtlasPath;
     }
 
-    public SkinAsset getAsset() {
-        return chrSkinAsset;
+    public String toString() {
+        return "<" + chrSkinName + " - " + chrSkinId + ">";
     }
 
     public static class Builder {
         private String chrSkinName;
         private int chrSkinCost;
+        private String chrAtlasPath;
 
-        private Boolean isExclusive = false;
-
-        private List<SkinCategory> chrSkinCategories = new ArrayList<>();
-        private SkinAsset chrSkinAsset;
+        private SkinCategory chrSkinCategory;
 
         public Builder name(String chrSkinName) {
             this.chrSkinName = chrSkinName;
@@ -63,23 +63,13 @@ public class CharacterSkinDescription {
             return this;
         }
 
-        public Builder exclusive(boolean isExclusive) {
-            this.isExclusive = isExclusive;
+        public Builder assets(String atlasPath) {
+            this.chrAtlasPath = atlasPath;
             return this;
         }
 
-        public Builder assets(SkinAsset asset) {
-            this.chrSkinAsset = asset;
-            return this;
-        }
-
-        public Builder categories(List<SkinCategory> chrSkinCategories) {
-            this.chrSkinCategories.addAll(chrSkinCategories);
-            return this;
-        }
-
-        public Builder categories(SkinCategory chrSkinCategory) {
-            this.chrSkinCategories.add(chrSkinCategory);
+        public Builder category(SkinCategory chrSkinCategory) {
+            this.chrSkinCategory = chrSkinCategory;
             return this;
         }
 

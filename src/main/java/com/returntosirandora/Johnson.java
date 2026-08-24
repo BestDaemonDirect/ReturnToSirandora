@@ -7,39 +7,63 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 import java.util.HashMap;
-import java.util.Map;
 
+import com.badlogic.gdx.files.FileHandle;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
 import com.returntosirandora.core.protocol.SettingsInterface;
 
+/*
+
+Johnson methods
+
+
+1. get(String key, Class<T> type) - give value
+2. get(String key, Class<T> type, T defaultValue) - give value if null returns default
+3. getSet(String key, Class<T> type, T defaultValue) - set and get value
+
+
+# For external [APPDATA]
+Johnson settings = new Johnson("config/settings.json") # We can use [get, get, set, getSet] and also saveData
+
+# For internal [JAR, EXE, APK]
+Johnson gdxSettings = new Johnson(paths.getConfig("characters/killers/fred.json")) 
+
+
+*/
 public class Johnson implements SettingsInterface {
 
     private Path filePath;
 
     private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
-    private Map<String, Object> gsonDict;
+    private HashMap<String, Object> gsonDict;
 
-    public Johnson(String filePath) {
-        this.filePath = Path.of(filePath);
-    }
-
-    public Johnson loadData() {
-        try {
-
-            try (Reader reader = Files.newBufferedReader(filePath)) {
-                gsonDict = gson.fromJson(reader, new TypeToken<Map<String, Object>>() {
-                }.getType());
-            }
+    // Internal
+    public Johnson(FileHandle filePath) {
+        try (Reader reader = filePath.reader()) {
+            gsonDict = gson.fromJson(reader, new TypeToken<HashMap<String, Object>>() {
+            }.getType());
 
         } catch (IOException e) {
             e.printStackTrace();
             gsonDict = new HashMap<>();
         }
+    }
 
-        return this;
+    // External
+    public Johnson(String filePath) {
+        this.filePath = Path.of(filePath);
+
+        try (Reader reader = Files.newBufferedReader(this.filePath)) {
+            gsonDict = gson.fromJson(reader, new TypeToken<HashMap<String, Object>>() {
+            }.getType());
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            gsonDict = new HashMap<>();
+        }
     }
 
     @Override

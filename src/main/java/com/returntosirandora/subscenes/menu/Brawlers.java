@@ -23,7 +23,7 @@ import com.returntosirandora.subscenes.BaseSubScene;
 import com.returntosirandora.utils.ui.DrawableManager;
 import com.returntosirandora.utils.ui.TrueTypeFont;
 
-public class BrawlersSubScene extends BaseSubScene {
+public class Brawlers extends BaseSubScene {
 
         private Table root;
 
@@ -92,8 +92,7 @@ public class BrawlersSubScene extends BaseSubScene {
                  * персонажей в Characters.
                  */
                 List<CharacterDescription> characters = List.of(
-                                Characters.FRED,
-                                Characters.DREAD_MATRIX);
+                                Characters.get(0));
 
                 int column = 0;
 

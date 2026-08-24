@@ -5,11 +5,11 @@ import java.util.function.Supplier;
 
 import com.badlogic.gdx.audio.Music;
 import com.returntosirandora.subscenes.BaseSubScene;
-import com.returntosirandora.subscenes.menu.MainSubScene;
-import com.returntosirandora.subscenes.menu.ProfileSubScene;
-import com.returntosirandora.subscenes.menu.BrawlersSubScene;
-import com.returntosirandora.subscenes.menu.SettingsSubScene;
-import com.returntosirandora.subscenes.menu.TrophieRoadSubScene;
+import com.returntosirandora.subscenes.menu.Main;
+import com.returntosirandora.subscenes.menu.Profile;
+import com.returntosirandora.subscenes.menu.Brawlers;
+import com.returntosirandora.subscenes.menu.CurrentBrawler;
+import com.returntosirandora.subscenes.menu.Settings;
 
 public class Menu extends BaseScene {
 
@@ -24,11 +24,11 @@ public class Menu extends BaseScene {
     public void create(String sceneName) {
 
         // Sub scenes
-        subSceneDict.put("main", () -> new MainSubScene().initSubScene(game, this::redirect));
-        subSceneDict.put("brawlers", () -> new BrawlersSubScene().initSubScene(game, this::redirect));
-        subSceneDict.put("profile", () -> new ProfileSubScene().initSubScene(game, this::redirect));
-        subSceneDict.put("trophie-road", () -> new TrophieRoadSubScene().initSubScene(game, this::redirect));
-        subSceneDict.put("settings", () -> new SettingsSubScene().initSubScene(game, this::redirect));
+        subSceneDict.put("main", () -> new Main().initSubScene(game, this::redirect));
+        subSceneDict.put("brawlers", () -> new Brawlers().initSubScene(game, this::redirect));
+        subSceneDict.put("current", () -> new CurrentBrawler().initSubScene(game, this::redirect));
+        subSceneDict.put("profile", () -> new Profile().initSubScene(game, this::redirect));
+        subSceneDict.put("settings", () -> new Settings().initSubScene(game, this::redirect));
 
         currentSubScene = subSceneDict.get(currentName).get();
         currentSubScene.create(mainStage);
@@ -75,6 +75,5 @@ public class Menu extends BaseScene {
     public void end() {
         super.end();
 
-        MUSIC_MENU.dispose();
     }
 }

@@ -13,11 +13,12 @@ public class GamePlay extends BaseScene {
 
     @Override
     public void create(String sceneName) {
+
         camera = new GameCamera();
 
         batch = new SpriteBatch();
 
-        player = new Character().initChr(Characters.REDIS, 100f, 100f);
+        player = new Character().initChr(Characters.get(1), 100f, 100f);
 
     }
 

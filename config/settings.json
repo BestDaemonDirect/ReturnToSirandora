@@ -1,11 +1,8 @@
 {
-    "window.width": 800,
-    "window.height": 600,
-    
-    "window.vsync": false,
-    "window.fps": 120,
-
-    "sound.volume": 1.0,
-    "music.volume": 1.0
-
+  "window.vsync": false,
+  "music.volume": 1.0,
+  "sound.volume": 1.0,
+  "window.width": 890,
+  "window.fps": 120.0,
+  "window.height": 600
 }

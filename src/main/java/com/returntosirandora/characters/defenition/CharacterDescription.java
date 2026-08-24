@@ -2,6 +2,9 @@ package com.returntosirandora.characters.defenition;
 
 import java.util.List;
 
+import com.badlogic.gdx.files.FileHandle;
+import com.returntosirandora.Johnson;
+
 import com.returntosirandora.characters.enums.CharacterRarity;
 import com.returntosirandora.characters.enums.CharacterClass;
 import com.returntosirandora.characters.enums.CharacterType;
@@ -10,41 +13,68 @@ import com.returntosirandora.content.titles.Title;
 import java.util.ArrayList;
 
 public class CharacterDescription {
-    private String chrName = "Undefined name";
+    private static int count = 0;
+    private final int chrId;
+
+    private String chrName;
     private Title chrTitle;
-    private String chrDescription = "Undefined description";
+    private String chrDescription;
 
     private List<CharacterSkinDescription> chrSkins = new ArrayList<>();
-    private CharacterAsset chrAsset = null;
 
-    private int chrHealth = 0;
-    private int chrSpeed = 0;
-    private int chrSpeedUp = 0;
-    private int chrDamage = 0;
-    private int chrStamina = 0;
+    private String chrPortraitPath;
+    private String chrAtlasPath;
+
+    private int chrHealth;
+    private int chrSpeed;
+    private int chrSpeedUp;
+    private int chrDamage;
+    private int chrStamina;
 
     private CharacterClass chrClass;
     private CharacterType chrType;
     private CharacterRarity chrRarity;
 
-    private CharacterDescription(Builder builder) {
+    public CharacterDescription() {
+        this.chrId = -1;
 
-        this.chrName = builder.chrName;
-        this.chrDescription = builder.chrDescription;
+        this.chrName = "Null";
+        this.chrDescription = "Null";
 
-        this.chrHealth = builder.chrHealth;
-        this.chrSpeed = builder.chrSpeed;
-        this.chrSpeedUp = builder.chrSpeedUp;
-        this.chrStamina = builder.chrStamina;
-        this.chrDamage = builder.chrDamage;
+        this.chrType = CharacterType.KILLER;
+        this.chrClass = CharacterClass.HYBRID;
+        this.chrRarity = CharacterRarity.COMMON;
 
-        this.chrClass = builder.chrClass;
-        this.chrType = builder.chrType;
-        this.chrRarity = builder.chrRarity;
+        this.chrHealth = this.chrDamage = this.chrSpeed = this.chrSpeedUp = this.chrStamina = 0;
+    }
 
-        this.chrTitle = builder.chrTitle;
-        this.chrSkins = builder.chrSkins;
-        this.chrAsset = builder.chrAsset;
+    public CharacterDescription(FileHandle jsonMetaPath) {
+        this.chrId = count++;
+
+        Johnson jsonMeta = new Johnson(jsonMetaPath);
+
+        // Basic
+        this.chrName = jsonMeta.get("name", String.class, "Null");
+        this.chrDescription = jsonMeta.get("desc", String.class, "Null");
+
+        this.chrType = jsonMeta.get("type", CharacterType.class, CharacterType.KILLER);
+        this.chrClass = jsonMeta.get("class", CharacterClass.class, CharacterClass.HYBRID);
+        this.chrRarity = jsonMeta.get("rarity", CharacterRarity.class, CharacterRarity.COMMON);
+
+        // Assets
+        this.chrAtlasPath = jsonMeta.get("path.atlas", String.class);
+        this.chrPortraitPath = jsonMeta.get("path.portrait", String.class);
+
+        // Attribute
+        this.chrHealth = jsonMeta.get("attribute.health", Integer.class, 0);
+        this.chrDamage = jsonMeta.get("attribute.damage", Integer.class, 0);
+        this.chrSpeed = jsonMeta.get("attribute.speed", Integer.class, 0);
+        this.chrSpeedUp = jsonMeta.get("attribute.speedUp", Integer.class, 0);
+        this.chrStamina = jsonMeta.get("attribute.stamina", Integer.class, 0);
+    }
+
+    public int getId() {
+        return chrId;
     }
 
     public String getName() {
@@ -75,10 +105,6 @@ public class CharacterDescription {
         return chrDamage;
     }
 
-    public Title getTitle() {
-        return chrTitle;
-    }
-
     public CharacterClass getClassCharacter() {
         return chrClass;
     }
@@ -87,113 +113,28 @@ public class CharacterDescription {
         return chrType;
     }
 
-    public List<CharacterSkinDescription> getSkins() {
-        return chrSkins;
-    }
-
     public CharacterRarity getRarity() {
         return chrRarity;
     }
 
-    public CharacterAsset getAsset() {
-        return chrAsset;
+    public String getPortraitPath() {
+        return chrPortraitPath;
+    }
+
+    public String getAtlasPath() {
+        return chrAtlasPath;
+    }
+
+    public List<CharacterSkinDescription> getSkins() {
+        return chrSkins;
+    }
+
+    public Title getTitle() {
+        return chrTitle;
     }
 
     public String toString() {
-        return chrName;
+        return "<" + chrName + " - " + chrId + ">";
     }
 
-    public static class Builder {
-
-        private String chrName;
-        private String chrDescription;
-
-        private int chrHealth;
-        private int chrSpeed;
-        private int chrSpeedUp;
-        private int chrStamina;
-        private int chrDamage;
-
-        private CharacterClass chrClass;
-        private CharacterType chrType;
-        private CharacterRarity chrRarity;
-
-        private Title chrTitle;
-        private CharacterAsset chrAsset;
-        private List<CharacterSkinDescription> chrSkins = new ArrayList<>();
-
-        public Builder name(String name) {
-            this.chrName = name;
-            return this;
-        }
-
-        public Builder description(String description) {
-            this.chrDescription = description;
-            return this;
-        }
-
-        public Builder health(int health) {
-            this.chrHealth = health;
-            return this;
-        }
-
-        public Builder damage(int damage) {
-            this.chrDamage = damage;
-            return this;
-        }
-
-        public Builder speed(int speed) {
-            this.chrSpeed = speed;
-            return this;
-        }
-
-        public Builder speedUp(int speedUp) {
-            this.chrSpeedUp = speedUp;
-            return this;
-        }
-
-        public Builder stamina(int stamina) {
-            this.chrStamina = stamina;
-            return this;
-        }
-
-        public Builder characterClass(CharacterClass characterClass) {
-            this.chrClass = characterClass;
-            return this;
-        }
-
-        public Builder characterType(CharacterType characterType) {
-            this.chrType = characterType;
-            return this;
-        }
-
-        public Builder rarity(CharacterRarity rarity) {
-            this.chrRarity = rarity;
-            return this;
-        }
-
-        public Builder title(Title title) {
-            this.chrTitle = title;
-            return this;
-        }
-
-        public Builder skins(List<CharacterSkinDescription> skins) {
-            this.chrSkins.addAll(skins);
-            return this;
-        }
-
-        public Builder skins(CharacterSkinDescription skin) {
-            this.chrSkins.add(skin);
-            return this;
-        }
-
-        public Builder asset(CharacterAsset asset) {
-            this.chrAsset = asset;
-            return this;
-        }
-
-        public CharacterDescription build() {
-            return new CharacterDescription(this);
-        }
-    }
 }

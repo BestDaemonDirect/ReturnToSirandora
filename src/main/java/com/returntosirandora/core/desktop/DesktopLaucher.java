@@ -7,7 +7,7 @@ import com.returntosirandora.core.RTSApplication;
 
 public class DesktopLaucher {
         public static void launch() {
-                Johnson settings = new Johnson("config/settings.json").loadData();
+                Johnson settings = new Johnson("config/settings.json");
 
                 Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
 

@@ -10,6 +10,39 @@ Ability logic
 
 Character
 
+# Register characters with JSON
+public static final CharacterDescription FRED = new Character.Builder("killers/fred.json").build()
+
+{
+    "name": "Fred",
+
+    "description": "Just killer with kitchen knife",
+
+    "title": {"title": "Afraid me", "type": 0},
+
+    "assets": {
+        "portrait": "fred-icon",
+        "skins": {
+            "default": "killers/fred/fred.atlas",
+            "0": "killers/fred/skins-0/fred.atlas"
+        }
+    },
+
+    "attribute": {
+        "damage": 100,
+        "health": 1400,
+        "speed": 250,
+        "speedUp": 450,
+        "stamina": 120,
+    },
+
+    "meta": {
+        "chrType": "killer",
+        "chrClass": "tank",
+        "chrRarity": "common"
+    }
+}
+
 
 # First concept of player
 Character FRED = new CharacterLogic(FRED_DESCRIPTION, FRED_ABILITY_1, FRED_ABILITY_2, FRED_ATTACK);
@@ -25,6 +58,8 @@ Character FRED = new CharacterLogic(FRED_DESCRIPTION, FRED_ABILITY_1, FRED_ABILI
 8. Low health
 9. Low health walking
 10. Dead
+
+(Also we can inheritante Character class for extra animation state)
 
 
 

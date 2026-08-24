@@ -3,12 +3,18 @@ package com.returntosirandora;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.returntosirandora.characters.content.Characters;
+
 public class Bootloader {
-    public static final String START_SCENE = "Gameplay";
+    public static final String START_SCENE = "menu";
     public static final HashMap<String, String> SCENES = new HashMap<>(Map.of(
-            "Menu", "com.returntosirandora.scenes.Menu",
-            "LoadingGame", "com.returntosirandora.scenes.LoadingScene$LoadingGame",
-            "LoadingMenu", "com.returntosirandora.scenes.LoadingScene$LoadingMenu",
-            "Gameplay", "com.returntosirandora.scenes.GamePlay"));
+            "menu", "com.returntosirandora.scenes.Menu",
+            "loadingGame", "com.returntosirandora.scenes.LoadingScene$LoadingGame",
+            "loadingMenu", "com.returntosirandora.scenes.LoadingScene$LoadingMenu",
+            "match", "com.returntosirandora.scenes.GamePlay"));
+
+    public static void init() {
+        Characters.init();
+    }
 
 }

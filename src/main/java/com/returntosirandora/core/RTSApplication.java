@@ -55,11 +55,18 @@ public class RTSApplication extends ApplicationAdapter implements ApplicationInt
     @Override
     public void resize(int width, int height) {
         router.resize(width, height);
+        settings.set("window.width", width);
+        settings.set("window.height", height);
     }
 
     @Override
     public void clear(float r, float g, float b) {
         ScreenUtils.clear(r, g, b, 1.0f);
+    }
+
+    @Override
+    public void exit() {
+        Gdx.app.exit();
     }
 
     @Override
@@ -75,6 +82,7 @@ public class RTSApplication extends ApplicationAdapter implements ApplicationInt
     @Override
     public void dispose() {
         assets.dispose();
+        settings.saveData();
     }
 
 }

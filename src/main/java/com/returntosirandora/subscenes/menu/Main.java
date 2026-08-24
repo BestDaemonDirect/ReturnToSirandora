@@ -19,7 +19,7 @@ import com.returntosirandora.utils.ui.ListenerUtils;
 import com.returntosirandora.utils.ui.TrueTypeFont;
 import com.returntosirandora.subscenes.BaseSubScene;
 
-public class MainSubScene extends BaseSubScene {
+public class Main extends BaseSubScene {
         private Table root;
         private DrawableManager drawableMan = new DrawableManager();
 
@@ -29,8 +29,7 @@ public class MainSubScene extends BaseSubScene {
                 root.setFillParent(true);
                 root.pad(10);
 
-                BitmapFont font = TrueTypeFont.getFont(game.getPaths().getFont("PixelFont.ttf"), 16, Color.BLACK,
-                                Color.WHITE);
+                BitmapFont font = TrueTypeFont.getFont(16, Color.BLACK, Color.WHITE);
 
                 TextButtonStyle btnStyle = new TextButtonStyle();
                 btnStyle.font = font;
