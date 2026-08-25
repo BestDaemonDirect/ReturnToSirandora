@@ -1,8 +1,9 @@
 {
   "window.vsync": false,
   "music.volume": 1.0,
+  "window.fullscreen": false,
   "sound.volume": 1.0,
-  "window.width": 890,
+  "window.width": 800,
   "window.fps": 120.0,
   "window.height": 600
 }

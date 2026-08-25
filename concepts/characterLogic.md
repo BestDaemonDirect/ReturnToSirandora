@@ -69,3 +69,13 @@ Else chrType is SURVIVAL or DEFENDER we has 2 background musics as WORLD_THEME a
 
 Client side has UI description about character health, stamina, speed and information about players
 
+
+# Skin registrator
+
+Я понял важную вещь, придумал некое архитектурное свойство, в плане 
+Создаем сначала скины Json и потом привязываем ключ мой эти скины относятся к персонажу 0 (Fred)
+
+И далее регистратор регает их в HashMap<int, List<CharacterSkinDescription>> и дальше уже сам CharacterDescription получает список скинов по своему айди
+
+Что насчет состояние персонажа который описавает какой на нем скин или нету скина так будет просто тупо переменная в config как currentSkin если он null то используем
+спрайтлист самого персонажа по умолчания если не null и там хранится айди скина то получаем его и тд

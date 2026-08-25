@@ -1,7 +1,6 @@
 package com.returntosirandora.characters.content;
 
 import java.util.HashMap;
-import java.util.Map;
 
 import com.badlogic.gdx.Gdx;
 import com.returntosirandora.characters.defenition.CharacterDescription;
@@ -37,9 +36,12 @@ public class Characters {
         public static CharacterDescription TREVOR;
         public static CharacterDescription NULLEAN;
         public static CharacterDescription PROJECTILE;
+        public static CharacterDescription GILBERT;
+        public static CharacterDescription RAYAN;
         public static CharacterDescription PERLIN;
         public static CharacterDescription ULTH;
         public static CharacterDescription REDIS;
+        public static CharacterDescription ALGOL;
         public static CharacterDescription DREADMATRIX;
 
         // Survivals
@@ -48,9 +50,10 @@ public class Characters {
         public static CharacterDescription LUMI;
         public static CharacterDescription MAVEN;
         public static CharacterDescription GRADLE;
-        public static CharacterDescription GRONVY;
-        public static CharacterDescription SAMMON;
+        public static CharacterDescription GROK;
+        public static CharacterDescription SUMMON;
         public static CharacterDescription JULIAN;
+        public static CharacterDescription DJIKSTRA;
         public static CharacterDescription OMNIREST;
 
         // Defenders
@@ -58,13 +61,14 @@ public class Characters {
         public static CharacterDescription DEIMOS;
         public static CharacterDescription ROSEMARY;
         public static CharacterDescription SYLVESTR;
+        public static CharacterDescription GOCHAWADEN;
 
         // Main
         private static final CharacterDescription NULL_CHARACTER = new CharacterDescription();
-        private static final Map<Integer, CharacterDescription> CHARACTERS = new HashMap<>();
+        private static final HashMap<Integer, CharacterDescription> CHARACTERS = new HashMap<>();
 
         public static void init() {
-                FRED = register(new CharacterDescription(Gdx.files.internal("assets/meta/killers/fred.json")));
+                FRED = register(new CharacterDescription(Gdx.files.internal("assets/meta/characters/fred.json")));
 
         }
 

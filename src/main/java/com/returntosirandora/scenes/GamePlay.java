@@ -20,6 +20,10 @@ public class GamePlay extends BaseScene {
 
         player = new Character().initChr(Characters.get(1), 100f, 100f);
 
+        System.out.println(Characters.get(0).getSkins());
+        System.out.println(Characters.get(9999).getSkins());
+        System.out.println(Characters.get(0).getTitle());
+        System.out.println(Characters.get(9999).getTitle());
     }
 
     @Override

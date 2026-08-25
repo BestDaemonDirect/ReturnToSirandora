@@ -13,17 +13,19 @@ public class DesktopLaucher {
 
                 config.setTitle("Return to Sirandora");
 
-                config.setWindowIcon("assets/icon16.png", "assets/icon32.png", "assets/icon64.png");
+                config.setWindowIcon("assets/icon16.png", "assets/icon32.png", "assets/icon64.png",
+                                "assets/icon128.png", "assets/icon256.png");
 
-                config.setWindowedMode(settings.get("window.width", Integer.class, 800),
-                                settings.get("window.height", Integer.class, 600));
-
+                config.setWindowedMode(800, 600);
                 config.setWindowSizeLimits(799, 599, 10000, 10000);
 
                 config.setIdleFPS(10);
                 config.setForegroundFPS(settings.get("window.fps", Integer.class, 60));
 
                 config.useVsync(settings.get("window.vsync", Boolean.class, false));
+
+                if (settings.get("window.fullscreen", Boolean.class, false))
+                        config.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
 
                 new Lwjgl3Application(new RTSApplication(settings), config);
         }

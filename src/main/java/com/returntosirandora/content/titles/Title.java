@@ -2,28 +2,50 @@ package com.returntosirandora.content.titles;
 
 public class Title {
     public static enum TitleType {
-        BRAWLER,
+        CHARACTER,
         RARE
     }
 
-    private String title;
+    private static int count = 0;
+    private final int titleId;
+
+    private int chrId = -1;
+    private String titleName;
     private TitleType titleType;
 
-    public Title(String title, TitleType titleType) {
-        this.title = title;
+    public Title(String titleName, TitleType titleType) {
+        this.titleId = count++;
+
+        this.titleName = titleName;
         this.titleType = titleType;
     }
 
-    public Title(String title) {
-        this.title = title;
-        this.titleType = TitleType.BRAWLER;
+    public Title(String titleName, int chrId) {
+        this.titleId = count++;
+
+        this.titleName = titleName;
+        this.titleType = TitleType.CHARACTER;
+
+        this.chrId = chrId;
+    }
+
+    public int getTitleId() {
+        return titleId;
+    }
+
+    public int getChrId() {
+        return chrId;
     }
 
     public String getTitleName() {
-        return title;
+        return titleName;
     }
 
     public TitleType getTitleType() {
         return titleType;
+    }
+
+    public String toString() {
+        return "<" + titleName + " - " + titleId + ">";
     }
 }

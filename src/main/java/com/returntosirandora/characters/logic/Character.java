@@ -115,8 +115,9 @@ public class Character {
     }
 
     public void update(float deltaTime) {
-        controlPlayer(deltaTime);
-
+        if (isStanding) {
+            controlPlayer(deltaTime);
+        }
     }
 
     public void render(SpriteBatch batch) {

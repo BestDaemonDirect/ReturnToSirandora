@@ -1,31 +1,30 @@
 package com.returntosirandora.content.icons;
 
 public class Icon {
-    private String iconName;
-    private String iconPath;
-    private boolean isExclusive;
+    private String iconKey;
+    private static int count = 0;
+    private final int iconId;
 
-    public Icon(String iconName, String iconPath) {
-        this.iconName = iconName;
-        this.iconPath = iconPath;
+    public Icon() {
+        this.iconId = -1;
+
     }
 
-    public Icon(String iconName, String iconPath, Boolean isExclusive) {
-        this.iconName = iconName;
-        this.iconPath = iconPath;
-        this.isExclusive = isExclusive;
+    public Icon(String iconKey) {
+        this.iconId = count++;
+        this.iconKey = iconKey;
     }
 
-    public String getName() {
-        return iconName;
+    public int getId() {
+        return iconId;
     }
 
-    public String getPath() {
-        return iconPath;
+    public String getKey() {
+        return iconKey;
     }
 
-    public boolean isExclusive() {
-        return isExclusive;
+    public String toString() {
+        return "<" + iconKey + " - " + iconId + ">";
     }
 
 }

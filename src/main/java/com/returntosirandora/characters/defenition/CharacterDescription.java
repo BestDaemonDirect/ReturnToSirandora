@@ -38,7 +38,7 @@ public class CharacterDescription {
     public CharacterDescription() {
         this.chrId = -1;
 
-        this.chrName = "Null";
+        this.chrName = "NULL CHARACTER";
         this.chrDescription = "Null";
 
         this.chrType = CharacterType.KILLER;
@@ -54,8 +54,8 @@ public class CharacterDescription {
         Johnson jsonMeta = new Johnson(jsonMetaPath);
 
         // Basic
-        this.chrName = jsonMeta.get("name", String.class, "Null");
-        this.chrDescription = jsonMeta.get("desc", String.class, "Null");
+        this.chrName = jsonMeta.get("name", String.class, "NOT NULL CHARACTER");
+        this.chrDescription = jsonMeta.get("desc", String.class, "Undefined");
 
         this.chrType = jsonMeta.get("type", CharacterType.class, CharacterType.KILLER);
         this.chrClass = jsonMeta.get("class", CharacterClass.class, CharacterClass.HYBRID);
@@ -73,6 +73,12 @@ public class CharacterDescription {
         this.chrStamina = jsonMeta.get("attribute.stamina", Integer.class, 0);
     }
 
+    // For title
+    public void setTitle(Title title) {
+        this.chrTitle = title;
+    }
+
+    // Getters
     public int getId() {
         return chrId;
     }

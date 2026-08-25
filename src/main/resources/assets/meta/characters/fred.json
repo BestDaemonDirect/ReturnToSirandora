@@ -6,6 +6,8 @@
     "class": "ASSASIN",
     "rarity": "COMMON",
 
+    "path.portrait": "fred-icon-2026.png",
+
     "attribute.health": 3000,
     "attribute.damage": 150,
     "attribute.speed": 350,

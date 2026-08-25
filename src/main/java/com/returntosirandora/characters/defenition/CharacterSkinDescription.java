@@ -1,10 +1,13 @@
 package com.returntosirandora.characters.defenition;
 
+import com.badlogic.gdx.files.FileHandle;
+import com.returntosirandora.Johnson;
 import com.returntosirandora.characters.enums.SkinCategory;
 
 public class CharacterSkinDescription {
     private static int count = 0;
     private final int chrSkinId;
+    private final int chrId;
 
     private String chrSkinName;
     private int chrSkinCost;
@@ -12,14 +15,30 @@ public class CharacterSkinDescription {
     private String chrAtlasPath;
     private SkinCategory chrSkinCategory;
 
-    public CharacterSkinDescription(Builder builder) {
+    public CharacterSkinDescription() {
+        this.chrSkinId = -1;
+        this.chrId = -1;
+        this.chrSkinName = "NULL SKIN";
+        this.chrSkinCost = 0;
+        this.chrSkinCategory = SkinCategory.COMMON;
+    }
+
+    public CharacterSkinDescription(FileHandle jsonMetaPath) {
         this.chrSkinId = count++;
 
-        this.chrSkinName = builder.chrSkinName;
-        this.chrSkinCost = builder.chrSkinCost;
+        Johnson jsonMeta = new Johnson(jsonMetaPath);
 
-        this.chrSkinCategory = builder.chrSkinCategory;
-        this.chrAtlasPath = builder.chrAtlasPath;
+        this.chrId = jsonMeta.get("ref.chrId", Integer.class, -1);
+
+        this.chrSkinName = jsonMeta.get("name", String.class, "NOT NULL SKIN");
+        this.chrSkinCost = jsonMeta.get("cost", Integer.class, 0);
+        this.chrAtlasPath = jsonMeta.get("path.atlas", String.class);
+        this.chrSkinCategory = jsonMeta.get("category", SkinCategory.class, SkinCategory.COMMON);
+
+    }
+
+    public int getChrId() {
+        return chrId;
     }
 
     public int getId() {
@@ -44,39 +63,6 @@ public class CharacterSkinDescription {
 
     public String toString() {
         return "<" + chrSkinName + " - " + chrSkinId + ">";
-    }
-
-    public static class Builder {
-        private String chrSkinName;
-        private int chrSkinCost;
-        private String chrAtlasPath;
-
-        private SkinCategory chrSkinCategory;
-
-        public Builder name(String chrSkinName) {
-            this.chrSkinName = chrSkinName;
-            return this;
-        }
-
-        public Builder cost(int chrSkinCost) {
-            this.chrSkinCost = chrSkinCost;
-            return this;
-        }
-
-        public Builder assets(String atlasPath) {
-            this.chrAtlasPath = atlasPath;
-            return this;
-        }
-
-        public Builder category(SkinCategory chrSkinCategory) {
-            this.chrSkinCategory = chrSkinCategory;
-            return this;
-        }
-
-        public CharacterSkinDescription build() {
-            return new CharacterSkinDescription(this);
-        }
-
     }
 
 }

@@ -5,11 +5,11 @@ import java.util.function.Supplier;
 
 import com.badlogic.gdx.audio.Music;
 import com.returntosirandora.subscenes.BaseSubScene;
-import com.returntosirandora.subscenes.menu.Main;
-import com.returntosirandora.subscenes.menu.Profile;
-import com.returntosirandora.subscenes.menu.Brawlers;
-import com.returntosirandora.subscenes.menu.CurrentBrawler;
-import com.returntosirandora.subscenes.menu.Settings;
+import com.returntosirandora.subscenes.Brawlers;
+import com.returntosirandora.subscenes.CurrentBrawler;
+import com.returntosirandora.subscenes.Main;
+import com.returntosirandora.subscenes.Profile;
+import com.returntosirandora.subscenes.Settings;
 
 public class Menu extends BaseScene {
 

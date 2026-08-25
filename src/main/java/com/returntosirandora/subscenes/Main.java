@@ -1,4 +1,4 @@
-package com.returntosirandora.subscenes.menu;
+package com.returntosirandora.subscenes;
 
 import com.badlogic.gdx.scenes.scene2d.Stage;
 
@@ -17,7 +17,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.ProgressBar.ProgressBarStyle;
 import com.returntosirandora.utils.ui.DrawableManager;
 import com.returntosirandora.utils.ui.ListenerUtils;
 import com.returntosirandora.utils.ui.TrueTypeFont;
-import com.returntosirandora.subscenes.BaseSubScene;
 
 public class Main extends BaseSubScene {
         private Table root;

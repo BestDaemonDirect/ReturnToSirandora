@@ -1,14 +1,16 @@
-package com.returntosirandora.subscenes.menu;
+package com.returntosirandora.subscenes;
 
 import java.util.List;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
@@ -19,7 +21,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 
 import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.characters.defenition.CharacterDescription;
-import com.returntosirandora.subscenes.BaseSubScene;
 import com.returntosirandora.utils.ui.DrawableManager;
 import com.returntosirandora.utils.ui.TrueTypeFont;
 
@@ -121,18 +122,25 @@ public class Brawlers extends BaseSubScene {
                 return table;
         }
 
-        private Table createBrawlerCard(
-                        CharacterDescription character) {
+        private Table createBrawlerCard(CharacterDescription character) {
 
                 Table card = new Table();
 
                 card.setTransform(true);
 
-                /*
-                 * NAME
-                 */
-                Label.LabelStyle nameStyle = new Label.LabelStyle();
+                // PORTRAIT
+                Image portrait = new Image(new Texture(
+                                game.getPaths().getImages("portrait/" + character.getPortraitPath())));
 
+                card.add(portrait)
+                                .width(180)
+                                .height(180)
+                                .center()
+                                .padTop(10)
+                                .row();
+
+                // NAME
+                Label.LabelStyle nameStyle = new Label.LabelStyle();
                 nameStyle.font = font;
 
                 Label name = new Label(
@@ -144,12 +152,9 @@ public class Brawlers extends BaseSubScene {
                                 .padTop(10)
                                 .row();
 
-                /*
-                 * RARITY
-                 */
+                // RARITY
                 Label rarity = new Label(
-                                character.getRarity()
-                                                .getDisplayName(),
+                                character.getRarity().getDisplayName(),
                                 nameStyle);
 
                 card.add(rarity)
@@ -157,13 +162,9 @@ public class Brawlers extends BaseSubScene {
                                 .padTop(5)
                                 .row();
 
-                /*
-                 * CLASS
-                 */
+                // CLASS
                 Label characterClass = new Label(
-                                character
-                                                .getClassCharacter()
-                                                .getDisplayName(),
+                                character.getClassCharacter().getDisplayName(),
                                 nameStyle);
 
                 card.add(characterClass)
@@ -171,13 +172,9 @@ public class Brawlers extends BaseSubScene {
                                 .padTop(5)
                                 .row();
 
-                /*
-                 * TYPE
-                 */
+                // TYPE
                 Label type = new Label(
-                                character
-                                                .getTypeCharacter()
-                                                .getDisplayName(),
+                                character.getTypeCharacter().getDisplayName(),
                                 nameStyle);
 
                 card.add(type)
@@ -185,9 +182,7 @@ public class Brawlers extends BaseSubScene {
                                 .padTop(5)
                                 .row();
 
-                /*
-                 * STATS
-                 */
+                // STATS
                 Label stats = new Label(
                                 "HP: " + character.getHealth()
                                                 + "\nSpeed: " + character.getSpeed()
@@ -200,17 +195,9 @@ public class Brawlers extends BaseSubScene {
                                 .padTop(15)
                                 .row();
 
-                /*
-                 * CLICK
-                 */
                 card.addListener(
-                                createCardListener(
-                                                card,
-                                                character));
+                                createCardListener(card, character));
 
-                /*
-                 * Размер origin для scale.
-                 */
                 card.pack();
 
                 card.setOrigin(

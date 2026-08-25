@@ -1,35 +1,53 @@
 package com.returntosirandora.characters.content;
 
-import java.util.List;
+import java.util.HashMap;
 
+import com.badlogic.gdx.Gdx;
+import com.returntosirandora.characters.defenition.CharacterDescription;
 import com.returntosirandora.characters.defenition.CharacterSkinDescription;
-import com.returntosirandora.characters.enums.SkinCategory;
 
+/*
+Return to Sirandora character skins
+
+**JSON attributes**
+
+name 
+cost
+
+ref.chrId
+
+category
+path.atlas
+
+
+*/
 public class CharacterSkins {
+        public static CharacterSkinDescription FRED_SKIN_0;
 
-        public static final CharacterSkinDescription FRED_SKIN_0 = new CharacterSkinDescription.Builder()
-                        .name("Sand Man Fred")
-                        .cost(500)
-                        .category(SkinCategory.COMMON)
-                        .assets("atlas/skins/killers/sand-man-fred/")
-                        .build();
+        public static CharacterSkinDescription DREADMATRIX_SKIN_0;
+        public static CharacterSkinDescription DREADMATRIX_SKIN_1;
 
-        private static final CharacterSkinDescription DREAD_MATRIX_SKIN_0 = new CharacterSkinDescription.Builder()
-                        .name("Molten Star")
-                        .cost(700)
-                        .category(SkinCategory.COMMON)
-                        .assets("atlas/skins/killers/dread-matrix-molten-star/")
-                        .build();
+        // Main
+        private static final CharacterSkinDescription NULL_SKIN = new CharacterSkinDescription();
+        private static final HashMap<Integer, CharacterSkinDescription> SKINS = new HashMap<>();
 
-        private static final CharacterSkinDescription DREAD_MATRIX_SKIN_1 = new CharacterSkinDescription.Builder()
-                        .name("Vertex")
-                        .cost(2500)
-                        .category(SkinCategory.EPIC)
-                        .assets("atlas/skins/killers/dread-matrix-vertex/")
-                        .build();
+        public static void init() {
+                FRED_SKIN_0 = new CharacterSkinDescription(Gdx.files.internal("assets/meta/skins/fred-skin-0.json"));
 
-        public static final List<CharacterSkinDescription> DREAD_MATRIX_SKINS = List.of(
-                        DREAD_MATRIX_SKIN_0,
-                        DREAD_MATRIX_SKIN_1);
+                register(FRED_SKIN_0);
+        }
+
+        private static CharacterSkinDescription register(CharacterSkinDescription skin) {
+                CharacterDescription character = Characters.get(skin.getChrId());
+                character.getSkins().add(skin);
+
+                SKINS.put(skin.getId(), skin);
+
+                return skin;
+        }
+
+        public static CharacterSkinDescription get(int id) {
+                return SKINS.getOrDefault(id, NULL_SKIN);
+        }
 
 }
