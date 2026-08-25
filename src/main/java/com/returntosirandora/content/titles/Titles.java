@@ -5,6 +5,7 @@ import java.util.HashMap;
 import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.characters.defenition.CharacterDescription;
 import com.returntosirandora.content.titles.Title.TitleType;
+import com.returntosirandora.utils.ULogs;
 
 public class Titles {
 
@@ -55,7 +56,10 @@ public class Titles {
         TITLE_DEAMON_RICHY = register(new Title("Daemon Richy", TitleType.RARE));
 
         // Characters
-        TITLE_FRED_0 = register(new Title("Bloodlust", 0));
+        TITLE_FRED_0 = register(new Title("Bloodlust", "fred"));
+        TITLE_DREADMATRIX_0 = register(new Title("Fallen Angel", "dreadmatrix"));
+
+        TITLE_WILL_0 = register(new Title("Just a caper", "will"));
 
     }
 
@@ -63,6 +67,8 @@ public class Titles {
         if (title.getTitleType() == TitleType.CHARACTER) {
             CharacterDescription character = Characters.get(title.getChrId());
             character.setTitle(title);
+
+            ULogs.info("char", character.getId() + " title done");
         }
 
         TITLES.put(title.getTitleId(), title);

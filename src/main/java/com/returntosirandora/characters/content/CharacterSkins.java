@@ -2,9 +2,10 @@ package com.returntosirandora.characters.content;
 
 import java.util.HashMap;
 
-import com.badlogic.gdx.Gdx;
 import com.returntosirandora.characters.defenition.CharacterDescription;
 import com.returntosirandora.characters.defenition.CharacterSkinDescription;
+import com.returntosirandora.utils.ULogs;
+import com.returntosirandora.utils.UPath;
 
 /*
 Return to Sirandora character skins
@@ -32,14 +33,18 @@ public class CharacterSkins {
         private static final HashMap<Integer, CharacterSkinDescription> SKINS = new HashMap<>();
 
         public static void init() {
-                FRED_SKIN_0 = new CharacterSkinDescription(Gdx.files.internal("assets/meta/skins/fred-skin-0.json"));
+                FRED_SKIN_0 = register(new CharacterSkinDescription(UPath.meta("skins/fred/0.json")));
 
-                register(FRED_SKIN_0);
+                DREADMATRIX_SKIN_0 = register(new CharacterSkinDescription(UPath.meta("skins/dreadmatrix/0.json")));
+                DREADMATRIX_SKIN_1 = register(new CharacterSkinDescription(UPath.meta("skins/dreadmatrix/1.json")));
+
         }
 
         private static CharacterSkinDescription register(CharacterSkinDescription skin) {
                 CharacterDescription character = Characters.get(skin.getChrId());
                 character.getSkins().add(skin);
+
+                ULogs.info("char", character.getId() + " " + skin.getSkinName() + " skin done");
 
                 SKINS.put(skin.getId(), skin);
 

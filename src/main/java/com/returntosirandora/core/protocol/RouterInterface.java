@@ -1,4 +1,4 @@
-package com.returntosirandora.core.protocol.runtime;
+package com.returntosirandora.core.protocol;
 
 import java.util.HashMap;
 import java.util.List;

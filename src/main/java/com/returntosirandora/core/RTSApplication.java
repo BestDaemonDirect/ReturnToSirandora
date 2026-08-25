@@ -6,13 +6,10 @@ import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.returntosirandora.core.protocol.ApplicationInterface;
 import com.returntosirandora.core.protocol.SettingsInterface;
-import com.returntosirandora.core.runtime.RTSPath;
-import com.returntosirandora.core.runtime.RTSRouter;
 
 // Stage debug util
 public class RTSApplication extends ApplicationAdapter implements ApplicationInterface {
 
-    private RTSPath paths;
     private RTSRouter router;
     private AssetManager assets;
     private SettingsInterface settings;
@@ -24,11 +21,6 @@ public class RTSApplication extends ApplicationAdapter implements ApplicationInt
     @Override
     public SettingsInterface getSettings() {
         return settings;
-    }
-
-    @Override
-    public RTSPath getPaths() {
-        return paths;
     }
 
     @Override
@@ -44,7 +36,6 @@ public class RTSApplication extends ApplicationAdapter implements ApplicationInt
     @Override
     public void create() {
 
-        paths = new RTSPath();
         assets = new AssetManager();
 
         router = new RTSRouter(this);

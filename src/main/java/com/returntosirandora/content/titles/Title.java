@@ -9,7 +9,7 @@ public class Title {
     private static int count = 0;
     private final int titleId;
 
-    private int chrId = -1;
+    private String chrId = "null";
     private String titleName;
     private TitleType titleType;
 
@@ -20,7 +20,7 @@ public class Title {
         this.titleType = titleType;
     }
 
-    public Title(String titleName, int chrId) {
+    public Title(String titleName, String chrId) {
         this.titleId = count++;
 
         this.titleName = titleName;
@@ -33,7 +33,7 @@ public class Title {
         return titleId;
     }
 
-    public int getChrId() {
+    public String getChrId() {
         return chrId;
     }
 

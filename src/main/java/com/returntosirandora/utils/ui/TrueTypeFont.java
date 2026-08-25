@@ -1,16 +1,15 @@
 package com.returntosirandora.utils.ui;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
+import com.returntosirandora.utils.UPath;
 
 public class TrueTypeFont {
-    private static final String pixelFontPath = "assets/fonts/PixelFont.ttf";
 
     public static BitmapFont getFont(int fontSize, Color fontColor) {
-        FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal(pixelFontPath));
+        FreeTypeFontGenerator generator = new FreeTypeFontGenerator(UPath.font("PixelFont.ttf"));
 
         FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
 
@@ -41,7 +40,7 @@ public class TrueTypeFont {
 
     public static BitmapFont getFont(int fontSize, Color fontColor, Color backFontColor) {
 
-        FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal(pixelFontPath));
+        FreeTypeFontGenerator generator = new FreeTypeFontGenerator(UPath.font("PixelFont.ttf"));
 
         FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
 

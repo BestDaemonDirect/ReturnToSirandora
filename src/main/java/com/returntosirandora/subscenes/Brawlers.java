@@ -14,13 +14,11 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane.ScrollPaneStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 
 import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.characters.defenition.CharacterDescription;
+import com.returntosirandora.utils.UPath;
 import com.returntosirandora.utils.ui.DrawableManager;
 import com.returntosirandora.utils.ui.TrueTypeFont;
 
@@ -35,11 +33,7 @@ public class Brawlers extends BaseSubScene {
         @Override
         public void create(Stage stage) {
 
-                font = TrueTypeFont.getFont(
-                                game.getPaths().getFont("PixelFont.ttf"),
-                                16,
-                                Color.BLACK,
-                                Color.WHITE);
+                font = TrueTypeFont.getFont(16, Color.BLACK, Color.WHITE);
 
                 root = new Table();
                 root.setFillParent(true);
@@ -93,7 +87,7 @@ public class Brawlers extends BaseSubScene {
                  * персонажей в Characters.
                  */
                 List<CharacterDescription> characters = List.of(
-                                Characters.get(0));
+                                Characters.FRED, Characters.WILL, Characters.DREADMATRIX);
 
                 int column = 0;
 
@@ -130,7 +124,7 @@ public class Brawlers extends BaseSubScene {
 
                 // PORTRAIT
                 Image portrait = new Image(new Texture(
-                                game.getPaths().getImages("portrait/" + character.getPortraitPath())));
+                                UPath.images("portrait/" + character.getPortraitPath())));
 
                 card.add(portrait)
                                 .width(180)

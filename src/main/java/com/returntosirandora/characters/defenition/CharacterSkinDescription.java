@@ -7,7 +7,8 @@ import com.returntosirandora.characters.enums.SkinCategory;
 public class CharacterSkinDescription {
     private static int count = 0;
     private final int chrSkinId;
-    private final int chrId;
+
+    private final String chrId;
 
     private String chrSkinName;
     private int chrSkinCost;
@@ -17,7 +18,7 @@ public class CharacterSkinDescription {
 
     public CharacterSkinDescription() {
         this.chrSkinId = -1;
-        this.chrId = -1;
+        this.chrId = "null";
         this.chrSkinName = "NULL SKIN";
         this.chrSkinCost = 0;
         this.chrSkinCategory = SkinCategory.COMMON;
@@ -28,7 +29,7 @@ public class CharacterSkinDescription {
 
         Johnson jsonMeta = new Johnson(jsonMetaPath);
 
-        this.chrId = jsonMeta.get("ref.chrId", Integer.class, -1);
+        this.chrId = jsonMeta.get("ref.chrId", String.class, "null");
 
         this.chrSkinName = jsonMeta.get("name", String.class, "NOT NULL SKIN");
         this.chrSkinCost = jsonMeta.get("cost", Integer.class, 0);
@@ -37,7 +38,7 @@ public class CharacterSkinDescription {
 
     }
 
-    public int getChrId() {
+    public String getChrId() {
         return chrId;
     }
 

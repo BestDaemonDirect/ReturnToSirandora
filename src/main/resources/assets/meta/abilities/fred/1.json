@@ -1,0 +1,8 @@
+{
+    "ref.chrId": "fred",
+    "ref.whichAbility": 1,
+
+    "name": "Bloodbending style",
+    "desc": "",
+    "attribute.coolDown": 25
+}

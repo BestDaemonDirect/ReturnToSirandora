@@ -1,0 +1,18 @@
+{
+    "chrId": "will",
+
+    "name": "Will",
+    "desc": "Just caper",
+
+    "type": "SURVIVAL",
+    "class": "CONTROLLER",
+    "rarity": "WILL",
+
+    "path.portrait": "rayan-icon-2026.png",
+
+    "attribute.health": 1200,
+    "attribute.damage": 0,
+    "attribute.speed": 300,
+    "attribute.speedUp": 450,
+    "attribute.stamina": 200
+}

@@ -1,4 +1,4 @@
-package com.returntosirandora.core.runtime;
+package com.returntosirandora.core;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -8,8 +8,8 @@ import java.util.function.Supplier;
 
 import com.returntosirandora.Bootloader;
 import com.returntosirandora.core.protocol.ApplicationInterface;
+import com.returntosirandora.core.protocol.RouterInterface;
 import com.returntosirandora.core.protocol.SceneInterface;
-import com.returntosirandora.core.protocol.runtime.RouterInterface;
 
 public class RTSRouter implements RouterInterface {
 

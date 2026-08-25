@@ -1,11 +1,9 @@
 package com.returntosirandora.scenes;
 
 import com.returntosirandora.core.protocol.ApplicationInterface;
+import com.returntosirandora.core.protocol.RouterInterface;
 import com.returntosirandora.core.protocol.SceneInterface;
 import com.returntosirandora.core.protocol.SettingsInterface;
-import com.returntosirandora.core.protocol.runtime.PathsInterface;
-import com.returntosirandora.core.protocol.runtime.RouterInterface;
-
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -13,7 +11,6 @@ import com.badlogic.gdx.utils.viewport.ScreenViewport;
 
 public class BaseScene implements SceneInterface {
     ApplicationInterface game;
-    PathsInterface paths;
     RouterInterface router;
     SettingsInterface settings;
 
@@ -24,7 +21,6 @@ public class BaseScene implements SceneInterface {
     public BaseScene initScene(ApplicationInterface game) {
         this.game = game;
 
-        paths = game.getPaths();
         router = game.getRouter();
         assets = game.getAssets();
         settings = game.getSettings();

@@ -18,12 +18,8 @@ public class GamePlay extends BaseScene {
 
         batch = new SpriteBatch();
 
-        player = new Character().initChr(Characters.get(1), 100f, 100f);
+        player = new Character().initChr(Characters.get("fred"), 100f, 100f);
 
-        System.out.println(Characters.get(0).getSkins());
-        System.out.println(Characters.get(9999).getSkins());
-        System.out.println(Characters.get(0).getTitle());
-        System.out.println(Characters.get(9999).getTitle());
     }
 
     @Override

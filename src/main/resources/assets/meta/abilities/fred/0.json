@@ -1,0 +1,8 @@
+{
+    "ref.chrId": "fred",
+    "ref.whichAbility": 0,
+
+    "name": "Dash and Rush",
+    "desc": "",
+    "attribute.coolDown": 20
+}

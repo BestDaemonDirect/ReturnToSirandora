@@ -1,0 +1,8 @@
+{
+    "ref.chrId": "will",
+    "ref.whichAbility": 1,
+
+    "name": "Sparky go!",
+    "desc": "",
+    "attribute.coolDown": 15
+}

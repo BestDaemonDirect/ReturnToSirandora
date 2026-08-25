@@ -1,0 +1,74 @@
+package com.returntosirandora.characters.defenition;
+
+import com.badlogic.gdx.files.FileHandle;
+import com.returntosirandora.Johnson;
+
+public class CharacterAbilityDescription {
+    private static int count = 0;
+    private final int abilityId;
+
+    private String chrId;
+    private int chrWhichAbility;
+
+    private String iconPath;
+    private String name;
+    private String description;
+    private int coolDown;
+
+    public CharacterAbilityDescription() {
+        this.abilityId = -1;
+        this.chrId = "null";
+        this.chrWhichAbility = 0;
+
+        this.name = "NULL ABILITY";
+        this.description = "Null Description";
+        this.coolDown = 1;
+    }
+
+    public CharacterAbilityDescription(FileHandle jsonMetaPath) {
+        this.abilityId = count++;
+
+        Johnson jsonMeta = new Johnson(jsonMetaPath);
+
+        this.chrId = jsonMeta.get("ref.chrId", String.class, "null");
+        this.chrWhichAbility = jsonMeta.get("ref.whichAbility", Integer.class, 0);
+
+        this.iconPath = jsonMeta.get("path.icon", String.class);
+        this.name = jsonMeta.get("name", String.class, "UNNAMED ABILITY");
+        this.description = jsonMeta.get("desc", String.class, "Description");
+        this.coolDown = jsonMeta.get("attribute.coolDown", Integer.class, 1);
+    }
+
+    public String getChrId() {
+        return chrId;
+    }
+
+    public int getWhichAbility() {
+        return chrWhichAbility;
+    }
+
+    public int getId() {
+        return abilityId;
+    }
+
+    public String getIconPath() {
+        return iconPath;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public int getCoolDown() {
+        return coolDown;
+    }
+
+    public String toString() {
+        return "<" + name + " - " + abilityId + ">";
+    }
+
+}

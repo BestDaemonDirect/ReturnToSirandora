@@ -13,14 +13,15 @@ import com.returntosirandora.content.titles.Title;
 import java.util.ArrayList;
 
 public class CharacterDescription {
-    private static int count = 0;
-    private final int chrId;
+    private String chrId;
+
+    private Title chrTitle;
+    private List<CharacterSkinDescription> chrSkins = new ArrayList<>();
+    private CharacterAbilityDescription ability1;
+    private CharacterAbilityDescription ability2;
 
     private String chrName;
-    private Title chrTitle;
     private String chrDescription;
-
-    private List<CharacterSkinDescription> chrSkins = new ArrayList<>();
 
     private String chrPortraitPath;
     private String chrAtlasPath;
@@ -36,7 +37,7 @@ public class CharacterDescription {
     private CharacterRarity chrRarity;
 
     public CharacterDescription() {
-        this.chrId = -1;
+        this.chrId = "null";
 
         this.chrName = "NULL CHARACTER";
         this.chrDescription = "Null";
@@ -49,11 +50,10 @@ public class CharacterDescription {
     }
 
     public CharacterDescription(FileHandle jsonMetaPath) {
-        this.chrId = count++;
-
         Johnson jsonMeta = new Johnson(jsonMetaPath);
 
         // Basic
+        this.chrId = jsonMeta.get("chrId", String.class, "null");
         this.chrName = jsonMeta.get("name", String.class, "NOT NULL CHARACTER");
         this.chrDescription = jsonMeta.get("desc", String.class, "Undefined");
 
@@ -71,15 +71,11 @@ public class CharacterDescription {
         this.chrSpeed = jsonMeta.get("attribute.speed", Integer.class, 0);
         this.chrSpeedUp = jsonMeta.get("attribute.speedUp", Integer.class, 0);
         this.chrStamina = jsonMeta.get("attribute.stamina", Integer.class, 0);
+
     }
 
-    // For title
-    public void setTitle(Title title) {
-        this.chrTitle = title;
-    }
-
-    // Getters
-    public int getId() {
+    // Getters and setters
+    public String getId() {
         return chrId;
     }
 
@@ -137,6 +133,26 @@ public class CharacterDescription {
 
     public Title getTitle() {
         return chrTitle;
+    }
+
+    public void setTitle(Title title) {
+        this.chrTitle = title;
+    }
+
+    public CharacterAbilityDescription getAbility1() {
+        return ability1;
+    }
+
+    public CharacterAbilityDescription getAbility2() {
+        return ability2;
+    }
+
+    public void setAbility1(CharacterAbilityDescription ability1) {
+        this.ability1 = ability1;
+    }
+
+    public void setAbility2(CharacterAbilityDescription ability2) {
+        this.ability2 = ability2;
     }
 
     public String toString() {

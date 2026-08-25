@@ -38,8 +38,8 @@ public class Icons {
     public static Icon ICON_GOCHAWADEN;
 
     // Main
-    private static HashMap<Integer, Icon> ICONS = new HashMap<>();
-    private static Icon NULL_ICON = new Icon();
+    private static final HashMap<Integer, Icon> ICONS = new HashMap<>();
+    private static final Icon NULL_ICON = new Icon();
 
     public static void init() {
         ICON_DEFAULT = register(new Icon("default-icon"));

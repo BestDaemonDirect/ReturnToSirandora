@@ -3,6 +3,7 @@ package com.returntosirandora;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.returntosirandora.characters.content.CharacterAbilities;
 import com.returntosirandora.characters.content.CharacterSkins;
 import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.content.icons.Icons;
@@ -17,6 +18,7 @@ public class Bootloader {
     public static void init() {
         Characters.init();
         CharacterSkins.init();
+        CharacterAbilities.init();
         Titles.init();
         Icons.init();
     }

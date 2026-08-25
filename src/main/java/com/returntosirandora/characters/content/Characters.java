@@ -2,30 +2,30 @@ package com.returntosirandora.characters.content;
 
 import java.util.HashMap;
 
-import com.badlogic.gdx.Gdx;
 import com.returntosirandora.characters.defenition.CharacterDescription;
-//import com.returntosirandora.content.titles.Titles;
+import com.returntosirandora.utils.UPath;
+import com.returntosirandora.utils.ULogs;
 
 /*
 Return to Sirandora characters
 
 **JSON attributes**
 
-name 
-desc
+name - String 
+desc - String 
 
-type
-class
-rarity
+type - ChrType
+class - ChrClass
+rarity - ChrRarity
 
-attribute.health
-attribute.damage
-attribute.speed
-attribute.speedUp
-attribute.stamina
+attribute.health - int
+attribute.damage - int
+attribute.speed - int
+attribute.speedUp - int
+attribute.stamina - int
 
-path.atlas
-path.portrait
+path.atlas - String
+path.portrait - String
 
 
 */
@@ -65,19 +65,28 @@ public class Characters {
 
         // Main
         private static final CharacterDescription NULL_CHARACTER = new CharacterDescription();
-        private static final HashMap<Integer, CharacterDescription> CHARACTERS = new HashMap<>();
+        private static final HashMap<String, CharacterDescription> CHARACTERS = new HashMap<>();
 
         public static void init() {
-                FRED = register(new CharacterDescription(Gdx.files.internal("assets/meta/characters/fred.json")));
+                FRED = register(new CharacterDescription(UPath.meta("characters/fred.json")));
+
+                DREADMATRIX = register(new CharacterDescription(UPath.meta("characters/dreadmatrix.json")));
+
+                WILL = register(new CharacterDescription(UPath.meta("characters/will.json")));
 
         }
 
         private static CharacterDescription register(CharacterDescription character) {
-                CHARACTERS.put(character.getId(), character);
+                if (!character.getId().equals("null")) {
+                        CHARACTERS.put(character.getId(), character);
+                        ULogs.info("char", character.getId() + " done");
+                } else {
+                        ULogs.warning("Character is null, continue");
+                }
                 return character;
         }
 
-        public static CharacterDescription get(int id) {
+        public static CharacterDescription get(String id) {
                 return CHARACTERS.getOrDefault(id, NULL_CHARACTER);
         }
 

@@ -1,0 +1,8 @@
+{
+    "ref.chrId": "will",
+    "ref.whichAbility": 0,
+
+    "name": "A burst of rage",
+    "desc": "",
+    "attribute.coolDown": 17
+}
