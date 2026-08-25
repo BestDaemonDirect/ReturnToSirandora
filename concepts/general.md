@@ -4,3 +4,14 @@ The game core has a `settings` attribute; it is used to save attributes in JSON 
 
 # World
 The game world needs to be built using a tilemap; I plan to use the .tmx format and LibGDX's built-in classes for map creation. It is also important to implement collision logic—converting tiles into functional classes for collisions and other game mechanics.
+
+
+
+# Utils
+
+SafeLoad
+
+methods:
+
+    SafeLoad.image(FileHandle) -> Texture or Pixmap Texture
+    SafeLoad.pixmap()

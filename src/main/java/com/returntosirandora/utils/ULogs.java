@@ -8,9 +8,10 @@ public class ULogs {
     private static final String GREEN = "\u001B[32m";
     private static final String YELLOW = "\u001B[33m";
     private static final String BLUE = "\u001B[34m";
-    private static final String PURPLE = "\u001B[35m";
     private static final String CYAN = "\u001B[36m";
-    private static final String WHITE = "\u001B[37m";
+
+    private ULogs() {
+    }
 
     public static void info(String message) {
         Gdx.app.log(CYAN + "info" + RESET, GREEN + message + RESET);

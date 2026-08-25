@@ -7,7 +7,6 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.returntosirandora.core.protocol.ApplicationInterface;
 import com.returntosirandora.core.protocol.SettingsInterface;
 
-// Stage debug util
 public class RTSApplication extends ApplicationAdapter implements ApplicationInterface {
 
     private RTSRouter router;
@@ -46,18 +45,6 @@ public class RTSApplication extends ApplicationAdapter implements ApplicationInt
     @Override
     public void resize(int width, int height) {
         router.resize(width, height);
-        settings.set("window.width", width);
-        settings.set("window.height", height);
-    }
-
-    @Override
-    public void clear(float r, float g, float b) {
-        ScreenUtils.clear(r, g, b, 1.0f);
-    }
-
-    @Override
-    public void exit() {
-        Gdx.app.exit();
     }
 
     @Override

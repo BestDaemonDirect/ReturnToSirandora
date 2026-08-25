@@ -9,7 +9,4 @@ public interface ApplicationInterface {
 
     public SettingsInterface getSettings();
 
-    public void exit();
-
-    public void clear(float r, float g, float b);
 }

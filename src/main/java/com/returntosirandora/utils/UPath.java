@@ -6,6 +6,10 @@ import com.badlogic.gdx.files.FileHandle;
 public class UPath {
     private static final FileHandle ASSETS = Gdx.files.internal("assets");
 
+    private UPath() {
+
+    }
+
     public static FileHandle meta(String path) {
         return ASSETS.child("meta").child(path);
     }

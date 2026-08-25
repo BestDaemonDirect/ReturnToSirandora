@@ -18,6 +18,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane.ScrollPaneStyle;
 
 import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.characters.defenition.CharacterDescription;
+import com.returntosirandora.utils.SafeLoad;
 import com.returntosirandora.utils.UPath;
 import com.returntosirandora.utils.ui.DrawableManager;
 import com.returntosirandora.utils.ui.TrueTypeFont;
@@ -123,7 +124,7 @@ public class Brawlers extends BaseSubScene {
                 card.setTransform(true);
 
                 // PORTRAIT
-                Image portrait = new Image(new Texture(
+                Image portrait = new Image(SafeLoad.image(
                                 UPath.images("portrait/" + character.getPortraitPath())));
 
                 card.add(portrait)

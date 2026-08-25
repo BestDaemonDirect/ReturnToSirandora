@@ -3,6 +3,7 @@ package com.returntosirandora.scenes;
 import java.util.HashMap;
 import java.util.function.Supplier;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Music;
 import com.returntosirandora.subscenes.BaseSubScene;
 import com.returntosirandora.subscenes.Brawlers;
@@ -10,6 +11,7 @@ import com.returntosirandora.subscenes.CurrentBrawler;
 import com.returntosirandora.subscenes.Main;
 import com.returntosirandora.subscenes.Profile;
 import com.returntosirandora.subscenes.Settings;
+import com.returntosirandora.utils.UPath;
 
 public class Menu extends BaseScene {
 
@@ -33,9 +35,9 @@ public class Menu extends BaseScene {
         currentSubScene = subSceneDict.get(currentName).get();
         currentSubScene.create(mainStage);
 
-        // Music menu
-        // MUSIC_MENU = Gdx.audio.newMusic(paths.getMusic("menu.ogg"));
-        // MUSIC_MENU.setLooping(true);
+        MUSIC_MENU = Gdx.audio.newMusic(UPath.music("menu.ogg"));
+        MUSIC_MENU.setVolume(settings.get("music.volume", Float.class));
+        MUSIC_MENU.setLooping(true);
         // MUSIC_MENU.play();
 
     }
@@ -74,6 +76,6 @@ public class Menu extends BaseScene {
     @Override
     public void end() {
         super.end();
-
+        MUSIC_MENU.dispose();
     }
 }
