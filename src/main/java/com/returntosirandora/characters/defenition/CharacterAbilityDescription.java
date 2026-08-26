@@ -7,6 +7,8 @@ public class CharacterAbilityDescription {
     private static int count = 0;
     private final int abilityId;
 
+    private boolean isNull = false;
+
     private String chrId;
     private int chrWhichAbility;
 
@@ -17,8 +19,9 @@ public class CharacterAbilityDescription {
 
     public CharacterAbilityDescription() {
         this.abilityId = -1;
+        this.isNull = true;
         this.chrId = "null";
-        this.chrWhichAbility = 0;
+        this.chrWhichAbility = -1;
 
         this.name = "NULL ABILITY";
         this.description = "Null Description";
@@ -31,12 +34,16 @@ public class CharacterAbilityDescription {
         Johnson jsonMeta = new Johnson(jsonMetaPath);
 
         this.chrId = jsonMeta.get("ref.chrId", String.class, "null");
-        this.chrWhichAbility = jsonMeta.get("ref.whichAbility", Integer.class, 0);
+        this.chrWhichAbility = jsonMeta.get("ref.whichAbility", Integer.class, -1);
 
         this.iconPath = jsonMeta.get("path.icon", String.class);
         this.name = jsonMeta.get("name", String.class, "UNNAMED ABILITY");
         this.description = jsonMeta.get("desc", String.class, "Description");
         this.coolDown = jsonMeta.get("attribute.coolDown", Integer.class, 1);
+    }
+
+    public boolean isNull() {
+        return isNull;
     }
 
     public String getChrId() {

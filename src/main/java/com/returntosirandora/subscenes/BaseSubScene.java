@@ -1,25 +1,20 @@
 package com.returntosirandora.subscenes;
 
-import java.util.function.Consumer;
-
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.returntosirandora.core.protocol.ApplicationInterface;
 import com.returntosirandora.core.protocol.RouterInterface;
+import com.returntosirandora.scenes.Menu;
 
 public class BaseSubScene {
-    public ApplicationInterface game;
-
+    public Menu menu;
     public RouterInterface router;
     public AssetManager assets;
-    public Consumer<String> redirect;
 
-    public BaseSubScene initSubScene(ApplicationInterface game, Consumer<String> redirect) {
-        this.game = game;
+    public BaseSubScene initSubScene(Menu menu) {
+        this.menu = menu;
 
-        this.router = game.getRouter();
-        this.assets = game.getAssets();
-        this.redirect = redirect;
+        this.router = menu.router;
+        this.assets = menu.assets;
 
         return this;
     }

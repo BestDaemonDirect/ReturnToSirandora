@@ -1,6 +1,7 @@
 package com.returntosirandora.scenes;
 
 import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Supplier;
 
 import com.badlogic.gdx.Gdx;
@@ -11,26 +12,28 @@ import com.returntosirandora.subscenes.CurrentBrawler;
 import com.returntosirandora.subscenes.Main;
 import com.returntosirandora.subscenes.Profile;
 import com.returntosirandora.subscenes.Settings;
+import com.returntosirandora.utils.AppFunc;
 import com.returntosirandora.utils.UPath;
 
 public class Menu extends BaseScene {
 
-    HashMap<String, Supplier<BaseSubScene>> subSceneDict = new HashMap<>();
-    BaseSubScene currentSubScene = null;
-    String currentName = "main";
-    String stateMainScene = "main";
+    private final HashMap<String, Supplier<BaseSubScene>> subSceneDict = new HashMap<>();
+    private final HashMap<String, String> subSceneData = new HashMap<>();
+    private BaseSubScene currentSubScene = null;
+    private String currentName = "main";
+    private String stateMainScene = "main";
 
-    Music MUSIC_MENU;
+    public Music MUSIC_MENU;
 
     @Override
     public void create(String sceneName) {
 
         // Sub scenes
-        subSceneDict.put("main", () -> new Main().initSubScene(game, this::redirect));
-        subSceneDict.put("brawlers", () -> new Brawlers().initSubScene(game, this::redirect));
-        subSceneDict.put("current", () -> new CurrentBrawler().initSubScene(game, this::redirect));
-        subSceneDict.put("profile", () -> new Profile().initSubScene(game, this::redirect));
-        subSceneDict.put("settings", () -> new Settings().initSubScene(game, this::redirect));
+        subSceneDict.put("main", () -> new Main().initSubScene(this));
+        subSceneDict.put("characters", () -> new Brawlers().initSubScene(this));
+        subSceneDict.put("current-chr", () -> new CurrentBrawler().initSubScene(this));
+        subSceneDict.put("profile", () -> new Profile().initSubScene(this));
+        subSceneDict.put("settings", () -> new Settings().initSubScene(this));
 
         currentSubScene = subSceneDict.get(currentName).get();
         currentSubScene.create(mainStage);
@@ -38,12 +41,23 @@ public class Menu extends BaseScene {
         MUSIC_MENU = Gdx.audio.newMusic(UPath.music("menu.ogg"));
         MUSIC_MENU.setVolume(settings.get("music.volume", Float.class));
         MUSIC_MENU.setLooping(true);
-        // MUSIC_MENU.play();
+        MUSIC_MENU.play();
 
     }
 
     public void redirect(String name) {
         currentName = name;
+        subSceneData.clear();
+    }
+
+    public void redirect(String name, Map<String, String> dictInformation) {
+        currentName = name;
+        subSceneData.clear();
+        subSceneData.putAll(dictInformation);
+    }
+
+    public Map<String, String> getSubSceneData() {
+        return subSceneData;
     }
 
     @Override
@@ -58,6 +72,8 @@ public class Menu extends BaseScene {
             stateMainScene = stateScene;
 
         }
+
+        AppFunc.debugStage(mainStage);
 
         super.update(deltaTime);
     }

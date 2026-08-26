@@ -1,4 +1,4 @@
-package com.returntosirandora.utils.ui;
+package com.returntosirandora.ui;
 
 import java.util.ArrayList;
 

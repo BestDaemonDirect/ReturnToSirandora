@@ -12,7 +12,6 @@ public class GameCamera {
 
     public GameCamera() {
         camera = new OrthographicCamera();
-        camera.setToOrtho(true);
 
         viewport = new ExtendViewport(1280f, 720f, camera);
     }
@@ -34,7 +33,11 @@ public class GameCamera {
     }
 
     public void resize(int width, int height) {
-        viewport.update(width, height, true);
+        viewport.update(width, height, false);
+    }
+
+    public OrthographicCamera getCamera() {
+        return camera;
     }
 
     public Matrix4 getCombined() {

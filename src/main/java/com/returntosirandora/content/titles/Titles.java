@@ -66,9 +66,11 @@ public class Titles {
     public static Title register(Title title) {
         if (title.getTitleType() == TitleType.CHARACTER) {
             CharacterDescription character = Characters.get(title.getChrId());
-            character.setTitle(title);
-
-            ULogs.info("char", character.getId() + " title done");
+            if (!character.isNull()) {
+                character.setTitle(title);
+            } else {
+                ULogs.warning(title + " character is null! check init");
+            }
         }
 
         TITLES.put(title.getTitleId(), title);

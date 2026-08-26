@@ -13,6 +13,8 @@ import com.returntosirandora.content.titles.Title;
 import java.util.ArrayList;
 
 public class CharacterDescription {
+    private boolean isNull = false;
+
     private String chrId;
 
     private Title chrTitle;
@@ -38,6 +40,7 @@ public class CharacterDescription {
 
     public CharacterDescription() {
         this.chrId = "null";
+        this.isNull = true;
 
         this.chrName = "NULL CHARACTER";
         this.chrDescription = "Null";
@@ -75,6 +78,10 @@ public class CharacterDescription {
     }
 
     // Getters and setters
+    public boolean isNull() {
+        return isNull;
+    }
+
     public String getId() {
         return chrId;
     }

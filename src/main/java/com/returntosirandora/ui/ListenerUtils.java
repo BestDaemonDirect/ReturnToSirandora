@@ -1,24 +1,12 @@
-package com.returntosirandora.utils.ui;
-
-import java.util.function.Consumer;
+package com.returntosirandora.ui;
 
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
-import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Align;
 
 public class ListenerUtils {
-    public static ChangeListener redirect(String redirectScene, Consumer<String> redirectFactory) {
-        return new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                redirectFactory.accept(redirectScene);
-            }
-        };
-    }
-
     public static InputListener scaleHoverMouse(Actor mainActor) {
         mainActor.setOrigin(Align.center);
         return new InputListener() {

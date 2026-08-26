@@ -1,0 +1,9 @@
+{
+    "ref.chrId": "dreadmatrix",
+    "ref.whichAbility": 0,
+
+    "name": "Asteroid",
+    "desc": "Nothing",
+
+    "attribute.coolDown": 15
+}

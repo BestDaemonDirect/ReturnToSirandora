@@ -1,34 +1,12 @@
 package com.returntosirandora.characters.content;
 
 import java.util.HashMap;
+import java.util.List;
 
 import com.returntosirandora.characters.defenition.CharacterDescription;
-import com.returntosirandora.utils.UPath;
 import com.returntosirandora.utils.ULogs;
+import com.returntosirandora.utils.UPath;
 
-/*
-Return to Sirandora characters
-
-**JSON attributes**
-
-name - String 
-desc - String 
-
-type - ChrType
-class - ChrClass
-rarity - ChrRarity
-
-attribute.health - int
-attribute.damage - int
-attribute.speed - int
-attribute.speedUp - int
-attribute.stamina - int
-
-path.atlas - String
-path.portrait - String
-
-
-*/
 public class Characters {
         // Killers
         public static CharacterDescription FRED;
@@ -77,17 +55,26 @@ public class Characters {
         }
 
         private static CharacterDescription register(CharacterDescription character) {
-                if (!character.getId().equals("null")) {
-                        CHARACTERS.put(character.getId(), character);
-                        ULogs.info("char", character.getId() + " done");
-                } else {
-                        ULogs.warning("Character is null, continue");
+                if (character.getId().equals("null")) {
+                        ULogs.warning(character.getId() + " is NULL, check metadata.");
+                        return character;
                 }
+
+                if (CHARACTERS.containsKey(character.getId())) {
+                        ULogs.warning(character.getId() + " already exists");
+                        return character;
+                }
+
+                CHARACTERS.put(character.getId(), character);
                 return character;
         }
 
         public static CharacterDescription get(String id) {
                 return CHARACTERS.getOrDefault(id, NULL_CHARACTER);
+        }
+
+        public static List<CharacterDescription> getAll() {
+                return List.copyOf(CHARACTERS.values()).reversed();
         }
 
 }

@@ -1,9 +1,9 @@
 package com.returntosirandora.subscenes;
 
 import java.util.List;
+import java.util.Map;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -13,15 +13,16 @@ import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane.ScrollPaneStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
 
 import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.characters.defenition.CharacterDescription;
+import com.returntosirandora.characters.enums.CharacterRarity;
+import com.returntosirandora.ui.DrawableManager;
+import com.returntosirandora.ui.TrueTypeFont;
 import com.returntosirandora.utils.SafeLoad;
 import com.returntosirandora.utils.UPath;
-import com.returntosirandora.utils.ui.DrawableManager;
-import com.returntosirandora.utils.ui.TrueTypeFont;
 
 public class Brawlers extends BaseSubScene {
 
@@ -33,165 +34,223 @@ public class Brawlers extends BaseSubScene {
 
         @Override
         public void create(Stage stage) {
-
-                font = TrueTypeFont.getFont(16, Color.BLACK, Color.WHITE);
+                font = TrueTypeFont.getFont(18, Color.WHITE, Color.BLACK);
 
                 root = new Table();
                 root.setFillParent(true);
                 root.pad(20);
 
-                /*
-                 * Заголовок
-                 */
+                Table sidebar = createSidebar();
+
+                Table content = new Table();
+
                 Label.LabelStyle titleStyle = new Label.LabelStyle();
+                titleStyle.font = TrueTypeFont.getFont(28, Color.WHITE, Color.BLACK);
 
-                titleStyle.font = font;
+                Label title = new Label("CHARACTERS", titleStyle);
 
-                Label title = new Label("BRAWLERS", titleStyle);
-
-                root.add(title)
+                content.add(title)
                                 .left()
-                                .padBottom(15)
+                                .growX()
+                                .padBottom(20)
                                 .row();
 
-                /*
-                 * Контент ScrollPane
-                 */
-                Table brawlersTable = createBrawlersTable();
+                Table charactersTable = createCharactersTable();
 
-                /*
-                 * ScrollPane
-                 */
                 ScrollPaneStyle scrollStyle = new ScrollPaneStyle();
 
                 ScrollPane scrollPane = new ScrollPane(
-                                brawlersTable,
+                                charactersTable,
                                 scrollStyle);
 
                 scrollPane.setFadeScrollBars(false);
+                scrollPane.setScrollingDisabled(true, false);
+                scrollPane.setForceScroll(false, true);
+                scrollPane.setOverscroll(false, true);
+                scrollPane.setSmoothScrolling(true);
 
-                root.add(scrollPane)
+                content.add(scrollPane)
                                 .grow()
                                 .fill();
+
+                root.add(sidebar)
+                                .width(210)
+                                .fillY()
+                                .left()
+                                .top();
+
+                root.add(content)
+                                .grow()
+                                .fill()
+                                .padLeft(20);
 
                 stage.addActor(root);
         }
 
-        private Table createBrawlersTable() {
+        private Table createSidebar() {
+                Table sidebar = new Table();
 
+                Label.LabelStyle style = new Label.LabelStyle();
+                style.font = font;
+
+                Label back = new Label("LOBBY", style);
+                Label characters = new Label("CHARACTERS", style);
+                Label profile = new Label("PROFILE", style);
+                Label settings = new Label("SETTINGS", style);
+
+                back.addListener(createRedirectListener("main", back));
+                characters.addListener(createRedirectListener("characters", characters));
+                profile.addListener(createRedirectListener("profile", profile));
+                settings.addListener(createRedirectListener("settings", settings));
+
+                sidebar.add(back)
+                                .left()
+                                .growX()
+                                .padBottom(15)
+                                .row();
+
+                sidebar.add(characters)
+                                .left()
+                                .growX()
+                                .padBottom(15)
+                                .row();
+
+                sidebar.add(profile)
+                                .left()
+                                .growX()
+                                .padBottom(15)
+                                .row();
+
+                sidebar.add(settings)
+                                .left()
+                                .growX();
+
+                return sidebar;
+        }
+
+        private InputListener createRedirectListener(
+                        String scene,
+                        Actor actor) {
+
+                return new InputListener() {
+
+                        @Override
+                        public void enter(
+                                        InputEvent event,
+                                        float x,
+                                        float y,
+                                        int pointer,
+                                        Actor fromActor) {
+
+                                actor.setColor(Color.LIGHT_GRAY);
+                        }
+
+                        @Override
+                        public void exit(
+                                        InputEvent event,
+                                        float x,
+                                        float y,
+                                        int pointer,
+                                        Actor toActor) {
+
+                                actor.setColor(Color.WHITE);
+                        }
+
+                        @Override
+                        public boolean touchDown(
+                                        InputEvent event,
+                                        float x,
+                                        float y,
+                                        int pointer,
+                                        int button) {
+
+                                menu.redirect(scene);
+                                ;
+
+                                return true;
+                        }
+                };
+        }
+
+        private Table createCharactersTable() {
                 Table table = new Table();
 
-                /*
-                 * Получаем всех персонажей.
-                 *
-                 * Здесь подставь свой способ хранения
-                 * персонажей в Characters.
-                 */
-                List<CharacterDescription> characters = List.of(
-                                Characters.FRED, Characters.WILL, Characters.DREADMATRIX);
+                List<CharacterDescription> characters = Characters.getAll();
 
                 int column = 0;
 
                 for (CharacterDescription character : characters) {
-
-                        Table card = createBrawlerCard(character);
+                        Table card = createCharacterCard(character);
 
                         table.add(card)
-                                        .width(240)
+                                        .width(250)
                                         .height(300)
                                         .pad(10);
 
                         column++;
 
-                        /*
-                         * 3 персонажа в одной строке.
-                         */
                         if (column >= 3) {
-
                                 table.row();
-
                                 column = 0;
                         }
                 }
 
+                if (column != 0) {
+                        table.add()
+                                        .growX();
+                }
+
+                table.top();
+                table.left();
+
                 return table;
         }
 
-        private Table createBrawlerCard(CharacterDescription character) {
+        private Table createCharacterCard(
+                        CharacterDescription character) {
 
                 Table card = new Table();
 
                 card.setTransform(true);
+                card.background(
+                                drawableMan.getDrawable(
+                                                1,
+                                                1,
+                                                getRarityColor(character.getRarity())));
 
-                // PORTRAIT
-                Image portrait = new Image(SafeLoad.image(
-                                UPath.images("portrait/" + character.getPortraitPath())));
+                Image portrait = new Image(
+                                SafeLoad.image(
+                                                UPath.images(
+                                                                "portrait/" +
+                                                                                character.getPortraitPath())));
 
-                card.add(portrait)
-                                .width(180)
-                                .height(180)
-                                .center()
-                                .padTop(10)
-                                .row();
-
-                // NAME
                 Label.LabelStyle nameStyle = new Label.LabelStyle();
-                nameStyle.font = font;
+                nameStyle.font = TrueTypeFont.getFont(
+                                20,
+                                Color.WHITE,
+                                Color.BLACK);
 
                 Label name = new Label(
                                 character.getName(),
                                 nameStyle);
 
-                card.add(name)
+                card.add(portrait)
+                                .width(220)
+                                .height(220)
                                 .center()
                                 .padTop(10)
                                 .row();
 
-                // RARITY
-                Label rarity = new Label(
-                                character.getRarity().getDisplayName(),
-                                nameStyle);
-
-                card.add(rarity)
+                card.add(name)
                                 .center()
-                                .padTop(5)
-                                .row();
-
-                // CLASS
-                Label characterClass = new Label(
-                                character.getClassCharacter().getDisplayName(),
-                                nameStyle);
-
-                card.add(characterClass)
-                                .center()
-                                .padTop(5)
-                                .row();
-
-                // TYPE
-                Label type = new Label(
-                                character.getTypeCharacter().getDisplayName(),
-                                nameStyle);
-
-                card.add(type)
-                                .center()
-                                .padTop(5)
-                                .row();
-
-                // STATS
-                Label stats = new Label(
-                                "HP: " + character.getHealth()
-                                                + "\nSpeed: " + character.getSpeed()
-                                                + "\nSpeedUp: " + character.getSpeedUp()
-                                                + "\nStamina: " + character.getStamina(),
-                                nameStyle);
-
-                card.add(stats)
-                                .center()
-                                .padTop(15)
-                                .row();
+                                .padTop(10)
+                                .padBottom(15)
+                                .growX();
 
                 card.addListener(
-                                createCardListener(card, character));
+                                createCardListener(
+                                                card,
+                                                character));
 
                 card.pack();
 
@@ -200,6 +259,41 @@ public class Brawlers extends BaseSubScene {
                                 card.getHeight() / 2f);
 
                 return card;
+        }
+
+        private Color getRarityColor(CharacterRarity rarity) {
+                switch (rarity) {
+                        case COMMON:
+                                return new Color(
+                                                0.35f,
+                                                0.48f,
+                                                0.55f,
+                                                1f);
+
+                        case RARE:
+                                return new Color(
+                                                0.85f,
+                                                0.58f,
+                                                0.12f,
+                                                1f);
+
+                        case EPIC:
+                                return new Color(
+                                                0.55f,
+                                                0.25f,
+                                                0.75f,
+                                                1f);
+
+                        case LEGENDARY:
+                                return new Color(
+                                                0.85f,
+                                                0.20f,
+                                                0.08f,
+                                                1f);
+
+                        default:
+                                return Color.GRAY;
+                }
         }
 
         private InputListener createCardListener(
@@ -220,8 +314,8 @@ public class Brawlers extends BaseSubScene {
 
                                 actor.addAction(
                                                 Actions.scaleTo(
-                                                                1.05f,
-                                                                1.05f,
+                                                                1.04f,
+                                                                1.04f,
                                                                 0.1f));
                         }
 
@@ -254,8 +348,8 @@ public class Brawlers extends BaseSubScene {
 
                                 actor.addAction(
                                                 Actions.scaleTo(
-                                                                0.95f,
-                                                                0.95f,
+                                                                0.96f,
+                                                                0.96f,
                                                                 0.05f));
 
                                 return true;
@@ -273,27 +367,17 @@ public class Brawlers extends BaseSubScene {
 
                                 actor.addAction(
                                                 Actions.scaleTo(
-                                                                1.05f,
-                                                                1.05f,
+                                                                1.04f,
+                                                                1.04f,
                                                                 0.05f));
 
-                                /*
-                                 * Например:
-                                 *
-                                 * redirect.accept(
-                                 * "brawler/" + character.getId()
-                                 * );
-                                 */
-
-                                redirect.accept(
-                                                "brawler/" + character.getName());
+                                menu.redirect("current-chr", Map.of("chrId", character.getId()));
                         }
                 };
         }
 
         @Override
         public void dispose() {
-
                 if (root != null) {
                         root.remove();
                 }

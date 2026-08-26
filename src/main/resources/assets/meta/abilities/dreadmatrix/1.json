@@ -1,0 +1,9 @@
+{
+    "ref.chrId": "dreadmatrix",
+    "ref.whichAbility": 1,
+
+    "name": "A Short Cut",
+    "desc": "Nothing",
+
+    "attribute.coolDown": 30
+}

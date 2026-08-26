@@ -1,4 +1,4 @@
-package com.returntosirandora.utils.ui;
+package com.returntosirandora.ui;
 
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;

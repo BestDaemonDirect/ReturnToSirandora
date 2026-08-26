@@ -1,81 +1,201 @@
 package com.returntosirandora.subscenes;
 
-import com.badlogic.gdx.scenes.scene2d.Stage;
-
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.ProgressBar;
 import com.badlogic.gdx.scenes.scene2d.ui.ProgressBar.ProgressBarStyle;
-
-import com.returntosirandora.utils.ui.DrawableManager;
-import com.returntosirandora.utils.ui.ListenerUtils;
-import com.returntosirandora.utils.ui.TrueTypeFont;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import com.returntosirandora.ui.DrawableManager;
+import com.returntosirandora.ui.ListenerUtils;
+import com.returntosirandora.ui.TrueTypeFont;
 
 public class Main extends BaseSubScene {
+
         private Table root;
-        private DrawableManager drawableMan = new DrawableManager();
+        private final DrawableManager drawableMan = new DrawableManager();
 
         @Override
         public void create(Stage stage) {
                 root = new Table();
                 root.setFillParent(true);
-                root.pad(10);
+                root.pad(20);
 
-                BitmapFont font = TrueTypeFont.getFont(16, Color.BLACK, Color.WHITE);
+                BitmapFont font = TrueTypeFont.getFont(18, Color.WHITE, Color.BLACK);
 
-                TextButtonStyle btnStyle = new TextButtonStyle();
-                btnStyle.font = font;
-                btnStyle.up = drawableMan.getDrawable(180, 60, Color.RED);
-                btnStyle.down = drawableMan.getDrawable(180, 60, Color.GREEN);
-                btnStyle.over = drawableMan.getDrawable(180, 60, Color.YELLOW);
-                btnStyle.checked = drawableMan.getDrawable(180, 60, Color.BLUE);
+                TextButtonStyle buttonStyle = new TextButtonStyle();
+                buttonStyle.font = font;
+                buttonStyle.up = drawableMan.getDrawable(1, 1, new Color(0.12f, 0.12f, 0.15f, 1f));
+                buttonStyle.down = drawableMan.getDrawable(1, 1, new Color(0.22f, 0.22f, 0.27f, 1f));
+                buttonStyle.over = drawableMan.getDrawable(1, 1, new Color(0.18f, 0.18f, 0.22f, 1f));
+                buttonStyle.checked = drawableMan.getDrawable(1, 1, new Color(0.18f, 0.18f, 0.22f, 1f));
 
-                TextButton profile = new TextButton("PlayerName", btnStyle);
+                LabelStyle titleStyle = new LabelStyle();
+                titleStyle.font = TrueTypeFont.getFont(30, Color.WHITE, Color.BLACK);
+
+                LabelStyle subtitleStyle = new LabelStyle();
+                subtitleStyle.font = TrueTypeFont.getFont(16, Color.WHITE, Color.BLACK);
+
+                TextButton play = new TextButton("PLAY", buttonStyle);
+                play.setTransform(true);
+                play.addListener(ListenerUtils.scaleHover(play));
+
+                TextButton characters = new TextButton("CHARACTERS", buttonStyle);
+                characters.setTransform(true);
+                characters.addListener(new ChangeListener() {
+                        @Override
+                        public void changed(ChangeEvent event, Actor actor) {
+                                menu.redirect("characters");
+                        }
+                });
+                characters.addListener(ListenerUtils.scaleHover(characters));
+
+                TextButton settings = new TextButton("", buttonStyle);
+                settings.setTransform(true);
+                settings.addListener(new ChangeListener() {
+                        @Override
+                        public void changed(ChangeEvent event, Actor actor) {
+                                menu.redirect("settings");
+                        }
+                });
+                settings.addListener(ListenerUtils.scaleHover(settings));
+
+                TextButton profile = new TextButton("PlayerName", buttonStyle);
                 profile.setTransform(true);
-
-                profile.addListener(ListenerUtils.redirect("profile", redirect));
+                profile.addListener(new ChangeListener() {
+                        @Override
+                        public void changed(ChangeEvent event, Actor actor) {
+                                menu.redirect("profile");
+                        }
+                });
                 profile.addListener(ListenerUtils.scaleHover(profile));
 
-                TextButton brawlers = new TextButton("Brawlers", btnStyle);
-                brawlers.setTransform(true);
-                brawlers.addListener(ListenerUtils.redirect("brawlers", redirect));
-                brawlers.addListener(ListenerUtils.scaleHover(brawlers));
+                Table leftMenu = new Table();
 
-                Table trophies = new Table();
-                trophies.setTransform(true);
+                leftMenu.add(play)
+                                .width(220)
+                                .height(75)
+                                .growX()
+                                .row();
 
-                LabelStyle lblStyle = new LabelStyle();
-                lblStyle.font = font;
+                leftMenu.add(characters)
+                                .width(220)
+                                .height(65)
+                                .growX()
+                                .padTop(12)
+                                .row();
 
-                Label trophiesLabel = new Label("Trophie Road", lblStyle);
+                leftMenu.add(settings)
+                                .width(65)
+                                .height(65)
+                                .left()
+                                .padTop(12);
 
-                ProgressBarStyle prbStyle = new ProgressBarStyle();
-                prbStyle.knobAfter = drawableMan.getDrawable(1, 25, Color.RED);
-                prbStyle.knob = drawableMan.getDrawable(2, 25, Color.YELLOW);
-                prbStyle.knobBefore = drawableMan.getDrawable(1, 25, Color.BLUE);
+                Table lobby = new Table();
+                lobby.background(drawableMan.getDrawable(
+                                1,
+                                1,
+                                new Color(0.08f, 0.08f, 0.1f, 1f)));
 
-                ProgressBar progress = new ProgressBar(0f, 320f, 1f, false, prbStyle);
+                Table progressBlock = new Table();
+
+                Label progressTitle = new Label("TROPHIE ROAD", subtitleStyle);
+
+                ProgressBarStyle progressStyle = new ProgressBarStyle();
+                progressStyle.knobBefore = drawableMan.getDrawable(
+                                1,
+                                20,
+                                new Color(0.25f, 0.25f, 0.3f, 1f));
+                progressStyle.knob = drawableMan.getDrawable(
+                                2,
+                                20,
+                                new Color(0.9f, 0.9f, 0.9f, 1f));
+                progressStyle.knobAfter = drawableMan.getDrawable(
+                                1,
+                                20,
+                                new Color(0.2f, 0.65f, 1f, 1f));
+
+                ProgressBar progress = new ProgressBar(
+                                0,
+                                320,
+                                1,
+                                false,
+                                progressStyle);
 
                 progress.setValue(65);
 
-                trophies.add(trophiesLabel)
+                progressBlock.add(progressTitle)
                                 .left()
                                 .row();
 
-                trophies.add(progress)
-                                .width(300)
-                                .height(25)
-                                .left();
+                progressBlock.add(progress)
+                                .width(320)
+                                .height(20)
+                                .padTop(8);
 
-                trophies.addListener(ListenerUtils.scaleHoverMouse(trophies));
-                trophies.addListener(new InputListener() {
+                lobby.add(progressBlock)
+                                .center()
+                                .padTop(45)
+                                .row();
+
+                Table mode = new Table();
+                mode.background(drawableMan.getDrawable(
+                                1,
+                                1,
+                                new Color(0.12f, 0.12f, 0.15f, 1f)));
+
+                Label modeTitle = new Label("CURRENT MODE", subtitleStyle);
+                Label modeName = new Label("SURVIVAL", titleStyle);
+
+                mode.add(modeTitle)
+                                .center()
+                                .padTop(20)
+                                .row();
+
+                mode.add(modeName)
+                                .center()
+                                .padTop(8)
+                                .padBottom(20);
+
+                lobby.add(mode)
+                                .width(340)
+                                .height(110)
+                                .center()
+                                .padTop(40)
+                                .row();
+
+                lobby.add()
+                                .grow();
+
+                Table profileBlock = new Table();
+
+                Label profileName = new Label("PlayerName", subtitleStyle);
+                Label profileStatus = new Label("ONLINE", subtitleStyle);
+
+                profileBlock.add(profile)
+                                .width(190)
+                                .height(65)
+                                .growX()
+                                .row();
+
+                profileBlock.add(profileName)
+                                .center()
+                                .padTop(10)
+                                .row();
+
+                profileBlock.add(profileStatus)
+                                .center()
+                                .padTop(5);
+
+                profileBlock.addListener(new InputListener() {
 
                         @Override
                         public boolean touchDown(
@@ -85,87 +205,35 @@ public class Main extends BaseSubScene {
                                         int pointer,
                                         int button) {
 
-                                redirect.accept("trophie-road");
-
+                                menu.redirect("profile");
                                 return true;
                         }
                 });
 
-                TextButton settings = new TextButton("Settings", btnStyle);
-                settings.setTransform(true);
-                settings.addListener(ListenerUtils.redirect("settings", redirect));
-                settings.addListener(ListenerUtils.scaleHover(settings));
-
-                TextButton play = new TextButton("PLAY", btnStyle);
-                play.setTransform(true);
-                play.addListener(ListenerUtils.scaleHover(play));
-
-                Table leftBlock = new Table();
-
-                leftBlock.add(profile)
-                                .width(180)
-                                .height(60)
-                                .left()
-                                .row();
-
-                leftBlock.add(brawlers)
-                                .width(180)
-                                .height(60)
-                                .left()
-                                .padTop(10);
-
-                Table topBar = new Table();
-
-                topBar.add(leftBlock)
-                                .left()
-                                .top();
-
-                topBar.add(trophies)
-                                .width(320)
-                                .left()
-                                .top()
-                                .padLeft(25);
-
-                topBar.add()
-                                .growX();
-
-                topBar.add(settings)
-                                .width(140)
-                                .height(60)
-                                .right()
-                                .top();
-
-                Table bottomBar = new Table();
-
-                bottomBar.add()
-                                .growX();
-
-                bottomBar.add(play)
+                root.add(leftMenu)
                                 .width(220)
-                                .height(70)
-                                .right();
-
-                root.add(topBar)
-                                .growX()
+                                .left()
                                 .top()
-                                .row();
+                                .fillY();
 
-                root.add()
+                root.add(lobby)
                                 .grow()
-                                .row();
+                                .fill()
+                                .padLeft(20)
+                                .padRight(20);
 
-                root.add(bottomBar)
-                                .growX()
-                                .bottom();
+                root.add(profileBlock)
+                                .width(190)
+                                .right()
+                                .top()
+                                .fillY();
 
                 stage.addActor(root);
-
         }
 
         @Override
         public void dispose() {
                 root.remove();
                 drawableMan.dispose();
-
         }
 }

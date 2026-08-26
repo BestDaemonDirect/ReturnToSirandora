@@ -46,6 +46,10 @@ public class Johnson implements SettingsInterface {
             gsonDict = gson.fromJson(reader, new TypeToken<HashMap<String, Object>>() {
             }.getType());
 
+            if (gsonDict == null) {
+                gsonDict = new HashMap<>();
+            }
+
         } catch (IOException e) {
             e.printStackTrace();
             gsonDict = new HashMap<>();
@@ -59,6 +63,10 @@ public class Johnson implements SettingsInterface {
         try (Reader reader = Files.newBufferedReader(this.filePath)) {
             gsonDict = gson.fromJson(reader, new TypeToken<HashMap<String, Object>>() {
             }.getType());
+
+            if (gsonDict == null) {
+                gsonDict = new HashMap<>();
+            }
 
         } catch (IOException e) {
             e.printStackTrace();

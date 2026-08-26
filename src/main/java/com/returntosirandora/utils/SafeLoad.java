@@ -52,4 +52,15 @@ public class SafeLoad {
 
         return texture;
     }
+
+    public static Texture pixmap(int width, int height, float r, float g, float b) {
+        Pixmap pixmap = new Pixmap(width, height, Pixmap.Format.RGBA8888);
+        pixmap.setColor(r, g, b, 1.0f);
+        pixmap.fill();
+
+        Texture texture = new Texture(pixmap);
+        pixmap.dispose();
+
+        return texture;
+    }
 }

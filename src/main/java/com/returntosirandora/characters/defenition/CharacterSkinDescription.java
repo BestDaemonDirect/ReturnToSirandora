@@ -7,6 +7,7 @@ import com.returntosirandora.characters.enums.SkinCategory;
 public class CharacterSkinDescription {
     private static int count = 0;
     private final int chrSkinId;
+    private boolean isNull = false;
 
     private final String chrId;
 
@@ -17,6 +18,7 @@ public class CharacterSkinDescription {
     private SkinCategory chrSkinCategory;
 
     public CharacterSkinDescription() {
+        this.isNull = true;
         this.chrSkinId = -1;
         this.chrId = "null";
         this.chrSkinName = "NULL SKIN";
@@ -36,6 +38,10 @@ public class CharacterSkinDescription {
         this.chrAtlasPath = jsonMeta.get("path.atlas", String.class);
         this.chrSkinCategory = jsonMeta.get("category", SkinCategory.class, SkinCategory.COMMON);
 
+    }
+
+    public boolean isNull() {
+        return isNull;
     }
 
     public String getChrId() {

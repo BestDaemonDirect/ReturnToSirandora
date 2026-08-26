@@ -42,9 +42,11 @@ public class CharacterSkins {
 
         private static CharacterSkinDescription register(CharacterSkinDescription skin) {
                 CharacterDescription character = Characters.get(skin.getChrId());
-                character.getSkins().add(skin);
-
-                ULogs.info("char", character.getId() + " " + skin.getSkinName() + " skin done");
+                if (!character.isNull()) {
+                        character.getSkins().add(skin);
+                } else {
+                        ULogs.warning(skin + " character is null! check meta.");
+                }
 
                 SKINS.put(skin.getId(), skin);
 

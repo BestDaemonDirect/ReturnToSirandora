@@ -10,11 +10,11 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 
 public class BaseScene implements SceneInterface {
-    ApplicationInterface game;
-    RouterInterface router;
-    SettingsInterface settings;
+    public ApplicationInterface game;
+    public RouterInterface router;
+    public SettingsInterface settings;
 
-    AssetManager assets;
+    public AssetManager assets;
 
     Stage mainStage;
 

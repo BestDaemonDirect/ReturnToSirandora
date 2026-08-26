@@ -12,9 +12,13 @@ public class CharacterAbilities {
     public static CharacterAbilityDescription ABILITY_FRED_0;
     public static CharacterAbilityDescription ABILITY_FRED_1;
 
-    // Wil ability
+    // Will ability
     public static CharacterAbilityDescription ABILITY_WILL_0;
     public static CharacterAbilityDescription ABILITY_WILL_1;
+
+    // Dread Matrix ability
+    public static CharacterAbilityDescription ABILITY_DREADMATRIX_0;
+    public static CharacterAbilityDescription ABILITY_DREADMATRIX_1;
 
     // Main
     private static final CharacterAbilityDescription NULL_ABILITIY = new CharacterAbilityDescription();
@@ -26,18 +30,23 @@ public class CharacterAbilities {
 
         ABILITY_WILL_0 = register(new CharacterAbilityDescription(UPath.meta("abilities/will/0.json")));
         ABILITY_WILL_1 = register(new CharacterAbilityDescription(UPath.meta("abilities/will/1.json")));
+
+        ABILITY_DREADMATRIX_0 = register(new CharacterAbilityDescription(UPath.meta("abilities/dreadmatrix/0.json")));
+        ABILITY_DREADMATRIX_1 = register(new CharacterAbilityDescription(UPath.meta("abilities/dreadmatrix/1.json")));
     }
 
     private static CharacterAbilityDescription register(CharacterAbilityDescription ability) {
         CharacterDescription character = Characters.get(ability.getChrId());
-        if (ability.getWhichAbility() == 0) {
-            character.setAbility1(ability);
-            ULogs.info("char", character.getId() + " ability 1 done");
-        } else if (ability.getWhichAbility() == 1) {
-            character.setAbility2(ability);
-            ULogs.info("char", character.getId() + " ability 2 done");
+        if (!character.isNull()) {
+            if (ability.getWhichAbility() == 0) {
+                character.setAbility1(ability);
+            } else if (ability.getWhichAbility() == 1) {
+                character.setAbility2(ability);
+            } else {
+                ULogs.warning(ability.getChrId() + " " + ability + " third slot is not exist");
+            }
         } else {
-            ULogs.warning(character.getId() + " missing ability");
+            ULogs.warning(ability + " character is null! check meta.");
         }
 
         ABILITIES.put(ability.getId(), ability);
