@@ -7,11 +7,7 @@ The game world needs to be built using a tilemap; I plan to use the .tmx format 
 
 
 
-# Utils
+Всего будет 2 карты
 
-SafeLoad
-
-methods:
-
-    SafeLoad.image(FileHandle) -> Texture or Pixmap Texture
-    SafeLoad.pixmap()
+Flower Garden
+Fallen Islands

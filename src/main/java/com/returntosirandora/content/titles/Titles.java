@@ -51,15 +51,15 @@ public class Titles {
 
     public static void init() {
         // Rare
-        TITLE_TRUE_DAEMON = register(new Title("True General Leader", TitleType.RARE));
-        TITLE_DEAMON_THE_BEST = register(new Title("Daemon The Best", TitleType.RARE));
-        TITLE_DEAMON_RICHY = register(new Title("Daemon Richy", TitleType.RARE));
+        TITLE_TRUE_DAEMON = register(new Title("TrueGL", TitleType.RARE));
+        TITLE_DEAMON_THE_BEST = register(new Title("Nerf him!!!", TitleType.RARE));
+        TITLE_DEAMON_RICHY = register(new Title("Pay to win", TitleType.RARE));
 
         // Characters
         TITLE_FRED_0 = register(new Title("Bloodlust", "fred"));
         TITLE_DREADMATRIX_0 = register(new Title("Fallen Angel", "dreadmatrix"));
 
-        TITLE_WILL_0 = register(new Title("Just a caper", "will"));
+        TITLE_WILL_0 = register(new Title("Like a wind", "will"));
 
     }
 

@@ -61,7 +61,7 @@ public class RTSRouter implements RouterInterface {
 
     }
 
-    public void afterInit() {
+    public RTSRouter afterInit() {
 
         whichScene = StartScene;
         currentName = StartScene;
@@ -69,6 +69,8 @@ public class RTSRouter implements RouterInterface {
         currentScene = sceneDict.get(currentName).get();
 
         currentScene.create(currentName);
+
+        return this;
     }
 
     // SCENE_INFORMATION [DICT] -> clear and restore

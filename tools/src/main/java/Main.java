@@ -21,7 +21,7 @@ import javax.swing.SwingUtilities;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.tools.texturepacker.TexturePacker;
 
-public class TexturePackerTool extends JFrame {
+public class Main extends JFrame {
 
     private final JTextField inputField = new JTextField();
     private final JTextField outputField = new JTextField();
@@ -46,7 +46,7 @@ public class TexturePackerTool extends JFrame {
             "Linear"
     });
 
-    public TexturePackerTool() {
+    public Main() {
 
         setTitle("Texture Packer");
         setSize(650, 400);
@@ -57,9 +57,7 @@ public class TexturePackerTool extends JFrame {
 
         JPanel mainPanel = new JPanel(new GridBagLayout());
 
-        mainPanel.setBorder(
-                BorderFactory.createEmptyBorder(
-                        15, 15, 15, 15));
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
         GridBagConstraints c = new GridBagConstraints();
 
@@ -68,100 +66,40 @@ public class TexturePackerTool extends JFrame {
 
         c.weightx = 0;
 
-        // INPUT
-        addRow(
-                mainPanel,
-                c,
-                0,
-                "Input:",
-                inputField,
-                "Choose...");
+        addRow(mainPanel, c, 0, "Input:", inputField, "Choose...");
 
-        // OUTPUT
-        addRow(
-                mainPanel,
-                c,
-                1,
-                "Output:",
-                outputField,
-                "Choose...");
+        addRow(mainPanel, c, 1, "Output:", outputField, "Choose...");
 
-        // NAME
-        addRow(
-                mainPanel,
-                c,
-                2,
-                "Atlas name:",
-                nameField,
-                null);
+        addRow(mainPanel, c, 2, "Atlas name:", nameField, null);
 
-        // MAX WIDTH
-        addComponent(
-                mainPanel,
-                c,
-                3,
-                "Max width:",
-                maxWidth);
+        addComponent(mainPanel, c, 3, "Max width:", maxWidth);
 
-        // MAX HEIGHT
-        addComponent(
-                mainPanel,
-                c,
-                4,
-                "Max height:",
-                maxHeight);
+        addComponent(mainPanel, c, 4, "Max height:", maxHeight);
 
-        // PADDING X
-        addComponent(
-                mainPanel,
-                c,
-                5,
-                "Padding X:",
-                paddingX);
+        addComponent(mainPanel, c, 5, "Padding X:", paddingX);
 
-        // PADDING Y
-        addComponent(
-                mainPanel,
-                c,
-                6,
-                "Padding Y:",
-                paddingY);
+        addComponent(mainPanel, c, 6, "Padding Y:", paddingY);
 
-        // FILTER
-        addComponent(
-                mainPanel,
-                c,
-                7,
-                "Filter:",
-                filter);
+        addComponent(mainPanel, c, 7, "Filter:", filter);
 
-        // DUPLICATE PADDING
         c.gridx = 1;
         c.gridy = 8;
         c.gridwidth = 2;
 
-        mainPanel.add(
-                duplicatePadding,
-                c);
+        mainPanel.add(duplicatePadding, c);
 
-        // PACK BUTTON
         JButton packButton = new JButton("PACK TEXTURES");
 
-        packButton.addActionListener(
-                e -> packTextures());
+        packButton.addActionListener(e -> packTextures());
 
         c.gridx = 1;
         c.gridy = 9;
         c.gridwidth = 2;
         c.weightx = 1;
 
-        mainPanel.add(
-                packButton,
-                c);
+        mainPanel.add(packButton, c);
 
-        add(
-                mainPanel,
-                BorderLayout.CENTER);
+        add(mainPanel, BorderLayout.CENTER);
     }
 
     private void addRow(
@@ -177,16 +115,12 @@ public class TexturePackerTool extends JFrame {
         c.gridwidth = 1;
         c.weightx = 0;
 
-        panel.add(
-                new JLabel(label),
-                c);
+        panel.add(new JLabel(label), c);
 
         c.gridx = 1;
         c.weightx = 1;
 
-        panel.add(
-                field,
-                c);
+        panel.add(field, c);
 
         if (buttonText != null) {
 
@@ -195,12 +129,9 @@ public class TexturePackerTool extends JFrame {
             c.gridx = 2;
             c.weightx = 0;
 
-            panel.add(
-                    button,
-                    c);
+            panel.add(button, c);
 
-            button.addActionListener(
-                    e -> chooseFolder(field));
+            button.addActionListener(e -> chooseFolder(field));
         }
     }
 
@@ -216,36 +147,28 @@ public class TexturePackerTool extends JFrame {
         c.gridwidth = 1;
         c.weightx = 0;
 
-        panel.add(
-                new JLabel(label),
-                c);
+        panel.add(new JLabel(label), c);
 
         c.gridx = 1;
         c.gridwidth = 2;
         c.weightx = 1;
 
-        panel.add(
-                component,
-                c);
+        panel.add(component, c);
     }
 
-    private void chooseFolder(
-            JTextField field) {
+    private void chooseFolder(JTextField field) {
 
         JFileChooser chooser = new JFileChooser();
 
-        chooser.setDialogTitle(
-                "Choose folder");
+        chooser.setDialogTitle("Choose folder");
 
-        chooser.setFileSelectionMode(
-                JFileChooser.DIRECTORIES_ONLY);
+        chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
 
         if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
 
             File folder = chooser.getSelectedFile();
 
-            field.setText(
-                    folder.getAbsolutePath());
+            field.setText(folder.getAbsolutePath());
         }
     }
 
@@ -257,12 +180,9 @@ public class TexturePackerTool extends JFrame {
 
         String atlasName = nameField.getText().trim();
 
-        if (input.isEmpty()
-                || output.isEmpty()
-                || atlasName.isEmpty()) {
+        if (input.isEmpty() || output.isEmpty() || atlasName.isEmpty()) {
 
-            showError(
-                    "Input, Output и Atlas name обязательны.");
+            showError("Input, Output и Atlas name обязательны.");
 
             return;
         }
@@ -271,8 +191,7 @@ public class TexturePackerTool extends JFrame {
 
         if (!inputFolder.isDirectory()) {
 
-            showError(
-                    "Input папка не существует.");
+            showError("Input папка не существует.");
 
             return;
         }
@@ -283,8 +202,7 @@ public class TexturePackerTool extends JFrame {
 
             if (!outputFolder.mkdirs()) {
 
-                showError(
-                        "Не удалось создать Output папку.");
+                showError("Не удалось создать Output папку.");
 
                 return;
             }
@@ -294,12 +212,7 @@ public class TexturePackerTool extends JFrame {
 
             TexturePacker.Settings settings = new TexturePacker.Settings();
 
-            // =========================
-            // FILTER
-            // =========================
-
-            if (filter.getSelectedItem()
-                    .equals("Nearest")) {
+            if (filter.getSelectedItem().equals("Nearest")) {
 
                 settings.filterMin = Texture.TextureFilter.Nearest;
 
@@ -312,41 +225,23 @@ public class TexturePackerTool extends JFrame {
                 settings.filterMag = Texture.TextureFilter.Linear;
             }
 
-            // =========================
-            // PADDING
-            // =========================
-
             settings.duplicatePadding = duplicatePadding.isSelected();
 
             settings.paddingX = (Integer) paddingX.getValue();
 
             settings.paddingY = (Integer) paddingY.getValue();
 
-            // =========================
-            // SIZE
-            // =========================
-
             settings.maxWidth = (Integer) maxWidth.getValue();
 
             settings.maxHeight = (Integer) maxHeight.getValue();
 
-            // =========================
-            // PACK
-            // =========================
+            TexturePacker.process(settings, input, output, atlasName);
 
-            TexturePacker.process(
-                    settings,
-                    input,
-                    output,
-                    atlasName);
-
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Atlas успешно создан!\n\n"
-                            + output
-                            + File.separator
-                            + atlasName
-                            + ".atlas",
+            JOptionPane.showMessageDialog(this, "Atlas успешно создан!\n\n"
+                    + output
+                    + File.separator
+                    + atlasName
+                    + ".atlas",
                     "Texture Packer",
                     JOptionPane.INFORMATION_MESSAGE);
 
@@ -354,28 +249,20 @@ public class TexturePackerTool extends JFrame {
 
             e.printStackTrace();
 
-            showError(
-                    "Ошибка упаковки:\n\n"
-                            + e.getMessage());
+            showError("Ошибка упаковки:\n\n" + e.getMessage());
         }
     }
 
-    private void showError(
-            String message) {
+    private void showError(String message) {
 
-        JOptionPane.showMessageDialog(
-                this,
-                message,
-                "Texture Packer Error",
-                JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this, message, "Texture Packer Error", JOptionPane.ERROR_MESSAGE);
     }
 
-    public static void main(
-            String[] args) {
+    public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {
 
-            TexturePackerTool tool = new TexturePackerTool();
+            Main tool = new Main();
 
             tool.setVisible(true);
         });

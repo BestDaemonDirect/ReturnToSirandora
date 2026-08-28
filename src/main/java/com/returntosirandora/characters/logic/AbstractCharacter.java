@@ -24,7 +24,7 @@ public class AbstractCharacter {
     protected Vector2 position;
     protected Vector2 velocity = new Vector2();
 
-    public void initChr(CharacterDescription character, float x, float y) {
+    public AbstractCharacter(CharacterDescription character) {
         this.character = character;
 
         this.isStanding = true;
@@ -36,9 +36,10 @@ public class AbstractCharacter {
         this.stamina = staminaMax;
 
         this.health = character.getHealth();
+    }
 
+    public void setPos(float x, float y) {
         this.position = new Vector2(x, y);
-
     }
 
     public int getHealth() {
@@ -47,6 +48,10 @@ public class AbstractCharacter {
 
     public float getStamina() {
         return stamina;
+    }
+
+    public float getMaxStamina() {
+        return staminaMax;
     }
 
     public float getX() {
@@ -60,4 +65,5 @@ public class AbstractCharacter {
     public Vector2 getPos() {
         return position;
     }
+
 }

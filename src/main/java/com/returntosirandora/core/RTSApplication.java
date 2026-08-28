@@ -1,13 +1,13 @@
 package com.returntosirandora.core;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.ApplicationAdapter;
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.returntosirandora.core.protocol.ApplicationInterface;
 import com.returntosirandora.core.protocol.SettingsInterface;
 
-public class RTSApplication extends ApplicationAdapter implements ApplicationInterface {
+public class RTSApplication extends Game implements ApplicationInterface {
 
     private RTSRouter router;
     private AssetManager assets;
@@ -37,8 +37,7 @@ public class RTSApplication extends ApplicationAdapter implements ApplicationInt
 
         assets = new AssetManager();
 
-        router = new RTSRouter(this);
-        router.afterInit();
+        router = new RTSRouter(this).afterInit();
 
     }
 

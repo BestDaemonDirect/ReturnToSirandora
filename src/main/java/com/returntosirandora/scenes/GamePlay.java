@@ -2,23 +2,12 @@ package com.returntosirandora.scenes;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
 import com.returntosirandora.GameCamera;
 import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.characters.logic.Character;
 import com.returntosirandora.ui.RTSLabel;
 import com.returntosirandora.utils.UPath;
 import com.returntosirandora.world.World;
-
-/*
-
-Scene data
-
-chr - your character
-
-
-
-*/
 
 public class GamePlay extends BaseScene {
     GameCamera camera;
@@ -27,7 +16,6 @@ public class GamePlay extends BaseScene {
     World world;
     Character player;
 
-    // UI
     RTSLabel label;
 
     @Override
@@ -38,14 +26,15 @@ public class GamePlay extends BaseScene {
         batch = new SpriteBatch();
 
         String chrId = router.getSceneData().getOrDefault("chrId", "fred");
+        String mapId = router.getSceneData().getOrDefault("mapId", "test");
 
-        player = new Character();
-        player.initChr(Characters.get(chrId), 0f, 0f);
+        player = new Character(Characters.get(chrId));
+        player.setPos(0, 0);
         player.create();
 
-        world = new World(UPath.maps("test.tmx"));
+        world = new World(UPath.maps(mapId + ".tmx"), batch);
 
-        label = new RTSLabel();
+        label = new RTSLabel(32);
         mainStage.addActor(label);
 
     }
@@ -57,7 +46,7 @@ public class GamePlay extends BaseScene {
         camera.update(deltaTime, player.getX(), player.getY());
 
         label.setText((int) player.getStamina());
-        label.setColor(player.getStamina() < 15 ? Color.RED : Color.WHITE);
+        label.setColor(player.getStamina() > player.getMaxStamina() * 0.25f ? Color.WHITE : Color.RED);
 
     }
 
@@ -73,7 +62,7 @@ public class GamePlay extends BaseScene {
         world.setView(camera.getCamera());
         batch.setProjectionMatrix(camera.getCombined());
 
-        world.render("background");
+        world.render(0);
 
         batch.begin();
 
@@ -81,7 +70,7 @@ public class GamePlay extends BaseScene {
 
         batch.end();
 
-        world.render("foreground");
+        world.render(1);
 
         super.render();
     }

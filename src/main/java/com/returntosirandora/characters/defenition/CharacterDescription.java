@@ -15,7 +15,7 @@ import java.util.ArrayList;
 public class CharacterDescription {
     private boolean isNull = false;
 
-    private String chrId;
+    private String chrId = "";
 
     private Title chrTitle;
     private List<CharacterSkinDescription> chrSkins = new ArrayList<>();
@@ -28,28 +28,27 @@ public class CharacterDescription {
     private String chrPortraitPath;
     private String chrAtlasPath;
 
-    private int chrHealth;
-    private int chrSpeed;
-    private int chrSpeedUp;
-    private int chrDamage;
-    private int chrStamina;
+    private int chrHealth = 0;
+    private int chrSpeed = 0;
+    private int chrSpeedUp = 0;
+    private int chrDamage = 0;
+    private int chrStamina = 0;
 
-    private CharacterClass chrClass;
-    private CharacterType chrType;
-    private CharacterRarity chrRarity;
+    private CharacterClass chrClass = CharacterClass.HYBRID;
+    private CharacterType chrType = CharacterType.KILLER;
+    private CharacterRarity chrRarity = CharacterRarity.COMMON;
 
     public CharacterDescription() {
-        this.chrId = "null";
         this.isNull = true;
 
         this.chrName = "NULL CHARACTER";
         this.chrDescription = "Null";
+    }
 
-        this.chrType = CharacterType.KILLER;
-        this.chrClass = CharacterClass.HYBRID;
-        this.chrRarity = CharacterRarity.COMMON;
+    public CharacterDescription(String stubId) {
+        this.chrId = stubId;
+        this.chrName = this.chrDescription = stubId.toUpperCase();
 
-        this.chrHealth = this.chrDamage = this.chrSpeed = this.chrSpeedUp = this.chrStamina = 0;
     }
 
     public CharacterDescription(FileHandle jsonMetaPath) {

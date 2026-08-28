@@ -1,5 +1,9 @@
 {
-    "current-survival": "will",
-    "current-killer": "dread-matrix",
-    "current-defender": "gocha-waden"
+    "current-survival-id": null,
+    "current-defender-id": null,
+    "current-killer-id": null,
+
+    "current-title-id": null,
+    "current-icon-id": null
+
 }

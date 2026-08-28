@@ -4,19 +4,28 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.returntosirandora.characters.defenition.CharacterDescription;
 import com.returntosirandora.utils.SafeLoad;
 
+// Exhausted
 public class Character extends AbstractCharacter {
     Texture texture;
+
+    public Character(CharacterDescription character) {
+        super(character);
+    }
 
     public void create() {
         texture = SafeLoad.pixmap(256, 256, 1f, 0f, 0f);
     }
 
     protected void controlPlayer(float deltaTime) {
+        boolean isRunning = false;
+        boolean isShift = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT);
 
-        boolean isRunning = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT)
-                && stamina > staminaSprintThreshold;
+        if (isShift && stamina > staminaMax * 0.25f) {
+            isRunning = true;
+        }
 
         float currentSpeed = isRunning ? speedUp : speed;
 
@@ -69,9 +78,8 @@ public class Character extends AbstractCharacter {
     }
 
     public void update(float deltaTime) {
-        if (isStanding) {
-            controlPlayer(deltaTime);
-        }
+        controlPlayer(deltaTime);
+
     }
 
     public void render(SpriteBatch batch) {

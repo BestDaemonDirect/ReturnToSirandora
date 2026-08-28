@@ -8,20 +8,16 @@ import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.ProgressBar;
-import com.badlogic.gdx.scenes.scene2d.ui.ProgressBar.ProgressBarStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
-import com.returntosirandora.ui.DrawableManager;
 import com.returntosirandora.ui.ListenerUtils;
 import com.returntosirandora.ui.TrueTypeFont;
 
 public class Main extends BaseSubScene {
 
         private Table root;
-        private final DrawableManager drawableMan = new DrawableManager();
 
         @Override
         public void create(Stage stage) {
@@ -99,82 +95,6 @@ public class Main extends BaseSubScene {
                                 .left()
                                 .padTop(12);
 
-                Table lobby = new Table();
-                lobby.background(drawableMan.getDrawable(
-                                1,
-                                1,
-                                new Color(0.08f, 0.08f, 0.1f, 1f)));
-
-                Table progressBlock = new Table();
-
-                Label progressTitle = new Label("TROPHIE ROAD", subtitleStyle);
-
-                ProgressBarStyle progressStyle = new ProgressBarStyle();
-                progressStyle.knobBefore = drawableMan.getDrawable(
-                                1,
-                                20,
-                                new Color(0.25f, 0.25f, 0.3f, 1f));
-                progressStyle.knob = drawableMan.getDrawable(
-                                2,
-                                20,
-                                new Color(0.9f, 0.9f, 0.9f, 1f));
-                progressStyle.knobAfter = drawableMan.getDrawable(
-                                1,
-                                20,
-                                new Color(0.2f, 0.65f, 1f, 1f));
-
-                ProgressBar progress = new ProgressBar(
-                                0,
-                                320,
-                                1,
-                                false,
-                                progressStyle);
-
-                progress.setValue(65);
-
-                progressBlock.add(progressTitle)
-                                .left()
-                                .row();
-
-                progressBlock.add(progress)
-                                .width(320)
-                                .height(20)
-                                .padTop(8);
-
-                lobby.add(progressBlock)
-                                .center()
-                                .padTop(45)
-                                .row();
-
-                Table mode = new Table();
-                mode.background(drawableMan.getDrawable(
-                                1,
-                                1,
-                                new Color(0.12f, 0.12f, 0.15f, 1f)));
-
-                Label modeTitle = new Label("CURRENT MODE", subtitleStyle);
-                Label modeName = new Label("SURVIVAL", titleStyle);
-
-                mode.add(modeTitle)
-                                .center()
-                                .padTop(20)
-                                .row();
-
-                mode.add(modeName)
-                                .center()
-                                .padTop(8)
-                                .padBottom(20);
-
-                lobby.add(mode)
-                                .width(340)
-                                .height(110)
-                                .center()
-                                .padTop(40)
-                                .row();
-
-                lobby.add()
-                                .grow();
-
                 Table profileBlock = new Table();
 
                 Label profileName = new Label("PlayerName", subtitleStyle);
@@ -216,12 +136,6 @@ public class Main extends BaseSubScene {
                                 .top()
                                 .fillY();
 
-                root.add(lobby)
-                                .grow()
-                                .fill()
-                                .padLeft(20)
-                                .padRight(20);
-
                 root.add(profileBlock)
                                 .width(190)
                                 .right()
@@ -234,6 +148,6 @@ public class Main extends BaseSubScene {
         @Override
         public void dispose() {
                 root.remove();
-                drawableMan.dispose();
+
         }
 }

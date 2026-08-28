@@ -1,18 +1,16 @@
 package com.returntosirandora.subscenes;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 
 import com.returntosirandora.characters.content.Characters;
@@ -23,23 +21,51 @@ import com.returntosirandora.utils.SafeLoad;
 import com.returntosirandora.utils.UPath;
 
 public class CurrentBrawler extends BaseSubScene {
+
         private Table root;
-        private BitmapFont font;
+
+        private BitmapFont font16;
+        private BitmapFont font18;
+        private BitmapFont font20;
+        private BitmapFont font32;
+
+        private Texture portraitTexture;
 
         private CharacterDescription character;
 
         @Override
         public void create(Stage stage) {
+
                 String chrId = menu.getSubSceneData().get("chrId");
 
                 character = Characters.get(chrId);
+
+                font16 = TrueTypeFont.getFont(
+                                16,
+                                Color.WHITE,
+                                Color.BLACK);
+
+                font18 = TrueTypeFont.getFont(
+                                18,
+                                Color.WHITE,
+                                Color.BLACK);
+
+                font20 = TrueTypeFont.getFont(
+                                20,
+                                Color.WHITE,
+                                Color.BLACK);
+
+                font32 = TrueTypeFont.getFont(
+                                32,
+                                Color.WHITE,
+                                Color.BLACK);
+
+                portraitTexture = SafeLoad.image(UPath.images("portrait/" + character.getPortraitPath()));
 
                 createUI(stage);
         }
 
         private void createUI(Stage stage) {
-
-                font = TrueTypeFont.getFont(16, Color.WHITE, Color.BLACK);
 
                 root = new Table();
                 root.setFillParent(true);
@@ -50,7 +76,7 @@ public class CurrentBrawler extends BaseSubScene {
 
                 Label name = new Label(
                                 character.getName(),
-                                createLabelStyle(32, Color.WHITE));
+                                labelStyle(font32, Color.WHITE));
 
                 header.add(name)
                                 .left()
@@ -61,19 +87,7 @@ public class CurrentBrawler extends BaseSubScene {
                                 .pad(30, 35, 15, 35)
                                 .row();
 
-                /*
-                 * =========================================================
-                 * MAIN CONTENT
-                 * =========================================================
-                 */
-
                 Table content = new Table();
-
-                /*
-                 * ---------------------------------------------------------
-                 * LEFT
-                 * ---------------------------------------------------------
-                 */
 
                 Table left = new Table();
 
@@ -81,8 +95,7 @@ public class CurrentBrawler extends BaseSubScene {
                  * Portrait
                  */
 
-                Image portrait = new Image(
-                                SafeLoad.image(UPath.images("portrait/" + character.getId() + "-icon-2026.png")));
+                Image portrait = new Image(portraitTexture);
 
                 left.add(portrait)
                                 .size(300, 300)
@@ -94,38 +107,26 @@ public class CurrentBrawler extends BaseSubScene {
                  */
 
                 Label rarity = new Label(
-                                formatEnum(character.getRarity()),
-                                createLabelStyle(
-                                                20,
-                                                getRarityColor(character.getRarity())));
+                                character.getRarity().getDisplayName(),
+                                labelStyle(font20, getRarityColor(character.getRarity())));
 
                 left.add(rarity)
                                 .center()
                                 .padBottom(15)
                                 .row();
 
-                /*
-                 * Type
-                 */
-
                 Label type = new Label(
-                                "TYPE  •  " +
-                                                formatEnum(character.getTypeCharacter()),
-                                createLabelStyle(16, Color.LIGHT_GRAY));
+                                "Type: " + character.getTypeCharacter().getDisplayName(),
+                                labelStyle(font16, Color.LIGHT_GRAY));
 
                 left.add(type)
                                 .center()
                                 .padBottom(8)
                                 .row();
 
-                /*
-                 * Class
-                 */
-
                 Label characterClass = new Label(
-                                "CLASS  •  " +
-                                                formatEnum(character.getClassCharacter()),
-                                createLabelStyle(16, Color.LIGHT_GRAY));
+                                "Class: " + character.getClassCharacter().getDisplayName(),
+                                labelStyle(font16, Color.LIGHT_GRAY));
 
                 left.add(characterClass)
                                 .center();
@@ -134,34 +135,20 @@ public class CurrentBrawler extends BaseSubScene {
                                 .width(350)
                                 .top();
 
-                /*
-                 * ---------------------------------------------------------
-                 * RIGHT
-                 * ---------------------------------------------------------
-                 */
-
                 Table right = new Table();
-
-                /*
-                 * Description title
-                 */
 
                 Label descriptionTitle = new Label(
                                 "DESCRIPTION",
-                                createLabelStyle(18, Color.GRAY));
+                                labelStyle(font18, Color.GRAY));
 
                 right.add(descriptionTitle)
                                 .left()
                                 .padBottom(8)
                                 .row();
 
-                /*
-                 * Description
-                 */
-
                 Label description = new Label(
                                 character.getDescription(),
-                                createLabelStyle(17, Color.WHITE));
+                                labelStyle(font16, Color.WHITE));
 
                 description.setWrap(true);
                 description.setAlignment(Align.left);
@@ -172,36 +159,43 @@ public class CurrentBrawler extends BaseSubScene {
                                 .padBottom(25)
                                 .row();
 
-                /*
-                 * Statistics title
-                 */
-
                 Label statsTitle = new Label(
                                 "CHARACTERISTICS",
-                                createLabelStyle(18, Color.GRAY));
+                                labelStyle(font18, Color.GRAY));
 
                 right.add(statsTitle)
                                 .left()
                                 .padBottom(12)
                                 .row();
 
-                /*
-                 * Stats
-                 */
+                addStat(
+                                right,
+                                "HEALTH",
+                                character.getHealth());
 
-                addStat(right, "HEALTH", character.getHealth());
-                addStat(right, "DAMAGE", character.getDamage());
-                addStat(right, "SPEED", character.getSpeed());
-                addStat(right, "SPRINT SPEED", character.getSpeedUp());
-                addStat(right, "STAMINA", character.getStamina());
+                addStat(
+                                right,
+                                "DAMAGE",
+                                character.getDamage());
 
-                /*
-                 * Abilities
-                 */
+                addStat(
+                                right,
+                                "SPEED",
+                                character.getSpeed());
+
+                addStat(
+                                right,
+                                "SPRINT SPEED",
+                                character.getSpeedUp());
+
+                addStat(
+                                right,
+                                "STAMINA",
+                                character.getStamina());
 
                 Label abilityTitle = new Label(
                                 "ABILITIES",
-                                createLabelStyle(18, Color.GRAY));
+                                labelStyle(font18, Color.GRAY));
 
                 right.add(abilityTitle)
                                 .left()
@@ -210,9 +204,11 @@ public class CurrentBrawler extends BaseSubScene {
                                 .row();
 
                 if (character.getAbility1() != null) {
+
                         Label ability1 = new Label(
-                                        "1. " + character.getAbility1().getName(),
-                                        createLabelStyle(16, Color.WHITE));
+                                        "1. " +
+                                                        character.getAbility1().getName(),
+                                        labelStyle(font16, Color.WHITE));
 
                         ability1.setWrap(true);
 
@@ -224,9 +220,11 @@ public class CurrentBrawler extends BaseSubScene {
                 }
 
                 if (character.getAbility2() != null) {
+
                         Label ability2 = new Label(
-                                        "2. " + character.getAbility2().getName(),
-                                        createLabelStyle(16, Color.WHITE));
+                                        "2. " +
+                                                        character.getAbility2().getName(),
+                                        labelStyle(font16, Color.WHITE));
 
                         ability2.setWrap(true);
 
@@ -245,12 +243,6 @@ public class CurrentBrawler extends BaseSubScene {
                                 .grow()
                                 .row();
 
-                /*
-                 * =========================================================
-                 * BOTTOM NAVIGATION
-                 * =========================================================
-                 */
-
                 Table navigation = new Table();
 
                 TextButton brawlers = createButton(
@@ -258,6 +250,7 @@ public class CurrentBrawler extends BaseSubScene {
                                 18);
 
                 brawlers.addListener(new ClickListener() {
+
                         @Override
                         public void clicked(
                                         InputEvent event,
@@ -272,6 +265,7 @@ public class CurrentBrawler extends BaseSubScene {
                                 18);
 
                 main.addListener(new ClickListener() {
+
                         @Override
                         public void clicked(
                                         InputEvent event,
@@ -299,11 +293,17 @@ public class CurrentBrawler extends BaseSubScene {
                                 .pad(15, 35, 25, 35);
         }
 
-        /*
-         * =============================================================
-         * STAT
-         * =============================================================
-         */
+        private LabelStyle labelStyle(
+                        BitmapFont font,
+                        Color color) {
+
+                LabelStyle style = new LabelStyle();
+
+                style.font = font;
+                style.fontColor = color;
+
+                return style;
+        }
 
         private void addStat(
                         Table table,
@@ -312,11 +312,15 @@ public class CurrentBrawler extends BaseSubScene {
 
                 Label statName = new Label(
                                 name,
-                                createLabelStyle(15, Color.LIGHT_GRAY));
+                                labelStyle(
+                                                font16,
+                                                Color.LIGHT_GRAY));
 
                 Label statValue = new Label(
                                 String.valueOf(value),
-                                createLabelStyle(16, Color.WHITE));
+                                labelStyle(
+                                                font16,
+                                                Color.WHITE));
 
                 table.add(statName)
                                 .left()
@@ -330,12 +334,6 @@ public class CurrentBrawler extends BaseSubScene {
                                 .padBottom(7);
         }
 
-        /*
-         * =============================================================
-         * BUTTON
-         * =============================================================
-         */
-
         private TextButton createButton(
                         String text,
                         int fontSize) {
@@ -348,14 +346,9 @@ public class CurrentBrawler extends BaseSubScene {
                 style.overFontColor = Color.WHITE;
                 style.downFontColor = Color.LIGHT_GRAY;
 
-                style.up = createDrawable(
-                                65, 65, 80, 255);
-
-                style.over = createDrawable(
-                                90, 90, 110, 255);
-
-                style.down = createDrawable(
-                                50, 50, 65, 255);
+                style.up = null;
+                style.down = null;
+                style.over = null;
 
                 TextButton button = new TextButton(
                                 text,
@@ -366,95 +359,13 @@ public class CurrentBrawler extends BaseSubScene {
                 return button;
         }
 
-        /*
-         * =============================================================
-         * LABEL STYLE
-         * =============================================================
-         */
+        private BitmapFont createFont(int size) {
 
-        private Label.LabelStyle createLabelStyle(
-                        int size,
-                        Color color) {
-
-                Label.LabelStyle style = new Label.LabelStyle();
-
-                style.font = createFont(size);
-                style.fontColor = color;
-
-                return style;
+                return TrueTypeFont.getFont(
+                                size,
+                                Color.WHITE,
+                                Color.BLACK);
         }
-
-        /*
-         * =============================================================
-         * FONT
-         * =============================================================
-         */
-
-        private BitmapFont createFont(
-                        int size) {
-
-                BitmapFont font = TrueTypeFont.getFont(size, Color.WHITE, Color.BLACK);
-
-                font.getData().setScale(size / 16f);
-
-                return font;
-        }
-
-        /*
-         * =============================================================
-         * DRAWABLE
-         * =============================================================
-         */
-
-        private TextureRegionDrawable createDrawable(
-                        int r,
-                        int g,
-                        int b,
-                        int a) {
-
-                Texture texture = createTexture(r, g, b, a);
-
-                return new TextureRegionDrawable(
-                                new TextureRegion(texture));
-        }
-
-        /*
-         * =============================================================
-         * TEXTURE
-         * =============================================================
-         */
-
-        private Texture createTexture(
-                        int r,
-                        int g,
-                        int b,
-                        int a) {
-
-                Pixmap pixmap = new Pixmap(
-                                1,
-                                1,
-                                Pixmap.Format.RGBA8888);
-
-                pixmap.setColor(
-                                r / 255f,
-                                g / 255f,
-                                b / 255f,
-                                a / 255f);
-
-                pixmap.fill();
-
-                Texture texture = new Texture(pixmap);
-
-                pixmap.dispose();
-
-                return texture;
-        }
-
-        /*
-         * =============================================================
-         * RARITY COLOR
-         * =============================================================
-         */
 
         private Color getRarityColor(
                         CharacterRarity rarity) {
@@ -478,30 +389,18 @@ public class CurrentBrawler extends BaseSubScene {
                 }
         }
 
-        /*
-         * =============================================================
-         * ENUM FORMAT
-         * =============================================================
-         */
-
-        private String formatEnum(Enum<?> value) {
-
-                if (value == null) {
-                        return "UNKNOWN";
-                }
-
-                String text = value.name()
-                                .toLowerCase()
-                                .replace('_', ' ');
-
-                return text.substring(0, 1).toUpperCase()
-                                + text.substring(1);
-        }
-
         @Override
         public void dispose() {
+
                 if (root != null) {
                         root.remove();
+                        root = null;
                 }
+
+                if (portraitTexture != null) {
+                        SafeLoad.dispose(portraitTexture);
+                        portraitTexture = null;
+                }
+
         }
 }

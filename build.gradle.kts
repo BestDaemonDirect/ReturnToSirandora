@@ -1,12 +1,8 @@
+val gdxVersion = "1.13.5"
+
 plugins {
     java
     application
-}
-
-sourceSets {
-    create("tools") {
-        java.srcDir("src/tools/java")
-    }
 }
 
 
@@ -14,20 +10,34 @@ repositories {
     mavenCentral()
 }
 
+sourceSets {
+    create("server") {
+        java.srcDir("server/src/main/java")
+        resources.srcDir("server/src/main/resources")
+    }
+
+    create("tools") {
+        java.srcDir("tools/src/main/java")
+        resources.srcDir("tools/src/main/resources")
+    }
+}
+
+
 dependencies {
     implementation("com.google.code.gson:gson:2.13.2")
-    implementation("com.badlogicgames.gdx:gdx:1.13.5")
-    implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:1.13.5")
+    
+    implementation("com.badlogicgames.gdx:gdx:$gdxVersion")
+    implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion")
 
-    implementation("com.badlogicgames.gdx:gdx-tools:1.13.5")
+    implementation("com.badlogicgames.gdx:gdx-freetype:$gdxVersion")
+    implementation("com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop")
 
-    implementation("com.badlogicgames.gdx:gdx-freetype:1.13.5")
-    implementation("com.badlogicgames.gdx:gdx-freetype-platform:1.13.5:natives-desktop")
+    runtimeOnly("com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop")
 
-    runtimeOnly("com.badlogicgames.gdx:gdx-platform:1.13.5:natives-desktop")
+    add("toolsImplementation", "com.badlogicgames.gdx:gdx:$gdxVersion")
+    add("toolsImplementation", "com.badlogicgames.gdx:gdx-tools:$gdxVersion")
 
-    add("toolsImplementation", "com.badlogicgames.gdx:gdx:1.13.5")
-    add("toolsImplementation", "com.badlogicgames.gdx:gdx-tools:1.13.5")
+
 }
 
 
@@ -37,11 +47,23 @@ application {
 }
 
 tasks.register<JavaExec>("pack") {
-    group = "assets"
-    description = "Packs PNG textures into a LibGDX TextureAtlas"
+    group = "tools"
+    description = "Pack game textures"
 
     dependsOn("toolsClasses")
 
     classpath = sourceSets["tools"].runtimeClasspath
-    mainClass.set("TexturePackerTool")
+
+    mainClass.set("Main")
+}
+
+tasks.register<JavaExec>("server") {
+    group = "server"
+    description = "Run game server"
+
+    dependsOn("serverClasses")
+
+    classpath = sourceSets["server"].runtimeClasspath
+
+    mainClass.set("Main")
 }

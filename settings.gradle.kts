@@ -12,3 +12,5 @@ plugins {
 
 rootProject.name = "JavaLove"
 
+include("server")
+include("tools")

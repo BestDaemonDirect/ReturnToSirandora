@@ -6,13 +6,39 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 
 public class DrawableManager {
-    private ArrayList<Texture> textures = new ArrayList<>();
+    private final ArrayList<Texture> textures = new ArrayList<>();
+    private static final Texture ERROR = createErrorTexture();
 
-    public Drawable getDrawable(int width, int height, Color color) {
+    public DrawableManager() {
+    }
+
+    private static Texture createErrorTexture() {
+        Pixmap pixmap = new Pixmap(256, 256, Pixmap.Format.RGBA8888);
+
+        for (int y = 0; y < pixmap.getHeight(); y++) {
+            for (int x = 0; x < pixmap.getWidth(); x++) {
+
+                float t = (float) y / pixmap.getHeight();
+
+                int r = (int) (20 + t * 80);
+                int g = (int) (5 + t * 10);
+                int b = (int) (25 + t * 100);
+
+                pixmap.setColor(r / 255f, g / 255f, b / 255f, 1f);
+                pixmap.drawPixel(x, y);
+            }
+        }
+
+        Texture texture = new Texture(pixmap);
+        pixmap.dispose();
+
+        return texture;
+    }
+
+    public TextureRegionDrawable getDrawable(int width, int height, Color color) {
         Pixmap pixmap = new Pixmap(width, height, Pixmap.Format.RGB888);
         pixmap.setColor(color);
         pixmap.fill();
@@ -24,9 +50,18 @@ public class DrawableManager {
         return new TextureRegionDrawable(texture);
     }
 
-    public Drawable getDrawable(FileHandle path) {
-        Texture texture = new Texture(path);
-        textures.add(texture);
+    public TextureRegionDrawable getDrawable(int width, int height, float r, float g, float b) {
+        return getDrawable(width, height, new Color(r, g, b, 1.0f));
+    }
+
+    public TextureRegionDrawable getDrawable(FileHandle path) {
+        Texture texture;
+        if (path.exists()) {
+            texture = new Texture(path);
+            textures.add(texture);
+        } else {
+            texture = ERROR;
+        }
 
         return new TextureRegionDrawable(texture);
     }

@@ -63,4 +63,12 @@ public class SafeLoad {
 
         return texture;
     }
+
+    public static void dispose(Texture texture) {
+        if (texture == ERROR) {
+            return;
+        }
+
+        texture.dispose();
+    }
 }

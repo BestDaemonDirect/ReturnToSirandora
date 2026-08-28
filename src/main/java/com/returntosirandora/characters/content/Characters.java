@@ -46,16 +46,42 @@ public class Characters {
         private static final HashMap<String, CharacterDescription> CHARACTERS = new HashMap<>();
 
         public static void init() {
-                FRED = register(new CharacterDescription(UPath.meta("characters/fred.json")));
 
+                FRED = register(new CharacterDescription(UPath.meta("characters/fred.json")));
                 DREADMATRIX = register(new CharacterDescription(UPath.meta("characters/dreadmatrix.json")));
 
+                XOR = register(new CharacterDescription("xor"));
+                TREVOR = register(new CharacterDescription("trevor"));
+                NULLEAN = register(new CharacterDescription("nullean"));
+                PROJECTILE = register(new CharacterDescription("projectile"));
+                GILBERT = register(new CharacterDescription("gilbert"));
+                RAYAN = register(new CharacterDescription("rayan"));
+                PERLIN = register(new CharacterDescription("perlin"));
+                ULTH = register(new CharacterDescription("ulth"));
+                REDIS = register(new CharacterDescription("redis"));
+                ALGOL = register(new CharacterDescription("algol"));
+
                 WILL = register(new CharacterDescription(UPath.meta("characters/will.json")));
+                REMI = register(new CharacterDescription("remi"));
+                LUMI = register(new CharacterDescription("lumi"));
+                MAVEN = register(new CharacterDescription("maven"));
+                GRADLE = register(new CharacterDescription("gradle"));
+                GROK = register(new CharacterDescription("grok"));
+                SUMMON = register(new CharacterDescription("summon"));
+                JULIAN = register(new CharacterDescription("julian"));
+                DJIKSTRA = register(new CharacterDescription("djikstra"));
+                OMNIREST = register(new CharacterDescription("omnirest"));
+
+                HANK = register(new CharacterDescription("hank"));
+                DEIMOS = register(new CharacterDescription("deimos"));
+                ROSEMARY = register(new CharacterDescription("rosemary"));
+                SYLVESTR = register(new CharacterDescription("sylvestr"));
+                GOCHAWADEN = register(new CharacterDescription("gochawaden"));
 
         }
 
         private static CharacterDescription register(CharacterDescription character) {
-                if (character.getId().equals("null")) {
+                if (character.isNull()) {
                         ULogs.warning(character.getId() + " is NULL, check metadata.");
                         return character;
                 }
