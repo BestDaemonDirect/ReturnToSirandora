@@ -1,5 +1,7 @@
 package com.returntosirandora.scenes;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.returntosirandora.GameCamera;
@@ -15,6 +17,8 @@ public class GamePlay extends BaseScene {
 
     World world;
     Character player;
+
+    Music WORLD_THEME;
 
     RTSLabel label;
 
@@ -35,6 +39,11 @@ public class GamePlay extends BaseScene {
 
         label = new RTSLabel(32);
         mainStage.addActor(label);
+
+        WORLD_THEME = Gdx.audio.newMusic(UPath.music("world-theme/castle.ogg"));
+        WORLD_THEME.setLooping(true);
+        WORLD_THEME.setVolume(settings.get("music.volume", Float.class));
+        WORLD_THEME.play();
 
     }
 
@@ -58,6 +67,7 @@ public class GamePlay extends BaseScene {
 
     @Override
     public void render() {
+
         world.setView(camera.getCamera());
         batch.setProjectionMatrix(camera.getCombined());
 
@@ -81,5 +91,7 @@ public class GamePlay extends BaseScene {
         player.end();
 
         world.dispose();
+
+        WORLD_THEME.dispose();
     }
 }

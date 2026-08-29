@@ -1,6 +1,8 @@
 package com.returntosirandora.ui;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
@@ -10,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 
 public class DrawableManager {
     private final ArrayList<Texture> textures = new ArrayList<>();
+    private final Map<String, Texture> textureCache = new HashMap<>();
     private static final Texture ERROR = createErrorTexture();
 
     public DrawableManager() {
@@ -55,12 +58,17 @@ public class DrawableManager {
     }
 
     public TextureRegionDrawable getDrawable(FileHandle path) {
-        Texture texture;
-        if (path.exists()) {
-            texture = new Texture(path);
-            textures.add(texture);
-        } else {
-            texture = ERROR;
+        String key = path.path();
+
+        Texture texture = textureCache.get(key);
+
+        if (texture == null) {
+            if (path.exists()) {
+                texture = new Texture(path);
+                textureCache.put(key, texture);
+            } else {
+                texture = ERROR;
+            }
         }
 
         return new TextureRegionDrawable(texture);
@@ -68,6 +76,10 @@ public class DrawableManager {
 
     public void dispose() {
         for (Texture texture : textures) {
+            texture.dispose();
+        }
+
+        for (Texture texture : textureCache.values()) {
             texture.dispose();
         }
 

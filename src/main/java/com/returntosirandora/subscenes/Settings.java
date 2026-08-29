@@ -13,15 +13,10 @@ import com.badlogic.gdx.scenes.scene2d.ui.Slider;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
-import com.returntosirandora.ui.DrawableManager;
 import com.returntosirandora.ui.TrueTypeFont;
 import com.returntosirandora.utils.AppFunc;
 
 public class Settings extends BaseSubScene {
-
-        private Table root;
-
-        private final DrawableManager drawableMan = new DrawableManager();
 
         private BitmapFont font;
         private BitmapFont titleFont;
@@ -38,8 +33,6 @@ public class Settings extends BaseSubScene {
                                 Color.WHITE,
                                 Color.BLACK);
 
-                root = new Table();
-                root.setFillParent(true);
                 root.pad(30);
 
                 Label title = new Label(
@@ -558,11 +551,6 @@ public class Settings extends BaseSubScene {
 
         @Override
         public void dispose() {
-
-                if (root != null) {
-                        root.remove();
-                }
-
                 drawableMan.dispose();
         }
 }

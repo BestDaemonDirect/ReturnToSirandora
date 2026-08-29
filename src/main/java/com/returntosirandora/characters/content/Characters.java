@@ -103,4 +103,8 @@ public class Characters {
                 return List.copyOf(CHARACTERS.values()).reversed();
         }
 
+        public static CharacterDescription getNull() {
+                return NULL_CHARACTER;
+        }
+
 }

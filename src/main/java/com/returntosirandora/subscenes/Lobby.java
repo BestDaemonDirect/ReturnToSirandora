@@ -15,16 +15,10 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.returntosirandora.ui.ListenerUtils;
 import com.returntosirandora.ui.TrueTypeFont;
 
-public class Main extends BaseSubScene {
-
-        private Table root;
+public class Lobby extends BaseSubScene {
 
         @Override
         public void create(Stage stage) {
-                root = new Table();
-                root.setFillParent(true);
-                root.pad(20);
-
                 BitmapFont font = TrueTypeFont.getFont(18, Color.WHITE, Color.BLACK);
 
                 TextButtonStyle buttonStyle = new TextButtonStyle();
@@ -43,6 +37,12 @@ public class Main extends BaseSubScene {
                 TextButton play = new TextButton("PLAY", buttonStyle);
                 play.setTransform(true);
                 play.addListener(ListenerUtils.scaleHover(play));
+                play.addListener(new ChangeListener() {
+                        @Override
+                        public void changed(ChangeEvent event, Actor actor) {
+                                menu.router.redirectingTo("match");
+                        }
+                });
 
                 TextButton characters = new TextButton("CHARACTERS", buttonStyle);
                 characters.setTransform(true);
@@ -147,7 +147,6 @@ public class Main extends BaseSubScene {
 
         @Override
         public void dispose() {
-                root.remove();
 
         }
 }

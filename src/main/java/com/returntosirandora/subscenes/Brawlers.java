@@ -24,16 +24,12 @@ import com.returntosirandora.utils.UPath;
 
 public class Brawlers extends BaseSubScene {
 
-        private Table root;
-
         private BitmapFont font;
 
         @Override
         public void create(Stage stage) {
                 font = TrueTypeFont.getFont(18, Color.WHITE, Color.BLACK);
 
-                root = new Table();
-                root.setFillParent(true);
                 root.pad(20);
 
                 Table sidebar = createSidebar();
@@ -371,10 +367,6 @@ public class Brawlers extends BaseSubScene {
 
         @Override
         public void dispose() {
-                if (root != null) {
-                        root.remove();
-                }
-
                 drawableMan.dispose();
         }
 }

@@ -9,7 +9,7 @@ public class GameCamera {
     private ExtendViewport viewport;
 
     public GameCamera() {
-        camera = new OrthographicCamera();
+        camera = new OrthographicCamera(800, 600);
 
         viewport = new ExtendViewport(1280f, 720f, camera);
     }
