@@ -9,7 +9,7 @@ public class Title {
     private static int count = 0;
     private final int titleId;
 
-    private String chrId = "null";
+    private String chrId;
     private String titleName;
     private TitleType titleType;
 

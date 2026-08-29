@@ -3,11 +3,11 @@ package com.returntosirandora.scenes;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.returntosirandora.GameCamera;
+import com.returntosirandora.World;
 import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.characters.logic.Character;
 import com.returntosirandora.ui.RTSLabel;
 import com.returntosirandora.utils.UPath;
-import com.returntosirandora.world.World;
 
 public class GamePlay extends BaseScene {
     GameCamera camera;
@@ -30,7 +30,6 @@ public class GamePlay extends BaseScene {
 
         player = new Character(Characters.get(chrId));
         player.setPos(0, 0);
-        player.create();
 
         world = new World(UPath.maps(mapId + ".tmx"), batch);
 
@@ -46,7 +45,7 @@ public class GamePlay extends BaseScene {
         camera.update(deltaTime, player.getX(), player.getY());
 
         label.setText((int) player.getStamina());
-        label.setColor(player.getStamina() > player.getMaxStamina() * 0.25f ? Color.WHITE : Color.RED);
+        label.setColor(!player.isExhausted() ? Color.WHITE : Color.RED);
 
     }
 

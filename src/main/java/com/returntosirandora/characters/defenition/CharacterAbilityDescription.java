@@ -20,7 +20,6 @@ public class CharacterAbilityDescription {
     public CharacterAbilityDescription() {
         this.abilityId = -1;
         this.isNull = true;
-        this.chrId = "null";
         this.chrWhichAbility = -1;
 
         this.name = "NULL ABILITY";
@@ -33,7 +32,7 @@ public class CharacterAbilityDescription {
 
         Johnson jsonMeta = new Johnson(jsonMetaPath);
 
-        this.chrId = jsonMeta.get("ref.chrId", String.class, "null");
+        this.chrId = jsonMeta.get("ref.chrId", String.class);
         this.chrWhichAbility = jsonMeta.get("ref.whichAbility", Integer.class, -1);
 
         this.iconPath = jsonMeta.get("path.icon", String.class);

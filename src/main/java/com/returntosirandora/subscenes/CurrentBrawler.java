@@ -1,7 +1,6 @@
 package com.returntosirandora.subscenes;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -11,13 +10,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Align;
 
 import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.characters.defenition.CharacterDescription;
 import com.returntosirandora.characters.enums.CharacterRarity;
 import com.returntosirandora.ui.TrueTypeFont;
-import com.returntosirandora.utils.SafeLoad;
 import com.returntosirandora.utils.UPath;
 
 public class CurrentBrawler extends BaseSubScene {
@@ -29,13 +28,12 @@ public class CurrentBrawler extends BaseSubScene {
         private BitmapFont font20;
         private BitmapFont font32;
 
-        private Texture portraitTexture;
+        private Drawable portraitTexture;
 
         private CharacterDescription character;
 
         @Override
         public void create(Stage stage) {
-
                 String chrId = menu.getSubSceneData().get("chrId");
 
                 character = Characters.get(chrId);
@@ -60,7 +58,7 @@ public class CurrentBrawler extends BaseSubScene {
                                 Color.WHITE,
                                 Color.BLACK);
 
-                portraitTexture = SafeLoad.image(UPath.images("portrait/" + character.getPortraitPath()));
+                portraitTexture = drawableMan.getDrawable(UPath.images("portrait/" + character.getPortraitPath()));
 
                 createUI(stage);
         }
@@ -397,10 +395,7 @@ public class CurrentBrawler extends BaseSubScene {
                         root = null;
                 }
 
-                if (portraitTexture != null) {
-                        SafeLoad.dispose(portraitTexture);
-                        portraitTexture = null;
-                }
+                drawableMan.dispose();
 
         }
 }

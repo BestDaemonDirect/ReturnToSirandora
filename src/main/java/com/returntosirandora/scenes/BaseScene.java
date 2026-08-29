@@ -4,6 +4,7 @@ import com.returntosirandora.core.protocol.ApplicationInterface;
 import com.returntosirandora.core.protocol.RouterInterface;
 import com.returntosirandora.core.protocol.SceneInterface;
 import com.returntosirandora.core.protocol.SettingsInterface;
+import com.returntosirandora.utils.AppFunc;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -41,6 +42,7 @@ public class BaseScene implements SceneInterface {
     @Override
     public void update(float deltaTime) {
         mainStage.act(deltaTime);
+        AppFunc.debugStage(mainStage);
 
     }
 

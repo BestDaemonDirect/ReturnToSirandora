@@ -9,6 +9,7 @@
     "rarity": "COMMON",
 
     "path.portrait": "fred-icon-2026.png",
+    "path.atlas": "atlas/characters/test/test.atlas",
 
     "attribute.health": 3000,
     "attribute.damage": 150,

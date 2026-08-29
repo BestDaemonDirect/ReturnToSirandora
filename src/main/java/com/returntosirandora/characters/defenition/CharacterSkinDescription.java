@@ -9,7 +9,7 @@ public class CharacterSkinDescription {
     private final int chrSkinId;
     private boolean isNull = false;
 
-    private final String chrId;
+    private String chrId;
 
     private String chrSkinName;
     private int chrSkinCost;
@@ -20,7 +20,6 @@ public class CharacterSkinDescription {
     public CharacterSkinDescription() {
         this.isNull = true;
         this.chrSkinId = -1;
-        this.chrId = "null";
         this.chrSkinName = "NULL SKIN";
         this.chrSkinCost = 0;
         this.chrSkinCategory = SkinCategory.COMMON;
@@ -31,7 +30,7 @@ public class CharacterSkinDescription {
 
         Johnson jsonMeta = new Johnson(jsonMetaPath);
 
-        this.chrId = jsonMeta.get("ref.chrId", String.class, "null");
+        this.chrId = jsonMeta.get("ref.chrId", String.class);
 
         this.chrSkinName = jsonMeta.get("name", String.class, "NOT NULL SKIN");
         this.chrSkinCost = jsonMeta.get("cost", Integer.class, 0);

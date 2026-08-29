@@ -15,7 +15,7 @@ import java.util.ArrayList;
 public class CharacterDescription {
     private boolean isNull = false;
 
-    private String chrId = "";
+    private String chrId;
 
     private Title chrTitle;
     private List<CharacterSkinDescription> chrSkins = new ArrayList<>();
@@ -55,7 +55,7 @@ public class CharacterDescription {
         Johnson jsonMeta = new Johnson(jsonMetaPath);
 
         // Basic
-        this.chrId = jsonMeta.get("chrId", String.class, "null");
+        this.chrId = jsonMeta.get("chrId", String.class);
         this.chrName = jsonMeta.get("name", String.class, "NOT NULL CHARACTER");
         this.chrDescription = jsonMeta.get("desc", String.class, "Undefined");
 

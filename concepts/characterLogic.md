@@ -43,3 +43,14 @@ Class Tiles:
 NotSolid действительно нечего не делает Solid стенка которая не дает пойти игроку FastBlock увеличивает скорость персонажа SlowBlock уменьшает скорость персонажа
 Bust прячет игрока в кустах.
 
+
+TODO:
+
+Player world collision (Hitboxes)
+Player to player collision 
+Player attack
+Player abilities
+
+
+images/atlas/characters/fred/fred.atlas
+images/atlas/skins/fred/0/0.atlas

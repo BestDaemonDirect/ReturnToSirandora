@@ -19,16 +19,12 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.characters.defenition.CharacterDescription;
 import com.returntosirandora.characters.enums.CharacterRarity;
-import com.returntosirandora.ui.DrawableManager;
 import com.returntosirandora.ui.TrueTypeFont;
-import com.returntosirandora.utils.SafeLoad;
 import com.returntosirandora.utils.UPath;
 
 public class Brawlers extends BaseSubScene {
 
         private Table root;
-
-        private final DrawableManager drawableMan = new DrawableManager();
 
         private BitmapFont font;
 
@@ -219,10 +215,7 @@ public class Brawlers extends BaseSubScene {
                                                 getRarityColor(character.getRarity())));
 
                 Image portrait = new Image(
-                                SafeLoad.image(
-                                                UPath.images(
-                                                                "portrait/" +
-                                                                                character.getPortraitPath())));
+                                drawableMan.getDrawable(UPath.images("portrait/" + character.getPortraitPath())));
 
                 Label.LabelStyle nameStyle = new Label.LabelStyle();
                 nameStyle.font = TrueTypeFont.getFont(

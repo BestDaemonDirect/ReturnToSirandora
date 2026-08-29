@@ -12,7 +12,6 @@ import com.returntosirandora.subscenes.CurrentBrawler;
 import com.returntosirandora.subscenes.Main;
 import com.returntosirandora.subscenes.Profile;
 import com.returntosirandora.subscenes.Settings;
-import com.returntosirandora.utils.AppFunc;
 import com.returntosirandora.utils.UPath;
 
 public class Menu extends BaseScene {
@@ -72,8 +71,6 @@ public class Menu extends BaseScene {
             stateMainScene = stateScene;
 
         }
-
-        AppFunc.debugStage(mainStage);
 
         super.update(deltaTime);
     }

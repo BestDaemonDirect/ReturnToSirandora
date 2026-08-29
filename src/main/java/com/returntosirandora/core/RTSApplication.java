@@ -37,7 +37,8 @@ public class RTSApplication extends Game implements ApplicationInterface {
 
         assets = new AssetManager();
 
-        router = new RTSRouter(this).afterInit();
+        router = new RTSRouter(this);
+        router.afterInit();
 
     }
 

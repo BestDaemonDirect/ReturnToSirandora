@@ -2,39 +2,39 @@ package com.returntosirandora.characters.logic;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.returntosirandora.characters.defenition.CharacterDescription;
-import com.returntosirandora.utils.SafeLoad;
+import com.badlogic.gdx.math.MathUtils;
 
-// Exhausted
-public class Character extends AbstractCharacter {
-    Texture texture;
+import com.returntosirandora.characters.defenition.CharacterDescription;
+
+public class Character extends BaseCharacter {
 
     public Character(CharacterDescription character) {
         super(character);
-    }
 
-    public void create() {
-        texture = SafeLoad.pixmap(256, 256, 1f, 0f, 0f);
     }
 
     protected void controlPlayer(float deltaTime) {
-        boolean isRunning = false;
         boolean isShift = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT);
 
-        if (isShift && stamina > staminaMax * 0.25f) {
-            isRunning = true;
+        // Can i run?
+        if (isExhausted && stamina >= staminaMax * 0.5) {
+            isExhausted = false;
         }
 
-        float currentSpeed = isRunning ? speedUp : speed;
+        boolean isMoving = velocity.len2() > 0.01f;
+        boolean isRunning = isShift && isMoving && !isExhausted;
+
+        float targetSpeed = isRunning ? speedUp : speed;
+        currentSpeed = MathUtils.lerp(currentSpeed, targetSpeed, 10f * deltaTime);
 
         // X direction
         if (Gdx.input.isKeyPressed(Input.Keys.D)) {
             velocity.x = currentSpeed;
+            flipX = true;
 
         } else if (Gdx.input.isKeyPressed(Input.Keys.A)) {
             velocity.x = -currentSpeed;
+            flipX = false;
         } else {
             velocity.x = 0;
         }
@@ -56,6 +56,8 @@ public class Character extends AbstractCharacter {
             if (stamina < 0f) {
                 stamina = 0;
                 staminaTimer = staminaDelay;
+
+                isExhausted = true;
             } else {
                 staminaTimer = staminaDelay;
             }
@@ -77,17 +79,36 @@ public class Character extends AbstractCharacter {
 
     }
 
+    protected void collisionX() {
+
+    }
+
+    protected void collisionY() {
+
+    }
+
+    protected void controlAnimation() {
+        if (velocity.len2() > 0.01f) {
+            animState = 1;
+        } else {
+            animState = 0;
+        }
+    }
+
+    @Override
     public void update(float deltaTime) {
+        super.update(deltaTime);
         controlPlayer(deltaTime);
+        controlAnimation();
+        collisionX();
+        collisionY();
 
     }
 
-    public void render(SpriteBatch batch) {
-        batch.draw(texture, position.x, position.y);
-    }
-
+    @Override
     public void end() {
-        texture.dispose();
+        super.end();
+
     }
 
 }

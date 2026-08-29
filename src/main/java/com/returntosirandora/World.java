@@ -1,4 +1,4 @@
-package com.returntosirandora.world;
+package com.returntosirandora;
 
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.OrthographicCamera;

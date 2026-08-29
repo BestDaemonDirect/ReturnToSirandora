@@ -23,7 +23,7 @@ public class Titles {
     public static Title TITLE_GILBERT_0;
     public static Title TITLE_RAYAN_0;
     public static Title TITLE_PERLIN_0;
-    public static Title TILTE_ULTH_0;
+    public static Title TITLE_ULTH_0;
     public static Title TITLE_REDIS_0;
     public static Title TITLE_ALGOL_0;
     public static Title TITLE_DREADMATRIX_0;
@@ -51,16 +51,31 @@ public class Titles {
 
     public static void init() {
         // Rare
-        TITLE_TRUE_DAEMON = register(new Title("TrueGL", TitleType.RARE));
+        TITLE_TRUE_DAEMON = register(new Title("Look and admire — this is...", TitleType.RARE));
         TITLE_DEAMON_THE_BEST = register(new Title("Nerf him!!!", TitleType.RARE));
         TITLE_DEAMON_RICHY = register(new Title("Pay to win", TitleType.RARE));
 
         // Characters
         TITLE_FRED_0 = register(new Title("Bloodlust", "fred"));
+        TITLE_XOR_0 = register(new Title("Bow down before me.", "xor"));
+        TITLE_TREVOR_0 = register(new Title("Rotten Grave Beast", "trevor"));
+        TITLE_NULLEAN_0 = register(new Title("The Era of Violence", "nullean"));
+        TITLE_PROJECTILE_0 = register(new Title("I see you", "projectile"));
+        TITLE_GILBERT_0 = register(new Title("...", "gilbert"));
+        TITLE_RAYAN_0 = register(new Title("False Hero", "rayan"));
+        TITLE_PERLIN_0 = register(new Title("White and Black", "perlin"));
+        TITLE_ULTH_0 = register(new Title("Veteran", "ulth"));
+        TITLE_REDIS_0 = register(new Title("Talanted Killer", "redis"));
+        TITLE_ALGOL_0 = register(new Title("The Great", "algol"));
         TITLE_DREADMATRIX_0 = register(new Title("Fallen Angel", "dreadmatrix"));
 
         TITLE_WILL_0 = register(new Title("Like a wind", "will"));
 
+        TITLE_HANK_0 = register(new Title("Master", "hank"));
+        TITLE_DEIMOS_0 = register(new Title("Cyborg", "deimos"));
+        TITLE_ROSEMARY_0 = register(new Title("Star", "rosemary"));
+        TITLE_SYLVESTR_0 = register(new Title("The Era of Redemption", "sylvestr"));
+        TITLE_GOCHAWADEN_0 = register(new Title("Boxer", "gochawaden"));
     }
 
     public static Title register(Title title) {
