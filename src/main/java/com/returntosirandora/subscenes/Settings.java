@@ -13,6 +13,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Slider;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+
 import com.returntosirandora.ui.TrueTypeFont;
 import com.returntosirandora.utils.AppFunc;
 
@@ -86,10 +87,6 @@ public class Settings extends BaseSubScene {
                 stage.addActor(root);
         }
 
-        // =========================================================
-        // VIDEO
-        // =========================================================
-
         private Table createVideoSection() {
                 Table table = new Table();
 
@@ -119,10 +116,6 @@ public class Settings extends BaseSubScene {
                                 165,
                                 240);
 
-                // -----------------------------------------------------
-                // Load settings
-                // -----------------------------------------------------
-
                 boolean fullscreenValue = menu.settings.get(
                                 "window.fullscreen",
                                 Boolean.class);
@@ -138,16 +131,11 @@ public class Settings extends BaseSubScene {
                 fullscreen.setChecked(fullscreenValue);
                 vsync.setChecked(vsyncValue);
 
-                // Защита от значения FPS, которого нет в SelectBox
                 if (fps.getItems().contains(fpsValue, false)) {
                         fps.setSelected(fpsValue);
                 } else {
                         fps.setSelected(60);
                 }
-
-                // -----------------------------------------------------
-                // Fullscreen
-                // -----------------------------------------------------
 
                 fullscreen.addListener(new ChangeListener() {
                         @Override
@@ -167,10 +155,6 @@ public class Settings extends BaseSubScene {
                         }
                 });
 
-                // -----------------------------------------------------
-                // VSync
-                // -----------------------------------------------------
-
                 vsync.addListener(new ChangeListener() {
                         @Override
                         public void changed(ChangeEvent event, Actor actor) {
@@ -184,10 +168,6 @@ public class Settings extends BaseSubScene {
                                 AppFunc.setVsync(value);
                         }
                 });
-
-                // -----------------------------------------------------
-                // FPS
-                // -----------------------------------------------------
 
                 fps.addListener(new ChangeListener() {
                         @Override
@@ -206,10 +186,6 @@ public class Settings extends BaseSubScene {
                                 AppFunc.setFps(value);
                         }
                 });
-
-                // -----------------------------------------------------
-                // Layout
-                // -----------------------------------------------------
 
                 table.add(title)
                                 .left()
@@ -249,10 +225,6 @@ public class Settings extends BaseSubScene {
 
                 return table;
         }
-
-        // =========================================================
-        // AUDIO
-        // =========================================================
 
         private Table createAudioSection() {
                 Table table = new Table();
@@ -316,12 +288,10 @@ public class Settings extends BaseSubScene {
 
                                 float volume = slider.getValue();
 
-                                // Сохраняем значение
                                 menu.settings.set(
                                                 key,
                                                 volume);
 
-                                // Реально применяем музыку
                                 if (key.equals("music.volume")) {
 
                                         if (menu.MUSIC_MENU != null) {
@@ -329,19 +299,11 @@ public class Settings extends BaseSubScene {
                                         }
                                 }
 
-                                /*
-                                 * Здесь можно аналогично добавить звуки,
-                                 * когда появится объект Sound или SoundManager.
-                                 */
                         }
                 });
 
                 return slider;
         }
-
-        // =========================================================
-        // SLIDER ROW
-        // =========================================================
 
         private Table createSliderRow(
                         String name,
@@ -367,15 +329,11 @@ public class Settings extends BaseSubScene {
                 return row;
         }
 
-        // =========================================================
-        // SLIDER STYLE
-        // =========================================================
-
         private Slider.SliderStyle createSliderStyle() {
 
                 Slider.SliderStyle style = new Slider.SliderStyle();
 
-                style.background = drawableMan.getDrawable(
+                style.background = menu.drawables.getDrawable(
                                 1,
                                 8,
                                 new Color(
@@ -384,7 +342,7 @@ public class Settings extends BaseSubScene {
                                                 0.18f,
                                                 1f));
 
-                style.knob = drawableMan.getDrawable(
+                style.knob = menu.drawables.getDrawable(
                                 18,
                                 18,
                                 new Color(
@@ -396,17 +354,13 @@ public class Settings extends BaseSubScene {
                 return style;
         }
 
-        // =========================================================
-        // CHECKBOX STYLE
-        // =========================================================
-
         private CheckBox.CheckBoxStyle createCheckBoxStyle() {
 
                 CheckBox.CheckBoxStyle style = new CheckBox.CheckBoxStyle();
 
                 style.font = font;
 
-                style.checkboxOff = drawableMan.getDrawable(
+                style.checkboxOff = menu.drawables.getDrawable(
                                 22,
                                 22,
                                 new Color(
@@ -415,7 +369,7 @@ public class Settings extends BaseSubScene {
                                                 0.18f,
                                                 1f));
 
-                style.checkboxOn = drawableMan.getDrawable(
+                style.checkboxOn = menu.drawables.getDrawable(
                                 22,
                                 22,
                                 new Color(
@@ -427,18 +381,13 @@ public class Settings extends BaseSubScene {
                 return style;
         }
 
-        // =========================================================
-        // SELECT BOX STYLE
-        // =========================================================
-
         private SelectBox.SelectBoxStyle createSelectBoxStyle() {
 
                 SelectBox.SelectBoxStyle style = new SelectBox.SelectBoxStyle();
 
                 style.font = font;
 
-                // Обычное состояние
-                style.background = drawableMan.getDrawable(
+                style.background = menu.drawables.getDrawable(
                                 1,
                                 1,
                                 new Color(
@@ -447,8 +396,7 @@ public class Settings extends BaseSubScene {
                                                 0.18f,
                                                 1f));
 
-                // Наведение
-                style.backgroundOver = drawableMan.getDrawable(
+                style.backgroundOver = menu.drawables.getDrawable(
                                 1,
                                 1,
                                 new Color(
@@ -456,15 +404,6 @@ public class Settings extends BaseSubScene {
                                                 0.2f,
                                                 0.24f,
                                                 1f));
-
-                // =====================================================
-                // ВАЖНО:
-                // SelectBox использует listStyle внутри popup.
-                // Без него будет:
-                //
-                // Cannot read field "selection"
-                // because "listStyle" is null
-                // =====================================================
 
                 List.ListStyle listStyle = new List.ListStyle();
 
@@ -474,7 +413,7 @@ public class Settings extends BaseSubScene {
 
                 listStyle.fontColorSelected = Color.WHITE;
 
-                listStyle.selection = drawableMan.getDrawable(
+                listStyle.selection = menu.drawables.getDrawable(
                                 1,
                                 1,
                                 new Color(
@@ -485,13 +424,9 @@ public class Settings extends BaseSubScene {
 
                 style.listStyle = listStyle;
 
-                // =====================================================
-                // ScrollPane style для popup
-                // =====================================================
-
                 ScrollPane.ScrollPaneStyle scrollStyle = new ScrollPane.ScrollPaneStyle();
 
-                scrollStyle.background = drawableMan.getDrawable(
+                scrollStyle.background = menu.drawables.getDrawable(
                                 1,
                                 1,
                                 new Color(
@@ -505,17 +440,13 @@ public class Settings extends BaseSubScene {
                 return style;
         }
 
-        // =========================================================
-        // BUTTON STYLE
-        // =========================================================
-
         private TextButton.TextButtonStyle createButtonStyle() {
 
                 TextButton.TextButtonStyle style = new TextButton.TextButtonStyle();
 
                 style.font = font;
 
-                style.up = drawableMan.getDrawable(
+                style.up = menu.drawables.getDrawable(
                                 1,
                                 1,
                                 new Color(
@@ -524,7 +455,7 @@ public class Settings extends BaseSubScene {
                                                 0.18f,
                                                 1f));
 
-                style.over = drawableMan.getDrawable(
+                style.over = menu.drawables.getDrawable(
                                 1,
                                 1,
                                 new Color(
@@ -533,7 +464,7 @@ public class Settings extends BaseSubScene {
                                                 0.24f,
                                                 1f));
 
-                style.down = drawableMan.getDrawable(
+                style.down = menu.drawables.getDrawable(
                                 1,
                                 1,
                                 new Color(
@@ -545,12 +476,4 @@ public class Settings extends BaseSubScene {
                 return style;
         }
 
-        // =========================================================
-        // DISPOSE
-        // =========================================================
-
-        @Override
-        public void dispose() {
-                drawableMan.dispose();
-        }
 }

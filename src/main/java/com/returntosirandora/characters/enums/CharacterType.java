@@ -1,6 +1,7 @@
 package com.returntosirandora.characters.enums;
 
 public enum CharacterType {
+    NOT_ANYBODY("Not anybody", "Not anybody"),
     SURVIVAL("Survivals", "Survival"),
     KILLER("Killers", "Killer"),
     DEFENDER("Defenders", "Defender");

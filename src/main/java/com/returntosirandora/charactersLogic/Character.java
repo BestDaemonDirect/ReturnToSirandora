@@ -1,12 +1,19 @@
-package com.returntosirandora.characters.logic;
+package com.returntosirandora.charactersLogic;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.MathUtils;
-
+import com.badlogic.gdx.utils.Array;
+import com.returntosirandora.blocks.BaseBlock;
 import com.returntosirandora.characters.defenition.CharacterDescription;
 
 public class Character extends BaseCharacter {
+    private final Array<BaseBlock> blocks = new Array<>();
+
+    public void setBlocks(Array<BaseBlock> blocks) {
+        this.blocks.clear();
+        this.blocks.addAll(blocks);
+    }
 
     public Character(CharacterDescription character) {
         super(character);
@@ -75,16 +82,18 @@ public class Character extends BaseCharacter {
 
         }
 
-        position.mulAdd(velocity, deltaTime);
-
     }
 
     protected void collisionX() {
-
+        for (BaseBlock block : blocks) {
+            block.collisionWithX(this);
+        }
     }
 
     protected void collisionY() {
-
+        for (BaseBlock block : blocks) {
+            block.collisionWithY(this);
+        }
     }
 
     protected void controlAnimation() {
@@ -100,7 +109,11 @@ public class Character extends BaseCharacter {
         super.update(deltaTime);
         controlPlayer(deltaTime);
         controlAnimation();
+
+        hitbox.x += velocity.x * deltaTime;
         collisionX();
+
+        hitbox.y += velocity.y * deltaTime;
         collisionY();
 
     }

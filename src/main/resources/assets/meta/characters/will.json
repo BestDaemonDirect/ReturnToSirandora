@@ -5,13 +5,12 @@
     "desc": "Will is a cheerfully laid-back guy, but his resilience pays off handsomely; combined with the Sparky cloak, he and his partner can put up a decent fight against many enemies.",
 
     "type": "SURVIVAL",
-    "class": "CONTROLLER",
-    "rarity": "WILL",
+    "class": "TRICKSTER",
+    "rarity": "RARE",
 
     "path.portrait": "rayan-icon-2026.png",
 
     "attribute.health": 1200,
-    "attribute.damage": 0,
     "attribute.speed": 300,
     "attribute.speedUp": 450,
     "attribute.stamina": 200

@@ -4,21 +4,21 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.utils.ScreenUtils;
+import com.returntosirandora.Johnson;
 import com.returntosirandora.core.protocol.ApplicationInterface;
-import com.returntosirandora.core.protocol.SettingsInterface;
 
 public class RTSApplication extends Game implements ApplicationInterface {
 
     private RTSRouter router;
     private AssetManager assets;
-    private SettingsInterface settings;
+    private Johnson settings;
 
-    public RTSApplication(SettingsInterface settings) {
+    public RTSApplication(Johnson settings) {
         this.settings = settings;
     }
 
     @Override
-    public SettingsInterface getSettings() {
+    public Johnson getSettings() {
         return settings;
     }
 

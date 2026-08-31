@@ -12,7 +12,6 @@
     "path.atlas": "atlas/characters/test/test.atlas",
 
     "attribute.health": 3000,
-    "attribute.damage": 150,
     "attribute.speed": 350,
     "attribute.speedUp": 550,
     "attribute.stamina": 200

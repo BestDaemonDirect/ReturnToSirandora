@@ -50,6 +50,15 @@ public class Brawlers extends BaseSubScene {
                 Table charactersTable = createCharactersTable();
 
                 ScrollPaneStyle scrollStyle = new ScrollPaneStyle();
+                scrollStyle.vScroll = menu.drawables.getDrawable(
+                                6,
+                                1,
+                                new Color(0.12f, 0.12f, 0.14f, 1f));
+
+                scrollStyle.vScrollKnob = menu.drawables.getDrawable(
+                                6,
+                                80,
+                                new Color(0.45f, 0.45f, 0.48f, 1f));
 
                 ScrollPane scrollPane = new ScrollPane(
                                 charactersTable,
@@ -58,8 +67,9 @@ public class Brawlers extends BaseSubScene {
                 scrollPane.setFadeScrollBars(false);
                 scrollPane.setScrollingDisabled(true, false);
                 scrollPane.setForceScroll(false, true);
-                scrollPane.setOverscroll(false, true);
+                scrollPane.setOverscroll(false, false);
                 scrollPane.setSmoothScrolling(true);
+                scrollPane.setScrollBarPositions(false, false);
 
                 content.add(scrollPane)
                                 .grow()
@@ -85,83 +95,9 @@ public class Brawlers extends BaseSubScene {
                 Label.LabelStyle style = new Label.LabelStyle();
                 style.font = font;
 
-                Label back = new Label("LOBBY", style);
-                Label characters = new Label("CHARACTERS", style);
-                Label profile = new Label("PROFILE", style);
-                Label settings = new Label("SETTINGS", style);
-
-                back.addListener(createRedirectListener("main", back));
-                characters.addListener(createRedirectListener("characters", characters));
-                profile.addListener(createRedirectListener("profile", profile));
-                settings.addListener(createRedirectListener("settings", settings));
-
-                sidebar.add(back)
-                                .left()
-                                .growX()
-                                .padBottom(15)
-                                .row();
-
-                sidebar.add(characters)
-                                .left()
-                                .growX()
-                                .padBottom(15)
-                                .row();
-
-                sidebar.add(profile)
-                                .left()
-                                .growX()
-                                .padBottom(15)
-                                .row();
-
-                sidebar.add(settings)
-                                .left()
-                                .growX();
+                sidebar.add().grow().row();
 
                 return sidebar;
-        }
-
-        private InputListener createRedirectListener(
-                        String scene,
-                        Actor actor) {
-
-                return new InputListener() {
-
-                        @Override
-                        public void enter(
-                                        InputEvent event,
-                                        float x,
-                                        float y,
-                                        int pointer,
-                                        Actor fromActor) {
-
-                                actor.setColor(Color.LIGHT_GRAY);
-                        }
-
-                        @Override
-                        public void exit(
-                                        InputEvent event,
-                                        float x,
-                                        float y,
-                                        int pointer,
-                                        Actor toActor) {
-
-                                actor.setColor(Color.WHITE);
-                        }
-
-                        @Override
-                        public boolean touchDown(
-                                        InputEvent event,
-                                        float x,
-                                        float y,
-                                        int pointer,
-                                        int button) {
-
-                                menu.redirect(scene);
-                                ;
-
-                                return true;
-                        }
-                };
         }
 
         private Table createCharactersTable() {
@@ -198,20 +134,19 @@ public class Brawlers extends BaseSubScene {
                 return table;
         }
 
-        private Table createCharacterCard(
-                        CharacterDescription character) {
+        private Table createCharacterCard(CharacterDescription character) {
 
                 Table card = new Table();
 
                 card.setTransform(true);
                 card.background(
-                                drawableMan.getDrawable(
+                                menu.drawables.getDrawable(
                                                 1,
                                                 1,
                                                 getRarityColor(character.getRarity())));
 
                 Image portrait = new Image(
-                                drawableMan.getDrawable(UPath.images("portrait/" + character.getPortraitPath())));
+                                menu.drawables.getDrawable(UPath.images("portrait/" + character.getPortraitPath())));
 
                 Label.LabelStyle nameStyle = new Label.LabelStyle();
                 nameStyle.font = TrueTypeFont.getFont(
@@ -285,9 +220,7 @@ public class Brawlers extends BaseSubScene {
                 }
         }
 
-        private InputListener createCardListener(
-                        Actor actor,
-                        CharacterDescription character) {
+        private InputListener createCardListener(Actor actor, CharacterDescription character) {
 
                 return new InputListener() {
 
@@ -365,8 +298,4 @@ public class Brawlers extends BaseSubScene {
                 };
         }
 
-        @Override
-        public void dispose() {
-                drawableMan.dispose();
-        }
 }

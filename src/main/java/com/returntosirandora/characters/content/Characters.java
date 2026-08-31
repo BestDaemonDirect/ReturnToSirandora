@@ -23,6 +23,7 @@ public class Characters {
         public static CharacterDescription DREADMATRIX;
 
         // Survivals
+        public static CharacterDescription LOU;
         public static CharacterDescription WILL;
         public static CharacterDescription REMI;
         public static CharacterDescription LUMI;
@@ -50,33 +51,12 @@ public class Characters {
                 FRED = register(new CharacterDescription(UPath.meta("characters/fred.json")));
                 DREADMATRIX = register(new CharacterDescription(UPath.meta("characters/dreadmatrix.json")));
 
-                XOR = register(new CharacterDescription("xor"));
-                TREVOR = register(new CharacterDescription("trevor"));
-                NULLEAN = register(new CharacterDescription("nullean"));
-                PROJECTILE = register(new CharacterDescription("projectile"));
-                GILBERT = register(new CharacterDescription("gilbert"));
-                RAYAN = register(new CharacterDescription("rayan"));
-                PERLIN = register(new CharacterDescription("perlin"));
-                ULTH = register(new CharacterDescription("ulth"));
-                REDIS = register(new CharacterDescription("redis"));
-                ALGOL = register(new CharacterDescription("algol"));
-
+                LOU = register(new CharacterDescription(UPath.meta("characters/lou.json")));
                 WILL = register(new CharacterDescription(UPath.meta("characters/will.json")));
-                REMI = register(new CharacterDescription("remi"));
-                LUMI = register(new CharacterDescription("lumi"));
-                MAVEN = register(new CharacterDescription("maven"));
-                GRADLE = register(new CharacterDescription("gradle"));
-                GROK = register(new CharacterDescription("grok"));
-                SUMMON = register(new CharacterDescription("summon"));
-                JULIAN = register(new CharacterDescription("julian"));
-                DJIKSTRA = register(new CharacterDescription("djikstra"));
-                OMNIREST = register(new CharacterDescription("omnirest"));
+                REMI = register(new CharacterDescription(UPath.meta("characters/remi.json")));
+                SUMMON = register(new CharacterDescription(UPath.meta("characters/summon.json")));
 
-                HANK = register(new CharacterDescription("hank"));
-                DEIMOS = register(new CharacterDescription("deimos"));
-                ROSEMARY = register(new CharacterDescription("rosemary"));
-                SYLVESTR = register(new CharacterDescription("sylvestr"));
-                GOCHAWADEN = register(new CharacterDescription("gochawaden"));
+                HANK = register(new CharacterDescription(UPath.meta("characters/hank.json")));
 
         }
 
@@ -100,7 +80,7 @@ public class Characters {
         }
 
         public static List<CharacterDescription> getAll() {
-                return List.copyOf(CHARACTERS.values()).reversed();
+                return List.copyOf(CHARACTERS.values());
         }
 
         public static CharacterDescription getNull() {

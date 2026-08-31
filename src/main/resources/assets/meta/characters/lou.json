@@ -1,0 +1,16 @@
+{
+    "chrId": "lou",
+
+    "name": "Lou",
+    "desc": "Lou",
+
+    "type": "SURVIVAL",
+    "class": "TRICKSTER",
+    "rarity": "COMMON",
+    
+    "attribute.health": 700,
+    "attribute.speed": 500,
+    "attribute.speedUp": 700,
+    "attribute.stamina": 100
+
+}

@@ -11,10 +11,10 @@ import com.returntosirandora.subscenes.CurrentBrawler;
 import com.returntosirandora.subscenes.Lobby;
 import com.returntosirandora.subscenes.Profile;
 import com.returntosirandora.subscenes.Settings;
+import com.returntosirandora.ui.DrawableManager;
 import com.returntosirandora.utils.UPath;
 
 public class Menu extends BaseScene {
-
     private final HashMap<String, BaseSubScene> subScenes = new HashMap<>();
     private final HashMap<String, String> subSceneData = new HashMap<>();
     private BaseSubScene currentSubScene = null;
@@ -22,9 +22,11 @@ public class Menu extends BaseScene {
     private String stateMainScene = "main";
 
     public Music MUSIC_MENU;
+    public DrawableManager drawables;
 
     @Override
     public void create(String sceneName) {
+        drawables = new DrawableManager();
 
         // Sub scenes
         subScenes.put("main", new Lobby().initSubScene(this));
@@ -44,7 +46,7 @@ public class Menu extends BaseScene {
         MUSIC_MENU = Gdx.audio.newMusic(UPath.music("menu.ogg"));
         MUSIC_MENU.setVolume(settings.get("music.volume", Float.class));
         MUSIC_MENU.setLooping(true);
-        MUSIC_MENU.play();
+        // MUSIC_MENU.play();
 
     }
 
@@ -96,6 +98,7 @@ public class Menu extends BaseScene {
         }
 
         super.end();
+        drawables.dispose();
         MUSIC_MENU.dispose();
 
     }

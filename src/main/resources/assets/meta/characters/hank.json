@@ -1,0 +1,15 @@
+{
+    "chrId": "hank",
+
+    "name": "Hank",
+    "desc": "hank",
+
+    "type": "DEFENDER",
+    "class": "TANK",
+    "rarity": "COMMON",
+
+    "attribute.health": 3200,
+    "attribute.speed": 150,
+    "attribute.speedUp": 350,
+    "attribute.stamina": 500
+}

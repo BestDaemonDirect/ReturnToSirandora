@@ -15,6 +15,13 @@ public class TrueTypeFont {
         return font;
     }
 
+    public static BitmapFont getFont(int fontSize, Color fontColor, Color backFontColor) {
+
+        BitmapFont font = getFont(pixelFontPath, fontSize, fontColor, backFontColor);
+
+        return font;
+    }
+
     public static BitmapFont getFont(FileHandle fontPath, int fontSize, Color fontColor) {
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(fontPath);
 
@@ -26,13 +33,6 @@ public class TrueTypeFont {
         BitmapFont font = generator.generateFont(parameter);
 
         generator.dispose();
-
-        return font;
-    }
-
-    public static BitmapFont getFont(int fontSize, Color fontColor, Color backFontColor) {
-
-        BitmapFont font = getFont(pixelFontPath, fontSize, fontColor, backFontColor);
 
         return font;
     }

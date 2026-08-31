@@ -31,11 +31,10 @@ public class CharacterDescription {
     private int chrHealth = 0;
     private int chrSpeed = 0;
     private int chrSpeedUp = 0;
-    private int chrDamage = 0;
     private int chrStamina = 0;
 
-    private CharacterClass chrClass = CharacterClass.HYBRID;
-    private CharacterType chrType = CharacterType.KILLER;
+    private CharacterClass chrClass = CharacterClass.UNDEFINED;
+    private CharacterType chrType = CharacterType.NOT_ANYBODY;
     private CharacterRarity chrRarity = CharacterRarity.COMMON;
 
     public CharacterDescription() {
@@ -59,8 +58,8 @@ public class CharacterDescription {
         this.chrName = jsonMeta.get("name", String.class, "NOT NULL CHARACTER");
         this.chrDescription = jsonMeta.get("desc", String.class, "Undefined");
 
-        this.chrType = jsonMeta.get("type", CharacterType.class, CharacterType.KILLER);
-        this.chrClass = jsonMeta.get("class", CharacterClass.class, CharacterClass.HYBRID);
+        this.chrType = jsonMeta.get("type", CharacterType.class, CharacterType.NOT_ANYBODY);
+        this.chrClass = jsonMeta.get("class", CharacterClass.class, CharacterClass.UNDEFINED);
         this.chrRarity = jsonMeta.get("rarity", CharacterRarity.class, CharacterRarity.COMMON);
 
         // Assets
@@ -69,7 +68,6 @@ public class CharacterDescription {
 
         // Attribute
         this.chrHealth = jsonMeta.get("attribute.health", Integer.class, 0);
-        this.chrDamage = jsonMeta.get("attribute.damage", Integer.class, 0);
         this.chrSpeed = jsonMeta.get("attribute.speed", Integer.class, 0);
         this.chrSpeedUp = jsonMeta.get("attribute.speedUp", Integer.class, 0);
         this.chrStamina = jsonMeta.get("attribute.stamina", Integer.class, 0);
@@ -107,10 +105,6 @@ public class CharacterDescription {
 
     public int getStamina() {
         return chrStamina;
-    }
-
-    public int getDamage() {
-        return chrDamage;
     }
 
     public CharacterClass getClassCharacter() {

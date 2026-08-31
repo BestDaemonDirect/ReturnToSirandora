@@ -3,17 +3,16 @@ package com.returntosirandora.subscenes;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.Actor;
-import com.badlogic.gdx.scenes.scene2d.InputEvent;
-import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+
 import com.returntosirandora.ui.ListenerUtils;
 import com.returntosirandora.ui.TrueTypeFont;
+import com.returntosirandora.utils.UPath;
 
 public class Lobby extends BaseSubScene {
 
@@ -23,10 +22,9 @@ public class Lobby extends BaseSubScene {
 
                 TextButtonStyle buttonStyle = new TextButtonStyle();
                 buttonStyle.font = font;
-                buttonStyle.up = drawableMan.getDrawable(1, 1, new Color(0.12f, 0.12f, 0.15f, 1f));
-                buttonStyle.down = drawableMan.getDrawable(1, 1, new Color(0.22f, 0.22f, 0.27f, 1f));
-                buttonStyle.over = drawableMan.getDrawable(1, 1, new Color(0.18f, 0.18f, 0.22f, 1f));
-                buttonStyle.checked = drawableMan.getDrawable(1, 1, new Color(0.18f, 0.18f, 0.22f, 1f));
+                buttonStyle.up = menu.drawables.getDrawable(UPath.images("ui/button.png"));
+                buttonStyle.down = menu.drawables.getDrawable(UPath.images("ui/button.png"));
+                buttonStyle.over = menu.drawables.getDrawable(UPath.images("ui/button-down.png"));
 
                 LabelStyle titleStyle = new LabelStyle();
                 titleStyle.font = TrueTypeFont.getFont(30, Color.WHITE, Color.BLACK);
@@ -95,58 +93,13 @@ public class Lobby extends BaseSubScene {
                                 .left()
                                 .padTop(12);
 
-                Table profileBlock = new Table();
-
-                Label profileName = new Label("PlayerName", subtitleStyle);
-                Label profileStatus = new Label("ONLINE", subtitleStyle);
-
-                profileBlock.add(profile)
-                                .width(190)
-                                .height(65)
-                                .growX()
-                                .row();
-
-                profileBlock.add(profileName)
-                                .center()
-                                .padTop(10)
-                                .row();
-
-                profileBlock.add(profileStatus)
-                                .center()
-                                .padTop(5);
-
-                profileBlock.addListener(new InputListener() {
-
-                        @Override
-                        public boolean touchDown(
-                                        InputEvent event,
-                                        float x,
-                                        float y,
-                                        int pointer,
-                                        int button) {
-
-                                menu.redirect("profile");
-                                return true;
-                        }
-                });
-
                 root.add(leftMenu)
                                 .width(220)
                                 .left()
                                 .top()
                                 .fillY();
 
-                root.add(profileBlock)
-                                .width(190)
-                                .right()
-                                .top()
-                                .fillY();
-
                 stage.addActor(root);
         }
 
-        @Override
-        public void dispose() {
-
-        }
 }

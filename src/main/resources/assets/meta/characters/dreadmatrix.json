@@ -5,13 +5,12 @@
     "desc": "Mat4x4",
     
     "type": "KILLER",
-    "class": "HYBRID",
+    "class": "AMBUSHER",
     "rarity": "LEGENDARY",
 
     "path.portrait": "dread-matrix-icon-2026.png",
 
     "attribute.health": 3500, 
-    "attribute.damage": 250,
     "attribute.speed": 300,
     "attribute.speedUp": 450,
     "attribute.stamina": 250

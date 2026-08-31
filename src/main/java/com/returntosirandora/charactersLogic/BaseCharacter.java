@@ -1,5 +1,6 @@
-package com.returntosirandora.characters.logic;
+package com.returntosirandora.charactersLogic;
 
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
 import java.util.HashMap;
@@ -11,7 +12,6 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 import com.returntosirandora.characters.defenition.CharacterDescription;
-//import com.returntosirandora.utils.UPath;
 import com.returntosirandora.utils.UPath;
 
 public class BaseCharacter {
@@ -42,7 +42,7 @@ public class BaseCharacter {
     protected boolean flipX = false;
 
     // Position
-    protected Vector2 position = new Vector2();
+    protected Rectangle hitbox = new Rectangle(0, 0, 64, 96);
     protected Vector2 velocity = new Vector2();
 
     // Animation
@@ -72,10 +72,6 @@ public class BaseCharacter {
 
     }
 
-    public void setPos(float x, float y) {
-        this.position = new Vector2(x, y);
-    }
-
     public boolean isExhausted() {
         return isExhausted;
     }
@@ -93,15 +89,19 @@ public class BaseCharacter {
     }
 
     public float getX() {
-        return position.x;
+        return hitbox.x;
     }
 
     public float getY() {
-        return position.y;
+        return hitbox.y;
     }
 
-    public Vector2 getPos() {
-        return position;
+    public Rectangle getHitbox() {
+        return hitbox;
+    }
+
+    public Vector2 getVelocity() {
+        return velocity;
     }
 
     public void update(float deltaTime) {
@@ -114,7 +114,7 @@ public class BaseCharacter {
         TextureRegion currentFrame = currentAnim.getKeyFrame(animTimer);
 
         mainSprite.setRegion(currentFrame);
-        mainSprite.setPosition(position.x, position.y);
+        mainSprite.setPosition(hitbox.x, hitbox.y);
         mainSprite.setFlip(flipX, false);
 
         mainSprite.draw(batch);

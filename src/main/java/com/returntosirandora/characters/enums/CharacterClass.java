@@ -1,27 +1,27 @@
 package com.returntosirandora.characters.enums;
 
 public enum CharacterClass {
-    TANK("Tank", "Tank"),
-    HYBRID("Hybrid", "Hybrid"),
-    CONTROLLER("Controller", "Controller"),
-    SUMMONER("Summoner", "Summoner"),
-    HEALER("Healer", "Healer"),
-    ASSASIN("Assasin", "Assasin"),
-    MARKSMAN("Marksman", "Marksman");
+    UNDEFINED("Undefined"),
+
+    AMBUSHER("Ambusher"),
+    ASSASIN("Assasin"),
+    CONTROLLER("Controller"),
+    MARKSMAN("Marksman"),
+
+    TANK("Tank"),
+
+    TRICKSTER("Trickster"),
+    SUPPORT("Support");
 
     private String className;
-    private String classDesc;
 
-    CharacterClass(String className, String classDesc) {
+    CharacterClass(String className) {
         this.className = className;
-        this.classDesc = classDesc;
+
     }
 
     public String getDisplayName() {
         return className;
     }
 
-    public String getDisplayDesc() {
-        return classDesc;
-    }
 }

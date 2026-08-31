@@ -4,10 +4,12 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.utils.Array;
 import com.returntosirandora.GameCamera;
 import com.returntosirandora.World;
+import com.returntosirandora.blocks.BaseBlock;
 import com.returntosirandora.characters.content.Characters;
-import com.returntosirandora.characters.logic.Character;
+import com.returntosirandora.charactersLogic.Character;
 import com.returntosirandora.ui.RTSLabel;
 import com.returntosirandora.utils.UPath;
 
@@ -33,7 +35,13 @@ public class GamePlay extends BaseScene {
         String mapId = router.getSceneData().getOrDefault("mapId", "test");
 
         player = new Character(Characters.get(chrId));
-        player.setPos(0, 0);
+
+        Array<BaseBlock> blocks = new Array<>();
+
+        blocks.add(new BaseBlock(100, 100));
+        blocks.add(new BaseBlock(200, 100));
+        blocks.add(new BaseBlock(300, 100));
+        player.setBlocks(blocks);
 
         world = new World(UPath.maps(mapId + ".tmx"), batch);
 
@@ -43,7 +51,7 @@ public class GamePlay extends BaseScene {
         WORLD_THEME = Gdx.audio.newMusic(UPath.music("world-theme/castle.ogg"));
         WORLD_THEME.setLooping(true);
         WORLD_THEME.setVolume(settings.get("music.volume", Float.class));
-        WORLD_THEME.play();
+        // WORLD_THEME.play();
 
     }
 

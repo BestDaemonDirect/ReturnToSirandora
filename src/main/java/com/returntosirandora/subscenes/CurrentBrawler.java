@@ -17,6 +17,7 @@ import com.badlogic.gdx.utils.Align;
 
 import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.characters.defenition.CharacterDescription;
+import com.returntosirandora.characters.enums.CharacterClass;
 import com.returntosirandora.characters.enums.CharacterRarity;
 import com.returntosirandora.ui.TrueTypeFont;
 import com.returntosirandora.utils.UPath;
@@ -33,9 +34,14 @@ public class CurrentBrawler extends BaseSubScene {
         private Label ability1;
         private Label ability2;
         private Label characterType;
-        private Label characterClass;
         private Label characterRarity;
+        private Image characterClass;
         private Image portrait;
+
+        private Label health;
+        private Label speed;
+        private Label sprintSpeed;
+        private Label stamina;
 
         private Drawable portraitTexture;
 
@@ -47,22 +53,38 @@ public class CurrentBrawler extends BaseSubScene {
                 String chrId = subSceneInfo.get("chrId");
                 character = Characters.get(chrId);
 
-                portraitTexture = drawableMan.getDrawable(UPath.images("portrait/" + character.getPortraitPath()));
+                portraitTexture = menu.drawables.getDrawable(UPath.images("portrait/" + character.getPortraitPath()));
 
                 name.setText(character.getName());
                 description.setText(character.getDescription());
 
+                if (character.getClassCharacter() != CharacterClass.UNDEFINED) {
+                        characterClass.setDrawable(menu.drawables.getDrawable(
+                                        UPath.images("character_classes/" + character.getClassCharacter().name()
+                                                        + ".png")));
+                } else {
+                        characterClass.setDrawable(null);
+                }
+
                 characterType.setText("Type: " + character.getTypeCharacter().getDisplayName());
-                characterClass.setText("Class: " + character.getClassCharacter().getDisplayName());
                 characterRarity.setText(character.getRarity().getDisplayName());
                 characterRarity.getStyle().fontColor = getRarityColor(character.getRarity());
 
+                health.setText(character.getHealth());
+                speed.setText(character.getSpeed());
+                sprintSpeed.setText(character.getSpeedUp());
+                stamina.setText(character.getStamina());
+
                 if (character.getAbility1() != null) {
-                        ability1.setText(character.getAbility1().getName());
+                        ability1.setText("." + character.getAbility1().getName());
+                } else {
+                        ability1.setText(".No ability");
                 }
 
                 if (character.getAbility2() != null) {
-                        ability2.setText(character.getAbility2().getName());
+                        ability2.setText("." + character.getAbility2().getName());
+                } else {
+                        ability2.setText(".No ability");
                 }
 
                 portrait.setDrawable(portraitTexture);
@@ -114,8 +136,8 @@ public class CurrentBrawler extends BaseSubScene {
                 portrait = new Image();
 
                 left.add(portrait)
-                                .size(300, 300)
-                                .padBottom(20)
+                                .size(260, 260)
+                                .padBottom(15)
                                 .row();
 
                 characterRarity = new Label("", labelStyle(font20, Color.LIGHT_GRAY));
@@ -132,13 +154,14 @@ public class CurrentBrawler extends BaseSubScene {
                                 .padBottom(8)
                                 .row();
 
-                characterClass = new Label("", labelStyle(font16, Color.LIGHT_GRAY));
+                characterClass = new Image();
 
                 left.add(characterClass)
+                                .size(128, 128)
                                 .center();
 
                 content.add(left)
-                                .width(350)
+                                .width(300)
                                 .top();
 
                 Table right = new Table();
@@ -170,34 +193,15 @@ public class CurrentBrawler extends BaseSubScene {
                                 .padBottom(12)
                                 .row();
 
-                addStat(
-                                right,
-                                "Health",
-                                character.getHealth());
+                health = addStat(right, "Health", 0);
 
-                addStat(
-                                right,
-                                "Damage",
-                                character.getDamage());
+                speed = addStat(right, "Speed", 0);
 
-                addStat(
-                                right,
-                                "Speed",
-                                character.getSpeed());
+                sprintSpeed = addStat(right, "Sprint speed", 0);
 
-                addStat(
-                                right,
-                                "Sprint speed",
-                                character.getSpeedUp());
+                stamina = addStat(right, "Stamina", 0);
 
-                addStat(
-                                right,
-                                "Stamina",
-                                character.getStamina());
-
-                Label abilityTitle = new Label(
-                                "Abilities",
-                                labelStyle(font18, Color.GRAY));
+                Label abilityTitle = new Label("Abilities", labelStyle(font18, Color.GRAY));
 
                 right.add(abilityTitle)
                                 .left()
@@ -225,9 +229,9 @@ public class CurrentBrawler extends BaseSubScene {
                                 .row();
 
                 content.add(right)
-                                .grow()
+                                .growX()
                                 .top()
-                                .padLeft(40);
+                                .padLeft(35);
 
                 root.add(content)
                                 .grow()
@@ -281,7 +285,7 @@ public class CurrentBrawler extends BaseSubScene {
                 return style;
         }
 
-        private void addStat(Table table, String name, int value) {
+        private Label addStat(Table table, String name, int value) {
 
                 Label statName = new Label(name, labelStyle(font16, Color.LIGHT_GRAY));
 
@@ -296,7 +300,9 @@ public class CurrentBrawler extends BaseSubScene {
                                 .width(80);
 
                 table.row()
-                                .padBottom(7);
+                                .padBottom(10);
+
+                return statValue;
         }
 
         private TextButton createButton(String text, BitmapFont font) {
@@ -341,9 +347,4 @@ public class CurrentBrawler extends BaseSubScene {
                 }
         }
 
-        @Override
-        public void dispose() {
-                drawableMan.dispose();
-
-        }
 }

@@ -25,6 +25,16 @@ public class CharacterSkinDescription {
         this.chrSkinCategory = SkinCategory.COMMON;
     }
 
+    public CharacterSkinDescription(String stubChrId) {
+        this.chrSkinId = count++;
+
+        this.chrId = stubChrId;
+
+        this.chrSkinName = "UNNAMED: " + stubChrId;
+        this.chrSkinCost = 0;
+        this.chrSkinCategory = SkinCategory.COMMON;
+    }
+
     public CharacterSkinDescription(FileHandle jsonMetaPath) {
         this.chrSkinId = count++;
 

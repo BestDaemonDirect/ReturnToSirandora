@@ -13,8 +13,6 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
-import com.returntosirandora.core.protocol.SettingsInterface;
-
 /*
 
 Johnson methods
@@ -33,7 +31,7 @@ Johnson gdxSettings = new Johnson(paths.getConfig("characters/killers/fred.json"
 
 
 */
-public class Johnson implements SettingsInterface {
+public class Johnson {
 
     private Path filePath;
 
@@ -74,8 +72,11 @@ public class Johnson implements SettingsInterface {
         }
     }
 
-    @Override
     public void saveData() {
+        if (filePath == null) {
+            return;
+        }
+
         try {
             Path parent = filePath.getParent();
 
@@ -92,19 +93,6 @@ public class Johnson implements SettingsInterface {
         }
     }
 
-    @Override
-    public <T> T getSet(String key, Class<T> type, T defaultValue) {
-        T value = get(key, type);
-
-        if (value == null) {
-            set(key, defaultValue);
-            return defaultValue;
-        }
-
-        return value;
-    }
-
-    @Override
     public <T> T get(String key, Class<T> type) {
         Object value = gsonDict.get(key);
 
@@ -115,14 +103,12 @@ public class Johnson implements SettingsInterface {
         return gson.fromJson(gson.toJson(value), type);
     }
 
-    @Override
     public <T> T get(String key, Class<T> type, T defaultValue) {
         T value = get(key, type);
 
         return value != null ? value : defaultValue;
     }
 
-    @Override
     public void set(String key, Object value) {
         gsonDict.put(key, value);
     }

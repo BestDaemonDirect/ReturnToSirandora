@@ -1,0 +1,16 @@
+{
+    "chrId": "summon",
+    
+    "name": "Summon",
+    "desc": "Summon",
+
+    "type": "SURVIVAL",
+    "class": "CONTROLLER",
+    "rarity": "EPIC",
+
+    "attribute.health": "1300",
+    "attribute.speed": 200,
+    "attribute.speedUp": 350,
+    "attribute.stamina": 200
+
+}

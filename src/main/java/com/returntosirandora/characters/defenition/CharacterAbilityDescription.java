@@ -27,6 +27,18 @@ public class CharacterAbilityDescription {
         this.coolDown = 1;
     }
 
+    public CharacterAbilityDescription(String stubChrId, int whichAbility) {
+        this.abilityId = count++;
+
+        this.chrId = stubChrId;
+        this.chrWhichAbility = whichAbility;
+
+        this.name = "UNNAMED: " + stubChrId + " " + whichAbility;
+        this.description = "";
+        this.coolDown = 1;
+
+    }
+
     public CharacterAbilityDescription(FileHandle jsonMetaPath) {
         this.abilityId = count++;
 

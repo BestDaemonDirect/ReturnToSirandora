@@ -1,0 +1,15 @@
+{
+    "chrId": "remi",
+
+    "name": "Remi",
+    "desc": "remi",
+
+    "type": "SURVIVAL",
+    "class": "TRICKSTER",
+    "rarity": "RARE",
+
+    "attribute.health": 900,
+    "attribute.speed": 200,
+    "attribute.speedUp": 350,
+    "attribute.stamina": 180
+}

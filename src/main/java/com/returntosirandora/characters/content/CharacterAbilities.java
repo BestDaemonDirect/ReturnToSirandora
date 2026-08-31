@@ -12,13 +12,29 @@ public class CharacterAbilities {
     public static CharacterAbilityDescription ABILITY_FRED_0;
     public static CharacterAbilityDescription ABILITY_FRED_1;
 
+    // Dread Matrix ability
+    public static CharacterAbilityDescription ABILITY_DREADMATRIX_0;
+    public static CharacterAbilityDescription ABILITY_DREADMATRIX_1;
+
+    // Lou ability
+    public static CharacterAbilityDescription ABILITY_LOU_0;
+    public static CharacterAbilityDescription ABILITY_LOU_1;
+
     // Will ability
     public static CharacterAbilityDescription ABILITY_WILL_0;
     public static CharacterAbilityDescription ABILITY_WILL_1;
 
-    // Dread Matrix ability
-    public static CharacterAbilityDescription ABILITY_DREADMATRIX_0;
-    public static CharacterAbilityDescription ABILITY_DREADMATRIX_1;
+    // Remi ability
+    public static CharacterAbilityDescription ABILITY_REMI_0;
+    public static CharacterAbilityDescription ABILITY_REMI_1;
+
+    // Summon ability
+    public static CharacterAbilityDescription ABILITY_SUMMON_0;
+    public static CharacterAbilityDescription ABILITY_SUMMON_1;
+
+    // Hank ability
+    public static CharacterAbilityDescription ABILITY_HANK_0;
+    public static CharacterAbilityDescription ABILITY_HANK_1;
 
     // Main
     private static final CharacterAbilityDescription NULL_ABILITIY = new CharacterAbilityDescription();
@@ -28,11 +44,24 @@ public class CharacterAbilities {
         ABILITY_FRED_0 = register(new CharacterAbilityDescription(UPath.meta("abilities/fred/0.json")));
         ABILITY_FRED_1 = register(new CharacterAbilityDescription(UPath.meta("abilities/fred/1.json")));
 
+        ABILITY_DREADMATRIX_0 = register(new CharacterAbilityDescription(UPath.meta("abilities/dreadmatrix/0.json")));
+        ABILITY_DREADMATRIX_1 = register(new CharacterAbilityDescription(UPath.meta("abilities/dreadmatrix/1.json")));
+
+        ABILITY_LOU_0 = register(new CharacterAbilityDescription("lou", 0));
+        ABILITY_LOU_1 = register(new CharacterAbilityDescription("lou", 1));
+
         ABILITY_WILL_0 = register(new CharacterAbilityDescription(UPath.meta("abilities/will/0.json")));
         ABILITY_WILL_1 = register(new CharacterAbilityDescription(UPath.meta("abilities/will/1.json")));
 
-        ABILITY_DREADMATRIX_0 = register(new CharacterAbilityDescription(UPath.meta("abilities/dreadmatrix/0.json")));
-        ABILITY_DREADMATRIX_1 = register(new CharacterAbilityDescription(UPath.meta("abilities/dreadmatrix/1.json")));
+        ABILITY_REMI_0 = register(new CharacterAbilityDescription("remi", 0));
+        ABILITY_REMI_1 = register(new CharacterAbilityDescription("remi", 1));
+
+        ABILITY_SUMMON_0 = register(new CharacterAbilityDescription("summon", 0));
+        ABILITY_SUMMON_1 = register(new CharacterAbilityDescription("summon", 1));
+
+        ABILITY_HANK_0 = register(new CharacterAbilityDescription("hank", 0));
+        ABILITY_HANK_1 = register(new CharacterAbilityDescription("hank", 1));
+
     }
 
     private static CharacterAbilityDescription register(CharacterAbilityDescription ability) {

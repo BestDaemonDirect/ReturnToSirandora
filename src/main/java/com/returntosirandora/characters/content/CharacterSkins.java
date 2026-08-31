@@ -7,21 +7,6 @@ import com.returntosirandora.characters.defenition.CharacterSkinDescription;
 import com.returntosirandora.utils.ULogs;
 import com.returntosirandora.utils.UPath;
 
-/*
-Return to Sirandora character skins
-
-**JSON attributes**
-
-name 
-cost
-
-ref.chrId
-
-category
-path.atlas
-
-
-*/
 public class CharacterSkins {
         public static CharacterSkinDescription FRED_SKIN_0;
 
