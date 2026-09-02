@@ -239,7 +239,7 @@ public class Settings extends BaseSubScene {
                                 "music.volume");
 
                 Slider sound = createVolumeSlider(
-                                "sound.volume");
+                                "sfx.volume");
 
                 table.add(title)
                                 .left()

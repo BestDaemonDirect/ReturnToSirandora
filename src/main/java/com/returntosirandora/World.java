@@ -8,13 +8,23 @@ import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 
 public class World {
+    private static float UNIT_SCALE = 6f;
+
     private OrthogonalTiledMapRenderer renderer;
     private TiledMap map;
+
+    public World(FileHandle file) {
+        this(file, null);
+    }
 
     public World(FileHandle file, SpriteBatch batch) {
         map = new TmxMapLoader().load(file.path());
 
-        renderer = new OrthogonalTiledMapRenderer(map, 6f, batch);
+        if (batch == null) {
+            renderer = new OrthogonalTiledMapRenderer(map, UNIT_SCALE);
+        } else {
+            renderer = new OrthogonalTiledMapRenderer(map, UNIT_SCALE, batch);
+        }
 
     }
 

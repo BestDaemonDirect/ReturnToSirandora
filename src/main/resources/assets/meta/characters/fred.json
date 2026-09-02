@@ -8,7 +8,8 @@
     "class": "ASSASIN",
     "rarity": "COMMON",
 
-    "path.portrait": "fred-icon-2026.png",
+    "path.chaseTheme": "fred.wav",
+    "path.portrait": "killers/fred-icon-2026.png",
     "path.atlas": "atlas/characters/test/test.atlas",
 
     "attribute.health": 3000,

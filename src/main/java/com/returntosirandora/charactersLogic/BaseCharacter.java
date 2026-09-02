@@ -72,8 +72,28 @@ public class BaseCharacter {
 
     }
 
+    public boolean isKiller() {
+        return character.isKiller();
+    }
+
+    public boolean isSurvival() {
+        return character.isSurvival();
+    }
+
+    public boolean isProtector() {
+        return character.isProtector();
+    }
+
     public boolean isExhausted() {
         return isExhausted;
+    }
+
+    public Vector2 getPosition() {
+        return new Vector2(hitbox.x, hitbox.y);
+    }
+
+    public CharacterDescription getDescription() {
+        return character;
     }
 
     public int getHealth() {
@@ -84,18 +104,6 @@ public class BaseCharacter {
         return stamina;
     }
 
-    public float getMaxStamina() {
-        return staminaMax;
-    }
-
-    public float getX() {
-        return hitbox.x;
-    }
-
-    public float getY() {
-        return hitbox.y;
-    }
-
     public Rectangle getHitbox() {
         return hitbox;
     }
@@ -104,6 +112,7 @@ public class BaseCharacter {
         return velocity;
     }
 
+    // Main methods
     public void update(float deltaTime) {
         animTimer += deltaTime;
     }
@@ -121,10 +130,9 @@ public class BaseCharacter {
 
     }
 
-    public void end() {
-        if (mainAtlas != null) {
-            mainAtlas.dispose();
-        }
+    public void dispose() {
+        mainAtlas.dispose();
+
     }
 
 }

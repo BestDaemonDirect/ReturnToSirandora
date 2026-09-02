@@ -2,6 +2,7 @@ package com.returntosirandora;
 
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Matrix4;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 
 public class GameCamera {
@@ -14,11 +15,11 @@ public class GameCamera {
         viewport = new ExtendViewport(1280f, 720f, camera);
     }
 
-    public void update(float deltaTime, float targetX, float targetY) {
+    public void update(Vector2 targetPosition) {
 
-        camera.position.x = targetX;
+        camera.position.x = targetPosition.x;
 
-        camera.position.y = targetY;
+        camera.position.y = targetPosition.y;
 
         camera.update();
     }

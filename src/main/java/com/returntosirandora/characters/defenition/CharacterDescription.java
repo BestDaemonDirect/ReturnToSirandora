@@ -25,6 +25,7 @@ public class CharacterDescription {
     private String chrName;
     private String chrDescription;
 
+    private String chrChaseThemePath;
     private String chrPortraitPath;
     private String chrAtlasPath;
 
@@ -65,6 +66,7 @@ public class CharacterDescription {
         // Assets
         this.chrAtlasPath = jsonMeta.get("path.atlas", String.class);
         this.chrPortraitPath = jsonMeta.get("path.portrait", String.class);
+        this.chrChaseThemePath = jsonMeta.get("path.chaseTheme", String.class);
 
         // Attribute
         this.chrHealth = jsonMeta.get("attribute.health", Integer.class, 0);
@@ -75,6 +77,18 @@ public class CharacterDescription {
     }
 
     // Getters and setters
+    public boolean isKiller() {
+        return chrType == CharacterType.KILLER;
+    }
+
+    public boolean isSurvival() {
+        return chrType == CharacterType.SURVIVAL;
+    }
+
+    public boolean isProtector() {
+        return chrType == CharacterType.PROTECTOR;
+    }
+
     public boolean isNull() {
         return isNull;
     }
@@ -125,6 +139,10 @@ public class CharacterDescription {
 
     public String getAtlasPath() {
         return chrAtlasPath;
+    }
+
+    public String getChaseThemePath() {
+        return chrChaseThemePath;
     }
 
     public List<CharacterSkinDescription> getSkins() {

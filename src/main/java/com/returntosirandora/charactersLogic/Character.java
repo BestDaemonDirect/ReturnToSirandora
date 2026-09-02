@@ -3,17 +3,9 @@ package com.returntosirandora.charactersLogic;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.utils.Array;
-import com.returntosirandora.blocks.BaseBlock;
 import com.returntosirandora.characters.defenition.CharacterDescription;
 
 public class Character extends BaseCharacter {
-    private final Array<BaseBlock> blocks = new Array<>();
-
-    public void setBlocks(Array<BaseBlock> blocks) {
-        this.blocks.clear();
-        this.blocks.addAll(blocks);
-    }
 
     public Character(CharacterDescription character) {
         super(character);
@@ -84,18 +76,6 @@ public class Character extends BaseCharacter {
 
     }
 
-    protected void collisionX() {
-        for (BaseBlock block : blocks) {
-            block.collisionWithX(this);
-        }
-    }
-
-    protected void collisionY() {
-        for (BaseBlock block : blocks) {
-            block.collisionWithY(this);
-        }
-    }
-
     protected void controlAnimation() {
         if (velocity.len2() > 0.01f) {
             animState = 1;
@@ -107,20 +87,14 @@ public class Character extends BaseCharacter {
     @Override
     public void update(float deltaTime) {
         super.update(deltaTime);
+
         controlPlayer(deltaTime);
+
         controlAnimation();
 
         hitbox.x += velocity.x * deltaTime;
-        collisionX();
 
         hitbox.y += velocity.y * deltaTime;
-        collisionY();
-
-    }
-
-    @Override
-    public void end() {
-        super.end();
 
     }
 

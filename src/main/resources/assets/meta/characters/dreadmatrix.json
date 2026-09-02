@@ -8,7 +8,9 @@
     "class": "AMBUSHER",
     "rarity": "LEGENDARY",
 
-    "path.portrait": "dread-matrix-icon-2026.png",
+    "path.chaseTheme": "dreadmatrix.wav",
+    "path.portrait": "killers/dread-matrix-icon-2026.png",
+    "path.atlas": "atlas/characters/test/test.atlas",
 
     "attribute.health": 3500, 
     "attribute.speed": 300,

@@ -1,9 +1,11 @@
 package com.returntosirandora.characters.content;
 
+import java.util.stream.Collectors;
 import java.util.HashMap;
 import java.util.List;
 
 import com.returntosirandora.characters.defenition.CharacterDescription;
+import com.returntosirandora.characters.enums.CharacterType;
 import com.returntosirandora.utils.ULogs;
 import com.returntosirandora.utils.UPath;
 
@@ -81,6 +83,14 @@ public class Characters {
 
         public static List<CharacterDescription> getAll() {
                 return List.copyOf(CHARACTERS.values());
+        }
+
+        public static List<CharacterDescription> getByType(CharacterType chrType) {
+                List<CharacterDescription> filtered = CHARACTERS.values().stream()
+                                .filter(chr -> chr.getTypeCharacter() == chrType)
+                                .collect(Collectors.toList());
+
+                return filtered;
         }
 
         public static CharacterDescription getNull() {

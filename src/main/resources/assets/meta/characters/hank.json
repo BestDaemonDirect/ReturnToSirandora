@@ -4,9 +4,11 @@
     "name": "Hank",
     "desc": "hank",
 
-    "type": "DEFENDER",
+    "type": "PROTECTOR",
     "class": "TANK",
     "rarity": "COMMON",
+
+    "path.atlas": "atlas/characters/test/test.atlas",
 
     "attribute.health": 3200,
     "attribute.speed": 150,

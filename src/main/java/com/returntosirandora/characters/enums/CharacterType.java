@@ -4,7 +4,7 @@ public enum CharacterType {
     NOT_ANYBODY("Not anybody", "Not anybody"),
     SURVIVAL("Survivals", "Survival"),
     KILLER("Killers", "Killer"),
-    DEFENDER("Defenders", "Defender");
+    PROTECTOR("Protectors", "Protector");
 
     private String typeName;
     private String typeDesc;

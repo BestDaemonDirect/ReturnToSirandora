@@ -2,6 +2,6 @@
   "window.vsync": false,
   "music.volume": 1.0,
   "window.fullscreen": false,
-  "sound.volume": 1.0,
-  "window.fps": 120.0
+  "window.fps": 120.0,
+  "sfx.volume": 1.0
 }
