@@ -6,19 +6,27 @@ import com.returntosirandora.content.maps.Worlds;
 import com.returntosirandora.utils.UPath;
 
 public class Match {
-    public World world;
-    public float timer;
+    public static enum MatchState {
+        STARTING,
+        PROCESSING,
+        END,
+        RESULT,
+        REDIRECT
+    }
+
+    private World world;
 
     private MatchRenderer renderer;
     private MatchPlayers players;
     private MatchAudio audio;
 
+    private MatchState matchState = MatchState.STARTING;
+
     public Match(String chrId, float masterVolume) {
-        this.timer = 300f;
-
-        this.players = new MatchPlayers(chrId);
-
         WorldDescription worldDesc = Worlds.get("castle");
+
+        // Players
+        this.players = new MatchPlayers(chrId, worldDesc);
 
         // Audio
         this.audio = new MatchAudio(
@@ -37,8 +45,15 @@ public class Match {
 
     }
 
+    public MatchState getState() {
+        return matchState;
+    }
+
+    public MatchPlayers getPlayers() {
+        return players;
+    }
+
     public void update(float deltaTime) {
-        timer -= deltaTime;
 
         players.update(deltaTime);
         audio.update(deltaTime);

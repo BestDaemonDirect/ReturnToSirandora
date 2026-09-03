@@ -1,17 +1,18 @@
 package com.returntosirandora.match;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
+import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.returntosirandora.GameCamera;
 import com.returntosirandora.World;
 
 public class MatchRenderer {
+    private static final float UNIT_SCALE = 8f;
 
     private SpriteBatch batch;
 
     private GameCamera camera;
 
-    private World world;
+    private OrthogonalTiledMapRenderer worldRenderer;
     private MatchPlayers players;
 
     public MatchRenderer(World world, MatchPlayers players) {
@@ -19,7 +20,7 @@ public class MatchRenderer {
         this.batch = new SpriteBatch();
         this.camera = new GameCamera();
 
-        this.world = world;
+        this.worldRenderer = new OrthogonalTiledMapRenderer(world.getMap(), UNIT_SCALE, batch);
         this.players = players;
     }
 
@@ -31,20 +32,20 @@ public class MatchRenderer {
 
         camera.update(players.getPlayer().getPosition());
 
-        world.setView(camera.getCamera());
-        world.render(0);
-
         batch.setProjectionMatrix(camera.getCombined());
+        worldRenderer.setView(camera.getCamera());
+        worldRenderer.render();
+
         batch.begin();
 
         players.render(batch);
 
         batch.end();
 
-        world.render(1);
     }
 
     public void dispose() {
+        worldRenderer.dispose();
         batch.dispose();
     }
 }

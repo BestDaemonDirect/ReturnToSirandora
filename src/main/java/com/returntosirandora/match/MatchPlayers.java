@@ -1,22 +1,37 @@
 package com.returntosirandora.match;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
+
 import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.characters.defenition.CharacterDescription;
 import com.returntosirandora.characters.enums.CharacterType;
 import com.returntosirandora.charactersLogic.Character;
+import com.returntosirandora.content.maps.WorldDescription;
 
 public class MatchPlayers {
-    private Array<Character> characters = new Array<>();
     private String chrId;
 
     private Character player;
+    private Array<Character> characters = new Array<>();
 
-    public MatchPlayers(String chrId) {
+    private List<List<Float>> availableKillerSP = new ArrayList<>();
+    private List<List<Float>> availableSurvivalSP = new ArrayList<>();
+    private List<List<Float>> availableProtectorSP = new ArrayList<>();
+
+    public MatchPlayers(String chrId, WorldDescription worldDesc) {
         this.chrId = chrId;
 
+        availableKillerSP.addAll(worldDesc.getKillerSP());
+        availableSurvivalSP.addAll(worldDesc.getSurvivalSP());
+        availableProtectorSP.addAll(worldDesc.getProtectorSP());
+
         createSelection();
+
     }
 
     private void createSelection() {
@@ -25,33 +40,32 @@ public class MatchPlayers {
 
         switch (playerDesc.getTypeCharacter()) {
             case KILLER:
-
-                addRandomPlayers(CharacterType.SURVIVAL, 4);
-                addRandomPlayers(CharacterType.PROTECTOR, 1);
+                spawn(player, availableKillerSP);
+                addRandomPlayers(CharacterType.SURVIVAL, 4, availableSurvivalSP);
+                addRandomPlayers(CharacterType.PROTECTOR, 1, availableProtectorSP);
                 break;
 
             case SURVIVAL:
-                addRandomPlayers(CharacterType.SURVIVAL, 3);
-                addRandomPlayers(CharacterType.KILLER, 1);
-                addRandomPlayers(CharacterType.PROTECTOR, 1);
+                spawn(player, availableSurvivalSP);
+                addRandomPlayers(CharacterType.SURVIVAL, 3, availableSurvivalSP);
+                addRandomPlayers(CharacterType.KILLER, 1, availableKillerSP);
+                addRandomPlayers(CharacterType.PROTECTOR, 1, availableProtectorSP);
                 break;
 
             case PROTECTOR:
-                addRandomPlayers(CharacterType.SURVIVAL, 4);
-                addRandomPlayers(CharacterType.KILLER, 1);
+                spawn(player, availableProtectorSP);
+                addRandomPlayers(CharacterType.SURVIVAL, 4, availableSurvivalSP);
+                addRandomPlayers(CharacterType.KILLER, 1, availableKillerSP);
                 break;
 
             case NOT_ANYBODY:
-                addRandomPlayers(CharacterType.SURVIVAL, 4);
-                addRandomPlayers(CharacterType.KILLER, 1);
-                addRandomPlayers(CharacterType.PROTECTOR, 1);
                 break;
 
         }
 
     }
 
-    private void addRandomPlayers(CharacterType type, int amount) {
+    private void addRandomPlayers(CharacterType type, int amount, List<List<Float>> playerSP) {
         Array<CharacterDescription> candidates = new Array<>();
 
         for (CharacterDescription characterDesc : Characters.getByType(type)) {
@@ -64,10 +78,26 @@ public class MatchPlayers {
 
         for (int i = 0; i < actualAmount; i++) {
             CharacterDescription description = candidates.get(i);
+
             Character character = new Character(description);
+
+            spawn(character, playerSP);
+
             characters.add(character);
 
         }
+    }
+
+    private void spawn(Character character, List<List<Float>> playerSP) {
+        if (playerSP.isEmpty()) {
+            return;
+        }
+
+        int index = MathUtils.random(playerSP.size() - 1);
+
+        List<Float> point = playerSP.remove(index);
+
+        character.setPosition(point.get(0), point.get(1));
     }
 
     public Character getPlayer() {
@@ -80,6 +110,7 @@ public class MatchPlayers {
 
     public void update(float deltaTime) {
         player.update(deltaTime);
+
     }
 
     public void render(SpriteBatch batch) {

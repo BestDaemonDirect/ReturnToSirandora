@@ -21,7 +21,7 @@ public class Character extends BaseCharacter {
         }
 
         boolean isMoving = velocity.len2() > 0.01f;
-        boolean isRunning = isShift && isMoving && !isExhausted;
+        isRunning = isShift && isMoving && !isExhausted;
 
         float targetSpeed = isRunning ? speedUp : speed;
         currentSpeed = MathUtils.lerp(currentSpeed, targetSpeed, 10f * deltaTime);
@@ -77,18 +77,33 @@ public class Character extends BaseCharacter {
     }
 
     protected void controlAnimation() {
-        if (velocity.len2() > 0.01f) {
-            animState = 1;
+        if (isStunned) {
+            animState = 3;
+        } else if (velocity.len2() > 0.01f) {
+            if (isRunning) {
+                animState = 2;
+            } else {
+                animState = 1;
+            }
         } else {
             animState = 0;
         }
     }
 
-    @Override
     public void update(float deltaTime) {
-        super.update(deltaTime);
+        animTimer += deltaTime;
 
-        controlPlayer(deltaTime);
+        if (!isStunned) {
+            controlPlayer(deltaTime);
+
+        } else {
+            velocity.setZero();
+            stunTimer -= deltaTime;
+
+            if (stunTimer <= 0) {
+                isStunned = false;
+            }
+        }
 
         controlAnimation();
 

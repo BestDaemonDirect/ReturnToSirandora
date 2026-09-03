@@ -2,9 +2,7 @@ package com.returntosirandora.utils;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.utils.ScreenUtils;
 
 public class AppFunc {
     private static boolean isDebug = false;
@@ -30,14 +28,6 @@ public class AppFunc {
 
     public static void fullscreenOff() {
         Gdx.graphics.setWindowedMode(800, 600);
-    }
-
-    public static void clear(float r, float g, float b) {
-        ScreenUtils.clear(r, g, b, 1f);
-    }
-
-    public static void clear(Color color) {
-        ScreenUtils.clear(color);
     }
 
     public static void debugStage(Stage stage) {

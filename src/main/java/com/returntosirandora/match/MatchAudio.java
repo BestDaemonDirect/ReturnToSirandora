@@ -20,7 +20,7 @@ import com.returntosirandora.charactersLogic.Character;
 */
 
 public class MatchAudio {
-    private static final float CHASE_DISTANCE = 2000f;
+    private static final float CHASE_DISTANCE = 3000f;
 
     private float chaseVolume = 0f;
     private float worldVolume = 0f;

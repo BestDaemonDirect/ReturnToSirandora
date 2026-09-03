@@ -15,11 +15,39 @@ chrWalk
     xy: 180, 48
     size: 16, 24
     orig: 16, 24
-    offset: -1, 1
+    offset: 0, 0
     index: 0
 chrWalk
     rotate: false
     xy: 23, 48
+    size: 16, 24
+    orig: 16, 24
+    offset: 0, 0
+    index: 1
+chrRun
+    rotate: false
+    xy: 336, 48
+    size: 16, 24
+    orig: 16, 24
+    offset: 0, 0
+    index: 0
+chrRun
+    rotate: false
+    xy: 440, 48
+    size: 16, 24
+    orig: 16, 24
+    offset: 0, 0
+    index: 1
+chrStun
+    rotate: false
+    xy: 76, 48
+    size: 16, 24
+    orig: 16, 24
+    offset: 0, 0
+    index: 0
+chrStun
+    rotate: false
+    xy: 126, 48
     size: 16, 24
     orig: 16, 24
     offset: 0, 0

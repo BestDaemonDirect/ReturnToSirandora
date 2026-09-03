@@ -21,13 +21,19 @@ public class BaseCharacter {
     // Health
     protected int health;
 
+    // Stun
+    protected boolean isStunned;
+    protected float stunTimer = 0f;
+
     // Speed
+    protected boolean isRunning;
+
     protected int speed;
     protected int speedUp;
     protected float currentSpeed = 0f;
 
     // Stamina
-    protected boolean isExhausted = false;
+    protected boolean isExhausted;
 
     protected float staminaDelay = 0.8f;
     protected float staminaTimer = 0.0f;
@@ -39,7 +45,7 @@ public class BaseCharacter {
     protected float staminaMax;
 
     // Flip
-    protected boolean flipX = false;
+    protected boolean flipX;
 
     // Position
     protected Rectangle hitbox = new Rectangle(0, 0, 64, 96);
@@ -63,15 +69,30 @@ public class BaseCharacter {
 
         this.health = character.getHealth();
 
+        // 0 - Idle, 1 - Walk, 2 - Run, 3 - Stun, 4 - dead
         this.mainAtlas = new TextureAtlas(UPath.images(character.getAtlasPath()));
         this.animationDict.put(0, new Animation<>(0.1f, mainAtlas.findRegions("chrIdle"), Animation.PlayMode.LOOP));
         this.animationDict.put(1, new Animation<>(0.1f, mainAtlas.findRegions("chrWalk"), Animation.PlayMode.LOOP));
+        this.animationDict.put(2, new Animation<>(0.1f, mainAtlas.findRegions("chrRun"), Animation.PlayMode.LOOP));
+        this.animationDict.put(3, new Animation<>(0.1f, mainAtlas.findRegions("chrStun"), Animation.PlayMode.LOOP));
 
         this.mainSprite = new Sprite();
         this.mainSprite.setSize(64, 96);
 
     }
 
+    // Only set
+    public void setPosition(float x, float y) {
+        hitbox.x = x;
+        hitbox.y = y;
+    }
+
+    public void giveStun(float stunDelay) {
+        isStunned = true;
+        stunTimer = stunDelay;
+    }
+
+    // Only get
     public boolean isKiller() {
         return character.isKiller();
     }
@@ -113,10 +134,6 @@ public class BaseCharacter {
     }
 
     // Main methods
-    public void update(float deltaTime) {
-        animTimer += deltaTime;
-    }
-
     public void render(SpriteBatch batch) {
         Animation<TextureRegion> currentAnim = animationDict.get(animState);
 

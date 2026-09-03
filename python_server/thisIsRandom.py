@@ -1,43 +1,30 @@
 import random
 
 
-class ChrImitation:
-    def __init__(self, name):
-        self.name = name
+class Character:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
 
     def __repr__(self):
-        return self.name
-
-
-
-
-FRED = ChrImitation("Fred")
-DREADMATRIX = ChrImitation("DreadMatrix")
-
-LOU = ChrImitation("Lou")
-WILL = ChrImitation("Will")
-REMI = ChrImitation("Remi")
-SUMMON = ChrImitation("Summon")
-
-HANK = ChrImitation("Hank")
+        return f"{self.x} - {self.y}"
 
 
 CHARACTERS = []
 
-SURVIVALS = [LOU, WILL, REMI, SUMMON]
+RANDOM_POSITIONS = [
+    [100, 100],
+    [1500, 500],
+    [9, 9],
+    [1, 0],
+    [0, 1],
+    [100, 200]
 
-KILLERS = [FRED, DREADMATRIX]
+]
 
-PROTECTORS = [HANK]
-
-def addRandomCharacter(types, amount: int):
-    for i in range(amount):
-        CHARACTERS.append(random.choice(types))
-
-
-
-addRandomCharacter(SURVIVALS, 3)
-addRandomCharacter(KILLERS, 1)
-addRandomCharacter(PROTECTORS, 1)
+for i in range(6):
+    position = random.choice(RANDOM_POSITIONS)
+    RANDOM_POSITIONS.remove(position)
+    CHARACTERS.append(Character(*position))
+    
 
 print(CHARACTERS)

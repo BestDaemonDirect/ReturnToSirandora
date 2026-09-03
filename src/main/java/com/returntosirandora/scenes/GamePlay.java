@@ -1,16 +1,28 @@
 package com.returntosirandora.scenes;
 
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.returntosirandora.match.Match;
+import com.returntosirandora.ui.TrueTypeFont;
 
 public class GamePlay extends BaseScene {
     Match match;
+    Label label;
 
     @Override
     public void create(String sceneName) {
 
-        String chrId = router.getSceneData().getOrDefault("chrId", "hank");
+        String chrId = router.getSceneData().getOrDefault("chrId", "lou");
 
         match = new Match(chrId, settings.get("music.volume", Float.class));
+
+        LabelStyle labelStyle = new LabelStyle();
+        labelStyle.font = TrueTypeFont.getFont(32, Color.BLUE);
+
+        label = new Label("", labelStyle);
+
+        mainStage.addActor(label);
 
     }
 
@@ -19,6 +31,12 @@ public class GamePlay extends BaseScene {
         super.update(deltaTime);
 
         match.update(deltaTime);
+
+        label.setText(match.getPlayers().getPlayer().getPosition().toString());
+
+        if (match.getState() == Match.MatchState.REDIRECT) {
+            router.redirectingTo("menu");
+        }
 
     }
 
