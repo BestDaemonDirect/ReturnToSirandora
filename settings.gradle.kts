@@ -12,3 +12,6 @@ plugins {
 
 rootProject.name = "JavaLove"
 
+
+include(":desktop")
+include(":core")

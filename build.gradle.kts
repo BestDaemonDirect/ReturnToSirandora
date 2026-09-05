@@ -7,15 +7,12 @@ plugins {
 }
 
 
-repositories {
-    mavenCentral()
-}
-
-tasks.jar {
-    manifest {
-        attributes["Main-Class"] = "Main"
+allprojects {
+    repositories {
+        mavenCentral()
     }
 }
+
 
 sourceSets {
     create("tools") {
@@ -26,16 +23,6 @@ sourceSets {
 
 
 dependencies {
-    implementation("com.google.code.gson:gson:2.13.2")
-    
-    implementation("com.badlogicgames.gdx:gdx:$gdxVersion")
-    implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion")
-
-    implementation("com.badlogicgames.gdx:gdx-freetype:$gdxVersion")
-    implementation("com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop")
-
-    runtimeOnly("com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop")
-
     add("toolsImplementation", "com.badlogicgames.gdx:gdx:$gdxVersion")
     add("toolsImplementation", "com.badlogicgames.gdx:gdx-tools:$gdxVersion")
 
@@ -45,18 +32,11 @@ dependencies {
 
 
 application {
-    mainClass.set("Main")
+    mainClass.set("DesktopLauncher")
 }
 
 
-tasks.shadowJar {
-    archiveBaseName.set("JavaLove")
-    archiveClassifier.set("")
-    
-    manifest {
-        attributes["Main-Class"] = "Main"
-    }
-}
+
 
 tasks.register<JavaExec>("pack") {
     group = "tools"
