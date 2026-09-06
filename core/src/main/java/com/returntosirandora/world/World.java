@@ -16,6 +16,10 @@ public class World {
     public World(FileHandle file) {
         map = new TmxMapLoader().load(file.path());
 
+    }
+
+    private void createTiles() {
+
         TiledMapTileLayer layer = (TiledMapTileLayer) map.getLayers().get("background");
 
         for (int x = 0; x < layer.getWidth(); x++) {

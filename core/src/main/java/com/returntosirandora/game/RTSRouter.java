@@ -1,4 +1,4 @@
-package com.returntosirandora.runtime;
+package com.returntosirandora.game;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 
 import com.returntosirandora.Bootloader;
 import com.returntosirandora.GameApplication;
-import com.returntosirandora.runtime.protocol.SceneInterface;
+import com.returntosirandora.game.protocol.SceneInterface;
 
 public class RTSRouter {
 
@@ -116,6 +116,10 @@ public class RTSRouter {
 
     public void render(float deltaTime) {
         currentScene.render(deltaTime);
+    }
+
+    public void dispose() {
+        Bootloader.dispose();
     }
 
 }

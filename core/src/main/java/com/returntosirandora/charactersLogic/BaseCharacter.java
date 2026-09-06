@@ -12,6 +12,7 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 import com.returntosirandora.characters.defenition.CharacterDescription;
+import com.returntosirandora.utils.UAssets;
 import com.returntosirandora.utils.UPath;
 
 public class BaseCharacter {
@@ -70,7 +71,7 @@ public class BaseCharacter {
         this.health = character.getHealth();
 
         // 0 - Idle, 1 - Walk, 2 - Run, 3 - Stun, 4 - dead
-        this.mainAtlas = new TextureAtlas(UPath.images(character.getAtlasPath()));
+        this.mainAtlas = UAssets.getAtlas(UPath.images(character.getAtlasPath()));
         this.animationDict.put(0, new Animation<>(0.1f, mainAtlas.findRegions("chrIdle"), Animation.PlayMode.LOOP));
         this.animationDict.put(1, new Animation<>(0.1f, mainAtlas.findRegions("chrWalk"), Animation.PlayMode.LOOP));
         this.animationDict.put(2, new Animation<>(0.1f, mainAtlas.findRegions("chrRun"), Animation.PlayMode.LOOP));

@@ -2,8 +2,6 @@ val gdxVersion = "1.13.5"
 
 plugins {
     java
-    application
-    id("com.gradleup.shadow") version "9.1.0"
 }
 
 
@@ -30,10 +28,6 @@ dependencies {
 }
 
 
-
-application {
-    mainClass.set("DesktopLauncher")
-}
 
 
 

@@ -1,20 +1,16 @@
 package com.returntosirandora.scenes;
 
 import com.returntosirandora.GameApplication;
-import com.returntosirandora.json.Johnson;
-import com.returntosirandora.runtime.RTSRouter;
-import com.returntosirandora.runtime.protocol.SceneInterface;
+import com.returntosirandora.game.RTSRouter;
+import com.returntosirandora.game.protocol.SceneInterface;
+
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 
 public class BaseScene implements SceneInterface {
     public GameApplication game;
     public RTSRouter router;
-    public Johnson settings;
-
-    public AssetManager assets;
 
     Stage mainStage;
 
@@ -22,8 +18,6 @@ public class BaseScene implements SceneInterface {
         this.game = game;
 
         router = game.router;
-        assets = game.assets;
-        settings = game.settings;
 
         mainStage = new Stage(new ScreenViewport());
 

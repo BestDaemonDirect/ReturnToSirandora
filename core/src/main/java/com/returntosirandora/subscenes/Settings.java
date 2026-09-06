@@ -15,7 +15,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 
 import com.returntosirandora.ui.TrueTypeFont;
-import com.returntosirandora.utils.AppFunc;
 
 public class Settings extends BaseSubScene {
 
@@ -116,17 +115,11 @@ public class Settings extends BaseSubScene {
                                 165,
                                 240);
 
-                boolean fullscreenValue = menu.settings.get(
-                                "window.fullscreen",
-                                Boolean.class);
+                boolean fullscreenValue = true;
 
-                boolean vsyncValue = menu.settings.get(
-                                "window.vsync",
-                                Boolean.class);
+                boolean vsyncValue = true;
 
-                int fpsValue = menu.settings.get(
-                                "window.fps",
-                                Integer.class);
+                int fpsValue = 0;
 
                 fullscreen.setChecked(fullscreenValue);
                 vsync.setChecked(vsyncValue);
@@ -143,15 +136,7 @@ public class Settings extends BaseSubScene {
 
                                 boolean value = fullscreen.isChecked();
 
-                                menu.settings.set(
-                                                "window.fullscreen",
-                                                value);
-
-                                if (value) {
-                                        AppFunc.fullscreenOn();
-                                } else {
-                                        AppFunc.fullscreenOff();
-                                }
+                                menu.game.setFullscreen(value);
                         }
                 });
 
@@ -161,11 +146,7 @@ public class Settings extends BaseSubScene {
 
                                 boolean value = vsync.isChecked();
 
-                                menu.settings.set(
-                                                "window.vsync",
-                                                value);
-
-                                AppFunc.setVsync(value);
+                                menu.game.setVsync(value);
                         }
                 });
 
@@ -179,11 +160,7 @@ public class Settings extends BaseSubScene {
                                         return;
                                 }
 
-                                menu.settings.set(
-                                                "window.fps",
-                                                value);
-
-                                AppFunc.setFps(value);
+                                menu.game.setFps(value);
                         }
                 });
 
@@ -274,9 +251,7 @@ public class Settings extends BaseSubScene {
                                 false,
                                 createSliderStyle());
 
-                float value = menu.settings.get(
-                                key,
-                                Float.class);
+                float value = 1;
 
                 slider.setValue(value);
 
@@ -287,10 +262,6 @@ public class Settings extends BaseSubScene {
                                         Actor actor) {
 
                                 float volume = slider.getValue();
-
-                                menu.settings.set(
-                                                key,
-                                                volume);
 
                                 if (key.equals("music.volume")) {
 

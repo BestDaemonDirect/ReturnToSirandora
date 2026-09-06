@@ -44,7 +44,7 @@ public class Menu extends BaseScene {
         currentSubScene.show(Map.of());
 
         MUSIC_MENU = Gdx.audio.newMusic(UPath.music("menu.ogg"));
-        MUSIC_MENU.setVolume(settings.get("music.volume", Float.class));
+        MUSIC_MENU.setVolume(1);
         MUSIC_MENU.setLooping(true);
         // MUSIC_MENU.play();
 

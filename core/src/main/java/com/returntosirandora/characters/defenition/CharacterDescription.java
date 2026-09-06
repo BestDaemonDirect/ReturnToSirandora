@@ -7,7 +7,7 @@ import com.returntosirandora.characters.enums.CharacterRarity;
 import com.returntosirandora.characters.enums.CharacterClass;
 import com.returntosirandora.characters.enums.CharacterType;
 import com.returntosirandora.content.titles.Title;
-import com.returntosirandora.json.Johnson;
+import com.returntosirandora.utils.Johnson;
 
 import java.util.ArrayList;
 
@@ -54,24 +54,24 @@ public class CharacterDescription {
         Johnson jsonMeta = new Johnson(jsonMetaPath);
 
         // Basic
-        this.chrId = jsonMeta.get("chrId", String.class);
-        this.chrName = jsonMeta.get("name", String.class, "NOT NULL CHARACTER");
-        this.chrDescription = jsonMeta.get("desc", String.class, "Undefined");
+        this.chrId = jsonMeta.getStr("chrId");
+        this.chrName = jsonMeta.getStr("name", "NOT NULL CHARACTER");
+        this.chrDescription = jsonMeta.getStr("desc", "Undefined");
 
-        this.chrType = jsonMeta.get("type", CharacterType.class, CharacterType.NOT_ANYBODY);
-        this.chrClass = jsonMeta.get("class", CharacterClass.class, CharacterClass.UNDEFINED);
-        this.chrRarity = jsonMeta.get("rarity", CharacterRarity.class, CharacterRarity.COMMON);
+        this.chrType = jsonMeta.getEnum("type", CharacterType.class, CharacterType.NOT_ANYBODY);
+        this.chrClass = jsonMeta.getEnum("class", CharacterClass.class, CharacterClass.UNDEFINED);
+        this.chrRarity = jsonMeta.getEnum("rarity", CharacterRarity.class, CharacterRarity.COMMON);
 
         // Assets
-        this.chrAtlasPath = jsonMeta.get("path.atlas", String.class);
-        this.chrPortraitPath = jsonMeta.get("path.portrait", String.class);
-        this.chrChaseThemePath = jsonMeta.get("path.chaseTheme", String.class);
+        this.chrAtlasPath = jsonMeta.getStr("path.atlas");
+        this.chrPortraitPath = jsonMeta.getStr("path.portrait");
+        this.chrChaseThemePath = jsonMeta.getStr("path.chaseTheme");
 
         // Attribute
-        this.chrHealth = jsonMeta.get("attribute.health", Integer.class, 0);
-        this.chrSpeed = jsonMeta.get("attribute.speed", Integer.class, 0);
-        this.chrSpeedUp = jsonMeta.get("attribute.speedUp", Integer.class, 0);
-        this.chrStamina = jsonMeta.get("attribute.stamina", Integer.class, 0);
+        this.chrHealth = jsonMeta.getInt("attribute.health", 0);
+        this.chrSpeed = jsonMeta.getInt("attribute.speed", 0);
+        this.chrSpeedUp = jsonMeta.getInt("attribute.speedUp", 0);
+        this.chrStamina = jsonMeta.getInt("attribute.stamina", 0);
 
     }
 

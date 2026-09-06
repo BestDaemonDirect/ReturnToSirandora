@@ -1,27 +1,17 @@
 package com.returntosirandora;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Graphics.DisplayMode;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.GL20;
-import com.returntosirandora.json.Johnson;
-import com.returntosirandora.runtime.RTSRouter;
-import com.badlogic.gdx.assets.AssetManager;
+import com.returntosirandora.game.RTSRouter;
 
 public class GameApplication extends Game {
 
     public RTSRouter router;
-    public AssetManager assets;
-    public Johnson settings;
-
-    public GameApplication(Johnson settings) {
-        this.settings = settings;
-    }
 
     @Override
     public void create() {
-
-        assets = new AssetManager();
-
         router = new RTSRouter(this);
         router.afterInit();
 
@@ -45,8 +35,24 @@ public class GameApplication extends Game {
 
     @Override
     public void dispose() {
-        assets.dispose();
-        settings.saveData();
+        router.dispose();
+    }
+
+    public void setFps(int fps) {
+        Gdx.graphics.setForegroundFPS(fps);
+    }
+
+    public void setVsync(boolean vsync) {
+        Gdx.graphics.setVSync(vsync);
+    }
+
+    public void setFullscreen(boolean fullscreen) {
+        DisplayMode defaultMode = Gdx.graphics.getDisplayMode();
+        if (fullscreen) {
+            Gdx.graphics.setFullscreenMode(defaultMode);
+        } else {
+            Gdx.graphics.setWindowedMode(defaultMode.width, defaultMode.height);
+        }
     }
 
     public void exit() {

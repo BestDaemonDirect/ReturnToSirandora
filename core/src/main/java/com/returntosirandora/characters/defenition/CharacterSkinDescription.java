@@ -2,7 +2,7 @@ package com.returntosirandora.characters.defenition;
 
 import com.badlogic.gdx.files.FileHandle;
 import com.returntosirandora.characters.enums.SkinCategory;
-import com.returntosirandora.json.Johnson;
+import com.returntosirandora.utils.Johnson;
 
 public class CharacterSkinDescription {
     private static int count = 0;
@@ -40,12 +40,12 @@ public class CharacterSkinDescription {
 
         Johnson jsonMeta = new Johnson(jsonMetaPath);
 
-        this.chrId = jsonMeta.get("ref.chrId", String.class);
+        this.chrId = jsonMeta.getStr("ref.chrId");
 
-        this.chrSkinName = jsonMeta.get("name", String.class, "NOT NULL SKIN");
-        this.chrSkinCost = jsonMeta.get("cost", Integer.class, 0);
-        this.chrAtlasPath = jsonMeta.get("path.atlas", String.class);
-        this.chrSkinCategory = jsonMeta.get("category", SkinCategory.class, SkinCategory.COMMON);
+        this.chrSkinName = jsonMeta.getStr("name", "NOT NULL SKIN");
+        this.chrSkinCost = jsonMeta.getInt("cost", 0);
+        this.chrAtlasPath = jsonMeta.getStr("path.atlas");
+        this.chrSkinCategory = jsonMeta.getEnum("category", SkinCategory.class, SkinCategory.COMMON);
 
     }
 

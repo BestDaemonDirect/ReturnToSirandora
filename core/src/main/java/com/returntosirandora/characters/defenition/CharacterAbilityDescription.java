@@ -1,7 +1,7 @@
 package com.returntosirandora.characters.defenition;
 
 import com.badlogic.gdx.files.FileHandle;
-import com.returntosirandora.json.Johnson;
+import com.returntosirandora.utils.Johnson;
 
 public class CharacterAbilityDescription {
     private static int count = 0;
@@ -24,7 +24,7 @@ public class CharacterAbilityDescription {
 
         this.name = "NULL ABILITY";
         this.description = "Null Description";
-        this.coolDown = 1;
+        this.coolDown = 999;
     }
 
     public CharacterAbilityDescription(String stubChrId, int whichAbility) {
@@ -35,7 +35,7 @@ public class CharacterAbilityDescription {
 
         this.name = "UNNAMED: " + stubChrId + " " + whichAbility;
         this.description = "";
-        this.coolDown = 1;
+        this.coolDown = 999;
 
     }
 
@@ -44,13 +44,13 @@ public class CharacterAbilityDescription {
 
         Johnson jsonMeta = new Johnson(jsonMetaPath);
 
-        this.chrId = jsonMeta.get("ref.chrId", String.class);
-        this.chrWhichAbility = jsonMeta.get("ref.whichAbility", Integer.class, -1);
+        this.chrId = jsonMeta.getStr("ref.chrId");
+        this.chrWhichAbility = jsonMeta.getInt("ref.whichAbility", -1);
 
-        this.iconPath = jsonMeta.get("path.icon", String.class);
-        this.name = jsonMeta.get("name", String.class, "UNNAMED ABILITY");
-        this.description = jsonMeta.get("desc", String.class, "Description");
-        this.coolDown = jsonMeta.get("attribute.coolDown", Integer.class, 1);
+        this.iconPath = jsonMeta.getStr("path.icon");
+        this.name = jsonMeta.getStr("name", "UNNAMED ABILITY");
+        this.description = jsonMeta.getStr("desc", "Description");
+        this.coolDown = jsonMeta.getInt("attribute.coolDown", 999);
     }
 
     public boolean isNull() {

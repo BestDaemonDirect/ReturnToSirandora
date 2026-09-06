@@ -1,7 +1,7 @@
 {
-  "window.vsync": false,
-  "music.volume": 1.0,
-  "window.fullscreen": false,
-  "window.fps": 120.0,
-  "sfx.volume": 1.0
+  "vsyncEnabled": false,
+  "musicVolume": 1.0,
+  "fullscreen": false,
+  "fpsLimit": 120.0,
+  "sfxVolume": 1.0
 }

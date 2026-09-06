@@ -15,7 +15,7 @@ public class GamePlay extends BaseScene {
 
         String chrId = router.getSceneData().getOrDefault("chrId", "lou");
 
-        match = new Match(chrId, settings.get("music.volume", Float.class));
+        match = new Match(chrId, 1f);
 
         LabelStyle labelStyle = new LabelStyle();
         labelStyle.font = TrueTypeFont.getFont(32, Color.BLUE);

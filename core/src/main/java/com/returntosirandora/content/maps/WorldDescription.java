@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.badlogic.gdx.files.FileHandle;
-import com.returntosirandora.json.Johnson;
+import com.returntosirandora.utils.Johnson;
 
 public class WorldDescription {
     private boolean isNull = false;
@@ -25,16 +25,24 @@ public class WorldDescription {
     public WorldDescription(FileHandle jsonMetaPath) {
         Johnson jsonMeta = new Johnson(jsonMetaPath);
 
-        this.mapId = jsonMeta.get("mapId", String.class, "null");
-        this.tmxPath = jsonMeta.get("path.tmx", String.class);
-        this.worldThemePath = jsonMeta.get("path.worldTheme", String.class);
+        this.mapId = jsonMeta.getStr("mapId");
+        this.tmxPath = jsonMeta.getStr("path.tmx");
+        this.worldThemePath = jsonMeta.getStr("path.worldTheme");
 
-        @SuppressWarnings("unchecked")
-        Map<String, List<List<Double>>> spawnKey = jsonMeta.get("spawn", Map.class, Map.of());
+        Map<String, List<List<Double>>> spawnKey = Map.of();
 
-        this.survivalSpawnPoints.addAll(convertSpawnPoints(spawnKey.getOrDefault("survivals", List.of())));
-        this.protectorSpawnPoints.addAll(convertSpawnPoints(spawnKey.getOrDefault("protectors", List.of())));
-        this.killerSpawnPoints.addAll(convertSpawnPoints(spawnKey.getOrDefault("killers", List.of())));
+        if (spawnKey.containsKey("survivals")) {
+            this.survivalSpawnPoints.addAll(convertSpawnPoints(spawnKey.get("survivals")));
+        }
+
+        if (spawnKey.containsKey("protectors")) {
+            this.protectorSpawnPoints.addAll(convertSpawnPoints(spawnKey.get("protectors")));
+        }
+
+        if (spawnKey.containsKey("killers")) {
+            this.killerSpawnPoints.addAll(convertSpawnPoints(spawnKey.get("killers")));
+        }
+
     }
 
     private List<List<Float>> convertSpawnPoints(List<List<Double>> points) {

@@ -1,4 +1,4 @@
-package com.returntosirandora.runtime.protocol;
+package com.returntosirandora.game.protocol;
 
 import com.returntosirandora.GameApplication;
 
