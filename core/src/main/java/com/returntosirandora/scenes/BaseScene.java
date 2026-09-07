@@ -2,7 +2,7 @@ package com.returntosirandora.scenes;
 
 import com.returntosirandora.GameApplication;
 import com.returntosirandora.game.RTSRouter;
-import com.returntosirandora.game.protocol.SceneInterface;
+import com.returntosirandora.game.interfaces.SceneInterface;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.scenes.scene2d.Stage;

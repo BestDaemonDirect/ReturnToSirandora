@@ -14,8 +14,9 @@ public class GamePlay extends BaseScene {
     public void create(String sceneName) {
 
         String chrId = router.getSceneData().getOrDefault("chrId", "lou");
+        String mapId = router.getSceneData().getOrDefault("mapId", "castle");
 
-        match = new Match(chrId, 1f);
+        match = new Match(chrId, mapId);
 
         LabelStyle labelStyle = new LabelStyle();
         labelStyle.font = TrueTypeFont.getFont(32, Color.BLUE);
@@ -48,9 +49,9 @@ public class GamePlay extends BaseScene {
     }
 
     @Override
-    public void render(float deltaTIme) {
-        match.render();
-        super.render(deltaTIme);
+    public void render(float deltaTime) {
+        match.render(deltaTime);
+        super.render(deltaTime);
     }
 
     @Override

@@ -1,8 +1,8 @@
 package com.returntosirandora.match;
 
 import com.returntosirandora.world.World;
-import com.returntosirandora.content.maps.WorldDescription;
-import com.returntosirandora.content.maps.Worlds;
+import com.returntosirandora.content.maps.MapDescription;
+import com.returntosirandora.content.maps.Maps;
 import com.returntosirandora.utils.UPath;
 
 public class Match {
@@ -22,17 +22,18 @@ public class Match {
 
     private MatchState matchState = MatchState.STARTING;
 
-    public Match(String chrId, float masterVolume) {
-        WorldDescription worldDesc = Worlds.get("castle");
+    public Match(String chrId, String mapId) {
+        MapDescription worldDesc = Maps.get(mapId);
 
         // Players
         this.players = new MatchPlayers(chrId, worldDesc);
 
+       
+
         // Audio
         this.audio = new MatchAudio(
                 UPath.music(worldDesc.getWorldThemePath()),
-                UPath.music("chase/dreadmatrix.wav"),
-                masterVolume);
+                UPath.music(players.getKiller().getDescription().getChaseThemePath()));
 
         this.audio.setPlayer(players.getPlayer());
         this.audio.setCharacters(players.getCharacters());
@@ -64,8 +65,8 @@ public class Match {
         renderer.resize(width, height);
     }
 
-    public void render() {
-        renderer.render();
+    public void render(float deltaTime) {
+        renderer.render(deltaTime);
     }
 
     public void dispose() {

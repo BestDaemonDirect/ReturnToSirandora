@@ -20,7 +20,7 @@ public class MatchRenderer {
         this.batch = new SpriteBatch();
         this.camera = new GameCamera();
 
-        this.worldRenderer = new OrthogonalTiledMapRenderer(world.getMap(), UNIT_SCALE, batch);
+        this.worldRenderer = new OrthogonalTiledMapRenderer(world.getMap(), UNIT_SCALE);
         this.players = players;
     }
 
@@ -28,12 +28,13 @@ public class MatchRenderer {
         camera.resize(width, height);
     }
 
-    public void render() {
+    public void render(float deltaTime) {
 
-        camera.update(players.getPlayer().getPosition());
+        camera.update(deltaTime, players.getPlayer().getPosition());
 
-        batch.setProjectionMatrix(camera.getCombined());
         worldRenderer.setView(camera.getCamera());
+        batch.setProjectionMatrix(camera.getCombined());
+        
         worldRenderer.render();
 
         batch.begin();

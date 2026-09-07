@@ -8,13 +8,17 @@ import com.returntosirandora.characters.enums.CharacterClass;
 import com.returntosirandora.characters.enums.CharacterType;
 import com.returntosirandora.content.titles.Title;
 import com.returntosirandora.utils.Johnson;
+import com.returntosirandora.utils.ULogs;
 
 import java.util.ArrayList;
 
 public class CharacterDescription {
+    private static final String DEFAULT_ATLAS_PATH = "atlas/characters/test/test.atlas";
+    private static final String DEFAULT_PORTRAIT_ID = "chrUndefined";
+
     private boolean isNull = false;
 
-    private String chrId;
+    private String chrId = "...";
 
     private Title chrTitle;
     private List<CharacterSkinDescription> chrSkins = new ArrayList<>();
@@ -25,8 +29,8 @@ public class CharacterDescription {
     private String chrDescription;
 
     private String chrChaseThemePath;
-    private String chrPortraitPath;
-    private String chrAtlasPath;
+    private String chrPortraitPath = DEFAULT_PORTRAIT_ID;
+    private String chrAtlasPath = DEFAULT_ATLAS_PATH;
 
     private int chrHealth = 0;
     private int chrSpeed = 0;
@@ -55,16 +59,21 @@ public class CharacterDescription {
 
         // Basic
         this.chrId = jsonMeta.getStr("chrId");
+
+        if (this.chrId == null){
+            this.isNull = true;
+        }
+
         this.chrName = jsonMeta.getStr("name", "NOT NULL CHARACTER");
         this.chrDescription = jsonMeta.getStr("desc", "Undefined");
 
-        this.chrType = jsonMeta.getEnum("type", CharacterType.class, CharacterType.NOT_ANYBODY);
-        this.chrClass = jsonMeta.getEnum("class", CharacterClass.class, CharacterClass.UNDEFINED);
-        this.chrRarity = jsonMeta.getEnum("rarity", CharacterRarity.class, CharacterRarity.COMMON);
+        this.chrType = jsonMeta.get("type", CharacterType.class, CharacterType.NOT_ANYBODY);
+        this.chrClass = jsonMeta.get("class", CharacterClass.class, CharacterClass.UNDEFINED);
+        this.chrRarity = jsonMeta.get("rarity", CharacterRarity.class, CharacterRarity.COMMON);
 
         // Assets
-        this.chrAtlasPath = jsonMeta.getStr("path.atlas");
-        this.chrPortraitPath = jsonMeta.getStr("path.portrait");
+        this.chrAtlasPath = jsonMeta.getStr("path.atlas", DEFAULT_ATLAS_PATH);
+        this.chrPortraitPath = jsonMeta.getStr("path.portrait", DEFAULT_PORTRAIT_ID);
         this.chrChaseThemePath = jsonMeta.getStr("path.chaseTheme");
 
         // Attribute
@@ -132,7 +141,7 @@ public class CharacterDescription {
         return chrRarity;
     }
 
-    public String getPortraitPath() {
+    public String getPortraitId() {
         return chrPortraitPath;
     }
 

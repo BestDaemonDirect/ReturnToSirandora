@@ -3,9 +3,6 @@ plugins {
     application
 }
 
-tasks.named<JavaExec>("run") {
-    workingDir = rootProject.projectDir
-}
 
 dependencies {
     implementation(project(":core"))

@@ -14,15 +14,14 @@ public class GameCamera {
 
     public GameCamera() {
         camera = new OrthographicCamera(800, 600);
-        camera.zoom += 0.2f;
 
         viewport = new ExtendViewport(1280f, 720f, camera);
     }
 
-    public void update(Vector2 targetPosition) {
+    public void update(float deltaTime, Vector2 targetPosition) {
 
-        float halfWidth = camera.viewportWidth * camera.zoom / 2f;
-        float halfHeight = camera.viewportHeight * camera.zoom / 2f;
+        float halfWidth = camera.viewportWidth / 2f;
+        float halfHeight = camera.viewportHeight  / 2f;
 
         camera.position.x = MathUtils.clamp(
                 targetPosition.x,
@@ -34,13 +33,14 @@ public class GameCamera {
                 halfHeight,
                 6400f - halfHeight);
 
-        timer += Gdx.graphics.getDeltaTime();
+      
 
         camera.update();
     }
 
     public void resize(int width, int height) {
         viewport.update(width, height, true);
+        
     }
 
     public OrthographicCamera getCamera() {

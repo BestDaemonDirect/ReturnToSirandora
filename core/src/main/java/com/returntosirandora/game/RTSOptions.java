@@ -21,6 +21,11 @@ public class RTSOptions {
     public static void loadOptions() {
         FileHandle file = new FileHandle(OPTION_JSON);
 
+        if (!file.exists()) {
+            saveOptions();
+            return;
+        }
+
         instance = Johnson.fromJson(RTSOptions.class, file);
 
     }

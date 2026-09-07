@@ -8,8 +8,8 @@
     "class": "TRICKSTER",
     "rarity": "RARE",
 
-    "path.portrait": "killers/rayan-icon-2026.png",
-    "path.atlas": "atlas/characters/test/test.atlas",
+    "path.portrait": "chrRayan",
+   
 
     "attribute.health": 1200,
     "attribute.speed": 300,

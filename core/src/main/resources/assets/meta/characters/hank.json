@@ -8,7 +8,7 @@
     "class": "TANK",
     "rarity": "COMMON",
 
-    "path.atlas": "atlas/characters/test/test.atlas",
+
 
     "attribute.health": 3200,
     "attribute.speed": 150,

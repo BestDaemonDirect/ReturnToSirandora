@@ -1,0 +1,54 @@
+classification.png
+size: 256, 256
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+AMBUSHER
+    rotate: false
+    xy: 0, 0
+    size: 64, 64
+    orig: 64, 64
+    offset: 0, 0
+    index: 0
+ASSASIN
+    rotate: false
+    xy: 66, 0
+    size: 64, 64
+    orig: 64, 64
+    offset: 0, 0
+    index: 0
+CONTROLLER
+    rotate: false
+    xy: 137, 0
+    size: 64, 64
+    orig: 64, 64
+    offset: 0, 0
+    index: 0
+MARKSMAN
+    rotate: false
+    xy: 2, 72
+    size: 64, 64
+    orig: 64, 64
+    offset: 0, 0
+    index: 0
+SUPPORT
+    rotate: false 
+    xy: 76, 71
+    size: 64, 64
+    orig: 64, 64
+    offset: 0, 0
+    index: 0
+TANK
+    rotate: false
+    xy: 157, 72
+    size: 64, 64
+    orig: 64, 64
+    offset: 0, 0
+    index: 0
+TRICKSTER
+    rotate: false
+    xy: 3, 138
+    size: 64, 64
+    orig: 64, 64
+    offset: 0, 0
+    index: 0

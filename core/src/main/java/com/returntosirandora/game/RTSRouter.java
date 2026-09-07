@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 
 import com.returntosirandora.Bootloader;
 import com.returntosirandora.GameApplication;
-import com.returntosirandora.game.protocol.SceneInterface;
+import com.returntosirandora.game.interfaces.SceneInterface;
 
 public class RTSRouter {
 

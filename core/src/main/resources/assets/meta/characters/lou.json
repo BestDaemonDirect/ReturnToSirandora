@@ -8,7 +8,7 @@
     "class": "TRICKSTER",
     "rarity": "COMMON",
 
-    "path.atlas": "atlas/characters/test/test.atlas",
+   
     
     "attribute.health": 700,
     "attribute.speed": 500,

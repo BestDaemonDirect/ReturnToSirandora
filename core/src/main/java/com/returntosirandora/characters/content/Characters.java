@@ -59,12 +59,13 @@ public class Characters {
                 SUMMON = register(new CharacterDescription(UPath.meta("characters/summon.json")));
 
                 HANK = register(new CharacterDescription(UPath.meta("characters/hank.json")));
+                
 
         }
 
         private static CharacterDescription register(CharacterDescription character) {
                 if (character.isNull()) {
-                        ULogs.warning(character.getId() + " is NULL, check metadata.");
+                        ULogs.warning(character.getName() + " is NULL, check metadata.");
                         return character;
                 }
 

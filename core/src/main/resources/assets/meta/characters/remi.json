@@ -7,9 +7,7 @@
     "type": "SURVIVAL",
     "class": "TRICKSTER",
     "rarity": "RARE",
-
-    "path.portrait": "survivals/remi-icon-2026.png",
-    "path.atlas": "atlas/characters/test/test.atlas",
+   
 
     "attribute.health": 900,
     "attribute.speed": 200,

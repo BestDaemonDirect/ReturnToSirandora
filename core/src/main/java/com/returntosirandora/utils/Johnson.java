@@ -1,12 +1,18 @@
 package com.returntosirandora.utils;
 
+import java.io.Reader;
+import java.util.HashMap;
+
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Json;
-import com.badlogic.gdx.utils.JsonReader;
-import com.badlogic.gdx.utils.JsonValue;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
 
 public class Johnson {
-    private JsonValue json;
+    private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
+    private HashMap<String, Object> gsonDict;
 
     private static Json getJson() {
         Json json = new Json();
@@ -36,53 +42,71 @@ public class Johnson {
         return json_.fromJson(type, file.readString("UTF-8"));
     }
 
-    // Internal
-    public Johnson(FileHandle filePath) {
-        json = new JsonReader().parse(filePath);
+
+
+    public Johnson(FileHandle file){
+        try (Reader reader = file.reader()) {
+            gsonDict = gson.fromJson(reader, new TypeToken<HashMap<String, Object>>() {
+            }.getType());
+
+            if (gsonDict == null) {
+                gsonDict = new HashMap<>();
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            gsonDict = new HashMap<>();
+        }
     }
 
-    public int getInt(String name) {
-        return getInt(name, 0);
+    public int getInt(String name){
+        return get(name, Integer.class);
     }
 
-    public int getInt(String name, int defaultValue) {
-        return json.getInt(name, defaultValue);
+    public int getInt(String name, int defaultValue){
+        return get(name, Integer.class, defaultValue);
     }
 
-    public float getFloat(String name) {
-        return getFloat(name, 0);
+    public float getFloat(String name){
+        return get(name, Float.class);
     }
 
-    public float getFloat(String name, float defaultValue) {
-        return json.getFloat(name, defaultValue);
+    public float getFloat(String name, float defaultValue){
+        return get(name, Float.class, defaultValue);
     }
 
-    public String getStr(String name) {
-        return getStr(name, null);
+    public boolean getBool(String name){
+        return get(name, Boolean.class);
     }
 
-    public String getStr(String name, String defaultValue) {
-        return json.getString(name, defaultValue);
+    public boolean getBool(String name, boolean defaultValue){
+        return get(name, Boolean.class, defaultValue);
     }
 
-    public boolean getBool(String name) {
-        return getBool(name, false);
+    public String getStr(String name){
+        return get(name, String.class);
     }
 
-    public boolean getBool(String name, boolean defaultValue) {
-        return json.getBoolean(name, defaultValue);
+    public String getStr(String name, String defaultValue){
+        return get(name, String.class, defaultValue);
     }
 
-    public <T extends Enum<T>> T getEnum(String name, Class<T> enumType) {
-        return Enum.valueOf(enumType, json.getString(name));
-    }
+    public <T> T get(String name, Class<T> type) {
+        Object value = gsonDict.get(name);
 
-    public <T extends Enum<T>> T getEnum(String name, Class<T> enumType, T defaultValue) {
-        if (!json.has(name)) {
-            return defaultValue;
+        if (value == null) {
+            return null;
         }
 
-        return Enum.valueOf(enumType, json.getString(name));
+        return gson.fromJson(gson.toJson(value), type);
     }
+
+    public <T> T get(String name, Class<T> type, T defaultValue) {
+        T value = get(name, type);
+
+        return value != null ? value : defaultValue;
+    }
+
+    
 
 }

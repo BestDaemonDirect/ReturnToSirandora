@@ -12,7 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 
 import com.returntosirandora.characters.content.Characters;
@@ -43,9 +43,7 @@ public class CurrentBrawler extends BaseSubScene {
         private Label sprintSpeed;
         private Label stamina;
 
-        private Drawable portraitTexture;
-
-        private CharacterDescription character = Characters.getNull();
+        private CharacterDescription character;
 
         @Override
         public void show(Map<String, String> subSceneInfo) {
@@ -53,15 +51,11 @@ public class CurrentBrawler extends BaseSubScene {
                 String chrId = subSceneInfo.get("chrId");
                 character = Characters.get(chrId);
 
-                portraitTexture = menu.drawables.getDrawable(UPath.images("portrait/" + character.getPortraitPath()));
-
                 name.setText(character.getName());
                 description.setText(character.getDescription());
 
                 if (character.getClassCharacter() != CharacterClass.UNDEFINED) {
-                        characterClass.setDrawable(menu.drawables.getDrawable(
-                                        UPath.images("character_classes/" + character.getClassCharacter().name()
-                                                        + ".png")));
+                        characterClass.setDrawable(new TextureRegionDrawable(menu.classification.findRegion(character.getClassCharacter().name())));
                 } else {
                         characterClass.setDrawable(null);
                 }
@@ -87,7 +81,7 @@ public class CurrentBrawler extends BaseSubScene {
                         ability2.setText(".No ability");
                 }
 
-                portrait.setDrawable(portraitTexture);
+                portrait.setDrawable(new TextureRegionDrawable(menu.portraitAtlas.findRegion(character.getPortraitId())));
 
         }
 

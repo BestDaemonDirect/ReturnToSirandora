@@ -21,6 +21,7 @@ public class DesktopLauncher {
             config.setFullscreenMode(defaultMode);
         }
 
+        
         config.setIdleFPS(10);
         config.setForegroundFPS(RTSOptions.instance.fpsLimit);
         config.useVsync(RTSOptions.instance.vsyncEnabled);

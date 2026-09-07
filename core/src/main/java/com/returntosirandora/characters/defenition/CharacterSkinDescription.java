@@ -45,7 +45,7 @@ public class CharacterSkinDescription {
         this.chrSkinName = jsonMeta.getStr("name", "NOT NULL SKIN");
         this.chrSkinCost = jsonMeta.getInt("cost", 0);
         this.chrAtlasPath = jsonMeta.getStr("path.atlas");
-        this.chrSkinCategory = jsonMeta.getEnum("category", SkinCategory.class, SkinCategory.COMMON);
+        this.chrSkinCategory = jsonMeta.get("category", SkinCategory.class, SkinCategory.COMMON);
 
     }
 

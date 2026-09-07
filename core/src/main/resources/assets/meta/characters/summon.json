@@ -8,9 +8,8 @@
     "class": "CONTROLLER",
     "rarity": "EPIC",
 
-    "path.portrait": "survivals/summon-icon-2026.png",
-    "path.atlas": "atlas/characters/test/test.atlas",
-
+    "path.portrait": "chrSummon",
+ 
     "attribute.health": "1300",
     "attribute.speed": 200,
     "attribute.speedUp": 350,

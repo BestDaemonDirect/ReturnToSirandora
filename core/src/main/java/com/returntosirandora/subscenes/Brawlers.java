@@ -14,6 +14,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane.ScrollPaneStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 
 import com.returntosirandora.characters.content.Characters;
@@ -145,8 +146,7 @@ public class Brawlers extends BaseSubScene {
                                                 1,
                                                 getRarityColor(character.getRarity())));
 
-                Image portrait = new Image(
-                                menu.drawables.getDrawable(UPath.images("portrait/" + character.getPortraitPath())));
+                Image portrait = new Image(new TextureRegionDrawable(menu.portraitAtlas.findRegion(character.getPortraitId())));
 
                 Label.LabelStyle nameStyle = new Label.LabelStyle();
                 nameStyle.font = TrueTypeFont.getFont(

@@ -15,7 +15,7 @@ public class World {
 
     public World(FileHandle file) {
         map = new TmxMapLoader().load(file.path());
-
+      
     }
 
     private void createTiles() {

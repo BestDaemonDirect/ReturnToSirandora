@@ -11,19 +11,21 @@ import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.characters.defenition.CharacterDescription;
 import com.returntosirandora.characters.enums.CharacterType;
 import com.returntosirandora.charactersLogic.Character;
-import com.returntosirandora.content.maps.WorldDescription;
+import com.returntosirandora.content.maps.MapDescription;
 
 public class MatchPlayers {
     private String chrId;
 
     private Character player;
+    private Character killer;
     private Array<Character> characters = new Array<>();
+    
 
     private List<List<Float>> availableKillerSP = new ArrayList<>();
     private List<List<Float>> availableSurvivalSP = new ArrayList<>();
     private List<List<Float>> availableProtectorSP = new ArrayList<>();
 
-    public MatchPlayers(String chrId, WorldDescription worldDesc) {
+    public MatchPlayers(String chrId, MapDescription worldDesc) {
         this.chrId = chrId;
 
         availableKillerSP.addAll(worldDesc.getKillerSP());
@@ -31,36 +33,49 @@ public class MatchPlayers {
         availableProtectorSP.addAll(worldDesc.getProtectorSP());
 
         createSelection();
+        createKiller();
 
+        
+
+    }
+
+    private void createKiller(){
+        if (player.isKiller()){
+            killer = player;
+            return;
+        }
+
+        for (Character character : characters){
+            if (character.isKiller()){
+                killer = character;
+                break;
+            }
+
+        }
     }
 
     private void createSelection() {
         CharacterDescription playerDesc = Characters.get(chrId);
         player = new Character(playerDesc);
 
-        switch (playerDesc.getTypeCharacter()) {
-            case KILLER:
-                spawn(player, availableKillerSP);
-                addRandomPlayers(CharacterType.SURVIVAL, 4, availableSurvivalSP);
-                addRandomPlayers(CharacterType.PROTECTOR, 1, availableProtectorSP);
-                break;
+        if (player.isKiller()){
+            spawn(player, availableKillerSP);
+            addRandomPlayers(CharacterType.SURVIVAL, 4, availableSurvivalSP);
+            addRandomPlayers(CharacterType.PROTECTOR, 1, availableProtectorSP);
+        }
 
-            case SURVIVAL:
-                spawn(player, availableSurvivalSP);
-                addRandomPlayers(CharacterType.SURVIVAL, 3, availableSurvivalSP);
-                addRandomPlayers(CharacterType.KILLER, 1, availableKillerSP);
-                addRandomPlayers(CharacterType.PROTECTOR, 1, availableProtectorSP);
-                break;
+        else if (player.isSurvival()){
+            spawn(player, availableSurvivalSP);
+            addRandomPlayers(CharacterType.SURVIVAL, 3, availableSurvivalSP);
+            addRandomPlayers(CharacterType.KILLER, 1, availableKillerSP);
+            addRandomPlayers(CharacterType.PROTECTOR, 1, availableProtectorSP);
+        } 
 
-            case PROTECTOR:
-                spawn(player, availableProtectorSP);
-                addRandomPlayers(CharacterType.SURVIVAL, 4, availableSurvivalSP);
-                addRandomPlayers(CharacterType.KILLER, 1, availableKillerSP);
-                break;
-
-            case NOT_ANYBODY:
-                break;
-
+        else if (player.isProtector()){        
+            spawn(player, availableProtectorSP);
+            addRandomPlayers(CharacterType.SURVIVAL, 4, availableSurvivalSP);
+            addRandomPlayers(CharacterType.KILLER, 1, availableKillerSP);
+    
         }
 
     }
@@ -100,13 +115,21 @@ public class MatchPlayers {
         character.setPosition(point.get(0), point.get(1));
     }
 
+
+
+
     public Character getPlayer() {
         return player;
+    }
+
+    public Character getKiller(){
+        return killer;
     }
 
     public Array<Character> getCharacters() {
         return characters;
     }
+    
 
     public void update(float deltaTime) {
         player.update(deltaTime);

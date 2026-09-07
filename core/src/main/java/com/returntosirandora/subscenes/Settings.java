@@ -13,13 +13,19 @@ import com.badlogic.gdx.scenes.scene2d.ui.Slider;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
-
+import com.returntosirandora.game.RTSOptions;
 import com.returntosirandora.ui.TrueTypeFont;
 
 public class Settings extends BaseSubScene {
 
         private BitmapFont font;
         private BitmapFont titleFont;
+
+        @Override 
+        public void hide(){
+                super.hide();
+                RTSOptions.saveOptions();
+        }
 
         @Override
         public void create(Stage stage) {
@@ -135,7 +141,7 @@ public class Settings extends BaseSubScene {
                         public void changed(ChangeEvent event, Actor actor) {
 
                                 boolean value = fullscreen.isChecked();
-
+                                RTSOptions.instance.fullscreen = value;
                                 menu.game.setFullscreen(value);
                         }
                 });
@@ -146,6 +152,7 @@ public class Settings extends BaseSubScene {
 
                                 boolean value = vsync.isChecked();
 
+                                RTSOptions.instance.vsyncEnabled = value;
                                 menu.game.setVsync(value);
                         }
                 });
@@ -160,6 +167,7 @@ public class Settings extends BaseSubScene {
                                         return;
                                 }
 
+                                RTSOptions.instance.fpsLimit = value;
                                 menu.game.setFps(value);
                         }
                 });
@@ -264,10 +272,10 @@ public class Settings extends BaseSubScene {
                                 float volume = slider.getValue();
 
                                 if (key.equals("music.volume")) {
-
-                                        if (menu.MUSIC_MENU != null) {
-                                                menu.MUSIC_MENU.setVolume(volume);
-                                        }
+                                        RTSOptions.instance.musicVolume = volume;
+                                        menu.MUSIC_MENU.setVolume(volume);
+                                } else {
+                                        RTSOptions.instance.sfxVolume = volume;
                                 }
 
                         }

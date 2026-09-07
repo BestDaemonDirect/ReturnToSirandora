@@ -1,0 +1,40 @@
+characters-portrait.png
+size: 256, 256
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+chrDreadMatrix
+    rotate: false
+    xy: 64, 0
+    size: 64, 64
+    orig: 64, 64
+    offset: 0, 0
+    index: 0
+chrFred
+    rotate: false
+    xy: 128, 0
+    size: 64, 64
+    orig: 64, 64
+    offset: 0, 0
+    index: 0
+chrRayan
+    rotate: false
+    xy: 128, 64
+    size: 64, 64
+    orig: 64, 64
+    offset: 0, 0
+    index: 0
+chrSummon
+    rotate: false
+    xy: 192, 128
+    size: 64, 64
+    orig: 64, 64
+    offset: 0, 0
+    index: 0
+chrUndefined
+    rotate: false
+    xy: 192, 192
+    size: 64, 64
+    orig: 64, 64
+    offset: 0, 0
+    index: 0

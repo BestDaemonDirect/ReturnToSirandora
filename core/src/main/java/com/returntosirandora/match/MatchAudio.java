@@ -17,15 +17,13 @@ public class MatchAudio {
     private Music WORLD_THEME;
     private Music CHASE_THEME;
 
-    private float MASTER_VOLUME;
+    private float MASTER_VOLUME = 1f;
 
     // For chase theme
     private Array<Character> characters = new Array<>();
     private Character player;
 
-    public MatchAudio(FileHandle worldMusicPath, FileHandle chaseMusicPath, float masterVolume) {
-        MASTER_VOLUME = masterVolume;
-
+    public MatchAudio(FileHandle worldMusicPath, FileHandle chaseMusicPath) {
         WORLD_THEME = Gdx.audio.newMusic(worldMusicPath);
         CHASE_THEME = Gdx.audio.newMusic(chaseMusicPath);
 
@@ -50,6 +48,8 @@ public class MatchAudio {
     public void update(float deltaTime) {
         if (!player.isKiller()) {
             playAsEscaper(deltaTime);
+        } else {
+            setChaseVolume(1f);
         }
     }
 

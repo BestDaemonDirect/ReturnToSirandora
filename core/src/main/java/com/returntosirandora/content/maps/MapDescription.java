@@ -1,13 +1,13 @@
 package com.returntosirandora.content.maps;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import com.badlogic.gdx.files.FileHandle;
 import com.returntosirandora.utils.Johnson;
 
-public class WorldDescription {
+public class MapDescription {
     private boolean isNull = false;
     private String mapId;
 
@@ -18,18 +18,24 @@ public class WorldDescription {
     private List<List<Float>> survivalSpawnPoints = new ArrayList<>();
     private List<List<Float>> killerSpawnPoints = new ArrayList<>();
 
-    public WorldDescription() {
+    public MapDescription() {
         this.isNull = true;
     }
 
-    public WorldDescription(FileHandle jsonMetaPath) {
+    public MapDescription(FileHandle jsonMetaPath) {
         Johnson jsonMeta = new Johnson(jsonMetaPath);
 
         this.mapId = jsonMeta.getStr("mapId");
         this.tmxPath = jsonMeta.getStr("path.tmx");
         this.worldThemePath = jsonMeta.getStr("path.worldTheme");
 
-        Map<String, List<List<Double>>> spawnKey = Map.of();
+
+        @SuppressWarnings("unchecked")
+        HashMap<String, List<List<Double>>> spawnKey = jsonMeta.get("spawn", HashMap.class);
+
+        if (spawnKey == null){
+            return;
+        }
 
         if (spawnKey.containsKey("survivals")) {
             this.survivalSpawnPoints.addAll(convertSpawnPoints(spawnKey.get("survivals")));
@@ -42,6 +48,8 @@ public class WorldDescription {
         if (spawnKey.containsKey("killers")) {
             this.killerSpawnPoints.addAll(convertSpawnPoints(spawnKey.get("killers")));
         }
+
+        
 
     }
 
