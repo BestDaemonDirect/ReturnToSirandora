@@ -5,6 +5,7 @@ import java.util.HashMap;
 
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Json;
+import com.badlogic.gdx.utils.JsonWriter.OutputType;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -16,6 +17,7 @@ public class Johnson {
 
     private static Json getJson() {
         Json json = new Json();
+        json.setOutputType(OutputType.json);
 
         return json;
     }

@@ -90,11 +90,6 @@ public class Menu extends BaseScene {
     }
 
     @Override
-    public void resize(int width, int height) {
-        super.resize(width, height);
-    }
-
-    @Override
     public void render(float deltaTime) {
         super.render(deltaTime);
 

@@ -2,6 +2,7 @@ package com.returntosirandora.charactersLogic;
 
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
 
 import java.util.HashMap;
 
@@ -10,7 +11,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-
+import com.returntosirandora.blocks.BaseBlock;
 import com.returntosirandora.characters.defenition.CharacterDescription;
 import com.returntosirandora.utils.UAssets;
 import com.returntosirandora.utils.UPath;
@@ -45,6 +46,9 @@ public class BaseCharacter {
     protected float stamina;
     protected float staminaMax;
 
+    // Blocks
+    protected Array<BaseBlock> blocks = new Array<>();
+
     // Flip
     protected boolean flipX;
 
@@ -54,7 +58,7 @@ public class BaseCharacter {
 
     // Animation
     protected final HashMap<Integer, Animation<TextureRegion>> animationDict = new HashMap<>();
-    protected TextureAtlas mainAtlas;
+
     protected Sprite mainSprite;
     protected int animState = 0;
     protected float animTimer = 0f;
@@ -72,7 +76,7 @@ public class BaseCharacter {
 
         // 0 - Idle, 1 - Walk, 2 - Run, 3 - Stun, 4 - dead
        
-        this.mainAtlas = UAssets.getAtlas(UPath.images(character.getAtlasPath()));
+        TextureAtlas mainAtlas = UAssets.getAtlas(UPath.images(character.getAtlasPath()));
         this.animationDict.put(0, new Animation<>(0.1f, mainAtlas.findRegions("chrIdle"), Animation.PlayMode.LOOP));
         this.animationDict.put(1, new Animation<>(0.1f, mainAtlas.findRegions("chrWalk"), Animation.PlayMode.LOOP));
         this.animationDict.put(2, new Animation<>(0.1f, mainAtlas.findRegions("chrRun"), Animation.PlayMode.LOOP));
@@ -84,6 +88,11 @@ public class BaseCharacter {
     }
 
     // Only set
+    public void setBlocks(Array<BaseBlock> blocks){
+        this.blocks.addAll(blocks);
+        
+    }
+
     public void setPosition(float x, float y) {
         hitbox.x = x;
         hitbox.y = y;
@@ -149,9 +158,6 @@ public class BaseCharacter {
 
     }
 
-    public void dispose() {
-        mainAtlas.dispose();
 
-    }
 
 }

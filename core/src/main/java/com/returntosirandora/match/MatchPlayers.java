@@ -7,6 +7,8 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
+
+import com.returntosirandora.blocks.BaseBlock;
 import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.characters.defenition.CharacterDescription;
 import com.returntosirandora.characters.enums.CharacterType;
@@ -34,10 +36,14 @@ public class MatchPlayers {
 
         createSelection();
         createKiller();
-
-        
-
     }
+
+
+    public void setWorldBlocks(Array<BaseBlock> blocks){
+        player.setBlocks(blocks);
+    }
+
+
 
     private void createKiller(){
         if (player.isKiller()){
@@ -142,13 +148,5 @@ public class MatchPlayers {
         }
 
         player.render(batch);
-    }
-
-    public void dispose() {
-        for (Character character : characters) {
-            character.dispose();
-        }
-
-        player.dispose();
     }
 }

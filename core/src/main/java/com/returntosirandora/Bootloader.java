@@ -16,6 +16,9 @@ import com.returntosirandora.utils.UPath;
 public class Bootloader {
     public static final String START_SCENE = "menu";
     public static final HashMap<String, String> SCENES = new HashMap<>(Map.of(
+            "load-menu", "com.returntosirandora.scenes.LoadMenu",
+            "load-game", "com.returntosirandora.scenes.LoadGame",
+
             "menu", "com.returntosirandora.scenes.Menu",
             "match", "com.returntosirandora.scenes.GamePlay"));
 

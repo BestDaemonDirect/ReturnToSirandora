@@ -3,6 +3,7 @@ package com.returntosirandora.charactersLogic;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.MathUtils;
+import com.returntosirandora.blocks.BaseBlock;
 import com.returntosirandora.characters.defenition.CharacterDescription;
 
 public class Character extends BaseCharacter {
@@ -92,6 +93,7 @@ public class Character extends BaseCharacter {
 
     public void update(float deltaTime) {
         animTimer += deltaTime;
+        
 
         if (!isStunned) {
             controlPlayer(deltaTime);
@@ -108,8 +110,14 @@ public class Character extends BaseCharacter {
         controlAnimation();
 
         hitbox.x += velocity.x * deltaTime;
+        for (BaseBlock block : blocks){
+            block.collisionWithX(this);
+        }
 
         hitbox.y += velocity.y * deltaTime;
+        for (BaseBlock block : blocks){
+            block.collisionWithY(this);
+        }
 
     }
 

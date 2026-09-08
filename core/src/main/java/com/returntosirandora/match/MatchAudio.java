@@ -7,6 +7,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
 import com.returntosirandora.charactersLogic.Character;
+import com.returntosirandora.game.RTSOptions;
 
 public class MatchAudio {
     private static final float CHASE_DISTANCE = 3000f;
@@ -17,7 +18,7 @@ public class MatchAudio {
     private Music WORLD_THEME;
     private Music CHASE_THEME;
 
-    private float MASTER_VOLUME = 1f;
+    private float MASTER_VOLUME = RTSOptions.instance.musicVolume;
 
     // For chase theme
     private Array<Character> characters = new Array<>();

@@ -121,11 +121,11 @@ public class Settings extends BaseSubScene {
                                 165,
                                 240);
 
-                boolean fullscreenValue = true;
+                boolean fullscreenValue = RTSOptions.instance.fullscreen;
 
-                boolean vsyncValue = true;
+                boolean vsyncValue = RTSOptions.instance.vsyncEnabled;
 
-                int fpsValue = 0;
+                int fpsValue = RTSOptions.instance.fpsLimit;
 
                 fullscreen.setChecked(fullscreenValue);
                 vsync.setChecked(vsyncValue);
@@ -260,6 +260,11 @@ public class Settings extends BaseSubScene {
                                 createSliderStyle());
 
                 float value = 1;
+                if (key.equals("music.volume")){
+                        value = RTSOptions.instance.musicVolume;
+                } else {
+                        value = RTSOptions.instance.sfxVolume;
+                }
 
                 slider.setValue(value);
 

@@ -11,8 +11,7 @@ import com.badlogic.gdx.utils.viewport.ScreenViewport;
 public class BaseScene implements SceneInterface {
     public GameApplication game;
     public RTSRouter router;
-
-    Stage mainStage;
+    public Stage mainStage;
 
     public BaseScene initScene(GameApplication game) {
         this.game = game;

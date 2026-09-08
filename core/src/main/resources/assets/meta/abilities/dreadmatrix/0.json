@@ -2,8 +2,8 @@
     "ref.chrId": "dreadmatrix",
     "ref.whichAbility": 0,
 
-    "name": "Asteroid",
-    "desc": "Nothing",
+    "name": "Sinful Earth",
+    "desc": "Dread Matrix hurls an asteroid at the target, dealing significant damage.",
 
     "attribute.coolDown": 15
 }

@@ -25,21 +25,19 @@ public class Match {
     public Match(String chrId, String mapId) {
         MapDescription worldDesc = Maps.get(mapId);
 
+        // World
+        this.world = new World(UPath.maps(worldDesc.getTmxPath()));
+
         // Players
         this.players = new MatchPlayers(chrId, worldDesc);
+        this.players.setWorldBlocks(this.world.getTiles());
 
-       
 
         // Audio
-        this.audio = new MatchAudio(
-                UPath.music(worldDesc.getWorldThemePath()),
-                UPath.music(players.getKiller().getDescription().getChaseThemePath()));
+        this.audio = new MatchAudio(UPath.music(worldDesc.getWorldThemePath()), UPath.music(players.getKiller().getDescription().getChaseThemePath()));
 
         this.audio.setPlayer(players.getPlayer());
         this.audio.setCharacters(players.getCharacters());
-
-        // World
-        this.world = new World(UPath.maps(worldDesc.getTmxPath()));
 
         // Renderer
         this.renderer = new MatchRenderer(world, players);
@@ -72,7 +70,6 @@ public class Match {
     public void dispose() {
         renderer.dispose();
 
-        players.dispose();
         world.dispose();
         audio.dispose();
 

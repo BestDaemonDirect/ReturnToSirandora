@@ -6,8 +6,6 @@ import com.returntosirandora.camera.GameCamera;
 import com.returntosirandora.world.World;
 
 public class MatchRenderer {
-    private static final float UNIT_SCALE = 8f;
-
     private SpriteBatch batch;
 
     private GameCamera camera;
@@ -20,7 +18,7 @@ public class MatchRenderer {
         this.batch = new SpriteBatch();
         this.camera = new GameCamera();
 
-        this.worldRenderer = new OrthogonalTiledMapRenderer(world.getMap(), UNIT_SCALE);
+        this.worldRenderer = new OrthogonalTiledMapRenderer(world.getMap());
         this.players = players;
     }
 

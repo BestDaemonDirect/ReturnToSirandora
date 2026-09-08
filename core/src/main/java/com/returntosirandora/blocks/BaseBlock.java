@@ -6,15 +6,16 @@ import com.returntosirandora.charactersLogic.BaseCharacter;
 public class BaseBlock {
     protected Rectangle hitbox;
 
-    public BaseBlock(float x, float y) {
-        hitbox = new Rectangle(x, y, 64, 64);
+    public BaseBlock(float x, float y, float w, float h) {
+        hitbox = new Rectangle(x, y, w, h);
     }
 
     public void collisionWithX(BaseCharacter player) {
         Rectangle playerHitbox = player.getHitbox();
         float dx = player.getVelocity().x;
+        
 
-        if (hitbox.contains(player.getHitbox())) {
+        if (hitbox.overlaps(playerHitbox)) {
             if (dx > 0) {
                 playerHitbox.x = hitbox.x - playerHitbox.width;
             }

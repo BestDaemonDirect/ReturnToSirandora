@@ -2,8 +2,8 @@
     "ref.chrId": "dreadmatrix",
     "ref.whichAbility": 1,
 
-    "name": "A Short Cut",
-    "desc": "Nothing",
+    "name": "The Short Cut",
+    "desc": "For 7 seconds, DreadMatrix will be unaffected by obstacles, allowing it to pass through walls.",
 
     "attribute.coolDown": 30
 }
