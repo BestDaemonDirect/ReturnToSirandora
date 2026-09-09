@@ -1,3 +1,8 @@
 {
-    
+    "ref.chrId": "hank",
+    "ref.whichAbility": 0,
+
+    "name": "Interception",
+    "desc": "",
+    "attribute.coolDown": 15
 }

@@ -47,20 +47,20 @@ public class CharacterAbilities {
         ABILITY_DREADMATRIX_0 = register(new CharacterAbilityDescription(UPath.meta("abilities/dreadmatrix/0.json")));
         ABILITY_DREADMATRIX_1 = register(new CharacterAbilityDescription(UPath.meta("abilities/dreadmatrix/1.json")));
 
-        ABILITY_LOU_0 = register(new CharacterAbilityDescription("lou", 0));
-        ABILITY_LOU_1 = register(new CharacterAbilityDescription("lou", 1));
+        ABILITY_LOU_0 = register(new CharacterAbilityDescription(UPath.meta("abilities/lou/0.json")));
+        ABILITY_LOU_1 = register(new CharacterAbilityDescription(UPath.meta("abilities/lou/1.json")));
 
         ABILITY_WILL_0 = register(new CharacterAbilityDescription(UPath.meta("abilities/will/0.json")));
         ABILITY_WILL_1 = register(new CharacterAbilityDescription(UPath.meta("abilities/will/1.json")));
 
-        ABILITY_REMI_0 = register(new CharacterAbilityDescription("remi", 0));
-        ABILITY_REMI_1 = register(new CharacterAbilityDescription("remi", 1));
+        ABILITY_REMI_0 = register(new CharacterAbilityDescription(UPath.meta("abilities/remi/0.json")));
+        ABILITY_REMI_1 = register(new CharacterAbilityDescription(UPath.meta("abilities/remi/1.json")));
 
-        ABILITY_SUMMON_0 = register(new CharacterAbilityDescription("summon", 0));
-        ABILITY_SUMMON_1 = register(new CharacterAbilityDescription("summon", 1));
+        ABILITY_SUMMON_0 = register(new CharacterAbilityDescription(UPath.meta("abilities/summon/0.json")));
+        ABILITY_SUMMON_1 = register(new CharacterAbilityDescription(UPath.meta("abilities/summon/1.json")));
 
-        ABILITY_HANK_0 = register(new CharacterAbilityDescription("hank", 0));
-        ABILITY_HANK_1 = register(new CharacterAbilityDescription("hank", 1));
+        ABILITY_HANK_0 = register(new CharacterAbilityDescription(UPath.meta("abilities/hank/0.json")));
+        ABILITY_HANK_1 = register(new CharacterAbilityDescription(UPath.meta("abilities/hank/1.json")));
 
     }
 

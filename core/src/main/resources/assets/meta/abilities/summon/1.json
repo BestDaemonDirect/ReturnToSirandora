@@ -1,0 +1,8 @@
+{
+    "ref.chrId": "summon",
+    "ref.whichAbility": 1,
+
+    "name": "Tactical retreat",
+    "desc": "",
+    "attribute.coolDown": 15
+}

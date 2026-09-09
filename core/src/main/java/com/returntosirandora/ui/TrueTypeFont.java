@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.returntosirandora.utils.UPath;
 
 public class TrueTypeFont {
+
     private static final FileHandle pixelFontPath = UPath.font("PixelFont.ttf");
 
     public static BitmapFont getFont(int fontSize, Color fontColor) {

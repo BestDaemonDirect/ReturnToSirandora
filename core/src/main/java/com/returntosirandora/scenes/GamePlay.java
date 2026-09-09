@@ -9,7 +9,6 @@ import com.returntosirandora.ui.TrueTypeFont;
 
 public class GamePlay extends BaseScene {
     Match match;
-    Label label;
     Label labelFps;
 
     @Override
@@ -23,12 +22,10 @@ public class GamePlay extends BaseScene {
         LabelStyle labelStyle = new LabelStyle();
         labelStyle.font = TrueTypeFont.getFont(32, Color.BLUE);
 
-        label = new Label("", labelStyle);
 
         labelFps = new Label("", labelStyle);
         labelFps.setPosition(200, 200);
 
-        mainStage.addActor(label);
         mainStage.addActor(labelFps);
 
     }
@@ -39,7 +36,7 @@ public class GamePlay extends BaseScene {
 
         match.update(deltaTime);
 
-        label.setText( match.getPlayers().getPlayer().getHitbox().toString());
+    
         labelFps.setText((int)Gdx.graphics.getFramesPerSecond());
 
         if (match.getState() == Match.MatchState.REDIRECT) {

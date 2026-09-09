@@ -51,12 +51,20 @@ public class GameApplication extends Game {
         if (fullscreen) {
             Gdx.graphics.setFullscreenMode(defaultMode);
         } else {
-            Gdx.graphics.setWindowedMode(defaultMode.width, defaultMode.height);
+            Gdx.graphics.setWindowedMode((int) (defaultMode.width * 0.9), (int) (defaultMode.height * 0.9));
         }
     }
 
     public void exit() {
         Gdx.app.exit();
+    }
+
+    public int getWidth() {
+        return Gdx.graphics.getWidth();
+    }
+
+    public int getHeight() {
+        return Gdx.graphics.getHeight();
     }
 
 }

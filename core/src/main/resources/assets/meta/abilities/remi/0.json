@@ -1,0 +1,8 @@
+{
+    "ref.chrId": "remi",
+    "ref.whichAbility": 0,
+
+    "name": "You won't catch me!",
+    "desc": "",
+    "attribute.coolDown": 10
+}

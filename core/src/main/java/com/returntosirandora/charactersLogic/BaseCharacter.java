@@ -76,7 +76,7 @@ public class BaseCharacter {
 
         // 0 - Idle, 1 - Walk, 2 - Run, 3 - Stun, 4 - dead
        
-        TextureAtlas mainAtlas = UAssets.getAtlas(UPath.images(character.getAtlasPath()));
+        TextureAtlas mainAtlas = UAssets.get(UPath.images(character.getAtlasPath()), TextureAtlas.class);
         this.animationDict.put(0, new Animation<>(0.1f, mainAtlas.findRegions("chrIdle"), Animation.PlayMode.LOOP));
         this.animationDict.put(1, new Animation<>(0.1f, mainAtlas.findRegions("chrWalk"), Animation.PlayMode.LOOP));
         this.animationDict.put(2, new Animation<>(0.1f, mainAtlas.findRegions("chrRun"), Animation.PlayMode.LOOP));

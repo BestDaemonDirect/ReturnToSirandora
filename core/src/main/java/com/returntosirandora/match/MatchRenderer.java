@@ -6,6 +6,7 @@ import com.returntosirandora.camera.GameCamera;
 import com.returntosirandora.world.World;
 
 public class MatchRenderer {
+
     private SpriteBatch batch;
 
     private GameCamera camera;
@@ -30,9 +31,9 @@ public class MatchRenderer {
 
         camera.update(deltaTime, players.getPlayer().getPosition());
 
-        worldRenderer.setView(camera.getCamera());
         batch.setProjectionMatrix(camera.getCombined());
-        
+        worldRenderer.setView(camera.getCamera());
+
         worldRenderer.render();
 
         batch.begin();

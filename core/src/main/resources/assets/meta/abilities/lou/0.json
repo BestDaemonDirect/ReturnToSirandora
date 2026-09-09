@@ -1,0 +1,9 @@
+{
+    "ref.chrId": "lou",
+    "ref.whichAbility": 0,
+
+    "name": "Turbo mode",
+    "desc": "",
+    "attribute.coolDown": 20
+
+}

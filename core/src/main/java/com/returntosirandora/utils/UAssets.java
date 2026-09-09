@@ -2,10 +2,10 @@ package com.returntosirandora.utils;
 
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.files.FileHandle;
-import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 
 public class UAssets {
-    private static AssetManager manager = new AssetManager();
+
+    private static final AssetManager manager = new AssetManager();
 
     public static boolean isReady() {
         return manager.update();
@@ -15,16 +15,16 @@ public class UAssets {
         manager.finishLoading();
     }
 
-    public static void unloadAtlas(FileHandle atlasPath) {
-        manager.unload(atlasPath.path());
+    public static <T> void load(FileHandle path, Class<T> type) {
+        manager.load(path.path(), type);
     }
 
-    public static void loadAtlas(FileHandle atlasPath) {
-        manager.load(atlasPath.path(), TextureAtlas.class);
+    public static <T> void unload(FileHandle path) {
+        manager.unload(path.path());
     }
 
-    public static TextureAtlas getAtlas(FileHandle atlasPath) {
-        return manager.get(atlasPath.path(), TextureAtlas.class);
+    public static <T> T get(FileHandle path, Class<T> type) {
+        return manager.get(path.path(), type);
     }
 
     public static void dispose() {

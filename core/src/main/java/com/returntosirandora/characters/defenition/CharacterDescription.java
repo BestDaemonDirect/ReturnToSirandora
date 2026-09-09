@@ -181,6 +181,10 @@ public class CharacterDescription {
         this.ability2 = ability2;
     }
 
+    public static String getDefaultAtlasPath(){
+        return DEFAULT_ATLAS_PATH;
+    }
+
     public String toString() {
         return "<" + chrName + " - " + chrId + ">";
     }

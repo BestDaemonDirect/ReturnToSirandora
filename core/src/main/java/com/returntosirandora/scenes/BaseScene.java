@@ -9,10 +9,12 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 
 public class BaseScene implements SceneInterface {
+
     public GameApplication game;
     public RTSRouter router;
     public Stage mainStage;
 
+    @Override
     public BaseScene initScene(GameApplication game) {
         this.game = game;
 

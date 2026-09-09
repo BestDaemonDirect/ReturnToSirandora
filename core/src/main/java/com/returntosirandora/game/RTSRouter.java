@@ -18,9 +18,9 @@ public class RTSRouter {
 
     private final GameApplication game;
 
-    private List<String> allScenes = new ArrayList<>();
+    private final List<String> allScenes = new ArrayList<>();
 
-    private String StartScene;
+    private final String StartScene;
     private String currentName;
     private String whichScene;
 
@@ -104,6 +104,7 @@ public class RTSRouter {
             currentScene = sceneDict.get(whichScene).get();
 
             currentScene.create(currentName);
+            currentScene.resize(game.getWidth(), game.getHeight());
 
         }
 

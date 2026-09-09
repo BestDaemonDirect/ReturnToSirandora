@@ -1,0 +1,9 @@
+{
+    "ref.chrId": "lou",
+    "ref.whichAbility": 1,
+
+    "name": "Ecology",
+    "desc": "",
+    "attribute.coolDown": 35
+
+}

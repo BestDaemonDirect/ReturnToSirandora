@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Map;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
@@ -13,289 +12,230 @@ import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
-import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane.ScrollPaneStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 
 import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.characters.defenition.CharacterDescription;
 import com.returntosirandora.characters.enums.CharacterRarity;
-import com.returntosirandora.ui.TrueTypeFont;
-import com.returntosirandora.utils.UPath;
 
 public class Brawlers extends BaseSubScene {
 
-        private BitmapFont font;
+    @Override
+    public void create(Stage stage) {
 
-        @Override
-        public void create(Stage stage) {
-                font = TrueTypeFont.getFont(18, Color.WHITE, Color.BLACK);
+        root.pad(20);
 
-                root.pad(20);
+        Table sidebar = createSidebar();
 
-                Table sidebar = createSidebar();
+        Table content = new Table();
 
-                Table content = new Table();
+        Label title = new Label("Characters", menu.labelStyle18);
 
-                Label.LabelStyle titleStyle = new Label.LabelStyle();
-                titleStyle.font = TrueTypeFont.getFont(28, Color.WHITE, Color.BLACK);
+        content.add(title)
+                .left()
+                .growX()
+                .padBottom(20)
+                .row();
 
-                Label title = new Label("CHARACTERS", titleStyle);
+        Table charactersTable = createCharactersTable();
 
-                content.add(title)
-                                .left()
-                                .growX()
-                                .padBottom(20)
-                                .row();
+        ScrollPane scrollPane = new ScrollPane(charactersTable, menu.scrollPaneStyle);
 
-                Table charactersTable = createCharactersTable();
+        scrollPane.setFadeScrollBars(false);
+        scrollPane.setScrollingDisabled(true, false);
+        scrollPane.setForceScroll(false, true);
+        scrollPane.setOverscroll(false, false);
+        scrollPane.setSmoothScrolling(true);
+        scrollPane.setScrollBarPositions(false, false);
 
-                ScrollPaneStyle scrollStyle = new ScrollPaneStyle();
-                scrollStyle.vScroll = menu.drawables.getDrawable(
-                                6,
-                                1,
-                                new Color(0.12f, 0.12f, 0.14f, 1f));
+        content.add(scrollPane)
+                .grow()
+                .fill();
 
-                scrollStyle.vScrollKnob = menu.drawables.getDrawable(
-                                6,
-                                80,
-                                new Color(0.45f, 0.45f, 0.48f, 1f));
+        root.add(sidebar)
+                .width(210)
+                .fillY()
+                .left()
+                .top();
 
-                ScrollPane scrollPane = new ScrollPane(
-                                charactersTable,
-                                scrollStyle);
+        root.add(content)
+                .grow()
+                .fill()
+                .padLeft(20);
 
-                scrollPane.setFadeScrollBars(false);
-                scrollPane.setScrollingDisabled(true, false);
-                scrollPane.setForceScroll(false, true);
-                scrollPane.setOverscroll(false, false);
-                scrollPane.setSmoothScrolling(true);
-                scrollPane.setScrollBarPositions(false, false);
+        stage.addActor(root);
+    }
 
-                content.add(scrollPane)
-                                .grow()
-                                .fill();
+    private Table createSidebar() {
+        Table sidebar = new Table();
 
-                root.add(sidebar)
-                                .width(210)
-                                .fillY()
-                                .left()
-                                .top();
+        sidebar.add().grow().row();
 
-                root.add(content)
-                                .grow()
-                                .fill()
-                                .padLeft(20);
+        return sidebar;
+    }
 
-                stage.addActor(root);
+    private Table createCharactersTable() {
+        Table table = new Table();
+
+        List<CharacterDescription> characters = Characters.getAll();
+
+        int column = 0;
+
+        for (CharacterDescription character : characters) {
+            Table card = createCharacterCard(character);
+
+            table.add(card)
+                    .width(250)
+                    .height(300)
+                    .pad(10);
+
+            column++;
+
+            if (column >= 3) {
+                table.row();
+                column = 0;
+            }
         }
 
-        private Table createSidebar() {
-                Table sidebar = new Table();
+        table.top();
+        table.left();
 
-                Label.LabelStyle style = new Label.LabelStyle();
-                style.font = font;
+        return table;
+    }
 
-                sidebar.add().grow().row();
+    private Table createCharacterCard(CharacterDescription character) {
 
-                return sidebar;
-        }
+        Table card = new Table();
 
-        private Table createCharactersTable() {
-                Table table = new Table();
+        card.setTransform(true);
+        card.background(
+                menu.drawables.getDrawable(
+                        1,
+                        1,
+                        getRarityColor(character.getRarity())));
 
-                List<CharacterDescription> characters = Characters.getAll();
+        Image portrait = new Image(new TextureRegionDrawable(menu.portraitAtlas.findRegion(character.getPortraitId())));
 
-                int column = 0;
+        Label name = new Label(character.getName(), menu.labelStyle18);
 
-                for (CharacterDescription character : characters) {
-                        Table card = createCharacterCard(character);
+        card.add(portrait)
+                .width(220)
+                .height(220)
+                .center()
+                .padTop(10)
+                .row();
 
-                        table.add(card)
-                                        .width(250)
-                                        .height(300)
-                                        .pad(10);
+        card.add(name)
+                .center()
+                .padTop(10)
+                .padBottom(15)
+                .growX();
 
-                        column++;
+        card.addListener(
+                createCardListener(
+                        card,
+                        character));
 
-                        if (column >= 3) {
-                                table.row();
-                                column = 0;
-                        }
-                }
+        card.pack();
 
-                if (column != 0) {
-                        table.add()
-                                        .growX();
-                }
+        card.setOrigin(
+                card.getWidth() / 2f,
+                card.getHeight() / 2f);
 
-                table.top();
-                table.left();
+        return card;
+    }
 
-                return table;
-        }
+    private Color getRarityColor(CharacterRarity rarity) {
+        return switch (rarity) {
+            case COMMON ->
+                Color.LIGHT_GRAY;
+            case RARE ->
+                Color.GREEN;
+            case EPIC ->
+                Color.PURPLE;
+            case LEGENDARY ->
+                Color.GOLD;
+        };
 
-        private Table createCharacterCard(CharacterDescription character) {
+    }
 
-                Table card = new Table();
+    private InputListener createCardListener(Actor actor, CharacterDescription character) {
 
-                card.setTransform(true);
-                card.background(
-                                menu.drawables.getDrawable(
-                                                1,
-                                                1,
-                                                getRarityColor(character.getRarity())));
+        return new InputListener() {
 
-                Image portrait = new Image(new TextureRegionDrawable(menu.portraitAtlas.findRegion(character.getPortraitId())));
+            @Override
+            public void enter(
+                    InputEvent event,
+                    float x,
+                    float y,
+                    int pointer,
+                    Actor fromActor) {
 
-                Label.LabelStyle nameStyle = new Label.LabelStyle();
-                nameStyle.font = TrueTypeFont.getFont(
-                                20,
-                                Color.WHITE,
-                                Color.BLACK);
+                actor.clearActions();
 
-                Label name = new Label(
-                                character.getName(),
-                                nameStyle);
+                actor.addAction(
+                        Actions.scaleTo(
+                                1.04f,
+                                1.04f,
+                                0.1f));
+            }
 
-                card.add(portrait)
-                                .width(220)
-                                .height(220)
-                                .center()
-                                .padTop(10)
-                                .row();
+            @Override
+            public void exit(
+                    InputEvent event,
+                    float x,
+                    float y,
+                    int pointer,
+                    Actor toActor) {
 
-                card.add(name)
-                                .center()
-                                .padTop(10)
-                                .padBottom(15)
-                                .growX();
+                actor.clearActions();
 
-                card.addListener(
-                                createCardListener(
-                                                card,
-                                                character));
+                actor.addAction(
+                        Actions.scaleTo(
+                                1f,
+                                1f,
+                                0.1f));
+            }
 
-                card.pack();
+            @Override
+            public boolean touchDown(
+                    InputEvent event,
+                    float x,
+                    float y,
+                    int pointer,
+                    int button) {
 
-                card.setOrigin(
-                                card.getWidth() / 2f,
-                                card.getHeight() / 2f);
+                actor.clearActions();
 
-                return card;
-        }
+                actor.addAction(
+                        Actions.scaleTo(
+                                0.96f,
+                                0.96f,
+                                0.05f));
 
-        private Color getRarityColor(CharacterRarity rarity) {
-                switch (rarity) {
-                        case COMMON:
-                                return new Color(
-                                                0.35f,
-                                                0.48f,
-                                                0.55f,
-                                                1f);
+                return true;
+            }
 
-                        case RARE:
-                                return new Color(
-                                                0.85f,
-                                                0.58f,
-                                                0.12f,
-                                                1f);
+            @Override
+            public void touchUp(
+                    InputEvent event,
+                    float x,
+                    float y,
+                    int pointer,
+                    int button) {
 
-                        case EPIC:
-                                return new Color(
-                                                0.55f,
-                                                0.25f,
-                                                0.75f,
-                                                1f);
+                actor.clearActions();
 
-                        case LEGENDARY:
-                                return new Color(
-                                                0.85f,
-                                                0.20f,
-                                                0.08f,
-                                                1f);
+                actor.addAction(
+                        Actions.scaleTo(
+                                1.04f,
+                                1.04f,
+                                0.05f));
 
-                        default:
-                                return Color.GRAY;
-                }
-        }
-
-        private InputListener createCardListener(Actor actor, CharacterDescription character) {
-
-                return new InputListener() {
-
-                        @Override
-                        public void enter(
-                                        InputEvent event,
-                                        float x,
-                                        float y,
-                                        int pointer,
-                                        Actor fromActor) {
-
-                                actor.clearActions();
-
-                                actor.addAction(
-                                                Actions.scaleTo(
-                                                                1.04f,
-                                                                1.04f,
-                                                                0.1f));
-                        }
-
-                        @Override
-                        public void exit(
-                                        InputEvent event,
-                                        float x,
-                                        float y,
-                                        int pointer,
-                                        Actor toActor) {
-
-                                actor.clearActions();
-
-                                actor.addAction(
-                                                Actions.scaleTo(
-                                                                1f,
-                                                                1f,
-                                                                0.1f));
-                        }
-
-                        @Override
-                        public boolean touchDown(
-                                        InputEvent event,
-                                        float x,
-                                        float y,
-                                        int pointer,
-                                        int button) {
-
-                                actor.clearActions();
-
-                                actor.addAction(
-                                                Actions.scaleTo(
-                                                                0.96f,
-                                                                0.96f,
-                                                                0.05f));
-
-                                return true;
-                        }
-
-                        @Override
-                        public void touchUp(
-                                        InputEvent event,
-                                        float x,
-                                        float y,
-                                        int pointer,
-                                        int button) {
-
-                                actor.clearActions();
-
-                                actor.addAction(
-                                                Actions.scaleTo(
-                                                                1.04f,
-                                                                1.04f,
-                                                                0.05f));
-
-                                menu.redirect("current-chr", Map.of("chrId", character.getId()));
-                        }
-                };
-        }
+                menu.redirect("current-chr", Map.of("chrId", character.getId()));
+            }
+        };
+    }
 
 }
