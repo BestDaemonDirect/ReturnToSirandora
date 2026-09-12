@@ -1,8 +1,8 @@
 package com.returntosirandora.characters.content;
 
-import java.util.stream.Collectors;
 import java.util.HashMap;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import com.returntosirandora.characters.defenition.CharacterDescription;
 import com.returntosirandora.characters.enums.CharacterType;
@@ -23,6 +23,7 @@ public class Characters {
         public static CharacterDescription REDIS;
         public static CharacterDescription ALGOL;
         public static CharacterDescription DREADMATRIX;
+        public static CharacterDescription LEXUTLTRAMAN;
 
         // Survivals
         public static CharacterDescription LOU;
@@ -36,6 +37,8 @@ public class Characters {
         public static CharacterDescription JULIAN;
         public static CharacterDescription DJIKSTRA;
         public static CharacterDescription OMNIREST;
+        public static CharacterDescription AMPLIY;
+      
 
         // Defenders
         public static CharacterDescription HANK;
@@ -43,6 +46,9 @@ public class Characters {
         public static CharacterDescription ROSEMARY;
         public static CharacterDescription SYLVESTR;
         public static CharacterDescription GOCHAWADEN;
+        public static CharacterDescription RICOH;
+        public static CharacterDescription GOODWIN;
+        public static CharacterDescription DESERTER;
 
         // Main
         private static final CharacterDescription NULL_CHARACTER = new CharacterDescription();

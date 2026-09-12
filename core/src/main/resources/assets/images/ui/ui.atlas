@@ -1,54 +1,40 @@
 ui.png
-size: 512, 512
+size: 64, 64
 format: RGBA8888
 filter: Nearest, Nearest
 repeat: none
 uiButton
     rotate: false
-    xy: 0, 0
-    size: 128, 64
-    orig: 128, 64
-    offset: 0, 0
+    xy: 1, 18
+    size: 44, 11
     index: 0
 uiButtonOver
     rotate: false
-    xy: 0, 64
-    size: 128, 64
-    orig: 128, 64
-    offset: 0, 0
+    xy: 1, 1
+    size: 44, 11
     index: 0
 uiButtonDown
     rotate: false
-    xy: 0, 128
-    size: 128, 64
-    orig: 128, 64
-    offset: 0, 0
+    xy: 1, 1
+    size: 44, 11
     index: 0
-uiSmallButton
+uiCheckOn
     rotate: false
-    xy: 128, 0
-    size: 64, 64
-    orig: 64, 64
-    offset: 0, 0
+    xy: 1, 33
+    size: 13, 13
     index: 0
-uiSmallButtonOver
+uiCheckOff
     rotate: false
-    xy: 128, 64
-    size: 64, 64
-    orig: 64, 64
-    offset: 0, 0
+    xy: 1, 49
+    size: 13, 13
     index: 0
-uiSmallButtonDown
-    rotate: false
-    xy: 128, 128
-    size: 64, 64
-    orig: 64, 64
-    offset: 0, 0
+uiSliderH
+    rotate: false 
+    xy: 18, 39
+    size: 3, 43,
     index: 0
-vScroll
-    rotate: false
-    xy: 127, 247
-    size: 64, 16
-    orig: 64, 16
-    offset: 0, 0
+uiKnob
+    rotate: false 
+    xy: 17, 51
+    size: 9, 9
     index: 0

@@ -8,7 +8,7 @@ ability icon
 
 collision map characters +
 
-UI textures
+UI textures -
 
 Loading screen
 

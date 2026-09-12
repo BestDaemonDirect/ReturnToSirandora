@@ -67,12 +67,10 @@ public class CharacterAbilities {
     private static CharacterAbilityDescription register(CharacterAbilityDescription ability) {
         CharacterDescription character = Characters.get(ability.getChrId());
         if (!character.isNull()) {
-            if (ability.getWhichAbility() == 0) {
-                character.setAbility1(ability);
-            } else if (ability.getWhichAbility() == 1) {
-                character.setAbility2(ability);
-            } else {
-                ULogs.warning(ability.getChrId() + " " + ability + " third slot is not exist");
+            switch (ability.getWhichAbility()) {
+                case 0 ->  character.setAbility1(ability);
+                case 1 ->  character.setAbility2(ability);
+                default ->ULogs.warning(ability.getChrId() + " " + ability + " third slot is not exist");
             }
         } else {
             ULogs.warning(ability + " character is null! check meta.");

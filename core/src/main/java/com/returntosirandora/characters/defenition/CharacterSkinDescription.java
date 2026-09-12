@@ -77,6 +77,7 @@ public class CharacterSkinDescription {
         return chrAtlasPath;
     }
 
+    @Override
     public String toString() {
         return "<" + chrSkinName + " - " + chrSkinId + ">";
     }

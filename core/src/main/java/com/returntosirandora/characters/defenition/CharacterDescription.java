@@ -1,16 +1,14 @@
 package com.returntosirandora.characters.defenition;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.badlogic.gdx.files.FileHandle;
-import com.returntosirandora.characters.enums.CharacterRarity;
 import com.returntosirandora.characters.enums.CharacterClass;
+import com.returntosirandora.characters.enums.CharacterRarity;
 import com.returntosirandora.characters.enums.CharacterType;
 import com.returntosirandora.content.titles.Title;
 import com.returntosirandora.utils.Johnson;
-import com.returntosirandora.utils.ULogs;
-
-import java.util.ArrayList;
 
 public class CharacterDescription {
     private static final String DEFAULT_ATLAS_PATH = "atlas/characters/test/test.atlas";
@@ -18,7 +16,7 @@ public class CharacterDescription {
 
     private boolean isNull = false;
 
-    private String chrId = "...";
+    private String chrId;
 
     private Title chrTitle;
     private List<CharacterSkinDescription> chrSkins = new ArrayList<>();
@@ -77,7 +75,12 @@ public class CharacterDescription {
         this.chrChaseThemePath = jsonMeta.getStr("path.chaseTheme");
 
         // Attribute
-        this.chrHealth = jsonMeta.getInt("attribute.health", 0);
+        if (this.chrType == CharacterType.KILLER){
+            this.chrHealth = 9999;
+        } else {
+            this.chrHealth = jsonMeta.getInt("attribute.health", 0);
+        }
+        
         this.chrSpeed = jsonMeta.getInt("attribute.speed", 0);
         this.chrSpeedUp = jsonMeta.getInt("attribute.speedUp", 0);
         this.chrStamina = jsonMeta.getInt("attribute.stamina", 0);
@@ -185,6 +188,7 @@ public class CharacterDescription {
         return DEFAULT_ATLAS_PATH;
     }
 
+    @Override
     public String toString() {
         return "<" + chrName + " - " + chrId + ">";
     }

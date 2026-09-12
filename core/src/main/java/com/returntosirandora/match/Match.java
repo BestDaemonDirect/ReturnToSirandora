@@ -6,13 +6,7 @@ import com.returntosirandora.content.maps.Maps;
 import com.returntosirandora.utils.UPath;
 
 public class Match {
-    public static enum MatchState {
-        STARTING,
-        PROCESSING,
-        END,
-        RESULT,
-        REDIRECT
-    }
+
 
     private World world;
 
@@ -20,7 +14,7 @@ public class Match {
     private MatchPlayers players;
     private MatchAudio audio;
 
-    private MatchState matchState = MatchState.STARTING;
+   
 
     public Match(String chrId, String mapId) {
         MapDescription worldDesc = Maps.get(mapId);
@@ -42,10 +36,6 @@ public class Match {
         // Renderer
         this.renderer = new MatchRenderer(world, players);
 
-    }
-
-    public MatchState getState() {
-        return matchState;
     }
 
     public MatchPlayers getPlayers() {

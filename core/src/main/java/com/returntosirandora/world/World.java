@@ -6,13 +6,18 @@ import com.badlogic.gdx.maps.tiled.TiledMapTile;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.utils.Array;
-import com.returntosirandora.blocks.BaseBlock;
 
+// My Tiles!!!
+import com.returntosirandora.blocks.BaseBlock;
+import com.returntosirandora.blocks.TileBlock;
+
+
+// TODO: Spatial Hash
 public class World {
     private static final int TILE_SIZE = 64;
 
     private TiledMap map;
-    private Array<BaseBlock> blocks = new Array<>();
+    private Array<TileBlock> blocks = new Array<>();
     
 
     public World(FileHandle file) {
@@ -49,7 +54,7 @@ public class World {
 
     }
 
-    public Array<BaseBlock> getTiles() {
+    public Array<TileBlock> getTiles() {
         return blocks;
     }
 

@@ -4,21 +4,23 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
-import com.returntosirandora.utils.UPath;
+import com.returntosirandora.content.ContentPaths;
 
 public class TrueTypeFont {
-
-    private static final FileHandle pixelFontPath = UPath.font("PixelFont.ttf");
+    public static BitmapFont getFont(int fontSize){
+        BitmapFont font = getFont(fontSize, Color.WHITE);
+        return font;
+    }
 
     public static BitmapFont getFont(int fontSize, Color fontColor) {
-        BitmapFont font = getFont(pixelFontPath, fontSize, fontColor);
+        BitmapFont font = getFont(ContentPaths.PIXEL_FONT, fontSize, fontColor);
 
         return font;
     }
 
     public static BitmapFont getFont(int fontSize, Color fontColor, Color backFontColor) {
 
-        BitmapFont font = getFont(pixelFontPath, fontSize, fontColor, backFontColor);
+        BitmapFont font = getFont(ContentPaths.PIXEL_FONT, fontSize, fontColor, backFontColor);
 
         return font;
     }

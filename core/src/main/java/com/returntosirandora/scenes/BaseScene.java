@@ -14,6 +14,10 @@ public class BaseScene implements SceneInterface {
     public RTSRouter router;
     public Stage mainStage;
 
+    protected void setInput(){
+        Gdx.input.setInputProcessor(mainStage);
+    }
+
     @Override
     public BaseScene initScene(GameApplication game) {
         this.game = game;
@@ -22,7 +26,7 @@ public class BaseScene implements SceneInterface {
 
         mainStage = new Stage(new ScreenViewport());
 
-        Gdx.input.setInputProcessor(mainStage);
+        setInput();
 
         return this;
 

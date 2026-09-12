@@ -3,7 +3,7 @@ package com.returntosirandora.subscenes;
 import java.util.List;
 import java.util.Map;
 
-import com.badlogic.gdx.graphics.Color;
+
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
@@ -12,12 +12,11 @@ import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 
 import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.characters.defenition.CharacterDescription;
-import com.returntosirandora.characters.enums.CharacterRarity;
 
 public class Brawlers extends BaseSubScene {
 
@@ -26,7 +25,7 @@ public class Brawlers extends BaseSubScene {
 
         root.pad(20);
 
-        Table sidebar = createSidebar();
+
 
         Table content = new Table();
 
@@ -40,7 +39,8 @@ public class Brawlers extends BaseSubScene {
 
         Table charactersTable = createCharactersTable();
 
-        ScrollPane scrollPane = new ScrollPane(charactersTable, menu.scrollPaneStyle);
+        ScrollPane.ScrollPaneStyle scrollPaneStyle = new ScrollPane.ScrollPaneStyle();
+        ScrollPane scrollPane = new ScrollPane(charactersTable, scrollPaneStyle);
 
         scrollPane.setFadeScrollBars(false);
         scrollPane.setScrollingDisabled(true, false);
@@ -50,14 +50,10 @@ public class Brawlers extends BaseSubScene {
         scrollPane.setScrollBarPositions(false, false);
 
         content.add(scrollPane)
+                .right()
                 .grow()
                 .fill();
 
-        root.add(sidebar)
-                .width(210)
-                .fillY()
-                .left()
-                .top();
 
         root.add(content)
                 .grow()
@@ -67,13 +63,7 @@ public class Brawlers extends BaseSubScene {
         stage.addActor(root);
     }
 
-    private Table createSidebar() {
-        Table sidebar = new Table();
 
-        sidebar.add().grow().row();
-
-        return sidebar;
-    }
 
     private Table createCharactersTable() {
         Table table = new Table();
@@ -108,12 +98,9 @@ public class Brawlers extends BaseSubScene {
 
         Table card = new Table();
 
+
         card.setTransform(true);
-        card.background(
-                menu.drawables.getDrawable(
-                        1,
-                        1,
-                        getRarityColor(character.getRarity())));
+        
 
         Image portrait = new Image(new TextureRegionDrawable(menu.portraitAtlas.findRegion(character.getPortraitId())));
 
@@ -146,19 +133,7 @@ public class Brawlers extends BaseSubScene {
         return card;
     }
 
-    private Color getRarityColor(CharacterRarity rarity) {
-        return switch (rarity) {
-            case COMMON ->
-                Color.LIGHT_GRAY;
-            case RARE ->
-                Color.GREEN;
-            case EPIC ->
-                Color.PURPLE;
-            case LEGENDARY ->
-                Color.GOLD;
-        };
-
-    }
+  
 
     private InputListener createCardListener(Actor actor, CharacterDescription character) {
 

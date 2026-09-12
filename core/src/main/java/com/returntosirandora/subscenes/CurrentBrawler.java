@@ -2,21 +2,19 @@ package com.returntosirandora.subscenes;
 
 import java.util.Map;
 
-import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 
 import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.characters.defenition.CharacterDescription;
 import com.returntosirandora.characters.enums.CharacterClass;
-import com.returntosirandora.characters.enums.CharacterRarity;
+import com.returntosirandora.ui.menu.ColorUtils;
+import com.returntosirandora.ui.menu.ListenerUtils;
 
 public class CurrentBrawler extends BaseSubScene {
 
@@ -24,7 +22,6 @@ public class CurrentBrawler extends BaseSubScene {
     private Label description;
     private Label ability1;
     private Label ability2;
-    private Label characterType;
     private Label characterRarity;
     private Image characterClass;
     private Image portrait;
@@ -51,9 +48,8 @@ public class CurrentBrawler extends BaseSubScene {
             characterClass.setDrawable(null);
         }
 
-        characterType.setText("Type: " + character.getTypeCharacter().getDisplayName());
         characterRarity.setText(character.getRarity().getDisplayName());
-        characterRarity.setColor(getRarityColor(character.getRarity()));
+        characterRarity.setColor(ColorUtils.getRarityColor(character.getRarity()));
 
         health.setText(character.getHealth());
         speed.setText(character.getSpeed());
@@ -80,6 +76,33 @@ public class CurrentBrawler extends BaseSubScene {
     public void create(Stage stage) {
 
         stage.addActor(root);
+
+        Table navigation = new Table();
+
+        TextButton brawlers = createButton("Characters");
+        brawlers.getLabel().setFontScale(18 / 64f);
+        brawlers.addListener(ListenerUtils.redirect("characters", menu));
+
+        TextButton main = createButton("Lobby");
+        main.getLabel().setFontScale(18 / 64f);
+        main.addListener(ListenerUtils.redirect("main", menu));
+
+        navigation.add(brawlers)
+                .width(180)
+                .height(55)
+                .left();
+
+        navigation.add()
+                .growX();
+
+        navigation.add(main)
+                .width(180)
+                .height(55)
+                .right();
+
+        root.add(navigation)
+                .growX()
+                .pad(15, 35, 25, 35);
 
         Table header = new Table();
 
@@ -112,12 +135,6 @@ public class CurrentBrawler extends BaseSubScene {
                 .padBottom(15)
                 .row();
 
-        characterType = new Label("", menu.labelStyle16);
-
-        left.add(characterType)
-                .center()
-                .padBottom(8)
-                .row();
 
         characterClass = new Image();
 
@@ -200,44 +217,7 @@ public class CurrentBrawler extends BaseSubScene {
                 .grow()
                 .row();
 
-        Table navigation = new Table();
-
-        TextButton brawlers = createButton("Characters");
-        brawlers.getLabel().setFontScale(18 / 64f);
-        brawlers.addListener(new ClickListener() {
-
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                menu.redirect("characters");
-            }
-        });
-
-        TextButton main = createButton("Lobby");
-        main.getLabel().setFontScale(18 / 64f);
-        main.addListener(new ClickListener() {
-
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                menu.redirect("main");
-            }
-        });
-
-        navigation.add(brawlers)
-                .width(180)
-                .height(55)
-                .left();
-
-        navigation.add()
-                .growX();
-
-        navigation.add(main)
-                .width(180)
-                .height(55)
-                .right();
-
-        root.add(navigation)
-                .growX()
-                .pad(15, 35, 25, 35);
+        
     }
 
     private Label addStat(Table table, String name, int value) {
@@ -246,16 +226,20 @@ public class CurrentBrawler extends BaseSubScene {
 
         Label statValue = new Label(String.valueOf(value), menu.labelStyle18);
 
-        table.add(statName)
-                .left()
-                .width(200);
+        Table statRow = new Table();
 
-        table.add(statValue)
-                .right()
-                .width(80);
+    statRow.add(statName)
+            .left()
+            .expandX();
 
-        table.row()
-                .padBottom(10);
+    statRow.add(statValue)
+            .right()
+            .width(80);
+
+    table.add(statRow)
+            .growX()
+            .padBottom(14)
+            .row();
 
         return statValue;
     }
@@ -269,17 +253,6 @@ public class CurrentBrawler extends BaseSubScene {
         return button;
     }
 
-    private Color getRarityColor(CharacterRarity rarity) {
-        return switch (rarity) {
-            case COMMON ->
-                Color.LIGHT_GRAY;
-            case RARE ->
-                Color.GREEN;
-            case EPIC ->
-                Color.PURPLE;
-            case LEGENDARY ->
-                Color.GOLD;
-        };
-    }
+   
 
 }

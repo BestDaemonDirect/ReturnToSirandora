@@ -1,25 +1,22 @@
 package com.returntosirandora.subscenes;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.CheckBox;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.List;
-import com.badlogic.gdx.scenes.scene2d.ui.SelectBox;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
+import com.badlogic.gdx.scenes.scene2d.ui.SelectBox;
 import com.badlogic.gdx.scenes.scene2d.ui.Slider;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.returntosirandora.game.RTSOptions;
-import com.returntosirandora.ui.TrueTypeFont;
+import com.returntosirandora.ui.menu.ListenerUtils;
 
 public class Settings extends BaseSubScene {
 
-    private BitmapFont font;
-    private BitmapFont titleFont;
 
     @Override
     public void hide() {
@@ -29,34 +26,15 @@ public class Settings extends BaseSubScene {
 
     @Override
     public void create(Stage stage) {
-        font = TrueTypeFont.getFont(
-                18,
-                Color.WHITE,
-                Color.BLACK);
-
-        titleFont = TrueTypeFont.getFont(
-                28,
-                Color.WHITE,
-                Color.BLACK);
+    
 
         root.pad(30);
 
-        Label title = new Label(
-                "SETTINGS",
-                new Label.LabelStyle(
-                        titleFont,
-                        Color.WHITE));
+        Label title = new Label("Settings", menu.labelStyle18);
 
-        TextButton back = new TextButton(
-                "BACK",
-                createButtonStyle());
+        TextButton back = new TextButton("Back", createButtonStyle());
 
-        back.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                menu.redirect("main");
-            }
-        });
+        back.addListener(ListenerUtils.redirect("main", menu));
 
         Table content = new Table();
 
@@ -95,11 +73,7 @@ public class Settings extends BaseSubScene {
     private Table createVideoSection() {
         Table table = new Table();
 
-        Label title = new Label(
-                "VIDEO",
-                new Label.LabelStyle(
-                        titleFont,
-                        Color.WHITE));
+        Label title = new Label("Video", menu.labelStyle32);
 
         CheckBox fullscreen = new CheckBox(
                 "Fullscreen",
@@ -190,12 +164,7 @@ public class Settings extends BaseSubScene {
 
         Table fpsRow = new Table();
 
-        fpsRow.add(
-                new Label(
-                        "FPS",
-                        new Label.LabelStyle(
-                                font,
-                                Color.WHITE)))
+        fpsRow.add(new Label("FrameTime", menu.labelStyle16))
                 .left()
                 .growX();
 
@@ -214,17 +183,11 @@ public class Settings extends BaseSubScene {
     private Table createAudioSection() {
         Table table = new Table();
 
-        Label title = new Label(
-                "AUDIO",
-                new Label.LabelStyle(
-                        titleFont,
-                        Color.WHITE));
+        Label title = new Label("Audio", menu.labelStyle32);
 
-        Slider music = createVolumeSlider(
-                "music.volume");
+        Slider music = createVolumeSlider("music.volume");
 
-        Slider sound = createVolumeSlider(
-                "sfx.volume");
+        Slider sound = createVolumeSlider("sfx.volume");
 
         table.add(title)
                 .left()
@@ -295,11 +258,7 @@ public class Settings extends BaseSubScene {
 
         Table row = new Table();
 
-        Label label = new Label(
-                name,
-                new Label.LabelStyle(
-                        font,
-                        Color.WHITE));
+        Label label = new Label(name, menu.labelStyle16);
 
         row.add(label)
                 .width(120)
@@ -342,7 +301,7 @@ public class Settings extends BaseSubScene {
 
         CheckBox.CheckBoxStyle style = new CheckBox.CheckBoxStyle();
 
-        style.font = font;
+        style.font = menu.font16;
 
         style.checkboxOff = menu.drawables.getDrawable(
                 22,
@@ -369,7 +328,7 @@ public class Settings extends BaseSubScene {
 
         SelectBox.SelectBoxStyle style = new SelectBox.SelectBoxStyle();
 
-        style.font = font;
+        style.font = menu.font16;
 
         style.background = menu.drawables.getDrawable(
                 1,
@@ -391,7 +350,7 @@ public class Settings extends BaseSubScene {
 
         List.ListStyle listStyle = new List.ListStyle();
 
-        listStyle.font = font;
+        listStyle.font = menu.font16;
 
         listStyle.fontColorUnselected = Color.WHITE;
 
@@ -428,7 +387,7 @@ public class Settings extends BaseSubScene {
 
         TextButton.TextButtonStyle style = new TextButton.TextButtonStyle();
 
-        style.font = font;
+        style.font = menu.font16;
 
         style.up = menu.drawables.getDrawable(
                 1,

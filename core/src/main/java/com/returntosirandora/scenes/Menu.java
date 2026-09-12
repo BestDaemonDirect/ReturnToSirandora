@@ -10,21 +10,20 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.scenes.scene2d.ui.Button.ButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane.ScrollPaneStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 
 import com.returntosirandora.subscenes.BaseSubScene;
 import com.returntosirandora.subscenes.Brawlers;
 import com.returntosirandora.subscenes.CurrentBrawler;
 import com.returntosirandora.subscenes.Lobby;
-import com.returntosirandora.subscenes.Profile;
 import com.returntosirandora.subscenes.Settings;
 import com.returntosirandora.ui.DrawableManager;
 import com.returntosirandora.ui.TrueTypeFont;
+import com.returntosirandora.ui.UIThemes;
 import com.returntosirandora.utils.UAssets;
-import com.returntosirandora.utils.UPath;
+import com.returntosirandora.content.ContentPaths;
 import com.returntosirandora.game.RTSOptions;
+
 
 public class Menu extends BaseScene {
 
@@ -46,7 +45,6 @@ public class Menu extends BaseScene {
     public BitmapFont font48;
     public BitmapFont font64;
 
-    public ButtonStyle smallButtonStyle;
     public ButtonStyle buttonStyle;
     public TextButtonStyle textButtonStyle;
 
@@ -56,13 +54,16 @@ public class Menu extends BaseScene {
     public LabelStyle labelStyle48;
     public LabelStyle labelStyle64;
 
-    public ScrollPaneStyle scrollPaneStyle;
 
     @Override
     public void create(String sceneName) {
         drawables = new DrawableManager();
 
-        TextureAtlas ui = UAssets.get(UPath.images("ui/ui.atlas"), TextureAtlas.class);
+        classification = UAssets.get(ContentPaths.CLASSIFICATION_ATLAS, TextureAtlas.class);
+        portraitAtlas = UAssets.get(ContentPaths.CHARACTER_PORTRAIT_ATLAS, TextureAtlas.class);
+
+        TextureAtlas ui = UAssets.get(ContentPaths.UI_ATLAS, TextureAtlas.class);
+        UIThemes themes = new UIThemes(ui);
 
         font16 = TrueTypeFont.getFont(16, Color.WHITE, Color.BLACK);
         font18 = TrueTypeFont.getFont(18, Color.WHITE, Color.BLACK);
@@ -82,34 +83,27 @@ public class Menu extends BaseScene {
         labelStyle48.font = font48;
         labelStyle64.font = font64;
 
-        scrollPaneStyle = new ScrollPaneStyle();
-        scrollPaneStyle.vScroll = new TextureRegionDrawable(ui.findRegion("vScroll"));
-        scrollPaneStyle.vScrollKnob = new TextureRegionDrawable(ui.findRegion("uiSmallButton"));
-
-        smallButtonStyle = new ButtonStyle();
-        smallButtonStyle.up = new TextureRegionDrawable(ui.findRegion("uiSmallButton"));
-        smallButtonStyle.over = new TextureRegionDrawable(ui.findRegion("uiSmallButtonOver"));
-        smallButtonStyle.down = new TextureRegionDrawable(ui.findRegion("uiSmallButtonDown"));
 
         buttonStyle = new ButtonStyle();
-        buttonStyle.up = new TextureRegionDrawable(ui.findRegion("uiButton"));
-        buttonStyle.over = new TextureRegionDrawable(ui.findRegion("uiButtonOver"));
-        buttonStyle.down = new TextureRegionDrawable(ui.findRegion("uiButtonDown"));
+        buttonStyle.up = themes.DEFAULT_BUTTON;
+        buttonStyle.over = themes.DEFAULT_BUTTON_OVER;
+        buttonStyle.down = themes.DEFAULT_BUTTON_DOWN;
 
         textButtonStyle = new TextButtonStyle();
         textButtonStyle.font = font64;
-        textButtonStyle.up = new TextureRegionDrawable(ui.findRegion("uiButton"));
-        textButtonStyle.over = new TextureRegionDrawable(ui.findRegion("uiButtonOver"));
-        textButtonStyle.down = new TextureRegionDrawable(ui.findRegion("uiButtonDown"));
+        textButtonStyle.up = themes.DEFAULT_BUTTON;
+        textButtonStyle.over = themes.DEFAULT_BUTTON_OVER;
+        textButtonStyle.down = themes.DEFAULT_BUTTON_DOWN;
 
-        classification = UAssets.get(UPath.images("atlas/classification/classification.atlas"), TextureAtlas.class);
-        portraitAtlas = UAssets.get(UPath.images("atlas/portrait/characters-portrait.atlas"), TextureAtlas.class);
+        
+
+       
 
         // Sub scenes
         subScenes.put("main", new Lobby().initSubScene(this));
         subScenes.put("characters", new Brawlers().initSubScene(this));
         subScenes.put("current-chr", new CurrentBrawler().initSubScene(this));
-        subScenes.put("profile", new Profile().initSubScene(this));
+        
         subScenes.put("settings", new Settings().initSubScene(this));
 
         for (BaseSubScene subScene : subScenes.values()) {
@@ -120,7 +114,7 @@ public class Menu extends BaseScene {
         currentSubScene = subScenes.get("main");
         currentSubScene.show(Map.of());
 
-        MUSIC_MENU = Gdx.audio.newMusic(UPath.music("menu.ogg"));
+        MUSIC_MENU = Gdx.audio.newMusic(ContentPaths.MENU_THEME);
         MUSIC_MENU.setVolume(RTSOptions.instance.musicVolume);
         MUSIC_MENU.setLooping(true);
         MUSIC_MENU.play();

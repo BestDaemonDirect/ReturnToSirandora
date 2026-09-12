@@ -1,13 +1,10 @@
 package com.returntosirandora.subscenes;
 
-import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
-
-import com.returntosirandora.ui.ListenerUtils;
+import com.returntosirandora.ui.menu.ListenerUtils;
 
 public class Lobby extends BaseSubScene {
 
@@ -18,32 +15,17 @@ public class Lobby extends BaseSubScene {
         play.getLabel().setFontScale(18 / 64f);
         play.setTransform(true);
         play.addListener(ListenerUtils.scaleHover(play));
-        play.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                menu.router.redirectingTo("match");
-            }
-        });
+      
 
         TextButton characters = new TextButton("Characters", menu.textButtonStyle);
         characters.getLabel().setFontScale(16 / 64f);
         characters.setTransform(true);
-        characters.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                menu.redirect("characters");
-            }
-        });
+        characters.addListener(ListenerUtils.redirect("characters", menu));
         characters.addListener(ListenerUtils.scaleHover(characters));
 
-        Button settings = new Button(menu.smallButtonStyle);
+        Button settings = new Button(menu.buttonStyle);
         settings.setTransform(true);
-        settings.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                menu.redirect("settings");
-            }
-        });
+        settings.addListener(ListenerUtils.redirect("settings", menu));
         settings.addListener(ListenerUtils.scaleHover(settings));
 
         Table leftMenu = new Table();

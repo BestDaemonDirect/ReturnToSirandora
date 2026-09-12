@@ -1,18 +1,21 @@
 package com.returntosirandora.blocks;
 
 import com.badlogic.gdx.math.Rectangle;
-import com.returntosirandora.charactersLogic.BaseCharacter;
+import com.returntosirandora.charactersLogic.Character;
 
-public class BaseBlock {
+public class BaseBlock implements TileBlock{
     protected Rectangle hitbox;
 
     public BaseBlock(float x, float y, float w, float h) {
         hitbox = new Rectangle(x, y, w, h);
     }
 
-    public void collisionWithX(BaseCharacter player) {
+    @Override 
+    public void collisionWithX(Character player) {
         Rectangle playerHitbox = player.getHitbox();
         float dx = player.getVelocity().x;
+
+        
         
 
         if (hitbox.overlaps(playerHitbox)) {
@@ -29,7 +32,8 @@ public class BaseBlock {
 
     }
 
-    public void collisionWithY(BaseCharacter player) {
+    @Override 
+    public void collisionWithY(Character player) {
         Rectangle playerHitbox = player.getHitbox();
         float dy = player.getVelocity().y;
 

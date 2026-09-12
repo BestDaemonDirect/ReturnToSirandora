@@ -10,12 +10,12 @@ public class CharacterAbilityDescription {
     private boolean isNull = false;
 
     private String chrId;
-    private int chrWhichAbility;
+    private final int chrWhichAbility;
 
-    private String iconPath;
-    private String name;
-    private String description;
-    private int coolDown;
+    private String iconPath = "";
+    private final String name;
+    private final String description;
+    private final int coolDown;
 
     public CharacterAbilityDescription() {
         this.abilityId = -1;
@@ -85,6 +85,7 @@ public class CharacterAbilityDescription {
         return coolDown;
     }
 
+    @Override
     public String toString() {
         return "<" + name + " - " + abilityId + ">";
     }

@@ -1,7 +1,5 @@
 package com.returntosirandora.scenes;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.returntosirandora.match.Match;
@@ -20,7 +18,7 @@ public class GamePlay extends BaseScene {
         match = new Match(chrId, mapId);
 
         LabelStyle labelStyle = new LabelStyle();
-        labelStyle.font = TrueTypeFont.getFont(32, Color.BLUE);
+        labelStyle.font = TrueTypeFont.getFont(32);
 
 
         labelFps = new Label("", labelStyle);
@@ -37,11 +35,9 @@ public class GamePlay extends BaseScene {
         match.update(deltaTime);
 
     
-        labelFps.setText((int)Gdx.graphics.getFramesPerSecond());
+        labelFps.setText((int)match.getPlayers().getPlayer().getStamina());
 
-        if (match.getState() == Match.MatchState.REDIRECT) {
-            router.redirectingTo("menu");
-        }
+        
 
     }
 

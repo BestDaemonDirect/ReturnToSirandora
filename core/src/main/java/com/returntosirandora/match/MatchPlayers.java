@@ -3,12 +3,14 @@ package com.returntosirandora.match;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
 
-import com.returntosirandora.blocks.BaseBlock;
+import com.returntosirandora.blocks.TileBlock;
 import com.returntosirandora.characters.content.Characters;
 import com.returntosirandora.characters.defenition.CharacterDescription;
 import com.returntosirandora.characters.enums.CharacterType;
@@ -38,8 +40,7 @@ public class MatchPlayers {
         createKiller();
     }
 
-
-    public void setWorldBlocks(Array<BaseBlock> blocks){
+    public void setWorldBlocks(Array<TileBlock> blocks){
         player.setBlocks(blocks);
     }
 
@@ -139,6 +140,12 @@ public class MatchPlayers {
 
     public void update(float deltaTime) {
         player.update(deltaTime);
+
+        
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.K)){
+            player.setInfiniteStamina(10);
+        }
 
     }
 

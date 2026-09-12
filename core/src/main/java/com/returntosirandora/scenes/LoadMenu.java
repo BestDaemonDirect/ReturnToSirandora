@@ -1,6 +1,5 @@
 package com.returntosirandora.scenes;
 
-import com.returntosirandora.scenes.BaseScene;
 
 public class LoadMenu extends BaseScene{
     @Override 
