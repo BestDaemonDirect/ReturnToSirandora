@@ -1,0 +1,422 @@
+package com.bestdaemon.returntosirandora.subscenes;
+
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.CheckBox;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.List;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
+import com.badlogic.gdx.scenes.scene2d.ui.SelectBox;
+import com.badlogic.gdx.scenes.scene2d.ui.Slider;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import com.bestdaemon.returntosirandora.game.RTSOptions;
+import com.bestdaemon.returntosirandora.ui.menu.ListenerUtils;
+
+public class Settings extends BaseSubScene {
+
+
+    @Override
+    public void hide() {
+        super.hide();
+        RTSOptions.saveOptions();
+    }
+
+    @Override
+    public void create(Stage stage) {
+    
+
+        root.pad(30);
+
+        Label title = new Label("Settings", menu.labelStyle18);
+
+        TextButton back = new TextButton("Back", createButtonStyle());
+
+        back.addListener(ListenerUtils.redirect("main", menu));
+
+        Table content = new Table();
+
+        content.add(createVideoSection())
+                .growX()
+                .top()
+                .row();
+
+        content.add(createAudioSection())
+                .growX()
+                .top()
+                .padTop(35)
+                .row();
+
+        root.add(title)
+                .left()
+                .growX()
+                .row();
+
+        root.add(content)
+                .grow()
+                .fill()
+                .top()
+                .padTop(30)
+                .row();
+
+        root.add(back)
+                .width(160)
+                .height(55)
+                .left()
+                .bottom();
+
+        stage.addActor(root);
+    }
+
+    private Table createVideoSection() {
+        Table table = new Table();
+
+        Label title = new Label("Video", menu.labelStyle32);
+
+        CheckBox fullscreen = new CheckBox(
+                "Fullscreen",
+                createCheckBoxStyle());
+
+        CheckBox vsync = new CheckBox(
+                "VSync",
+                createCheckBoxStyle());
+
+        SelectBox<Integer> fps = new SelectBox<>(
+                createSelectBoxStyle());
+
+        fps.setItems(
+                30,
+                60,
+                75,
+                120,
+                144,
+                165,
+                240);
+
+        boolean fullscreenValue = RTSOptions.instance.fullscreen;
+
+        boolean vsyncValue = RTSOptions.instance.vsyncEnabled;
+
+        int fpsValue = RTSOptions.instance.fpsLimit;
+
+        fullscreen.setChecked(fullscreenValue);
+        vsync.setChecked(vsyncValue);
+
+        if (fps.getItems().contains(fpsValue, false)) {
+            fps.setSelected(fpsValue);
+        } else {
+            fps.setSelected(60);
+        }
+
+        fullscreen.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+
+                boolean value = fullscreen.isChecked();
+                RTSOptions.instance.fullscreen = value;
+                menu.game.setFullscreen(value);
+            }
+        });
+
+        vsync.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+
+                boolean value = vsync.isChecked();
+
+                RTSOptions.instance.vsyncEnabled = value;
+                menu.game.setVsync(value);
+            }
+        });
+
+        fps.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+
+                Integer value = fps.getSelected();
+
+                if (value == null) {
+                    return;
+                }
+
+                RTSOptions.instance.fpsLimit = value;
+                menu.game.setFps(value);
+            }
+        });
+
+        table.add(title)
+                .left()
+                .growX()
+                .padBottom(20)
+                .row();
+
+        table.add(fullscreen)
+                .left()
+                .padBottom(15)
+                .row();
+
+        table.add(vsync)
+                .left()
+                .padBottom(15)
+                .row();
+
+        Table fpsRow = new Table();
+
+        fpsRow.add(new Label("FrameTime", menu.labelStyle16))
+                .left()
+                .growX();
+
+        fpsRow.add(fps)
+                .width(130)
+                .height(45)
+                .right();
+
+        table.add(fpsRow)
+                .growX()
+                .row();
+
+        return table;
+    }
+
+    private Table createAudioSection() {
+        Table table = new Table();
+
+        Label title = new Label("Audio", menu.labelStyle32);
+
+        Slider music = createVolumeSlider("music.volume");
+
+        Slider sound = createVolumeSlider("sfx.volume");
+
+        table.add(title)
+                .left()
+                .growX()
+                .padBottom(20)
+                .row();
+
+        table.add(
+                createSliderRow(
+                        "Music",
+                        music))
+                .growX()
+                .padBottom(15)
+                .row();
+
+        table.add(
+                createSliderRow(
+                        "Sound",
+                        sound))
+                .growX()
+                .row();
+
+        return table;
+    }
+
+    private Slider createVolumeSlider(String key) {
+
+        Slider slider = new Slider(
+                0f,
+                1f,
+                0.01f,
+                false,
+                createSliderStyle());
+
+        float value;
+        if (key.equals("music.volume")) {
+            value = RTSOptions.instance.musicVolume;
+        } else {
+            value = RTSOptions.instance.sfxVolume;
+        }
+
+        slider.setValue(value);
+
+        slider.addListener(new ChangeListener() {
+            @Override
+            public void changed(
+                    ChangeEvent event,
+                    Actor actor) {
+
+                float volume = slider.getValue();
+
+                if (key.equals("music.volume")) {
+                    RTSOptions.instance.musicVolume = volume;
+                    menu.MUSIC_MENU.setVolume(volume);
+                } else {
+                    RTSOptions.instance.sfxVolume = volume;
+                }
+
+            }
+        });
+
+        return slider;
+    }
+
+    private Table createSliderRow(
+            String name,
+            Slider slider) {
+
+        Table row = new Table();
+
+        Label label = new Label(name, menu.labelStyle16);
+
+        row.add(label)
+                .width(120)
+                .left();
+
+        row.add(slider)
+                .width(300)
+                .height(25)
+                .growX();
+
+        return row;
+    }
+
+    private Slider.SliderStyle createSliderStyle() {
+
+        Slider.SliderStyle style = new Slider.SliderStyle();
+
+        style.background = menu.drawables.getDrawable(
+                1,
+                8,
+                new Color(
+                        0.15f,
+                        0.15f,
+                        0.18f,
+                        1f));
+
+        style.knob = menu.drawables.getDrawable(
+                18,
+                18,
+                new Color(
+                        0.85f,
+                        0.85f,
+                        0.9f,
+                        1f));
+
+        return style;
+    }
+
+    private CheckBox.CheckBoxStyle createCheckBoxStyle() {
+
+        CheckBox.CheckBoxStyle style = new CheckBox.CheckBoxStyle();
+
+        style.font = menu.font16;
+
+        style.checkboxOff = menu.drawables.getDrawable(
+                22,
+                22,
+                new Color(
+                        0.15f,
+                        0.15f,
+                        0.18f,
+                        1f));
+
+        style.checkboxOn = menu.drawables.getDrawable(
+                22,
+                22,
+                new Color(
+                        0.3f,
+                        0.65f,
+                        1f,
+                        1f));
+
+        return style;
+    }
+
+    private SelectBox.SelectBoxStyle createSelectBoxStyle() {
+
+        SelectBox.SelectBoxStyle style = new SelectBox.SelectBoxStyle();
+
+        style.font = menu.font16;
+
+        style.background = menu.drawables.getDrawable(
+                1,
+                1,
+                new Color(
+                        0.15f,
+                        0.15f,
+                        0.18f,
+                        1f));
+
+        style.backgroundOver = menu.drawables.getDrawable(
+                1,
+                1,
+                new Color(
+                        0.2f,
+                        0.2f,
+                        0.24f,
+                        1f));
+
+        List.ListStyle listStyle = new List.ListStyle();
+
+        listStyle.font = menu.font16;
+
+        listStyle.fontColorUnselected = Color.WHITE;
+
+        listStyle.fontColorSelected = Color.WHITE;
+
+        listStyle.selection = menu.drawables.getDrawable(
+                1,
+                1,
+                new Color(
+                        0.3f,
+                        0.65f,
+                        1f,
+                        1f));
+
+        style.listStyle = listStyle;
+
+        ScrollPane.ScrollPaneStyle scrollStyle = new ScrollPane.ScrollPaneStyle();
+
+        scrollStyle.background = menu.drawables.getDrawable(
+                1,
+                1,
+                new Color(
+                        0.12f,
+                        0.12f,
+                        0.15f,
+                        1f));
+
+        style.scrollStyle = scrollStyle;
+
+        return style;
+    }
+
+    private TextButton.TextButtonStyle createButtonStyle() {
+
+        TextButton.TextButtonStyle style = new TextButton.TextButtonStyle();
+
+        style.font = menu.font16;
+
+        style.up = menu.drawables.getDrawable(
+                1,
+                1,
+                new Color(
+                        0.15f,
+                        0.15f,
+                        0.18f,
+                        1f));
+
+        style.over = menu.drawables.getDrawable(
+                1,
+                1,
+                new Color(
+                        0.2f,
+                        0.2f,
+                        0.24f,
+                        1f));
+
+        style.down = menu.drawables.getDrawable(
+                1,
+                1,
+                new Color(
+                        0.1f,
+                        0.1f,
+                        0.12f,
+                        1f));
+
+        return style;
+    }
+
+}

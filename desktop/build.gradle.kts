@@ -21,5 +21,5 @@ dependencies {
 }
 
 application {
-    mainClass.set("com.returntosirandora.DesktopLauncher")
+    mainClass.set("com.bestdaemon.returntosirandora.DesktopLauncher")
 }
