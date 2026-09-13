@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 
 import com.badlogic.gdx.files.FileHandle;
-import com.bestdaemon.returntosirandora.utils.Johnson;
+import com.bestdaemon.utils.Johnson;
 
 public class MapDescription {
     private boolean isNull = false;

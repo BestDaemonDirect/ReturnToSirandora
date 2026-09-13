@@ -20,7 +20,7 @@ import com.bestdaemon.returntosirandora.subscenes.Settings;
 import com.bestdaemon.returntosirandora.ui.DrawableManager;
 import com.bestdaemon.returntosirandora.ui.TrueTypeFont;
 import com.bestdaemon.returntosirandora.ui.UIThemes;
-import com.bestdaemon.returntosirandora.utils.UAssets;
+import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.game.RTSOptions;
 

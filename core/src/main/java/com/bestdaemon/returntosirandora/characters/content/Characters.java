@@ -6,8 +6,8 @@ import java.util.stream.Collectors;
 
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
-import com.bestdaemon.returntosirandora.utils.ULogs;
-import com.bestdaemon.returntosirandora.utils.UPath;
+import com.bestdaemon.utils.ULogs;
+import com.bestdaemon.utils.UPath;
 
 public class Characters {
         // Killers
@@ -38,6 +38,7 @@ public class Characters {
         public static CharacterDescription DJIKSTRA;
         public static CharacterDescription OMNIREST;
         public static CharacterDescription AMPLIY;
+        public static CharacterDescription BESTSHOT;
       
 
         // Defenders

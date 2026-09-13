@@ -1,7 +1,7 @@
 package com.bestdaemon.returntosirandora.characters.defenition;
 
 import com.badlogic.gdx.files.FileHandle;
-import com.bestdaemon.returntosirandora.utils.Johnson;
+import com.bestdaemon.utils.Johnson;
 
 public class CharacterAbilityDescription {
     private static int count = 0;

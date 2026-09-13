@@ -4,8 +4,8 @@ import java.util.HashMap;
 
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterSkinDescription;
-import com.bestdaemon.returntosirandora.utils.ULogs;
-import com.bestdaemon.returntosirandora.utils.UPath;
+import com.bestdaemon.utils.ULogs;
+import com.bestdaemon.utils.UPath;
 
 public class CharacterSkins {
         public static CharacterSkinDescription FRED_SKIN_0;

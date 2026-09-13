@@ -2,8 +2,8 @@ package com.bestdaemon.returntosirandora.content.maps;
 
 import java.util.HashMap;
 
-import com.bestdaemon.returntosirandora.utils.ULogs;
-import com.bestdaemon.returntosirandora.utils.UPath;
+import com.bestdaemon.utils.ULogs;
+import com.bestdaemon.utils.UPath;
 
 public class Maps {
     public static MapDescription FALLEN_GARDEN;

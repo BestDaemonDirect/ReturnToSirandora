@@ -1,7 +1,7 @@
 package com.bestdaemon.returntosirandora.content;
 
 import com.badlogic.gdx.files.FileHandle;
-import com.bestdaemon.returntosirandora.utils.UPath;
+import com.bestdaemon.utils.UPath;
 
 
 public class ContentPaths{

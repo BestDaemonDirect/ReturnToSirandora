@@ -1,7 +1,7 @@
 package com.bestdaemon.returntosirandora.game;
 
 import com.badlogic.gdx.files.FileHandle;
-import com.bestdaemon.returntosirandora.utils.Johnson;
+import com.bestdaemon.utils.Johnson;
 
 public class RTSOptions {
     private static final String OPTION_JSON = "config/settings.json";

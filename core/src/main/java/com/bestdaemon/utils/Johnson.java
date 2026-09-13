@@ -1,4 +1,4 @@
-package com.bestdaemon.returntosirandora.utils;
+package com.bestdaemon.utils;
 
 import java.io.Reader;
 import java.util.HashMap;

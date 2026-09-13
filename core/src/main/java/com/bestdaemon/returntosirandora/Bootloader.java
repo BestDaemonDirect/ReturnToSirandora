@@ -13,8 +13,8 @@ import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescripti
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.content.maps.Maps;
 import com.bestdaemon.returntosirandora.content.titles.Titles;
-import com.bestdaemon.returntosirandora.utils.UAssets;
-import com.bestdaemon.returntosirandora.utils.UPath;
+import com.bestdaemon.utils.UAssets;
+import com.bestdaemon.utils.UPath;
 
 public class Bootloader {
 

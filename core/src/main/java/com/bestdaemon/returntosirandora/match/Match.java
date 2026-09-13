@@ -1,9 +1,9 @@
 package com.bestdaemon.returntosirandora.match;
 
 import com.bestdaemon.returntosirandora.world.World;
+import com.bestdaemon.utils.UPath;
 import com.bestdaemon.returntosirandora.content.maps.MapDescription;
 import com.bestdaemon.returntosirandora.content.maps.Maps;
-import com.bestdaemon.returntosirandora.utils.UPath;
 
 public class Match {
 

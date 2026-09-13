@@ -5,7 +5,7 @@ import java.util.HashMap;
 import com.bestdaemon.returntosirandora.characters.content.Characters;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.content.titles.Title.TitleType;
-import com.bestdaemon.returntosirandora.utils.ULogs;
+import com.bestdaemon.utils.ULogs;
 
 public class Titles {
 

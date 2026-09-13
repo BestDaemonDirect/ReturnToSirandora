@@ -1,4 +1,4 @@
-package com.bestdaemon.returntosirandora.utils;
+package com.bestdaemon.utils;
 
 import com.badlogic.gdx.Gdx;
 

@@ -8,7 +8,7 @@ import com.bestdaemon.returntosirandora.characters.enums.CharacterClass;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterRarity;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
 import com.bestdaemon.returntosirandora.content.titles.Title;
-import com.bestdaemon.returntosirandora.utils.Johnson;
+import com.bestdaemon.utils.Johnson;
 
 public class CharacterDescription {
     private static final String DEFAULT_ATLAS_PATH = "atlas/characters/test/test.atlas";

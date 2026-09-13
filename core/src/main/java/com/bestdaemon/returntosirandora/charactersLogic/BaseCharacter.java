@@ -13,8 +13,8 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
-import com.bestdaemon.returntosirandora.utils.UAssets;
-import com.bestdaemon.returntosirandora.utils.UPath;
+import com.bestdaemon.utils.UAssets;
+import com.bestdaemon.utils.UPath;
 
 public class BaseCharacter {
     // Meta
