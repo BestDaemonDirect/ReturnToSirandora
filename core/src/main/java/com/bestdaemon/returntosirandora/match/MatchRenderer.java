@@ -2,6 +2,9 @@ package com.bestdaemon.returntosirandora.match;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
+import com.badlogic.gdx.utils.Array;
+
+import com.bestdaemon.returntosirandora.charactersLogic.Character;
 import com.bestdaemon.returntosirandora.camera.GameCamera;
 import com.bestdaemon.returntosirandora.world.World;
 
@@ -12,7 +15,9 @@ public class MatchRenderer {
     private GameCamera camera;
 
     private OrthogonalTiledMapRenderer worldRenderer;
-    private MatchPlayers players;
+
+    private Character player;
+    private Array<Character> characters;
 
     public MatchRenderer(World world, MatchPlayers players) {
 
@@ -20,7 +25,9 @@ public class MatchRenderer {
         this.camera = new GameCamera();
 
         this.worldRenderer = new OrthogonalTiledMapRenderer(world.getMap());
-        this.players = players;
+        
+        this.player = players.getPlayer();
+        this.characters = players.getCharacters();
     }
 
     public void resize(int width, int height) {
@@ -29,7 +36,7 @@ public class MatchRenderer {
 
     public void render(float deltaTime) {
 
-        camera.update(deltaTime, players.getPlayer().getPosition());
+        camera.update(deltaTime, player.getPosition());
 
         batch.setProjectionMatrix(camera.getCombined());
         worldRenderer.setView(camera.getCamera());
@@ -38,7 +45,11 @@ public class MatchRenderer {
 
         batch.begin();
 
-        players.render(batch);
+        for (Character character : characters){
+            character.render(batch);
+        }
+
+        player.render(batch);
 
         batch.end();
 

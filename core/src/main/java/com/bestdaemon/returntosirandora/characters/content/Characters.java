@@ -2,8 +2,8 @@ package com.bestdaemon.returntosirandora.characters.content;
 
 import java.util.HashMap;
 import java.util.List;
-import java.util.stream.Collectors;
 
+import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
 import com.bestdaemon.utils.ULogs;
@@ -50,6 +50,7 @@ public class Characters {
         public static CharacterDescription RICOH;
         public static CharacterDescription GOODWIN;
         public static CharacterDescription DESERTER;
+        public static CharacterDescription MAGICMAG;
 
         // Main
         private static final CharacterDescription NULL_CHARACTER = new CharacterDescription();
@@ -85,24 +86,37 @@ public class Characters {
                 return character;
         }
 
+
+        // Get by id
         public static CharacterDescription get(String id) {
                 return CHARACTERS.getOrDefault(id, NULL_CHARACTER);
         }
 
-        public static List<CharacterDescription> getAll() {
-                return List.copyOf(CHARACTERS.values());
+        // Get all
+        public static Array<CharacterDescription> all(){
+                return new Array<>(CHARACTERS.values().toArray(new CharacterDescription[0]));
         }
 
-        public static List<CharacterDescription> getByType(CharacterType chrType) {
-                List<CharacterDescription> filtered = CHARACTERS.values().stream()
-                                .filter(chr -> chr.getTypeCharacter() == chrType)
-                                .collect(Collectors.toList());
+        // Get by type
+        public static Array<CharacterDescription> byType(CharacterType chrType) {
+                Array<CharacterDescription> filtered = new Array<>();
+
+                for (CharacterDescription chr : CHARACTERS.values()) {
+                        if (chr.getTypeCharacter() == chrType) {
+                        filtered.add(chr);
+                        }
+                }
 
                 return filtered;
         }
 
-        public static CharacterDescription getNull() {
-                return NULL_CHARACTER;
+        // Old methods must be depricated
+        public static List<CharacterDescription> getAll() {
+                return List.copyOf(CHARACTERS.values());
         }
+
+      
+
+        
 
 }

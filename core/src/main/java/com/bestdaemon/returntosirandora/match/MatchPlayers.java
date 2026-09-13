@@ -5,15 +5,14 @@ import java.util.List;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
 
 import com.bestdaemon.returntosirandora.blocks.TileBlock;
+import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
 import com.bestdaemon.returntosirandora.characters.content.Characters;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
-import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
 import com.bestdaemon.returntosirandora.content.maps.MapDescription;
 
@@ -88,11 +87,7 @@ public class MatchPlayers {
     }
 
     private void addRandomPlayers(CharacterType type, int amount, List<List<Float>> playerSP) {
-        Array<CharacterDescription> candidates = new Array<>();
-
-        for (CharacterDescription characterDesc : Characters.getByType(type)) {
-            candidates.add(characterDesc);
-        }
+        Array<CharacterDescription> candidates = Characters.byType(type);
 
         candidates.shuffle();
 
@@ -149,11 +144,5 @@ public class MatchPlayers {
 
     }
 
-    public void render(SpriteBatch batch) {
-        for (Character character : characters) {
-            character.render(batch);
-        }
-
-        player.render(batch);
-    }
+    
 }

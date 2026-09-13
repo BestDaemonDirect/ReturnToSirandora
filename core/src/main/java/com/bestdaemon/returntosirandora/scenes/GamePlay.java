@@ -24,7 +24,8 @@ public class GamePlay extends BaseScene {
     public void update(float deltaTime) {
         super.update(deltaTime);
 
-        match.update(deltaTime);    
+        match.update(deltaTime);  
+        matchGui.update(deltaTime);  
 
     }
 

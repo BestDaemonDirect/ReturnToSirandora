@@ -26,9 +26,7 @@ public class DrawableManager {
         return new TextureRegionDrawable(texture);
     }
 
-    public TextureRegionDrawable getDrawable(int width, int height, float r, float g, float b) {
-        return getDrawable(width, height, new Color(r, g, b, 1.0f));
-    }
+
 
     public void dispose() {
         for (Texture texture : textures) {
