@@ -7,14 +7,12 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
-
-
-import com.bestdaemon.returntosirandora.blocks.TileBlock;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
 import com.bestdaemon.returntosirandora.characters.content.Characters;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
 import com.bestdaemon.returntosirandora.content.maps.MapDescription;
+import com.bestdaemon.returntosirandora.tiles.TileBlock;
 
 public class MatchPlayers {
     private String chrId;
@@ -139,7 +137,7 @@ public class MatchPlayers {
         
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.K)){
-            player.infiniteStamina(10);
+            player.ghost(10);
         }
 
     }

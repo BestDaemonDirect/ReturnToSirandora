@@ -4,10 +4,15 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.math.MathUtils;
-import com.bestdaemon.returntosirandora.blocks.TileBlock;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
+import com.bestdaemon.returntosirandora.tiles.TileBlock;
 
 public class Character extends BaseCharacter {
+    // statics
+    protected static float EXHAUSTED_PERCEPT = 0.45f;
+    protected static float STAMINA_DELAY = 0.8f;
+    protected static float SPEED_UP = 1.4f;
+
     // Stun 
     protected boolean isStunned;
     protected float stunTimer;
@@ -15,6 +20,10 @@ public class Character extends BaseCharacter {
     // Infinite stamina 
     protected boolean isInfiniteStamina;
     protected float infiniteStaminaTimer;
+
+    // Ghost mode
+    protected boolean isGhost;
+    protected  float ghostTimer;
 
     // Blocks
     protected Array<TileBlock> blocks = new Array<>();
@@ -31,6 +40,15 @@ public class Character extends BaseCharacter {
       
     }
 
+    public boolean isGhost(){
+        return isGhost;
+    }
+
+
+    public void ghost(float delay){
+        isGhost = true;
+        ghostTimer = delay;
+    }
 
     public void infiniteStamina(float delay){
         isInfiniteStamina = true;
@@ -45,7 +63,19 @@ public class Character extends BaseCharacter {
     }   
 
 
-    protected  void controlStamina(float deltaTime){
+    protected void controlGhost(float deltaTime){
+        if (!isGhost) return;
+
+        ghostTimer -= deltaTime;
+
+        if (ghostTimer <= 0){
+            isGhost = false;
+        }
+        
+    }
+
+
+    protected void controlStamina(float deltaTime){
         if (isInfiniteStamina){
             infiniteStaminaTimer -= deltaTime;
 
@@ -70,10 +100,10 @@ public class Character extends BaseCharacter {
 
             if (stamina <= 0f) {
                 stamina = 0f;
-                staminaTimer = staminaDelay;
+                staminaTimer = STAMINA_DELAY;
                 isExhausted = true;
             } else {
-                staminaTimer = staminaDelay;                
+                staminaTimer = STAMINA_DELAY;                
             }
             
 
@@ -109,14 +139,14 @@ public class Character extends BaseCharacter {
         boolean isShift = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT);
 
         // Can i run?
-        if (isExhausted && stamina >= staminaMax * staminaPercent) {
+        if (isExhausted && stamina >= staminaMax * EXHAUSTED_PERCEPT) {
             isExhausted = false;
         }
 
         boolean isMoving = velocity.len2() > 0.01f;
         isRunning = isShift && isMoving && !isExhausted;
 
-        float targetSpeed = isRunning ? speedUp : speed;
+        float targetSpeed = isRunning ? speed * SPEED_UP : speed;
         currentSpeed = MathUtils.lerp(currentSpeed, targetSpeed, 10f * deltaTime);
 
         // X direction
@@ -187,6 +217,8 @@ public class Character extends BaseCharacter {
         controlPlayer(deltaTime);
         controlStamina(deltaTime);
         controlAnimation(deltaTime);
+
+        controlGhost(deltaTime);
 
         controlX(deltaTime);
         controlY(deltaTime);

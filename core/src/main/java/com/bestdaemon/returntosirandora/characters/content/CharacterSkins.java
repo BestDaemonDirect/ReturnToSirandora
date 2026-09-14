@@ -2,6 +2,7 @@ package com.bestdaemon.returntosirandora.characters.content;
 
 import java.util.HashMap;
 
+import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterSkinDescription;
 import com.bestdaemon.utils.ULogs;
@@ -40,6 +41,22 @@ public class CharacterSkins {
 
         public static CharacterSkinDescription get(int id) {
                 return SKINS.getOrDefault(id, NULL_SKIN);
+        }
+
+        public static Array<CharacterSkinDescription> all(){
+                return new Array<>(SKINS.values().toArray(new CharacterSkinDescription[0]));
+        }
+
+        public static Array<CharacterSkinDescription> byChr(String chrId){
+                Array<CharacterSkinDescription> skins = new Array<>();
+
+                for (CharacterSkinDescription skin : SKINS.values()) {
+                        if (skin.getChrId().equals(chrId)) {
+                                skins.add(skin);
+                        }
+                }
+                return skins;
+
         }
 
 }

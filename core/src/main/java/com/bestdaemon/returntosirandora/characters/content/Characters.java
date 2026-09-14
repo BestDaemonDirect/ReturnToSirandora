@@ -1,11 +1,12 @@
 package com.bestdaemon.returntosirandora.characters.content;
 
 import java.util.HashMap;
-import java.util.List;
 
 import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
+import com.bestdaemon.returntosirandora.characters.enums.CharacterClass;
+import com.bestdaemon.returntosirandora.characters.enums.CharacterRarity;
 import com.bestdaemon.utils.ULogs;
 import com.bestdaemon.utils.UPath;
 
@@ -110,13 +111,29 @@ public class Characters {
                 return filtered;
         }
 
-        // Old methods must be depricated
-        public static List<CharacterDescription> getAll() {
-                return List.copyOf(CHARACTERS.values());
+        public static Array<CharacterDescription> byClass(CharacterClass chrClass) {
+                Array<CharacterDescription> filtered = new Array<>();
+
+                for (CharacterDescription chr : CHARACTERS.values()) {
+                        if (chr.getClassCharacter() == chrClass) {
+                        filtered.add(chr);
+                        }
+                }
+
+                return filtered;
+        }
+
+        public static Array<CharacterDescription> byRarity(CharacterRarity chrRarity) {
+                Array<CharacterDescription> filtered = new Array<>();
+
+                for (CharacterDescription chr : CHARACTERS.values()) {
+                        if (chr.getRarity() == chrRarity) {
+                        filtered.add(chr);
+                        }
+                }
+
+                return filtered;
         }
 
       
-
-        
-
 }

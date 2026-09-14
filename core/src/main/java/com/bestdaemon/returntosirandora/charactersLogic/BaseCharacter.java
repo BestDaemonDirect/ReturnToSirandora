@@ -27,22 +27,15 @@ public class BaseCharacter {
     protected boolean isRunning;
 
     protected int speed;
-    protected int speedUp;
     protected float currentSpeed;
 
     // Stamina
     protected boolean isExhausted;
-
-    protected float staminaDelay = 0.8f;
     protected float staminaTimer = 0.0f;
 
-    // Regeneration per second
     protected float staminaRegen = 15f;
-
-    // Drain per second
     protected float staminaDrain = 25f;
 
-    protected float staminaPercent = 0.45f;
 
     protected float stamina;
     protected float staminaMax;
@@ -65,7 +58,6 @@ public class BaseCharacter {
         this.character = character;
 
         this.speed = character.getSpeed();
-        this.speedUp = character.getSpeedUp();
 
         this.staminaMax = character.getStamina();
         this.stamina = staminaMax;
@@ -127,6 +119,14 @@ public class BaseCharacter {
 
     public float getStamina() {
         return stamina;
+    }
+
+    public float getMaxStamina(){
+        return staminaMax;
+    }
+
+    public float getSpeed(){
+        return currentSpeed;
     }
 
     public Rectangle getHitbox() {

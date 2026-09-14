@@ -1,5 +1,8 @@
 package com.bestdaemon.returntosirandora.scenes;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.InputMultiplexer;
+import com.bestdaemon.returntosirandora.input.MatchInput;
 import com.bestdaemon.returntosirandora.match.Match;
 import com.bestdaemon.returntosirandora.match.MatchGui;
 
@@ -17,7 +20,14 @@ public class GamePlay extends BaseScene {
         match = new Match(chrId, mapId);
         matchGui = new MatchGui(match, mainStage);
         
+    }
 
+    @Override 
+    protected void setInput(){
+        InputMultiplexer inputMultiplexer = new InputMultiplexer();
+        inputMultiplexer.addProcessor(new MatchInput());
+        inputMultiplexer.addProcessor(mainStage);
+        Gdx.input.setInputProcessor(inputMultiplexer);
     }
 
     @Override

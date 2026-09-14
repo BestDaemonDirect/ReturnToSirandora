@@ -2,6 +2,7 @@ package com.bestdaemon.returntosirandora.content.titles;
 
 import java.util.HashMap;
 
+import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.characters.content.Characters;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.content.titles.Title.TitleType;
@@ -82,5 +83,43 @@ public class Titles {
 
     public static Title get(int id) {
         return TITLES.getOrDefault(id, NULL_TITLE);
+    }
+
+    public static Array<Title> all(){
+        return new Array<>(TITLES.values().toArray(new Title[0]));
+    }
+
+    public static Array<Title> allRare(){
+        Array<Title> titles = new Array<>();
+
+        for (Title title : TITLES.values()){
+            if (title.getTitleType() == TitleType.RARE){
+                titles.add(title);
+            }
+        }
+
+        return titles;
+    }
+
+    public static Array<Title> allChr(){
+        Array<Title> titles = new Array<>();
+
+        for (Title title : TITLES.values()){
+            if (title.getTitleType() == TitleType.CHARACTER){
+                titles.add(title);
+            }
+        }
+
+        return titles;
+    }
+
+    public static Title byChr(String chrId){
+        for (Title title : TITLES.values()){
+            if (title.getChrId().equals(chrId)){
+                return title;
+            }
+        }
+
+        return NULL_TITLE;
     }
 }

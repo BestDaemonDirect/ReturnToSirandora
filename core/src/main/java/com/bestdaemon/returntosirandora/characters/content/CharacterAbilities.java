@@ -2,6 +2,7 @@ package com.bestdaemon.returntosirandora.characters.content;
 
 import java.util.HashMap;
 
+import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterAbilityDescription;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.utils.ULogs;
@@ -82,6 +83,32 @@ public class CharacterAbilities {
 
     public static CharacterAbilityDescription get(int id) {
         return ABILITIES.getOrDefault(id, NULL_ABILITIY);
+    }
+
+    public static Array<CharacterAbilityDescription> byChr(String chrId){
+        Array<CharacterAbilityDescription> abilities = new Array<>();
+
+        for (CharacterAbilityDescription ability : ABILITIES.values()) {
+            if (ability.getChrId().equals(chrId)) {
+                abilities.add(ability);
+            }
+        }
+
+        return abilities;
+    }
+
+    public static CharacterAbilityDescription byChr(String chrId, int whichAbility){
+        for (CharacterAbilityDescription ability : ABILITIES.values()) {
+            if (ability.getChrId().equals(chrId) && ability.getWhichAbility() == whichAbility) {
+                return ability;
+            }
+        }
+
+        return NULL_ABILITIY;
+    }
+
+    public static Array<CharacterAbilityDescription> all(){
+        return new Array<>(ABILITIES.values().toArray(new CharacterAbilityDescription[0]));
     }
 
 }

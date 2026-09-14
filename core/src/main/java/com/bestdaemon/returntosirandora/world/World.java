@@ -7,9 +7,11 @@ import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.utils.Array;
 
-// My Tiles!!!
-import com.bestdaemon.returntosirandora.blocks.BaseBlock;
-import com.bestdaemon.returntosirandora.blocks.TileBlock;
+import com.bestdaemon.returntosirandora.tiles.BushTile;
+import com.bestdaemon.returntosirandora.tiles.FastTile;
+import com.bestdaemon.returntosirandora.tiles.SlowTile;
+import com.bestdaemon.returntosirandora.tiles.SolidTile;
+import com.bestdaemon.returntosirandora.tiles.TileBlock;
 
 
 // TODO: Spatial Hash
@@ -47,7 +49,17 @@ public class World {
                 String blockType = tile.getProperties().get("blockType", "null", String.class);
 
                 if (blockType.equals("solid")) {
-                    blocks.add(new BaseBlock(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE));
+                    blocks.add(new SolidTile(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE));
+                }   
+
+                switch (blockType) {
+                    case "solid" -> blocks.add(new SolidTile(x, y, x, y));
+                    case "bolid" -> blocks.add(new SolidTile(x, y, x, y, false));
+                    case "fast" -> blocks.add(new FastTile());
+                    case "slow" -> blocks.add(new SlowTile());
+                    case "bush" -> blocks.add(new BushTile());
+                
+                    
                 }
             }
         }

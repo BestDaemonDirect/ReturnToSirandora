@@ -32,7 +32,6 @@ public class CharacterDescription {
 
     private int chrHealth = 0;
     private int chrSpeed = 0;
-    private int chrSpeedUp = 0;
     private int chrStamina = 0;
 
     private CharacterClass chrClass = CharacterClass.UNDEFINED;
@@ -82,7 +81,6 @@ public class CharacterDescription {
         }
         
         this.chrSpeed = jsonMeta.getInt("attribute.speed", 0);
-        this.chrSpeedUp = jsonMeta.getInt("attribute.speedUp", 0);
         this.chrStamina = jsonMeta.getInt("attribute.stamina", 0);
 
     }
@@ -124,9 +122,6 @@ public class CharacterDescription {
         return chrSpeed;
     }
 
-    public int getSpeedUp() {
-        return chrSpeedUp;
-    }
 
     public int getStamina() {
         return chrStamina;

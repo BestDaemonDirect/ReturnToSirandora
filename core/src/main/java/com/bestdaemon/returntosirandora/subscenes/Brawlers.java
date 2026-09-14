@@ -1,8 +1,6 @@
 package com.bestdaemon.returntosirandora.subscenes;
 
-import java.util.List;
 import java.util.Map;
-
 
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -14,7 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
-
+import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.characters.content.Characters;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 
@@ -68,7 +66,7 @@ public class Brawlers extends BaseSubScene {
     private Table createCharactersTable() {
         Table table = new Table();
 
-        List<CharacterDescription> characters = Characters.getAll();
+        Array<CharacterDescription> characters = Characters.all();
 
         int column = 0;
 

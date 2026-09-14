@@ -42,7 +42,10 @@ public class Match {
     public void update(float deltaTime) {
 
         players.update(deltaTime);
+        
         audio.update(deltaTime);
+
+        renderer.update(deltaTime);
 
     }
 

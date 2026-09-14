@@ -1,4 +1,4 @@
-package com.bestdaemon.returntosirandora.blocks;
+package com.bestdaemon.returntosirandora.tiles;
 
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
 

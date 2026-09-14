@@ -8,6 +8,7 @@ import com.badlogic.gdx.utils.Array;
 
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
 import com.bestdaemon.returntosirandora.game.RTSOptions;
+import com.bestdaemon.utils.DistanceUtils;
 
 public class MatchAudio {
     private static final float CHASE_DISTANCE = 3000f;
@@ -56,25 +57,22 @@ public class MatchAudio {
 
     private void playAsEscaper(float deltaTime) {
         float closestDistance = Float.MAX_VALUE;
+        float targetVolume = 0f;
 
         for (Character character : characters) {
 
-            if (!character.isKiller()) {
-                continue;
+            if (character.isKiller()) {
+                float distance = DistanceUtils.between(player.getPosition(), character.getPosition());
+
+                closestDistance = Math.min(closestDistance, distance);
+                break;
             }
 
-            float distance = player.getPosition().dst(character.getPosition());
-
-            closestDistance = Math.min(closestDistance, distance);
         }
 
-        float targetVolume = 0f;
-
-        if (closestDistance < CHASE_DISTANCE) {
-            targetVolume = 1f - closestDistance / CHASE_DISTANCE;
+        if (closestDistance != Float.MAX_VALUE) {
+            targetVolume = DistanceUtils.proximity(closestDistance, CHASE_DISTANCE);
         }
-
-        targetVolume = MathUtils.clamp(targetVolume, 0f, 1f);
 
         chaseVolume = MathUtils.lerp(chaseVolume, targetVolume, 5f * deltaTime);
         worldVolume = MathUtils.lerp(worldVolume, 1f - targetVolume, 5f * deltaTime);
@@ -83,6 +81,8 @@ public class MatchAudio {
         setChaseVolume(chaseVolume * MASTER_VOLUME);
     }
 
+
+    // Change volume for World and Chase theme
     private void setWorldVolume(float volume) {
         volume = MathUtils.clamp(volume, 0f, 1f);
 

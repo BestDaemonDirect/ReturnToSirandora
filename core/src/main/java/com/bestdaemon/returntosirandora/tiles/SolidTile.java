@@ -1,17 +1,26 @@
-package com.bestdaemon.returntosirandora.blocks;
+package com.bestdaemon.returntosirandora.tiles;
 
 import com.badlogic.gdx.math.Rectangle;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
 
-public class BaseBlock implements TileBlock{
+public class SolidTile implements TileBlock{
     protected Rectangle hitbox;
+    protected boolean forGhost;
 
-    public BaseBlock(float x, float y, float w, float h) {
+    public SolidTile(float x, float y, float w, float h) {
         hitbox = new Rectangle(x, y, w, h);
+        forGhost = true;
+    }
+
+    public SolidTile(float x, float y, float w, float h, boolean forGhost){
+        this(x, y, w, h);
+        this.forGhost = forGhost;
     }
 
     @Override 
     public void collisionWithX(Character player) {
+        if (forGhost && player.isGhost()) return;
+
         Rectangle playerHitbox = player.getHitbox();
         float dx = player.getVelocity().x;
 
@@ -34,6 +43,8 @@ public class BaseBlock implements TileBlock{
 
     @Override 
     public void collisionWithY(Character player) {
+        if (forGhost && player.isGhost()) return;
+
         Rectangle playerHitbox = player.getHitbox();
         float dy = player.getVelocity().y;
 

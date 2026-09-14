@@ -8,16 +8,17 @@ import com.bestdaemon.returntosirandora.charactersLogic.Character;
 import com.bestdaemon.returntosirandora.camera.GameCamera;
 import com.bestdaemon.returntosirandora.world.World;
 
+
 public class MatchRenderer {
+    public GameCamera camera;
 
     private SpriteBatch batch;
-
-    private GameCamera camera;
-
     private OrthogonalTiledMapRenderer worldRenderer;
 
     private Character player;
     private Array<Character> characters;
+
+
 
     public MatchRenderer(World world, MatchPlayers players) {
 
@@ -28,16 +29,21 @@ public class MatchRenderer {
         
         this.player = players.getPlayer();
         this.characters = players.getCharacters();
+
+     
+
     }
+
 
     public void resize(int width, int height) {
         camera.resize(width, height);
     }
 
-    public void render(float deltaTime) {
-
+    public void update(float deltaTime){
         camera.update(deltaTime, player.getPosition());
+    }
 
+    public void render(float deltaTime) {
         batch.setProjectionMatrix(camera.getCombined());
         worldRenderer.setView(camera.getCamera());
 
@@ -52,6 +58,8 @@ public class MatchRenderer {
         player.render(batch);
 
         batch.end();
+
+        
 
     }
 

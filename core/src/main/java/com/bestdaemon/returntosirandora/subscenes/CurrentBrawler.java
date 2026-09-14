@@ -28,7 +28,6 @@ public class CurrentBrawler extends BaseSubScene {
 
     private Label health;
     private Label speed;
-    private Label sprintSpeed;
     private Label stamina;
 
     private CharacterDescription character;
@@ -53,7 +52,7 @@ public class CurrentBrawler extends BaseSubScene {
 
         health.setText(character.getHealth());
         speed.setText(character.getSpeed());
-        sprintSpeed.setText(character.getSpeedUp());
+       
         stamina.setText(character.getStamina());
 
         if (character.getAbility1() != null) {
@@ -177,7 +176,6 @@ public class CurrentBrawler extends BaseSubScene {
 
         speed = addStat(right, "Speed", 0);
 
-        sprintSpeed = addStat(right, "Sprint speed", 0);
 
         stamina = addStat(right, "Stamina", 0);
 
