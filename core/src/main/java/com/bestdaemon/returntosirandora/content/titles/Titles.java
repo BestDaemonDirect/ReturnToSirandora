@@ -52,7 +52,7 @@ public class Titles {
 
     public static void init() {
         // Rare
-        TITLE_TRUE_DAEMON = register(new Title("Look and admire — this is...", TitleType.RARE));
+        TITLE_TRUE_DAEMON = register(new Title("Look and admire - this is...", TitleType.RARE));
         TITLE_DEAMON_THE_BEST = register(new Title("Nerf him!!!", TitleType.RARE));
         TITLE_DEAMON_RICHY = register(new Title("Pay to win", TitleType.RARE));
 
@@ -62,7 +62,7 @@ public class Titles {
 
         TITLE_WILL_0 = register(new Title("Like a wind", "will"));
         TITLE_REMI_0 = register(new Title("Take that!", "remi"));
-        TITLE_SUMMON_0 = register(new Title("Lost advantages", "summon"));
+        TITLE_SUMMON_0 = register(new Title("Selfishness", "summon"));
 
         TITLE_HANK_0 = register(new Title("Harmony and tranquility", "hank"));
     }

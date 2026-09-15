@@ -40,4 +40,3 @@
 * Замена List на LIBGDX Array
 * Сериализатор JSON на libgdx
 * RTSOptions сохраняется под конкретный путь
-* CharacterAbilityDescription CharacterSkinDescription Title требуют своих айди

@@ -39,7 +39,7 @@ public class CharacterAbilities {
 
     // Main
     private static final CharacterAbilityDescription NULL_ABILITIY = new CharacterAbilityDescription();
-    private static final HashMap<Integer, CharacterAbilityDescription> ABILITIES = new HashMap<>();
+    private static final HashMap<String, CharacterAbilityDescription> ABILITIES = new HashMap<>();
 
     public static void init() {
         ABILITY_FRED_0 = register(new CharacterAbilityDescription(UPath.meta("abilities/fred/0.json")));
@@ -71,10 +71,21 @@ public class CharacterAbilities {
             switch (ability.getWhichAbility()) {
                 case 0 ->  character.setAbility1(ability);
                 case 1 ->  character.setAbility2(ability);
-                default ->ULogs.warning(ability.getChrId() + " " + ability + " third slot is not exist");
+                default ->ULogs.warning(ability + " third slot is not exist");
             }
         } else {
-            ULogs.warning(ability + " character is null! check meta.");
+            ULogs.warning(ability + "`s character is NULL! check meta.");
+            return ability;
+        }
+
+        if (ability.isNull()){
+            ULogs.warning(ability + " is NULL! check meta.");
+            return ability;
+        }
+
+        if (ABILITIES.containsKey(ability.getId())){
+            ULogs.warning(ability + " already exists");
+            return ability;
         }
 
         ABILITIES.put(ability.getId(), ability);

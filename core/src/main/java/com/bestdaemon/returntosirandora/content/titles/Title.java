@@ -7,7 +7,7 @@ public class Title {
     }
 
     private static int count = 0;
-    private final int titleId;
+    private int titleId;
 
     private String chrId;
     private String titleName;

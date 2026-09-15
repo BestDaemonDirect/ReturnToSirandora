@@ -5,42 +5,36 @@ import com.bestdaemon.returntosirandora.characters.enums.SkinCategory;
 import com.bestdaemon.utils.Johnson;
 
 public class CharacterSkinDescription {
-    private static int count = 0;
-    private final int chrSkinId;
+    
     private boolean isNull = false;
 
     private String chrId;
+    private String skinId;
 
     private String chrSkinName;
     private int chrSkinCost;
 
     private String chrAtlasPath;
-    private SkinCategory chrSkinCategory;
+    private SkinCategory chrSkinCategory = SkinCategory.COMMON;
 
     public CharacterSkinDescription() {
         this.isNull = true;
-        this.chrSkinId = -1;
+ 
         this.chrSkinName = "NULL SKIN";
-        this.chrSkinCost = 0;
-        this.chrSkinCategory = SkinCategory.COMMON;
     }
 
-    public CharacterSkinDescription(String stubChrId) {
-        this.chrSkinId = count++;
-
+    public CharacterSkinDescription(String stubChrId, String skinId) {
         this.chrId = stubChrId;
+        this.skinId = skinId;
 
         this.chrSkinName = "UNNAMED: " + stubChrId;
-        this.chrSkinCost = 0;
-        this.chrSkinCategory = SkinCategory.COMMON;
     }
 
-    public CharacterSkinDescription(FileHandle jsonMetaPath) {
-        this.chrSkinId = count++;
-
+    public CharacterSkinDescription(FileHandle jsonMetaPath, String skinId) {
         Johnson jsonMeta = new Johnson(jsonMetaPath);
 
         this.chrId = jsonMeta.getStr("ref.chrId");
+        this.skinId = skinId;
 
         this.chrSkinName = jsonMeta.getStr("name", "NOT NULL SKIN");
         this.chrSkinCost = jsonMeta.getInt("cost", 0);
@@ -57,8 +51,8 @@ public class CharacterSkinDescription {
         return chrId;
     }
 
-    public int getId() {
-        return chrSkinId;
+    public String getId() {
+        return skinId;
     }
 
     public String getSkinName() {
@@ -79,7 +73,7 @@ public class CharacterSkinDescription {
 
     @Override
     public String toString() {
-        return "<" + chrSkinName + " - " + chrSkinId + ">";
+        return "<" + chrSkinName + " - " + skinId + ">";
     }
 
 }

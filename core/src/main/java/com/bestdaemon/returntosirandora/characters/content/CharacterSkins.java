@@ -16,13 +16,13 @@ public class CharacterSkins {
 
         // Main
         private static final CharacterSkinDescription NULL_SKIN = new CharacterSkinDescription();
-        private static final HashMap<Integer, CharacterSkinDescription> SKINS = new HashMap<>();
+        private static final HashMap<String, CharacterSkinDescription> SKINS = new HashMap<>();
 
         public static void init() {
-                FRED_SKIN_0 = register(new CharacterSkinDescription(UPath.meta("skins/fred/0.json")));
+                FRED_SKIN_0 = register(new CharacterSkinDescription(UPath.meta("skins/fred/0.json"), "fred-0"));
 
-                DREADMATRIX_SKIN_0 = register(new CharacterSkinDescription(UPath.meta("skins/dreadmatrix/0.json")));
-                DREADMATRIX_SKIN_1 = register(new CharacterSkinDescription(UPath.meta("skins/dreadmatrix/1.json")));
+                DREADMATRIX_SKIN_0 = register(new CharacterSkinDescription(UPath.meta("skins/dreadmatrix/0.json"), "dreadmatrix-0"));
+                DREADMATRIX_SKIN_1 = register(new CharacterSkinDescription(UPath.meta("skins/dreadmatrix/1.json"), "dreadmatrix-1"));
 
         }
 
@@ -31,8 +31,20 @@ public class CharacterSkins {
                 if (!character.isNull()) {
                         character.getSkins().add(skin);
                 } else {
-                        ULogs.warning(skin + " character is null! check meta.");
+                        ULogs.warning(skin + " `s character is NULL! check meta.");
+                        return skin;
                 }
+
+                if (skin.isNull()){
+                        ULogs.warning(skin + " is NULL!");
+                        return skin;
+                }
+
+                if (SKINS.containsKey(skin.getId())){
+                        ULogs.warning(skin + " already exists");
+                        return skin;
+                }
+
 
                 SKINS.put(skin.getId(), skin);
 
