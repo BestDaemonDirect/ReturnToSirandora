@@ -2,6 +2,7 @@ package com.bestdaemon.returntosirandora.match;
 
 import com.bestdaemon.returntosirandora.world.World;
 import com.bestdaemon.utils.UPath;
+import com.bestdaemon.returntosirandora.camera.GameCamera;
 import com.bestdaemon.returntosirandora.content.maps.MapDescription;
 import com.bestdaemon.returntosirandora.content.maps.Maps;
 
@@ -13,7 +14,7 @@ public class Match {
     public final MatchRenderer renderer;
     public final MatchPlayers players;
     public final MatchAudio audio;
-
+    public final GameCamera gameCamera;
    
 
     public Match(String chrId, String mapId) {
@@ -33,8 +34,11 @@ public class Match {
         this.audio.setPlayer(players.getPlayer());
         this.audio.setCharacters(players.getCharacters());
 
+        // Camera
+        this.gameCamera = new GameCamera();
+
         // Renderer
-        this.renderer = new MatchRenderer(world, players);
+        this.renderer = new MatchRenderer(world, players, gameCamera);
 
     }
 

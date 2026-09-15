@@ -5,13 +5,21 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.math.MathUtils;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
+import com.bestdaemon.returntosirandora.charactersLogic.utils.PerceptStats;
 import com.bestdaemon.returntosirandora.tiles.TileBlock;
 
 public class Character extends BaseCharacter {
     // statics
     protected static float EXHAUSTED_PERCEPT = 0.45f;
-    protected static float STAMINA_DELAY = 0.8f;
+    protected static float STAMINA_DELAY = 0.3f;
+    protected static float SPEED_LERP = 5f;
     protected static float SPEED_UP = 1.4f;
+
+    // Speed and stamina
+    protected PerceptStats speedPercept = new PerceptStats();
+    protected PerceptStats staminaRegenPercept = new PerceptStats();
+    protected PerceptStats staminaDrainPercept = new PerceptStats();
+
 
     // Stun 
     protected boolean isStunned;
@@ -23,7 +31,7 @@ public class Character extends BaseCharacter {
 
     // Ghost mode
     protected boolean isGhost;
-    protected  float ghostTimer;
+    protected float ghostTimer;
 
     // Blocks
     protected Array<TileBlock> blocks = new Array<>();
@@ -31,7 +39,7 @@ public class Character extends BaseCharacter {
 
     public Character(CharacterDescription character) {
         super(character);
-
+        staminaRegenPercept.increase(2.75f);
     }
 
 
@@ -39,6 +47,7 @@ public class Character extends BaseCharacter {
         blocks.addAll(tiles);
       
     }
+
 
     public boolean isGhost(){
         return isGhost;
@@ -49,6 +58,7 @@ public class Character extends BaseCharacter {
         isGhost = true;
         ghostTimer = delay;
     }
+
 
     public void infiniteStamina(float delay){
         isInfiniteStamina = true;
@@ -79,7 +89,8 @@ public class Character extends BaseCharacter {
         if (isInfiniteStamina){
             infiniteStaminaTimer -= deltaTime;
 
-            stamina += staminaRegen * deltaTime;
+            float targetStaminaRegen = staminaRegen * staminaRegenPercept.getPercent();
+            stamina += targetStaminaRegen * deltaTime;
 
             if (stamina > staminaMax) {
                 stamina = staminaMax;
@@ -96,7 +107,8 @@ public class Character extends BaseCharacter {
         // Here stamina works
         if (isRunning) {
             
-            stamina -= staminaDrain * deltaTime;
+            float targetStaminaDrain = staminaDrain * staminaDrainPercept.getPercent();
+            stamina -= targetStaminaDrain * deltaTime;
 
             if (stamina <= 0f) {
                 stamina = 0f;
@@ -109,7 +121,8 @@ public class Character extends BaseCharacter {
 
         } else {
             if (staminaTimer < 0f) {
-                stamina += staminaRegen * deltaTime;
+                float targetStaminaRegen = staminaRegen * staminaRegenPercept.getPercent();
+                stamina += targetStaminaRegen * deltaTime;
 
                 if (stamina > staminaMax) {
                     stamina = staminaMax;
@@ -147,7 +160,8 @@ public class Character extends BaseCharacter {
         isRunning = isShift && isMoving && !isExhausted;
 
         float targetSpeed = isRunning ? speed * SPEED_UP : speed;
-        currentSpeed = MathUtils.lerp(currentSpeed, targetSpeed, 10f * deltaTime);
+        targetSpeed *= speedPercept.getPercent();
+        currentSpeed = MathUtils.lerp(currentSpeed, targetSpeed, SPEED_LERP * deltaTime);
 
         // X direction
         if (Gdx.input.isKeyPressed(Input.Keys.D) && !isStunned) {

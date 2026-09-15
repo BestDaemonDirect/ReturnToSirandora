@@ -42,7 +42,7 @@ public class Characters {
         public static CharacterDescription BESTSHOT;
       
 
-        // Defenders
+        // Protectos
         public static CharacterDescription HANK;
         public static CharacterDescription DEIMOS;
         public static CharacterDescription ROSEMARY;

@@ -1,12 +1,11 @@
 package com.bestdaemon.returntosirandora.match;
 
-import java.util.ArrayList;
-import java.util.List;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
+
+
 import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
 import com.bestdaemon.returntosirandora.characters.content.Characters;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
@@ -15,19 +14,19 @@ import com.bestdaemon.returntosirandora.content.maps.MapDescription;
 import com.bestdaemon.returntosirandora.tiles.TileBlock;
 
 public class MatchPlayers {
-    private String chrId;
+  
 
     private Character player;
     private Character killer;
     private Array<Character> characters = new Array<>();
     
 
-    private List<List<Float>> availableKillerSP = new ArrayList<>();
-    private List<List<Float>> availableSurvivalSP = new ArrayList<>();
-    private List<List<Float>> availableProtectorSP = new ArrayList<>();
+    private Array<Vector2> availableKillerSP = new Array<>();
+    private Array<Vector2> availableSurvivalSP = new Array<>();
+    private Array<Vector2> availableProtectorSP = new Array<>();
 
     public MatchPlayers(String chrId, MapDescription worldDesc) {
-        this.chrId = chrId;
+        this.player = new Character(Characters.get(chrId));
 
         availableKillerSP.addAll(worldDesc.getKillerSP());
         availableSurvivalSP.addAll(worldDesc.getSurvivalSP());
@@ -59,9 +58,6 @@ public class MatchPlayers {
     }
 
     private void createSelection() {
-        CharacterDescription playerDesc = Characters.get(chrId);
-        player = new Character(playerDesc);
-
         if (player.isKiller()){
             spawn(player, availableKillerSP);
             addRandomPlayers(CharacterType.SURVIVAL, 4, availableSurvivalSP);
@@ -84,7 +80,7 @@ public class MatchPlayers {
 
     }
 
-    private void addRandomPlayers(CharacterType type, int amount, List<List<Float>> playerSP) {
+    private void addRandomPlayers(CharacterType type, int amount, Array<Vector2> playerSp) {
         Array<CharacterDescription> candidates = Characters.byType(type);
 
         candidates.shuffle();
@@ -96,23 +92,23 @@ public class MatchPlayers {
 
             Character character = new Character(description);
 
-            spawn(character, playerSP);
+            spawn(character, playerSp);
 
             characters.add(character);
 
         }
     }
 
-    private void spawn(Character character, List<List<Float>> playerSP) {
-        if (playerSP.isEmpty()) {
+    private void spawn(Character character, Array<Vector2> playerSp) {
+        if (playerSp.isEmpty()) {
             return;
         }
 
-        int index = MathUtils.random(playerSP.size() - 1);
+        int index = MathUtils.random(playerSp.size - 1);
 
-        List<Float> point = playerSP.remove(index);
+        Vector2 point = playerSp.removeIndex(index);
 
-        character.setPosition(point.get(0), point.get(1));
+        character.setPosition(point);
     }
 
 
@@ -136,9 +132,6 @@ public class MatchPlayers {
 
         
 
-        if (Gdx.input.isKeyJustPressed(Input.Keys.K)){
-            player.ghost(10);
-        }
 
     }
 

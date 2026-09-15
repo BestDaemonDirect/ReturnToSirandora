@@ -20,6 +20,7 @@ public class GamePlay extends BaseScene {
         match = new Match(chrId, mapId);
         matchGui = new MatchGui(match, mainStage);
         
+        
     }
 
     @Override 

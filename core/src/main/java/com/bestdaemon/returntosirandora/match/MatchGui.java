@@ -5,6 +5,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.bestdaemon.returntosirandora.ui.TrueTypeFont;
 
+import com.bestdaemon.returntosirandora.charactersLogic.Character;
+
 public class MatchGui {
     private final Match match;
    
@@ -38,7 +40,7 @@ public class MatchGui {
 
 
     public void update(float deltaTime){
-        var player = match.players.getPlayer();
+        Character player = match.players.getPlayer();
         
         labelStamina.setText("Stamina: " + (int) player.getStamina());
         labelSpeed.setText("Speed: " + (int) player.getSpeed());

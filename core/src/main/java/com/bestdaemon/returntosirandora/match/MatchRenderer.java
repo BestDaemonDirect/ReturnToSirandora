@@ -20,11 +20,10 @@ public class MatchRenderer {
 
 
 
-    public MatchRenderer(World world, MatchPlayers players) {
+    public MatchRenderer(World world, MatchPlayers players, GameCamera camera) {
+        this.camera = camera;
 
         this.batch = new SpriteBatch();
-        this.camera = new GameCamera();
-
         this.worldRenderer = new OrthogonalTiledMapRenderer(world.getMap());
         
         this.player = players.getPlayer();

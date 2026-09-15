@@ -86,6 +86,10 @@ public class BaseCharacter {
         hitbox.y = y;
     }
 
+    public void setPosition(Vector2 pos){
+        hitbox.setPosition(pos.x, pos.y);
+    }
+
     
 
 

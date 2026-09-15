@@ -1,11 +1,12 @@
 package com.bestdaemon.returntosirandora.content.maps;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-
 import com.badlogic.gdx.files.FileHandle;
-import com.bestdaemon.utils.Johnson;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.JsonValue;
+
+
+import com.bestdaemon.utils.JsonUtils;
 
 public class MapDescription {
     private boolean isNull = false;
@@ -14,55 +15,54 @@ public class MapDescription {
     private String tmxPath;
     private String worldThemePath;
 
-    private List<List<Float>> protectorSpawnPoints = new ArrayList<>();
-    private List<List<Float>> survivalSpawnPoints = new ArrayList<>();
-    private List<List<Float>> killerSpawnPoints = new ArrayList<>();
+    private final Array<Vector2> protectorSpawnPoints = new Array<>();
+    private final Array<Vector2> survivalSpawnPoints = new Array<>();
+    private final Array<Vector2> killerSpawnPoints = new Array<>();
 
     public MapDescription() {
         this.isNull = true;
     }
 
     public MapDescription(FileHandle jsonMetaPath) {
-        Johnson jsonMeta = new Johnson(jsonMetaPath);
+        JsonUtils jsonMeta = new JsonUtils(jsonMetaPath);
 
         this.mapId = jsonMeta.getStr("mapId");
         this.tmxPath = jsonMeta.getStr("path.tmx");
         this.worldThemePath = jsonMeta.getStr("path.worldTheme");
 
 
-        @SuppressWarnings("unchecked")
-        HashMap<String, List<List<Double>>> spawnKey = jsonMeta.get("spawn", HashMap.class);
+        JsonValue spawn = jsonMeta.getValue("spawn");
 
-        if (spawnKey == null){
+        if (spawn == null){
             return;
         }
 
-        if (spawnKey.containsKey("survivals")) {
-            this.survivalSpawnPoints.addAll(convertSpawnPoints(spawnKey.get("survivals")));
-        }
+        readSpawnPoints(spawn.get("survivals"), survivalSpawnPoints);
 
-        if (spawnKey.containsKey("protectors")) {
-            this.protectorSpawnPoints.addAll(convertSpawnPoints(spawnKey.get("protectors")));
-        }
+        readSpawnPoints(spawn.get("protectors"), protectorSpawnPoints);
 
-        if (spawnKey.containsKey("killers")) {
-            this.killerSpawnPoints.addAll(convertSpawnPoints(spawnKey.get("killers")));
-        }
+        readSpawnPoints(spawn.get("killers"), killerSpawnPoints);
 
         
 
     }
 
-    private List<List<Float>> convertSpawnPoints(List<List<Double>> points) {
-        List<List<Float>> result = new ArrayList<>();
-
-        for (List<Double> point : points) {
-            result.add(List.of(
-                    point.get(0).floatValue(),
-                    point.get(1).floatValue()));
+    private void readSpawnPoints(JsonValue points, Array<Vector2> result){
+        if (points == null || !points.isArray()) {
+            return;
         }
 
-        return result;
+        for (JsonValue point : points) {
+            if (!point.isArray() || point.size < 2) {
+                continue;
+            }
+
+            float x = point.get(0).asFloat();
+            float y = point.get(1).asFloat();
+
+            result.add(new Vector2(x, y));
+        }
+
     }
 
     public boolean isNull() {
@@ -81,15 +81,15 @@ public class MapDescription {
         return worldThemePath;
     }
 
-    public List<List<Float>> getSurvivalSP() {
+    public Array<Vector2> getSurvivalSP() {
         return survivalSpawnPoints;
     }
 
-    public List<List<Float>> getProtectorSP() {
+    public Array<Vector2> getProtectorSP() {
         return protectorSpawnPoints;
     }
 
-    public List<List<Float>> getKillerSP() {
+    public Array<Vector2> getKillerSP() {
         return killerSpawnPoints;
     }
 }

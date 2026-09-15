@@ -12,6 +12,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
 public class Johnson {
+    private static final String CHARSET = "UTF-8";
     private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
     private HashMap<String, Object> gsonDict;
 
@@ -25,23 +26,17 @@ public class Johnson {
     public static void toJson(Object object, Class<?> type, FileHandle file) {
         Json json = getJson();
 
-        String contents;
-
-        if (type != null) {
-            contents = json.prettyPrint(json.toJson(object, type), 40);
-        } else {
-            contents = json.prettyPrint(json.toJson(object), 40);
-        }
-
+        String contents = json.prettyPrint(json.toJson(object, type), 40);
+        
         file.parent().mkdirs();
-        file.writeString(contents, false, "UTF-8");
+        file.writeString(contents, false, CHARSET);
 
     }
 
     public static <T> T fromJson(Class<T> type, FileHandle file) {
-        Json json_ = getJson();
+        Json json = getJson();
 
-        return json_.fromJson(type, file.readString("UTF-8"));
+        return json.fromJson(type, file.readString(CHARSET));
     }
 
 
