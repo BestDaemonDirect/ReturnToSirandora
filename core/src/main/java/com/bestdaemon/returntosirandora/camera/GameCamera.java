@@ -7,6 +7,10 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 
 public class GameCamera {
+    private static final float MIN_ZOOM = 0.5f;
+    private static final float MAX_ZOOM = 1.5f;
+
+    private static final float MAX_B = 6400f;
 
     private OrthographicCamera camera;
     private ExtendViewport viewport;
@@ -15,22 +19,26 @@ public class GameCamera {
         camera = new OrthographicCamera();
 
         viewport = new ExtendViewport(1280f, 720f, camera);
+
+        camera.zoom = 1.0f;
+    }
+
+    private void setZoom(float zoom) {
+        camera.zoom = MathUtils.clamp(zoom, MIN_ZOOM, MAX_ZOOM);
+    }
+
+    public void changeZoom(float amount) {
+        setZoom(camera.zoom + amount);
     }
 
     public void update(float deltaTime, Vector2 targetPosition) {
 
-        float halfWidth = camera.viewportWidth / 2f;
-        float halfHeight = camera.viewportHeight / 2f;
+        float halfWidth = camera.viewportWidth * camera.zoom / 2f;
+        float halfHeight = camera.viewportHeight * camera.zoom / 2f;
 
-        camera.position.x = MathUtils.clamp(
-                targetPosition.x,
-                halfWidth,
-                6400f - halfWidth);
+        camera.position.x = MathUtils.clamp(targetPosition.x, halfWidth, MAX_B - halfWidth);
 
-        camera.position.y = MathUtils.clamp(
-                targetPosition.y,
-                halfHeight,
-                6400f - halfHeight);
+        camera.position.y = MathUtils.clamp(targetPosition.y, halfHeight, MAX_B - halfHeight);
 
         camera.update();
     }
@@ -38,6 +46,10 @@ public class GameCamera {
     public void resize(int width, int height) {
         viewport.update(width, height, true);
 
+    }
+
+    public float getZoom(){
+        return camera.zoom;
     }
 
     public OrthographicCamera getCamera() {

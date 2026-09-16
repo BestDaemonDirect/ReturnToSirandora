@@ -52,6 +52,10 @@ public class Characters {
         public static CharacterDescription GOODWIN;
         public static CharacterDescription DESERTER;
         public static CharacterDescription MAGICMAG;
+        public static CharacterDescription LEXMONTALO;
+        public static CharacterDescription MRTEA;
+        public static CharacterDescription BOB;
+        public static CharacterDescription DARRYL;
 
         // Main
         private static final CharacterDescription NULL_CHARACTER = new CharacterDescription();

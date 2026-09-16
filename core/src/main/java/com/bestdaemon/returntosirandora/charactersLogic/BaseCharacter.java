@@ -81,6 +81,10 @@ public class BaseCharacter {
         this.flipX = flipX;
     }
 
+    public void setExhausted(boolean exhausted){
+        isExhausted = exhausted;
+    }
+
     public void setPosition(float x, float y) {
         hitbox.x = x;
         hitbox.y = y;

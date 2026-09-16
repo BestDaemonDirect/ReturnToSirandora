@@ -9,6 +9,7 @@ import com.bestdaemon.returntosirandora.match.MatchGui;
 public class GamePlay extends BaseScene {
     Match match;
     MatchGui matchGui;
+    MatchInput matchInput;
   
 
     @Override
@@ -19,14 +20,15 @@ public class GamePlay extends BaseScene {
 
         match = new Match(chrId, mapId);
         matchGui = new MatchGui(match, mainStage);
+        matchInput = new MatchInput(match);
         
-        
+        setInput();
     }
 
     @Override 
     protected void setInput(){
         InputMultiplexer inputMultiplexer = new InputMultiplexer();
-        inputMultiplexer.addProcessor(new MatchInput());
+        inputMultiplexer.addProcessor(matchInput);
         inputMultiplexer.addProcessor(mainStage);
         Gdx.input.setInputProcessor(inputMultiplexer);
     }

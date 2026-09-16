@@ -1,7 +1,7 @@
 package com.bestdaemon.returntosirandora.game;
 
 import com.badlogic.gdx.files.FileHandle;
-import com.bestdaemon.utils.Johnson;
+import com.bestdaemon.utils.JsonUtils;
 
 public class RTSOptions {
     private static final String OPTION_JSON = "config/settings.json";
@@ -26,7 +26,7 @@ public class RTSOptions {
             return;
         }
 
-        instance = Johnson.fromJson(RTSOptions.class, file);
+        instance = JsonUtils.fromJson(RTSOptions.class, file);
 
     }
 
@@ -36,7 +36,7 @@ public class RTSOptions {
         }
 
         FileHandle file = new FileHandle(OPTION_JSON);
-        Johnson.toJson(instance, RTSOptions.class, file);
+        JsonUtils.toJson(instance, RTSOptions.class, file);
 
     }
 

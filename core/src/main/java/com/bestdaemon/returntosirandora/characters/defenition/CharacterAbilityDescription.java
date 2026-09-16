@@ -4,25 +4,26 @@ import com.badlogic.gdx.files.FileHandle;
 import com.bestdaemon.utils.Johnson;
 
 public class CharacterAbilityDescription {
-    
+    private static final String DEFAULT_ICON_ID = "abilityUndefined";
     private boolean isNull = false;
 
     private String chrId;
     private String abilityId;
-    private final int chrWhichAbility;
+    private int chrWhichAbility;
 
-    private String iconKey = "";
+    private String iconKey = DEFAULT_ICON_ID;
+
     private final String name;
-    private final String description;
-    private final int coolDown;
+
+    private String description = "";
+    private int coolDown = 999;
 
     public CharacterAbilityDescription() {
         this.isNull = true;
         this.chrWhichAbility = -1;
 
         this.name = "NULL ABILITY";
-        this.description = "Null Description";
-        this.coolDown = 999;
+        
     }
 
     public CharacterAbilityDescription(String stubChrId, int whichAbility) {
@@ -33,8 +34,7 @@ public class CharacterAbilityDescription {
         this.abilityId = this.chrId + "-" + this.chrWhichAbility;
 
         this.name = "UNNAMED: " + stubChrId + " = " + whichAbility;
-        this.description = "";
-        this.coolDown = 999;
+    
 
     }
 
@@ -46,7 +46,7 @@ public class CharacterAbilityDescription {
 
         this.abilityId = this.chrId + "-" + this.chrWhichAbility;
 
-        this.iconKey = jsonMeta.getStr("path.icon");
+        this.iconKey = jsonMeta.getStr("path.icon", DEFAULT_ICON_ID);
         this.name = jsonMeta.getStr("name", "UNNAMED ABILITY");
         this.description = jsonMeta.getStr("desc", "Description");
         this.coolDown = jsonMeta.getInt("attribute.coolDown", 999);

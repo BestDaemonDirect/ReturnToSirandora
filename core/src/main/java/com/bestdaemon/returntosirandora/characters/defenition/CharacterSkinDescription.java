@@ -1,10 +1,24 @@
 package com.bestdaemon.returntosirandora.characters.defenition;
 
 import com.badlogic.gdx.files.FileHandle;
-import com.bestdaemon.returntosirandora.characters.enums.SkinCategory;
 import com.bestdaemon.utils.Johnson;
 
 public class CharacterSkinDescription {
+    public enum SkinCategory {
+        COMMON("Common"),
+        RARE("Rare"),
+        EPIC("Epic");
+
+        private String skinName;
+
+        SkinCategory(String skinName) {
+            this.skinName = skinName;
+        }
+
+        public String getDisplayName() {
+            return skinName;
+        }
+    }
     
     private boolean isNull = false;
 

@@ -8,7 +8,7 @@
     "class": "AMBUSHER",
     "rarity": "LEGENDARY",
 
-    "path.chaseTheme": "chase/dreadmatrix.wav",
+    "path.chaseTheme": "chase/dreadmatrix.ogg",
     "path.portrait": "chrDreadMatrix",
    
 

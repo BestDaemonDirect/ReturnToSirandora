@@ -2,7 +2,7 @@
     "ref.chrId": "dreadmatrix",
     "ref.whichAbility": 1,
 
-    "name": "The Short Cut",
+    "name": "There's no math.",
     "desc": "For 7 seconds, DreadMatrix will be unaffected by obstacles, allowing it to pass through walls.",
 
     "attribute.coolDown": 30

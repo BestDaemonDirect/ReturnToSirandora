@@ -4,40 +4,14 @@ import java.io.Reader;
 import java.util.HashMap;
 
 import com.badlogic.gdx.files.FileHandle;
-import com.badlogic.gdx.utils.Json;
-import com.badlogic.gdx.utils.JsonWriter.OutputType;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
 public class Johnson {
-    private static final String CHARSET = "UTF-8";
     private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
     private HashMap<String, Object> gsonDict;
-
-    private static Json getJson() {
-        Json json = new Json();
-        json.setOutputType(OutputType.json);
-
-        return json;
-    }
-
-    public static void toJson(Object object, Class<?> type, FileHandle file) {
-        Json json = getJson();
-
-        String contents = json.prettyPrint(json.toJson(object, type), 40);
-        
-        file.parent().mkdirs();
-        file.writeString(contents, false, CHARSET);
-
-    }
-
-    public static <T> T fromJson(Class<T> type, FileHandle file) {
-        Json json = getJson();
-
-        return json.fromJson(type, file.readString(CHARSET));
-    }
 
 
 

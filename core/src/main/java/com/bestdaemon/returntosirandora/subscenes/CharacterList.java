@@ -16,7 +16,7 @@ import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.characters.content.Characters;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 
-public class Brawlers extends BaseSubScene {
+public class CharacterList extends BaseSubScene {
 
     @Override
     public void create(Stage stage) {

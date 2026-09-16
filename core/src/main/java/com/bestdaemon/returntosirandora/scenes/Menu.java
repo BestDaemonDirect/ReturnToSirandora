@@ -13,8 +13,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 
 import com.bestdaemon.returntosirandora.subscenes.BaseSubScene;
-import com.bestdaemon.returntosirandora.subscenes.Brawlers;
-import com.bestdaemon.returntosirandora.subscenes.CurrentBrawler;
+import com.bestdaemon.returntosirandora.subscenes.CharacterList;
+import com.bestdaemon.returntosirandora.subscenes.CurrentCharacter;
 import com.bestdaemon.returntosirandora.subscenes.Lobby;
 import com.bestdaemon.returntosirandora.subscenes.Settings;
 import com.bestdaemon.returntosirandora.ui.DrawableManager;
@@ -30,8 +30,8 @@ public class Menu extends BaseScene {
     private final HashMap<String, BaseSubScene> subScenes = new HashMap<>();
     private final HashMap<String, String> subSceneData = new HashMap<>();
     private BaseSubScene currentSubScene = null;
-    private String currentName = "main";
-    private String stateMainScene = "main";
+    private String currentName = "lobby";
+    private String stateMainScene = "lobby";
 
     public Music MUSIC_MENU;
     public DrawableManager drawables;
@@ -57,6 +57,8 @@ public class Menu extends BaseScene {
 
     @Override
     public void create(String sceneName) {
+        super.create(sceneName);
+        
         drawables = new DrawableManager();
 
         classification = UAssets.get(ContentPaths.CLASSIFICATION_ATLAS, TextureAtlas.class);
@@ -100,9 +102,9 @@ public class Menu extends BaseScene {
        
 
         // Sub scenes
-        subScenes.put("main", new Lobby().initSubScene(this));
-        subScenes.put("characters", new Brawlers().initSubScene(this));
-        subScenes.put("current-chr", new CurrentBrawler().initSubScene(this));
+        subScenes.put("lobby", new Lobby().initSubScene(this));
+        subScenes.put("characters", new CharacterList().initSubScene(this));
+        subScenes.put("current-chr", new CurrentCharacter().initSubScene(this));
         
         subScenes.put("settings", new Settings().initSubScene(this));
 

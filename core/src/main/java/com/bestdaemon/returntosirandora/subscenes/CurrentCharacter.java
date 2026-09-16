@@ -16,7 +16,7 @@ import com.bestdaemon.returntosirandora.characters.enums.CharacterClass;
 import com.bestdaemon.returntosirandora.ui.menu.ColorUtils;
 import com.bestdaemon.returntosirandora.ui.menu.ListenerUtils;
 
-public class CurrentBrawler extends BaseSubScene {
+public class CurrentCharacter extends BaseSubScene {
 
     private Label name;
     private Label description;
@@ -84,7 +84,7 @@ public class CurrentBrawler extends BaseSubScene {
 
         TextButton main = createButton("Lobby");
         main.getLabel().setFontScale(18 / 64f);
-        main.addListener(ListenerUtils.redirect("main", menu));
+        main.addListener(ListenerUtils.redirect("lobby", menu));
 
         navigation.add(brawlers)
                 .width(180)

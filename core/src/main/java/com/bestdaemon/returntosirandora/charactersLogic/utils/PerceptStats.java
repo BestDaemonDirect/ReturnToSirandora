@@ -11,6 +11,10 @@ public class PerceptStats {
         percent -= value;
     }
 
+    public void reset(){
+        percent = 1f;
+    }
+
     public float getPercent() {
         return percent;
     }

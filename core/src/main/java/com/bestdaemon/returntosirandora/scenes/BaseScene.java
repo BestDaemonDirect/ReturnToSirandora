@@ -25,16 +25,14 @@ public class BaseScene implements SceneInterface {
         router = game.router;
 
         mainStage = new Stage(new ScreenViewport());
-
-        setInput();
-
+        
         return this;
 
     }
 
     @Override
     public void create(String sceneName) {
-
+        setInput();
     }
 
     @Override

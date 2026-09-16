@@ -5,6 +5,7 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.math.MathUtils;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
+import com.bestdaemon.returntosirandora.charactersLogic.effects.BaseEffect;
 import com.bestdaemon.returntosirandora.charactersLogic.utils.PerceptStats;
 import com.bestdaemon.returntosirandora.tiles.TileBlock;
 
@@ -20,32 +21,53 @@ public class Character extends BaseCharacter {
     protected PerceptStats staminaRegenPercept = new PerceptStats();
     protected PerceptStats staminaDrainPercept = new PerceptStats();
 
-
-    // Stun 
-    protected boolean isStunned;
-    protected float stunTimer;
-
-    // Infinite stamina 
-    protected boolean isInfiniteStamina;
-    protected float infiniteStaminaTimer;
-
-    // Ghost mode
-    protected boolean isGhost;
-    protected float ghostTimer;
+    // Effects
+    protected Array<BaseEffect> effects = new Array<>();
 
     // Blocks
     protected Array<TileBlock> blocks = new Array<>();
 
+    // Modificators 
+    protected boolean isInfiniteStamina;
+    protected boolean isStunned;
+    protected boolean isGhost;
 
+  
     public Character(CharacterDescription character) {
         super(character);
-        staminaRegenPercept.increase(2.75f);
     }
 
 
+    // Setters
+    public void setInfiniteStamina(boolean infinite){
+        isInfiniteStamina = infinite;
+    }
+
+    public void setStun(boolean stun){
+        isStunned = stun;
+    }
+
+    public void setGhost(boolean ghost){
+        isGhost = ghost;
+    }
+
+
+    // Effect
+    public void addEffect(BaseEffect effect) {
+        effects.add(effect);
+        effect.onApply(this);
+    }
+
+    // Tiles
     public void setBlocks(Array<TileBlock> tiles){
         blocks.addAll(tiles);
       
+    }
+
+
+    // Getters
+    public Array<BaseEffect> getEffects(){
+        return effects;
     }
 
 
@@ -54,57 +76,12 @@ public class Character extends BaseCharacter {
     }
 
 
-    public void ghost(float delay){
-        isGhost = true;
-        ghostTimer = delay;
-    }
 
-
-    public void infiniteStamina(float delay){
-        isInfiniteStamina = true;
-        isExhausted = false;
-        infiniteStaminaTimer = delay;
-    }
-
-
-    public void stun(float stunDelay) {
-        isStunned = true;
-        stunTimer = stunDelay;
-    }   
-
-
-    protected void controlGhost(float deltaTime){
-        if (!isGhost) return;
-
-        ghostTimer -= deltaTime;
-
-        if (ghostTimer <= 0){
-            isGhost = false;
-        }
-        
-    }
-
-
+    // ** How to control stamina? **
     protected void controlStamina(float deltaTime){
-        if (isInfiniteStamina){
-            infiniteStaminaTimer -= deltaTime;
+        if (isInfiniteStamina) return;
 
-            float targetStaminaRegen = staminaRegen * staminaRegenPercept.getPercent();
-            stamina += targetStaminaRegen * deltaTime;
-
-            if (stamina > staminaMax) {
-                stamina = staminaMax;
-            }
-
-            if (infiniteStaminaTimer <= 0){
-                isInfiniteStamina = false;
-            }
-
-            return;
-        }
         
-
-        // Here stamina works
         if (isRunning) {
             
             float targetStaminaDrain = staminaDrain * staminaDrainPercept.getPercent();
@@ -135,16 +112,6 @@ public class Character extends BaseCharacter {
     }
 
 
-    // ** Is player stunned? **
-    protected  void controlStun(float deltaTime){
-        if (isStunned){
-            stunTimer -= deltaTime;
-
-            if (stunTimer <= 0){
-                isStunned = false;
-            }
-        }
-    }
 
 
     // ** WASD - Moving **
@@ -224,15 +191,29 @@ public class Character extends BaseCharacter {
         }
     }
 
+    // ** control effects ** 
+    protected void controlEffects(float deltaTime) {
+
+        for (int i = effects.size - 1; i >= 0; i--) {
+
+            BaseEffect effect = effects.get(i);
+
+            effect.update(this, deltaTime);
+
+            if (effect.isFinished()) {
+                effect.onRemove(this);
+                effects.removeIndex(i);
+            }
+        }
+    }
+
     // ** Main **
     public void update(float deltaTime) {
+        controlEffects(deltaTime);
         
-        controlStun(deltaTime);
         controlPlayer(deltaTime);
         controlStamina(deltaTime);
         controlAnimation(deltaTime);
-
-        controlGhost(deltaTime);
 
         controlX(deltaTime);
         controlY(deltaTime);

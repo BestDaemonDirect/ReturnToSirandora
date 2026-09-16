@@ -8,7 +8,7 @@
     "class": "ASSASIN",
     "rarity": "COMMON",
 
-    "path.chaseTheme": "chase/fred.wav",
+    "path.chaseTheme": "chase/fred.ogg",
     "path.portrait": "chrFred",
    
 
