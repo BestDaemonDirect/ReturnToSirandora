@@ -30,9 +30,11 @@ public class CharacterDescription {
     private String chrPortraitPath = DEFAULT_PORTRAIT_ID;
     private String chrAtlasPath = DEFAULT_ATLAS_PATH;
 
-    private int chrHealth = 0;
-    private int chrSpeed = 0;
-    private int chrStamina = 0;
+    private int chrHealth;
+    private int chrSpeed;
+    private int chrStamina;
+    private int chrStaminaDrain;
+    private int chrStaminaRegen;
 
     private CharacterClass chrClass = CharacterClass.UNDEFINED;
     private CharacterType chrType = CharacterType.NOT_ANYBODY;
@@ -61,8 +63,8 @@ public class CharacterDescription {
             this.isNull = true;
         }
 
-        this.chrName = jsonMeta.getStr("name", "NOT NULL CHARACTER");
-        this.chrDescription = jsonMeta.getStr("desc", "Undefined");
+        this.chrName = jsonMeta.getStr("name", "Base Character");
+        this.chrDescription = jsonMeta.getStr("desc", "Description");
 
         this.chrType = jsonMeta.get("type", CharacterType.class, CharacterType.NOT_ANYBODY);
         this.chrClass = jsonMeta.get("class", CharacterClass.class, CharacterClass.UNDEFINED);
@@ -77,111 +79,72 @@ public class CharacterDescription {
         if (this.chrType == CharacterType.KILLER){
             this.chrHealth = 9999;
         } else {
-            this.chrHealth = jsonMeta.getInt("attribute.health", 0);
+            this.chrHealth = jsonMeta.getInt("attribute.health", 1000);
         }
         
-        this.chrSpeed = jsonMeta.getInt("attribute.speed", 0);
-        this.chrStamina = jsonMeta.getInt("attribute.stamina", 0);
+        this.chrSpeed = jsonMeta.getInt("attribute.speed", 100);
+        this.chrStamina = jsonMeta.getInt("attribute.stamina", 100);
+        this.chrStaminaDrain = jsonMeta.getInt("attribute.staminaDrain", 25);
+        this.chrStaminaRegen = jsonMeta.getInt("attribute.staminaRegen", 15);
 
     }
 
-    // Getters and setters
-    public boolean isKiller() {
-        return chrType == CharacterType.KILLER;
-    }
+    // Roles
+    public boolean isKiller() {return chrType == CharacterType.KILLER;}
+    public boolean isSurvival() {return chrType == CharacterType.SURVIVAL;}
+    public boolean isProtector() {return chrType == CharacterType.PROTECTOR;}
 
-    public boolean isSurvival() {
-        return chrType == CharacterType.SURVIVAL;
-    }
+    // Null protector
+    public boolean isNull() {return isNull;}
 
-    public boolean isProtector() {
-        return chrType == CharacterType.PROTECTOR;
-    }
+    // Meta
+    public String getId() {return chrId;}
 
-    public boolean isNull() {
-        return isNull;
-    }
+    public String getName() {return chrName;}
 
-    public String getId() {
-        return chrId;
-    }
+    public String getDescription() {return chrDescription;}
 
-    public String getName() {
-        return chrName;
-    }
+    // Attribute
+    public int getHealth() {return chrHealth;}
 
-    public String getDescription() {
-        return chrDescription;
-    }
+    public int getSpeed() {return chrSpeed;}
 
-    public int getHealth() {
-        return chrHealth;
-    }
+    public int getStamina() {return chrStamina;}
 
-    public int getSpeed() {
-        return chrSpeed;
-    }
+    public int getStaminaDrain(){return chrStaminaDrain;}
+
+    public int getStaminaRegen(){return chrStaminaRegen;}
+
+    // Properties
+    public CharacterClass getClassCharacter() {return chrClass;}
+
+    public CharacterType getTypeCharacter() {return chrType;}
+
+    public CharacterRarity getRarity() {return chrRarity;}
+
+    // Assets
+    public String getPortraitId() {return chrPortraitPath;}
+
+    public String getAtlasPath() {return chrAtlasPath;}
+
+    public String getChaseThemePath() {return chrChaseThemePath;}
+
+    // Unique
+    public List<CharacterSkinDescription> getSkins() {return chrSkins;}
+
+    public Title getTitle() {return chrTitle;}
+
+    public void setTitle(Title title) {chrTitle = title;}
+
+    public CharacterAbilityDescription getAbility1() {return ability1;}
+    public CharacterAbilityDescription getAbility2() {return ability2;}
+
+    public void setAbility1(CharacterAbilityDescription ability1) {this.ability1 = ability1;}
+    public void setAbility2(CharacterAbilityDescription ability2) {this.ability2 = ability2;}
 
 
-    public int getStamina() {
-        return chrStamina;
-    }
-
-    public CharacterClass getClassCharacter() {
-        return chrClass;
-    }
-
-    public CharacterType getTypeCharacter() {
-        return chrType;
-    }
-
-    public CharacterRarity getRarity() {
-        return chrRarity;
-    }
-
-    public String getPortraitId() {
-        return chrPortraitPath;
-    }
-
-    public String getAtlasPath() {
-        return chrAtlasPath;
-    }
-
-    public String getChaseThemePath() {
-        return chrChaseThemePath;
-    }
-
-    public List<CharacterSkinDescription> getSkins() {
-        return chrSkins;
-    }
-
-    public Title getTitle() {
-        return chrTitle;
-    }
-
-    public void setTitle(Title title) {
-        this.chrTitle = title;
-    }
-
-    public CharacterAbilityDescription getAbility1() {
-        return ability1;
-    }
-
-    public CharacterAbilityDescription getAbility2() {
-        return ability2;
-    }
-
-    public void setAbility1(CharacterAbilityDescription ability1) {
-        this.ability1 = ability1;
-    }
-
-    public void setAbility2(CharacterAbilityDescription ability2) {
-        this.ability2 = ability2;
-    }
-
-    public static String getDefaultAtlasPath(){
-        return DEFAULT_ATLAS_PATH;
-    }
+    // Static
+    public static String getDefaultAtlasPath(){return DEFAULT_ATLAS_PATH;}
 
     @Override
     public String toString() {

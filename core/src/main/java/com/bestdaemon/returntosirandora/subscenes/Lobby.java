@@ -4,7 +4,7 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.bestdaemon.returntosirandora.ui.menu.ListenerUtils;
+import com.bestdaemon.returntosirandora.ui.ListenerUtils;
 
 public class Lobby extends BaseSubScene {
 

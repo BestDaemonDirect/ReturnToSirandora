@@ -51,10 +51,10 @@ public class MatchRenderer {
         batch.begin();
 
         for (Character character : characters){
-            character.render(batch);
+            character.render(batch, deltaTime);
         }
 
-        player.render(batch);
+        player.render(batch, deltaTime);
 
         batch.end();
 

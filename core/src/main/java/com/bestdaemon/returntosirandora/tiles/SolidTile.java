@@ -3,17 +3,15 @@ package com.bestdaemon.returntosirandora.tiles;
 import com.badlogic.gdx.math.Rectangle;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
 
-public class SolidTile implements TileBlock{
-    protected Rectangle hitbox;
+public class SolidTile extends TileBlock{
     protected boolean forGhost;
 
     public SolidTile(float x, float y, float w, float h) {
-        hitbox = new Rectangle(x, y, w, h);
-        forGhost = true;
+        this(x, y, w, h, true);
     }
 
     public SolidTile(float x, float y, float w, float h, boolean forGhost){
-        this(x, y, w, h);
+        super(x, y, w, h);
         this.forGhost = forGhost;
     }
 

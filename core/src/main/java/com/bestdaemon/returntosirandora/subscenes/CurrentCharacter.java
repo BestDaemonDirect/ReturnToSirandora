@@ -13,8 +13,8 @@ import com.badlogic.gdx.utils.Align;
 import com.bestdaemon.returntosirandora.characters.content.Characters;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterClass;
-import com.bestdaemon.returntosirandora.ui.menu.ColorUtils;
-import com.bestdaemon.returntosirandora.ui.menu.ListenerUtils;
+import com.bestdaemon.returntosirandora.ui.ColorUtils;
+import com.bestdaemon.returntosirandora.ui.ListenerUtils;
 
 public class CurrentCharacter extends BaseSubScene {
 

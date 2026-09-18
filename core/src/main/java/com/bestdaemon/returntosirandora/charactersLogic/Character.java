@@ -11,21 +11,22 @@ import com.bestdaemon.returntosirandora.tiles.TileBlock;
 
 public class Character extends BaseCharacter {
     // statics
-    protected static float EXHAUSTED_PERCEPT = 0.45f;
-    protected static float STAMINA_DELAY = 0.3f;
-    protected static float SPEED_LERP = 5f;
-    protected static float SPEED_UP = 1.4f;
+    public static final float EXHAUSTED_PERCEPT = 0.45f;
+    public static final float STAMINA_DELAY = 0.3f;
+    public static final float SPEED_LIMIT = 2000f;
+    public static final float SPEED_LERP = 5f;
+    public static final float SPEED_UP = 1.4f;
 
     // Speed and stamina
-    protected PerceptStats speedPercept = new PerceptStats();
-    protected PerceptStats staminaRegenPercept = new PerceptStats();
-    protected PerceptStats staminaDrainPercept = new PerceptStats();
+    public final PerceptStats speedPercept = new PerceptStats();
+    public final PerceptStats staminaRegenPercept = new PerceptStats();
+    public final PerceptStats staminaDrainPercept = new PerceptStats();
 
     // Effects
-    protected Array<BaseEffect> effects = new Array<>();
+    protected final Array<BaseEffect> effects = new Array<>();
 
     // Blocks
-    protected Array<TileBlock> blocks = new Array<>();
+    protected final Array<TileBlock> tiles = new Array<>();
 
     // Modificators 
     protected boolean isInfiniteStamina;
@@ -33,23 +34,22 @@ public class Character extends BaseCharacter {
     protected boolean isGhost;
 
   
+    // IS
+    public void setInfiniteStamina(boolean infinite){isInfiniteStamina = infinite;}
+
+    // Stun
+    public void setStun(boolean stun){isStunned = stun;}
+
+    // Ghost
+    public void setGhost(boolean ghost){isGhost = ghost;}
+    public boolean isGhost(){return isGhost;}
+
+    // Main
     public Character(CharacterDescription character) {
         super(character);
+      
     }
 
-
-    // Setters
-    public void setInfiniteStamina(boolean infinite){
-        isInfiniteStamina = infinite;
-    }
-
-    public void setStun(boolean stun){
-        isStunned = stun;
-    }
-
-    public void setGhost(boolean ghost){
-        isGhost = ghost;
-    }
 
 
     // Effect
@@ -60,21 +60,40 @@ public class Character extends BaseCharacter {
 
     // Tiles
     public void setBlocks(Array<TileBlock> tiles){
-        blocks.addAll(tiles);
+        this.tiles.clear();
+        this.tiles.addAll(tiles);
       
     }
 
 
-    // Getters
-    public Array<BaseEffect> getEffects(){
-        return effects;
+
+
+    public void regenStamina(float deltaTime){
+        if (staminaTimer < 0f) {
+            float targetStaminaRegen = staminaRegen * staminaRegenPercept.getPercent();
+            stamina += targetStaminaRegen * deltaTime;
+
+            stamina = Math.min(stamina, staminaMax);
+
+                
+        } else {
+            staminaTimer -= deltaTime;
+        }
     }
 
+    public void drainStamina(float deltaTime){
+        float targetStaminaDrain = staminaDrain * staminaDrainPercept.getPercent();
+        stamina -= targetStaminaDrain * deltaTime;
 
-    public boolean isGhost(){
-        return isGhost;
+        if (stamina <= 0f) {
+            stamina = 0f;
+            staminaTimer = STAMINA_DELAY;
+            isExhausted = true;
+        } else {
+            staminaTimer = STAMINA_DELAY;                
+        }
     }
-
+    
 
 
     // ** How to control stamina? **
@@ -83,31 +102,14 @@ public class Character extends BaseCharacter {
 
         
         if (isRunning) {
-            
-            float targetStaminaDrain = staminaDrain * staminaDrainPercept.getPercent();
-            stamina -= targetStaminaDrain * deltaTime;
-
-            if (stamina <= 0f) {
-                stamina = 0f;
-                staminaTimer = STAMINA_DELAY;
-                isExhausted = true;
-            } else {
-                staminaTimer = STAMINA_DELAY;                
-            }
-            
+            drainStamina(deltaTime);
 
         } else {
-            if (staminaTimer < 0f) {
-                float targetStaminaRegen = staminaRegen * staminaRegenPercept.getPercent();
-                stamina += targetStaminaRegen * deltaTime;
+            regenStamina(deltaTime);
+        }
 
-                if (stamina > staminaMax) {
-                    stamina = staminaMax;
-                }
-            } else {
-                staminaTimer -= deltaTime;
-            }
-
+        if (isExhausted && stamina >= staminaMax * EXHAUSTED_PERCEPT) {
+            isExhausted = false;
         }
     }
 
@@ -115,29 +117,26 @@ public class Character extends BaseCharacter {
 
 
     // ** WASD - Moving **
-    protected void controlPlayer(float deltaTime) {
-        boolean isShift = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT);
-
+    protected void controlWASD(float deltaTime) {
+    
         // Can i run?
-        if (isExhausted && stamina >= staminaMax * EXHAUSTED_PERCEPT) {
-            isExhausted = false;
-        }
+        boolean isShift = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT);
+        isRunning = isShift && !isExhausted && isMoving();
 
-        boolean isMoving = velocity.len2() > 0.01f;
-        isRunning = isShift && isMoving && !isExhausted;
-
+        // Which speed do i use?
         float targetSpeed = isRunning ? speed * SPEED_UP : speed;
         targetSpeed *= speedPercept.getPercent();
         currentSpeed = MathUtils.lerp(currentSpeed, targetSpeed, SPEED_LERP * deltaTime);
+        currentSpeed = Math.min(currentSpeed, SPEED_LIMIT);
 
         // X direction
         if (Gdx.input.isKeyPressed(Input.Keys.D) && !isStunned) {
             velocity.x = currentSpeed;
-            setFlipX(true);
+            flipX = true;
 
         } else if (Gdx.input.isKeyPressed(Input.Keys.A) && !isStunned) {
             velocity.x = -currentSpeed;
-            setFlipX(false);
+            flipX = false;
         } else {
             velocity.x = 0;
         }
@@ -151,43 +150,20 @@ public class Character extends BaseCharacter {
         } else {
             velocity.y = 0;
         }
-
-
-        
-
     }
 
-    // ** Animation controller **
-    protected void controlAnimation(float deltaTime) {
-        animTimer += deltaTime;
 
-        if (isStunned) {
-            animState = 3;
-        } else if (velocity.len2() > 0.01f) {
-            if (isRunning) {
-                animState = 2;
-            } else {
-                animState = 1;
-            }
-        } else {
-            animState = 0;
-        }
-    }
 
-    // ** Moving by X axis ** 
-    protected void controlX(float deltaTime){
+    // ** Moving by X & Y axis ** 
+    protected void controlXY(float deltaTime){
         hitbox.x += velocity.x * deltaTime;
-        for (TileBlock block : blocks){
-            block.collisionWithX(this);
+        for (TileBlock tile : tiles){
+            tile.collisionWithX(this);
         }
-    }
-
-
-    // ** Moving by Y axis **
-    protected  void controlY(float deltaTime){
+    
         hitbox.y += velocity.y * deltaTime;
-        for (TileBlock block : blocks){
-            block.collisionWithY(this);
+        for (TileBlock tile : tiles){
+            tile.collisionWithY(this);
         }
     }
 
@@ -207,16 +183,26 @@ public class Character extends BaseCharacter {
         }
     }
 
+    // ** Animation controller **
+    protected void controlAnimation(float deltaTime) {
+        if (isStunned) {
+            setAnim("stun");
+        } else if (isMoving()) {
+            setAnim(isRunning ? "run" : "walk");
+        } else {
+            setAnim("idle");
+        }
+    }
+
     // ** Main **
     public void update(float deltaTime) {
         controlEffects(deltaTime);
         
-        controlPlayer(deltaTime);
+        controlWASD(deltaTime);
         controlStamina(deltaTime);
         controlAnimation(deltaTime);
 
-        controlX(deltaTime);
-        controlY(deltaTime);
+        controlXY(deltaTime);
 
     }
 

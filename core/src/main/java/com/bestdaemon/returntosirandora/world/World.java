@@ -14,7 +14,7 @@ import com.bestdaemon.returntosirandora.tiles.SolidTile;
 import com.bestdaemon.returntosirandora.tiles.TileBlock;
 
 
-// TODO: Spatial Hash
+
 public class World {
     private static final int TILE_SIZE = 64;
 
@@ -48,16 +48,13 @@ public class World {
 
                 String blockType = tile.getProperties().get("blockType", "null", String.class);
 
-                if (blockType.equals("solid")) {
-                    blocks.add(new SolidTile(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE));
-                }   
-
+            
                 switch (blockType) {
-                    case "solid" -> blocks.add(new SolidTile(x, y, x, y));
-                    case "bolid" -> blocks.add(new SolidTile(x, y, x, y, false));
-                    case "fast" -> blocks.add(new FastTile());
-                    case "slow" -> blocks.add(new SlowTile());
-                    case "bush" -> blocks.add(new BushTile());
+                    case "solid" -> blocks.add(new SolidTile(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE));
+                    case "bolid" -> blocks.add(new SolidTile(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE, false));
+                    case "fast" -> blocks.add(new FastTile(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE));
+                    case "slow" -> blocks.add(new SlowTile(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE));
+                    case "bush" -> blocks.add(new BushTile(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE));
                 
                     
                 }

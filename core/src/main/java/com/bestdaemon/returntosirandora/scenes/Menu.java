@@ -17,7 +17,6 @@ import com.bestdaemon.returntosirandora.subscenes.CharacterList;
 import com.bestdaemon.returntosirandora.subscenes.CurrentCharacter;
 import com.bestdaemon.returntosirandora.subscenes.Lobby;
 import com.bestdaemon.returntosirandora.subscenes.Settings;
-import com.bestdaemon.returntosirandora.ui.DrawableManager;
 import com.bestdaemon.returntosirandora.ui.TrueTypeFont;
 import com.bestdaemon.returntosirandora.ui.UIThemes;
 import com.bestdaemon.utils.UAssets;
@@ -34,7 +33,6 @@ public class Menu extends BaseScene {
     private String stateMainScene = "lobby";
 
     public Music MUSIC_MENU;
-    public DrawableManager drawables;
 
     public TextureAtlas classification;
     public TextureAtlas portraitAtlas;
@@ -59,7 +57,6 @@ public class Menu extends BaseScene {
     public void create(String sceneName) {
         super.create(sceneName);
         
-        drawables = new DrawableManager();
 
         classification = UAssets.get(ContentPaths.CLASSIFICATION_ATLAS, TextureAtlas.class);
         portraitAtlas = UAssets.get(ContentPaths.CHARACTER_PORTRAIT_ATLAS, TextureAtlas.class);
@@ -166,7 +163,6 @@ public class Menu extends BaseScene {
         }
 
         super.dispose();
-        drawables.dispose();
         MUSIC_MENU.dispose();
 
     }

@@ -9,7 +9,7 @@ public class InfiniteStaminaEffect extends BaseEffect{
 
     @Override
     protected void onUpdate(Character player, float deltaTime) {
-        
+        player.regenStamina(deltaTime);
         
     }
 

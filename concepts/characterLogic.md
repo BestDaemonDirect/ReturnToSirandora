@@ -15,33 +15,17 @@
 # CharacterDescription update
 
 {
-    "chrId": "dreadmatrix",
-
-    "name": "Dread Matrix",
-    "desc": "Mat4x4",
-
-    "type": "KILLER",
-    "class": "AMBUSHER",
-    "rarity": "LEGENDARY",
-
-    "path": {
-        "atlas": null,
-        "portrait": "chrDreadMatrix,
-        "chaseTheme": "chase/dreadmatrix.wav",
-
-        "animations": [
-            {"key": "chrIdle", "index": 0},
-            
-        ]
-
-    },
-
-    "attribute": {
-        "health": 9999,
-        "speed": 300,
-        "speedUp": 450,
-        "stamina": 250
-    }
+    "anim": [
+        {"akey": "chrIdle", "int": 0},
+        {"akey": "chrWalk", "int": 1}
+    ]
 }
 
+desc.getAnim() -> returns Array<ObjectMap>
+
+// Base chrIdle, chrWalk, chrStun, chrRun
+
+for (StringMap anim : ...){
+    animations.put(anim.get("int"), new Animation<>(0.1f, anim.get("akey), Animation.PlayMode.LOOP))
+}
 

@@ -1,4 +1,4 @@
-package com.bestdaemon.returntosirandora.ui.menu;
+package com.bestdaemon.returntosirandora.ui;
 
 import com.badlogic.gdx.graphics.Color;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterRarity;

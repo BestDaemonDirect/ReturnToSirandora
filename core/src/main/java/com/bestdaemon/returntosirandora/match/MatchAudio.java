@@ -11,7 +11,7 @@ import com.bestdaemon.returntosirandora.game.RTSOptions;
 import com.bestdaemon.utils.DistanceUtils;
 
 public class MatchAudio {
-    private static final float CHASE_DISTANCE = 3000f;
+    private static final float CHASE_DISTANCE = 2000f;
 
     private float chaseVolume = 0f;
     private float worldVolume = 0f;

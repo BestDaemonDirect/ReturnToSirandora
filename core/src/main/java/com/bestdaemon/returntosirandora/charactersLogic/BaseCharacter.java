@@ -2,9 +2,8 @@ package com.bestdaemon.returntosirandora.charactersLogic;
 
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.ObjectMap;
 
-
-import java.util.HashMap;
 
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -18,7 +17,7 @@ import com.bestdaemon.utils.UPath;
 
 public class BaseCharacter {
     // Meta
-    protected CharacterDescription character;
+    private CharacterDescription character;
 
     // Health
     protected int health;
@@ -31,33 +30,38 @@ public class BaseCharacter {
 
     // Stamina
     protected boolean isExhausted;
-    protected float staminaTimer = 0.0f;
+    protected float staminaTimer;
 
-    protected float staminaRegen = 15f;
-    protected float staminaDrain = 25f;
-
+    protected float staminaRegen;
+    protected float staminaDrain;
 
     protected float stamina;
     protected float staminaMax;
 
-    // Flip
-    private boolean flipX;
+    // Sprite attr
+    protected float alpha = 1f;
+    protected boolean flipX;
 
     // Position
     protected Rectangle hitbox = new Rectangle(0, 0, 64, 96);
     protected Vector2 velocity = new Vector2();
 
     // Animation
-    protected final HashMap<Integer, Animation<TextureRegion>> animationDict = new HashMap<>();
+    private ObjectMap<String, Animation<TextureRegion>> animations = new ObjectMap<>();
+    private String animState = "idle";
+    private float animTimer;
 
     protected Sprite mainSprite;
-    protected int animState;
-    protected float animTimer;
+    
+    
 
     public BaseCharacter(CharacterDescription character) {
         this.character = character;
 
         this.speed = character.getSpeed();
+
+        this.staminaDrain = character.getStaminaDrain();
+        this.staminaRegen = character.getStaminaRegen();
 
         this.staminaMax = character.getStamina();
         this.stamina = staminaMax;
@@ -66,10 +70,10 @@ public class BaseCharacter {
 
        
         TextureAtlas mainAtlas = UAssets.get(UPath.images(character.getAtlasPath()), TextureAtlas.class);
-        this.animationDict.put(0, new Animation<>(0.1f, mainAtlas.findRegions("chrIdle"), Animation.PlayMode.LOOP));
-        this.animationDict.put(1, new Animation<>(0.1f, mainAtlas.findRegions("chrWalk"), Animation.PlayMode.LOOP));
-        this.animationDict.put(2, new Animation<>(0.1f, mainAtlas.findRegions("chrRun"), Animation.PlayMode.LOOP));
-        this.animationDict.put(3, new Animation<>(0.1f, mainAtlas.findRegions("chrStun"), Animation.PlayMode.LOOP));
+        this.animations.put("idle", new Animation<>(0.1f, mainAtlas.findRegions("chrIdle"), Animation.PlayMode.LOOP));
+        this.animations.put("walk", new Animation<>(0.1f, mainAtlas.findRegions("chrWalk"), Animation.PlayMode.LOOP));
+        this.animations.put("run", new Animation<>(0.1f, mainAtlas.findRegions("chrRun"), Animation.PlayMode.LOOP));
+        this.animations.put("stun", new Animation<>(0.1f, mainAtlas.findRegions("chrStun"), Animation.PlayMode.LOOP));
 
         this.mainSprite = new Sprite();
         this.mainSprite.setSize(64, 96);
@@ -77,77 +81,48 @@ public class BaseCharacter {
     }
 
 
-    protected void setFlipX(boolean flipX){
-        this.flipX = flipX;
-    }
 
-    public void setExhausted(boolean exhausted){
-        isExhausted = exhausted;
-    }
+    public void setAnim(String anim){animState = anim;}
 
-    public void setPosition(float x, float y) {
-        hitbox.x = x;
-        hitbox.y = y;
-    }
+    public void setExhausted(boolean exhausted){isExhausted = exhausted;}
+    public boolean isExhausted() {return isExhausted;}
 
-    public void setPosition(Vector2 pos){
-        hitbox.setPosition(pos.x, pos.y);
-    }
-
+    public void setPosition(Vector2 pos){hitbox.setPosition(pos.x, pos.y);}
+    public Vector2 getPosition() {return new Vector2(hitbox.x, hitbox.y);}
     
 
 
-    public boolean isKiller() {
-        return character.isKiller();
-    }
+    // Roles
+    public boolean isKiller() {return character.isKiller();}
+    public boolean isSurvival() {return character.isSurvival();}
+    public boolean isProtector() {return character.isProtector();}
 
-    public boolean isSurvival() {
-        return character.isSurvival();
-    }
+    // Moving
+    public boolean isMoving() {return velocity.len2() > 0.01f;}
 
-    public boolean isProtector() {
-        return character.isProtector();
-    }
+    
+    // Meta
+    public CharacterDescription getDescription() {return character;}
 
-    public boolean isExhausted() {
-        return isExhausted;
-    }
+    // Attributes
+    public int getHealth() {return health;}
 
-    public Vector2 getPosition() {
-        return new Vector2(hitbox.x, hitbox.y);
-    }
+    public float getStamina() {return stamina;}
 
-    public CharacterDescription getDescription() {
-        return character;
-    }
+    public float getMaxStamina(){return staminaMax;}
 
-    public int getHealth() {
-        return health;
-    }
+    public float getSpeed(){return currentSpeed;}
 
-    public float getStamina() {
-        return stamina;
-    }
+    public Rectangle getHitbox() {return hitbox;}
 
-    public float getMaxStamina(){
-        return staminaMax;
-    }
-
-    public float getSpeed(){
-        return currentSpeed;
-    }
-
-    public Rectangle getHitbox() {
-        return hitbox;
-    }
-
-    public Vector2 getVelocity() {
-        return velocity;
-    }
+    public Vector2 getVelocity() {return velocity;}
 
 
-    public void render(SpriteBatch batch) {
-        Animation<TextureRegion> animation = animationDict.get(animState);
+    // Finally rendering
+    public void render(SpriteBatch batch, float deltaTime) {
+        animTimer += deltaTime;
+
+        Animation<TextureRegion> animation = animations.get(animState);
 
         if (animation == null || animation.getKeyFrames().length == 0) {
             return;
@@ -156,8 +131,10 @@ public class BaseCharacter {
         TextureRegion currentFrame = animation.getKeyFrame(animTimer);
 
         mainSprite.setRegion(currentFrame);
+        
         mainSprite.setPosition(hitbox.x, hitbox.y);
         mainSprite.setFlip(flipX, false);
+        mainSprite.setAlpha(alpha);
 
         mainSprite.draw(batch);
 

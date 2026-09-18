@@ -13,7 +13,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.bestdaemon.returntosirandora.game.RTSOptions;
-import com.bestdaemon.returntosirandora.ui.menu.ListenerUtils;
+import com.bestdaemon.returntosirandora.ui.ListenerUtils;
 
 public class Settings extends BaseSubScene {
 
@@ -32,7 +32,7 @@ public class Settings extends BaseSubScene {
 
         Label title = new Label("Settings", menu.labelStyle18);
 
-        TextButton back = new TextButton("Back", createButtonStyle());
+        TextButton back = new TextButton("Back", menu.textButtonStyle);
 
         back.addListener(ListenerUtils.redirect("main", menu));
 
@@ -276,23 +276,9 @@ public class Settings extends BaseSubScene {
 
         Slider.SliderStyle style = new Slider.SliderStyle();
 
-        style.background = menu.drawables.getDrawable(
-                1,
-                8,
-                new Color(
-                        0.15f,
-                        0.15f,
-                        0.18f,
-                        1f));
+      
 
-        style.knob = menu.drawables.getDrawable(
-                18,
-                18,
-                new Color(
-                        0.85f,
-                        0.85f,
-                        0.9f,
-                        1f));
+     
 
         return style;
     }
@@ -303,23 +289,7 @@ public class Settings extends BaseSubScene {
 
         style.font = menu.font16;
 
-        style.checkboxOff = menu.drawables.getDrawable(
-                22,
-                22,
-                new Color(
-                        0.15f,
-                        0.15f,
-                        0.18f,
-                        1f));
-
-        style.checkboxOn = menu.drawables.getDrawable(
-                22,
-                22,
-                new Color(
-                        0.3f,
-                        0.65f,
-                        1f,
-                        1f));
+      
 
         return style;
     }
@@ -330,23 +300,7 @@ public class Settings extends BaseSubScene {
 
         style.font = menu.font16;
 
-        style.background = menu.drawables.getDrawable(
-                1,
-                1,
-                new Color(
-                        0.15f,
-                        0.15f,
-                        0.18f,
-                        1f));
-
-        style.backgroundOver = menu.drawables.getDrawable(
-                1,
-                1,
-                new Color(
-                        0.2f,
-                        0.2f,
-                        0.24f,
-                        1f));
+       
 
         List.ListStyle listStyle = new List.ListStyle();
 
@@ -356,67 +310,18 @@ public class Settings extends BaseSubScene {
 
         listStyle.fontColorSelected = Color.WHITE;
 
-        listStyle.selection = menu.drawables.getDrawable(
-                1,
-                1,
-                new Color(
-                        0.3f,
-                        0.65f,
-                        1f,
-                        1f));
+       
 
         style.listStyle = listStyle;
 
         ScrollPane.ScrollPaneStyle scrollStyle = new ScrollPane.ScrollPaneStyle();
 
-        scrollStyle.background = menu.drawables.getDrawable(
-                1,
-                1,
-                new Color(
-                        0.12f,
-                        0.12f,
-                        0.15f,
-                        1f));
 
         style.scrollStyle = scrollStyle;
 
         return style;
     }
 
-    private TextButton.TextButtonStyle createButtonStyle() {
-
-        TextButton.TextButtonStyle style = new TextButton.TextButtonStyle();
-
-        style.font = menu.font16;
-
-        style.up = menu.drawables.getDrawable(
-                1,
-                1,
-                new Color(
-                        0.15f,
-                        0.15f,
-                        0.18f,
-                        1f));
-
-        style.over = menu.drawables.getDrawable(
-                1,
-                1,
-                new Color(
-                        0.2f,
-                        0.2f,
-                        0.24f,
-                        1f));
-
-        style.down = menu.drawables.getDrawable(
-                1,
-                1,
-                new Color(
-                        0.1f,
-                        0.1f,
-                        0.12f,
-                        1f));
-
-        return style;
-    }
+    
 
 }

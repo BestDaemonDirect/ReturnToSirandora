@@ -6,7 +6,7 @@ import com.bestdaemon.returntosirandora.game.interfaces.SceneInterface;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import com.badlogic.gdx.utils.viewport.FillViewport;
 
 public class BaseScene implements SceneInterface {
 
@@ -24,7 +24,7 @@ public class BaseScene implements SceneInterface {
 
         router = game.router;
 
-        mainStage = new Stage(new ScreenViewport());
+        mainStage = new Stage(new FillViewport(1280f, 780f));
         
         return this;
 

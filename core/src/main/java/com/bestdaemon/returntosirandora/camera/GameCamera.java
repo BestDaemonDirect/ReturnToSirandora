@@ -4,21 +4,23 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.utils.viewport.ExtendViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
+import com.badlogic.gdx.utils.viewport.ScreenViewport;
 
 public class GameCamera {
     private static final float MIN_ZOOM = 0.5f;
     private static final float MAX_ZOOM = 1.5f;
 
+    private static final float MIN_B = 0f;
     private static final float MAX_B = 6400f;
 
     private OrthographicCamera camera;
-    private ExtendViewport viewport;
+    private Viewport viewport;
 
     public GameCamera() {
         camera = new OrthographicCamera();
 
-        viewport = new ExtendViewport(1280f, 720f, camera);
+        viewport = new ScreenViewport(camera);
 
         camera.zoom = 1.0f;
     }
@@ -36,9 +38,9 @@ public class GameCamera {
         float halfWidth = camera.viewportWidth * camera.zoom / 2f;
         float halfHeight = camera.viewportHeight * camera.zoom / 2f;
 
-        camera.position.x = MathUtils.clamp(targetPosition.x, halfWidth, MAX_B - halfWidth);
+        camera.position.x = MathUtils.clamp(targetPosition.x, halfWidth + MIN_B, MAX_B - halfWidth);
 
-        camera.position.y = MathUtils.clamp(targetPosition.y, halfHeight, MAX_B - halfHeight);
+        camera.position.y = MathUtils.clamp(targetPosition.y, halfHeight + MIN_B, MAX_B - halfHeight);
 
         camera.update();
     }
