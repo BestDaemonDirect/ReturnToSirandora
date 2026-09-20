@@ -4,13 +4,14 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.ObjectMap;
 
-
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
+
+import com.bestdaemon.returntosirandora.abilityLogic.BaseAbility;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.utils.UPath;
@@ -29,7 +30,7 @@ public class BaseCharacter {
     protected float currentSpeed;
 
     // Stamina
-    protected boolean isExhausted;
+    
     protected float staminaTimer;
 
     protected float staminaRegen;
@@ -45,6 +46,10 @@ public class BaseCharacter {
     // Position
     protected Rectangle hitbox = new Rectangle(0, 0, 64, 96);
     protected Vector2 velocity = new Vector2();
+
+    // Abilities
+    protected BaseAbility ability1;
+    protected BaseAbility ability2;
 
     // Animation
     private ObjectMap<String, Animation<TextureRegion>> animations = new ObjectMap<>();
@@ -68,15 +73,24 @@ public class BaseCharacter {
 
         this.health = character.getHealth();
 
+        // Ability
+        this.ability1 = new BaseAbility(character.getAbility1());
+        this.ability2 = new BaseAbility(character.getAbility2());
+
        
+        // Animations and sprite
         TextureAtlas mainAtlas = UAssets.get(UPath.images(character.getAtlasPath()), TextureAtlas.class);
+
+        this.mainSprite = new Sprite();
+        this.mainSprite.setSize(64, 96);
+
+
         this.animations.put("idle", new Animation<>(0.1f, mainAtlas.findRegions("chrIdle"), Animation.PlayMode.LOOP));
         this.animations.put("walk", new Animation<>(0.1f, mainAtlas.findRegions("chrWalk"), Animation.PlayMode.LOOP));
         this.animations.put("run", new Animation<>(0.1f, mainAtlas.findRegions("chrRun"), Animation.PlayMode.LOOP));
         this.animations.put("stun", new Animation<>(0.1f, mainAtlas.findRegions("chrStun"), Animation.PlayMode.LOOP));
 
-        this.mainSprite = new Sprite();
-        this.mainSprite.setSize(64, 96);
+        
 
     }
 
@@ -84,12 +98,13 @@ public class BaseCharacter {
 
     public void setAnim(String anim){animState = anim;}
 
-    public void setExhausted(boolean exhausted){isExhausted = exhausted;}
-    public boolean isExhausted() {return isExhausted;}
-
     public void setPosition(Vector2 pos){hitbox.setPosition(pos.x, pos.y);}
     public Vector2 getPosition() {return new Vector2(hitbox.x, hitbox.y);}
     
+
+    // Ability get
+    public BaseAbility getAbility1(){return ability1;}
+    public BaseAbility getAbility2(){return ability2;}
 
 
     // Roles

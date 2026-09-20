@@ -1,5 +1,6 @@
 package com.bestdaemon.returntosirandora.input;
 
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.bestdaemon.returntosirandora.camera.GameCamera;
 import com.bestdaemon.returntosirandora.match.Match;
@@ -9,6 +10,19 @@ public class MatchInput extends InputAdapter{
 
     public MatchInput(Match match){
         this.camera = match.gameCamera;
+    }
+
+    @Override
+    public boolean keyDown(int keycode) {
+        if (keycode == Input.Keys.Q){
+            return true;
+        }
+
+        if (keycode == Input.Keys.E){
+            return true;
+        }
+
+        return false;
     }
 
 

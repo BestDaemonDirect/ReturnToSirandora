@@ -33,11 +33,13 @@ public class Bootloader {
         Maps.init();
 
 
-        UAssets.load(UPath.images(CharacterDescription.getDefaultAtlasPath()), TextureAtlas.class);
+        UAssets.load(UPath.images(CharacterDescription.DEFAULT_ATLAS_PATH), TextureAtlas.class);
 
         UAssets.load(ContentPaths.UI_ATLAS, TextureAtlas.class);
         UAssets.load(ContentPaths.CLASSIFICATION_ATLAS, TextureAtlas.class);
         UAssets.load(ContentPaths.CHARACTER_PORTRAIT_ATLAS, TextureAtlas.class);
+        UAssets.load(ContentPaths.CHARACTER_ABILITY_ATLAS, TextureAtlas.class);
+        UAssets.load(ContentPaths.CHARACTER_MODIFICATOR_ATLAS, TextureAtlas.class);
 
         UAssets.finishLoading();
 

@@ -4,5 +4,6 @@
 
     "name": "Get Away",
     "desc": "",
+     "path.icon": "abilityWill0",
     "attribute.coolDown": 17
 }

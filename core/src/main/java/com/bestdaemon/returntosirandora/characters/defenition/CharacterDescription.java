@@ -1,9 +1,11 @@
 package com.bestdaemon.returntosirandora.characters.defenition;
 
-import java.util.ArrayList;
-import java.util.List;
 
 import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectMap;
+
+
 import com.bestdaemon.returntosirandora.characters.enums.CharacterClass;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterRarity;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
@@ -11,24 +13,25 @@ import com.bestdaemon.returntosirandora.content.titles.Title;
 import com.bestdaemon.utils.Johnson;
 
 public class CharacterDescription {
-    private static final String DEFAULT_ATLAS_PATH = "atlas/characters/test/test.atlas";
-    private static final String DEFAULT_PORTRAIT_ID = "chrUndefined";
+    public static final String DEFAULT_ATLAS_PATH = "atlas/characters/test/test.atlas";
+    public static final String DEFAULT_PORTRAIT_ID = "chrUndefined";
 
     private boolean isNull = false;
 
-    private String chrId;
-
     private Title chrTitle;
-    private List<CharacterSkinDescription> chrSkins = new ArrayList<>();
+    private Array<CharacterSkinDescription> chrSkins = new Array<>();
     private CharacterAbilityDescription ability1;
     private CharacterAbilityDescription ability2;
 
+    private String chrId;
     private String chrName;
     private String chrDescription;
 
     private String chrChaseThemePath;
     private String chrPortraitPath = DEFAULT_PORTRAIT_ID;
     private String chrAtlasPath = DEFAULT_ATLAS_PATH;
+
+    private Array<ObjectMap<String, Object>> chrAnims = new Array<>();
 
     private int chrHealth;
     private int chrSpeed;
@@ -129,8 +132,10 @@ public class CharacterDescription {
 
     public String getChaseThemePath() {return chrChaseThemePath;}
 
+    public Array<ObjectMap<String, Object>> getAnimations(){ return chrAnims;}
+
     // Unique
-    public List<CharacterSkinDescription> getSkins() {return chrSkins;}
+    public Array<CharacterSkinDescription> getSkins() {return chrSkins;}
 
     public Title getTitle() {return chrTitle;}
 
@@ -143,8 +148,7 @@ public class CharacterDescription {
     public void setAbility2(CharacterAbilityDescription ability2) {this.ability2 = ability2;}
 
 
-    // Static
-    public static String getDefaultAtlasPath(){return DEFAULT_ATLAS_PATH;}
+    
 
     @Override
     public String toString() {

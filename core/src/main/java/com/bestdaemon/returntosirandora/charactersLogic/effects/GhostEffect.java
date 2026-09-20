@@ -9,11 +9,11 @@ public class GhostEffect extends BaseEffect{
 
     @Override
     public void onApply(Character player) {
-        player.setGhost(true);
+        player.isGhost = true;
     }
 
     @Override
     public void onRemove(Character player) {
-        player.setGhost(false);
+        player.isGhost = false;
     }
 }

@@ -4,5 +4,6 @@
 
     "name": "You won't catch me!",
     "desc": "",
+     "path.icon": "abilityRemi0",
     "attribute.coolDown": 10
 }

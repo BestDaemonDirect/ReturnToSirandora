@@ -4,5 +4,6 @@
 
     "name": "Dirty trick",
     "desc": "",
+     "path.icon": "abilityRemi1",
     "attribute.coolDown": 15
 }

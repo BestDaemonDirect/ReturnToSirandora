@@ -5,6 +5,7 @@ import com.bestdaemon.returntosirandora.game.RTSRouter;
 import com.bestdaemon.returntosirandora.game.interfaces.SceneInterface;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FillViewport;
 
@@ -13,6 +14,8 @@ public class BaseScene implements SceneInterface {
     public GameApplication game;
     public RTSRouter router;
     public Stage mainStage;
+
+    private boolean isDebug;
 
     protected void setInput(){
         Gdx.input.setInputProcessor(mainStage);
@@ -38,6 +41,11 @@ public class BaseScene implements SceneInterface {
     @Override
     public void update(float deltaTime) {
         mainStage.act(deltaTime);
+        
+        if (Gdx.input.isKeyJustPressed(Input.Keys.F3)){
+            isDebug = !isDebug;
+            mainStage.setDebugAll(isDebug);
+        }
 
     }
 

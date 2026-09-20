@@ -4,5 +4,6 @@
 
     "name": "Go Sparky!",
     "desc": "",
+     "path.icon": "abilityWill1",
     "attribute.coolDown": 15
 }

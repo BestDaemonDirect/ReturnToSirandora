@@ -45,7 +45,7 @@ public class Match {
 
     public void update(float deltaTime) {
 
-        players.update(deltaTime);
+        players.getPlayer().update(deltaTime);
         
         audio.update(deltaTime);
 

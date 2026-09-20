@@ -14,4 +14,7 @@ public class ContentPaths{
     public static final FileHandle CLASSIFICATION_ATLAS = UPath.images("classification/classification.atlas");
 
     public static final FileHandle CHARACTER_PORTRAIT_ATLAS = UPath.images("portrait/characters-portrait.atlas");
+    public static final FileHandle CHARACTER_MODIFICATOR_ATLAS = UPath.images("modificators/icons.atlas");
+    public static final FileHandle CHARACTER_ABILITY_ATLAS = UPath.images("abilityicons/icons.atlas");
+
 }

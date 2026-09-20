@@ -1,6 +1,7 @@
 package com.bestdaemon.returntosirandora.world;
 
 import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TiledMapTile;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
@@ -23,7 +24,11 @@ public class World {
     
 
     public World(FileHandle file) {
-        map = new TmxMapLoader().load(file.path());
+        TmxMapLoader.Parameters params = new TmxMapLoader.Parameters();
+        params.generateMipMaps = false;
+        params.textureMinFilter = Texture.TextureFilter.Nearest;
+        params.textureMagFilter = Texture.TextureFilter.Nearest;
+        map = new TmxMapLoader().load(file.path(), params);
         createTiles();
 
         

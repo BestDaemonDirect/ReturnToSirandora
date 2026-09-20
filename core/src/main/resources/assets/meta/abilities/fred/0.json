@@ -4,5 +4,7 @@
 
     "name": "Dash and Rush",
     "desc": "",
+
+    "path.icon": "abilityFred0",
     "attribute.coolDown": 20
 }

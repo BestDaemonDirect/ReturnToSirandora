@@ -17,7 +17,7 @@ public class SolidTile extends TileBlock{
 
     @Override 
     public void collisionWithX(Character player) {
-        if (forGhost && player.isGhost()) return;
+        if (forGhost && player.isGhost) return;
 
         Rectangle playerHitbox = player.getHitbox();
         float dx = player.getVelocity().x;
@@ -41,7 +41,7 @@ public class SolidTile extends TileBlock{
 
     @Override 
     public void collisionWithY(Character player) {
-        if (forGhost && player.isGhost()) return;
+        if (forGhost && player.isGhost) return;
 
         Rectangle playerHitbox = player.getHitbox();
         float dy = player.getVelocity().y;

@@ -5,7 +5,6 @@ import java.util.Map;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Music;
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.scenes.scene2d.ui.Button.ButtonStyle;
@@ -16,12 +15,12 @@ import com.bestdaemon.returntosirandora.subscenes.BaseSubScene;
 import com.bestdaemon.returntosirandora.subscenes.CharacterList;
 import com.bestdaemon.returntosirandora.subscenes.CurrentCharacter;
 import com.bestdaemon.returntosirandora.subscenes.Lobby;
-import com.bestdaemon.returntosirandora.subscenes.Settings;
 import com.bestdaemon.returntosirandora.ui.TrueTypeFont;
 import com.bestdaemon.returntosirandora.ui.UIThemes;
-import com.bestdaemon.utils.UAssets;
+
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.game.RTSOptions;
+import com.bestdaemon.utils.UAssets;
 
 
 public class Menu extends BaseScene {
@@ -64,11 +63,11 @@ public class Menu extends BaseScene {
         TextureAtlas ui = UAssets.get(ContentPaths.UI_ATLAS, TextureAtlas.class);
         UIThemes themes = new UIThemes(ui);
 
-        font16 = TrueTypeFont.getFont(16, Color.WHITE, Color.BLACK);
-        font18 = TrueTypeFont.getFont(18, Color.WHITE, Color.BLACK);
-        font32 = TrueTypeFont.getFont(32, Color.WHITE, Color.BLACK);
-        font48 = TrueTypeFont.getFont(48, Color.WHITE, Color.BLACK);
-        font64 = TrueTypeFont.getFont(64, Color.WHITE, Color.BLACK);
+        font16 = TrueTypeFont.getFont(16);
+        font18 = TrueTypeFont.getFont(24);
+        font32 = TrueTypeFont.getFont(32);
+        font48 = TrueTypeFont.getFont(48);
+        font64 = TrueTypeFont.getFont(64);
 
         labelStyle16 = new LabelStyle();
         labelStyle18 = new LabelStyle();
@@ -98,19 +97,18 @@ public class Menu extends BaseScene {
 
        
 
-        // Sub scenes
         subScenes.put("lobby", new Lobby().initSubScene(this));
         subScenes.put("characters", new CharacterList().initSubScene(this));
         subScenes.put("current-chr", new CurrentCharacter().initSubScene(this));
         
-        subScenes.put("settings", new Settings().initSubScene(this));
+        //subScenes.put("settings", new Settings().initSubScene(this));
 
         for (BaseSubScene subScene : subScenes.values()) {
             subScene.create(mainStage);
             subScene.hide();
         }
 
-        currentSubScene = subScenes.get("main");
+        currentSubScene = subScenes.get("lobby");
         currentSubScene.show(Map.of());
 
         MUSIC_MENU = Gdx.audio.newMusic(ContentPaths.MENU_THEME);

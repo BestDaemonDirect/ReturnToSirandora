@@ -4,7 +4,8 @@ import com.badlogic.gdx.files.FileHandle;
 import com.bestdaemon.utils.Johnson;
 
 public class CharacterAbilityDescription {
-    private static final String DEFAULT_ICON_ID = "abilityUndefined";
+    public static final String DEFAULT_ICON_ID = "abilityUndefined";
+    
     private boolean isNull = false;
 
     private String chrId;

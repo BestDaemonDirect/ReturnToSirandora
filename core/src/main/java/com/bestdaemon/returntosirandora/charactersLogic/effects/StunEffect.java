@@ -10,12 +10,12 @@ public class StunEffect extends BaseEffect{
 
     @Override
     public void onApply(Character player) {
-        player.setStun(true);
+        player.isStunned = true;
     }
 
     @Override
     public void onRemove(Character player) {
-        player.setStun(false);
+        player.isStunned = false;
 
     }
 }

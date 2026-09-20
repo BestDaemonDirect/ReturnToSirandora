@@ -5,5 +5,7 @@
     "name": "There's no math.",
     "desc": "For 7 seconds, DreadMatrix will be unaffected by obstacles, allowing it to pass through walls.",
 
+    "path.icon": "abilityDreadMatrix1",
+
     "attribute.coolDown": 30
 }

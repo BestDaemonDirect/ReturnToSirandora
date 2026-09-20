@@ -29,25 +29,15 @@ public class Character extends BaseCharacter {
     protected final Array<TileBlock> tiles = new Array<>();
 
     // Modificators 
-    protected boolean isInfiniteStamina;
-    protected boolean isStunned;
-    protected boolean isGhost;
+    public boolean isExhausted;
+    public boolean isInfiniteStamina;
+    public boolean isStunned;
+    public boolean isGhost;
 
-  
-    // IS
-    public void setInfiniteStamina(boolean infinite){isInfiniteStamina = infinite;}
+    
 
-    // Stun
-    public void setStun(boolean stun){isStunned = stun;}
-
-    // Ghost
-    public void setGhost(boolean ghost){isGhost = ghost;}
-    public boolean isGhost(){return isGhost;}
-
-    // Main
     public Character(CharacterDescription character) {
         super(character);
-      
     }
 
 
@@ -127,7 +117,7 @@ public class Character extends BaseCharacter {
         float targetSpeed = isRunning ? speed * SPEED_UP : speed;
         targetSpeed *= speedPercept.getPercent();
         currentSpeed = MathUtils.lerp(currentSpeed, targetSpeed, SPEED_LERP * deltaTime);
-        currentSpeed = Math.min(currentSpeed, SPEED_LIMIT);
+        currentSpeed = MathUtils.clamp(currentSpeed, -SPEED_LIMIT, SPEED_LIMIT);
 
         // X direction
         if (Gdx.input.isKeyPressed(Input.Keys.D) && !isStunned) {

@@ -15,13 +15,13 @@ public class InfiniteStaminaEffect extends BaseEffect{
 
     @Override
     public void onApply(Character player) {
-        player.setInfiniteStamina(true);
-        player.setExhausted(false);
+        player.isInfiniteStamina = true;
+        player.isExhausted = false;
     }
 
     @Override
     public void onRemove(Character player) {
-        player.setInfiniteStamina(false);
+        player.isInfiniteStamina = false;
         
     }
 }

@@ -4,6 +4,7 @@
 
     "name": "Ecology",
     "desc": "",
+     "path.icon": "abilityLou1",
     "attribute.coolDown": 35
 
 }

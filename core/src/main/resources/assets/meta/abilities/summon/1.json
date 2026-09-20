@@ -4,5 +4,6 @@
 
     "name": "Stalkering",
     "desc": "",
+     "path.icon": "abilitySummon2",
     "attribute.coolDown": 15
 }

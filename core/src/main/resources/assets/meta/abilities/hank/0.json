@@ -4,5 +4,6 @@
 
     "name": "Interception",
     "desc": "",
+     "path.icon": "abilityHank0",
     "attribute.coolDown": 15
 }

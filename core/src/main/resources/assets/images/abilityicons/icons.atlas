@@ -47,6 +47,14 @@ abilitySummon1
     xy: 64, 128
     size: 64, 64
     index: 0
+abilityLou0
+    xy: 128, 128
+    size: 64, 64
+    index: 0
+abilityLou1
+    xy: 192, 128
+    size: 64, 64
+    index: 0
 abilityHank0
     xy: 0, 192
     size: 64, 64

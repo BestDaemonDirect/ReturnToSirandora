@@ -4,5 +4,6 @@
 
     "name": "Bloodbending style",
     "desc": "",
+     "path.icon": "abilityFred1",
     "attribute.coolDown": 25
 }

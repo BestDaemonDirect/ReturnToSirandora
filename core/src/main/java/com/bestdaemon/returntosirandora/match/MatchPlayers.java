@@ -127,12 +127,6 @@ public class MatchPlayers {
     }
     
 
-    public void update(float deltaTime) {
-        player.update(deltaTime);
-
-        
-
-    }
 
     
 }

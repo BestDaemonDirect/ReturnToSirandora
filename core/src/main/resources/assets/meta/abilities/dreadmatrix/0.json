@@ -5,5 +5,7 @@
     "name": "Sinful Earth",
     "desc": "Dread Matrix hurls an asteroid at the target, dealing significant damage.",
 
+    "path.icon": "abilityDreadMatrix0",
+
     "attribute.coolDown": 15
 }

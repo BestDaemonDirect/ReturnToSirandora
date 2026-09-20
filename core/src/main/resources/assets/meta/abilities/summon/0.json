@@ -4,5 +4,6 @@
 
     "name": "Stun gun",
     "desc": "",
+     "path.icon": "abilitySummon0",
     "attribute.coolDown": 10
 }
