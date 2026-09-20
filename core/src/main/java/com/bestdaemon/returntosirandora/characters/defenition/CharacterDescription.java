@@ -10,11 +10,12 @@ import com.bestdaemon.returntosirandora.characters.enums.CharacterClass;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterRarity;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
 import com.bestdaemon.returntosirandora.content.titles.Title;
-import com.bestdaemon.utils.Johnson;
+import com.bestdaemon.utils.JsonUtils;
 
 public class CharacterDescription {
     public static final String DEFAULT_ATLAS_PATH = "atlas/characters/test/test.atlas";
     public static final String DEFAULT_PORTRAIT_ID = "chrUndefined";
+    public static final String NOT_EVEN_EXISTS_PATH = "null.ogg";
 
     private boolean isNull = false;
 
@@ -27,7 +28,7 @@ public class CharacterDescription {
     private String chrName;
     private String chrDescription;
 
-    private String chrChaseThemePath;
+    private String chrChaseThemePath = NOT_EVEN_EXISTS_PATH;
     private String chrPortraitPath = DEFAULT_PORTRAIT_ID;
     private String chrAtlasPath = DEFAULT_ATLAS_PATH;
 
@@ -57,7 +58,7 @@ public class CharacterDescription {
     }
 
     public CharacterDescription(FileHandle jsonMetaPath) {
-        Johnson jsonMeta = new Johnson(jsonMetaPath);
+        JsonUtils jsonMeta = new JsonUtils(jsonMetaPath);
 
         // Basic
         this.chrId = jsonMeta.getStr("chrId");
@@ -69,14 +70,14 @@ public class CharacterDescription {
         this.chrName = jsonMeta.getStr("name", "Base Character");
         this.chrDescription = jsonMeta.getStr("desc", "Description");
 
-        this.chrType = jsonMeta.get("type", CharacterType.class, CharacterType.NOT_ANYBODY);
-        this.chrClass = jsonMeta.get("class", CharacterClass.class, CharacterClass.UNDEFINED);
-        this.chrRarity = jsonMeta.get("rarity", CharacterRarity.class, CharacterRarity.COMMON);
+        this.chrType = jsonMeta.getEnum("type", CharacterType.class, CharacterType.NOT_ANYBODY);
+        this.chrClass = jsonMeta.getEnum("class", CharacterClass.class, CharacterClass.UNDEFINED);
+        this.chrRarity = jsonMeta.getEnum("rarity", CharacterRarity.class, CharacterRarity.COMMON);
 
         // Assets
         this.chrAtlasPath = jsonMeta.getStr("path.atlas", DEFAULT_ATLAS_PATH);
         this.chrPortraitPath = jsonMeta.getStr("path.portrait", DEFAULT_PORTRAIT_ID);
-        this.chrChaseThemePath = jsonMeta.getStr("path.chaseTheme");
+        this.chrChaseThemePath = jsonMeta.getStr("path.chaseTheme", NOT_EVEN_EXISTS_PATH);
 
         // Attribute
         if (this.chrType == CharacterType.KILLER){

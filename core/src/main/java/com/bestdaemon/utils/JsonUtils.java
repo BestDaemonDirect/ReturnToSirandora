@@ -10,6 +10,7 @@ public class JsonUtils {
     private static final String CHARSET = "UTF-8";
     private final JsonValue root;
 
+    // Safe and Load
     private static Json getJson() {
         Json json = new Json();
         json.setOutputType(OutputType.json);
@@ -33,6 +34,8 @@ public class JsonUtils {
         return json.fromJson(type, file.readString(CHARSET));
     }
 
+
+    // Check meta or something
     public JsonUtils(FileHandle file){
         root = new JsonReader().parse(file);
     }
@@ -75,5 +78,22 @@ public class JsonUtils {
     public boolean getBool(String name, boolean defaultValue) {
         JsonValue value = getValue(name);
         return value == null ? defaultValue : value.asBoolean();
+    }
+
+    public <T extends Enum<T>> T getEnum(String name, Class<T> enumType) {
+        return getEnum(name, enumType, null);
+    }
+
+    public <T extends Enum<T>> T getEnum(String name, Class<T> enumType, T defaultValue) {
+        JsonValue value = getValue(name);
+        if (value == null || value.isNull()) {
+            return defaultValue;
+        }
+        
+        try {
+            return getJson().readValue(enumType, value);
+        } catch (Exception e) {
+            return defaultValue; 
+        }
     }
 }

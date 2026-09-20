@@ -1,4 +1,4 @@
-package com.bestdaemon.returntosirandora.match;
+package com.bestdaemon.returntosirandora.graphics.renderers;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
@@ -6,17 +6,18 @@ import com.badlogic.gdx.utils.Array;
 
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
 import com.bestdaemon.returntosirandora.camera.GameCamera;
+import com.bestdaemon.returntosirandora.match.MatchPlayers;
 import com.bestdaemon.returntosirandora.world.World;
 
 
 public class MatchRenderer {
     public GameCamera camera;
 
-    private SpriteBatch batch;
-    private OrthogonalTiledMapRenderer worldRenderer;
+    private final SpriteBatch batch;
+    private final OrthogonalTiledMapRenderer worldRenderer;
 
-    private Character player;
-    private Array<Character> characters;
+    private final Character player;
+    private final Array<Character> characters;
 
 
 

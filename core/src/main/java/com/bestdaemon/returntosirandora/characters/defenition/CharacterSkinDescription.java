@@ -1,7 +1,7 @@
 package com.bestdaemon.returntosirandora.characters.defenition;
 
 import com.badlogic.gdx.files.FileHandle;
-import com.bestdaemon.utils.Johnson;
+import com.bestdaemon.utils.JsonUtils;
 
 public class CharacterSkinDescription {
     public enum SkinCategory {
@@ -45,15 +45,19 @@ public class CharacterSkinDescription {
     }
 
     public CharacterSkinDescription(FileHandle jsonMetaPath, String skinId) {
-        Johnson jsonMeta = new Johnson(jsonMetaPath);
+        JsonUtils jsonMeta = new JsonUtils(jsonMetaPath);
 
         this.chrId = jsonMeta.getStr("ref.chrId");
+
         this.skinId = skinId;
+        if (this.skinId == null){
+            this.isNull = true;
+        }
 
         this.chrSkinName = jsonMeta.getStr("name", "NOT NULL SKIN");
         this.chrSkinCost = jsonMeta.getInt("cost", 0);
         this.chrAtlasPath = jsonMeta.getStr("path.atlas");
-        this.chrSkinCategory = jsonMeta.get("category", SkinCategory.class, SkinCategory.COMMON);
+        this.chrSkinCategory = jsonMeta.getEnum("category", SkinCategory.class, SkinCategory.COMMON);
 
     }
 

@@ -58,7 +58,7 @@ public class Characters {
         public static CharacterDescription DARRYL;
 
         // Main
-        private static final CharacterDescription NULL_CHARACTER = new CharacterDescription();
+        public static final CharacterDescription NULL_CHARACTER = new CharacterDescription();
         private static final HashMap<String, CharacterDescription> CHARACTERS = new HashMap<>();
 
         public static void init() {

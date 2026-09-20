@@ -38,7 +38,7 @@ public class CharacterAbilities {
     public static CharacterAbilityDescription ABILITY_HANK_1;
 
     // Main
-    private static final CharacterAbilityDescription NULL_ABILITIY = new CharacterAbilityDescription();
+    public static final CharacterAbilityDescription NULL_ABILITIY = new CharacterAbilityDescription();
     private static final HashMap<String, CharacterAbilityDescription> ABILITIES = new HashMap<>();
 
     public static void init() {

@@ -18,12 +18,12 @@ public class MatchPlayers {
 
     private Character player;
     private Character killer;
-    private Array<Character> characters = new Array<>();
+    private final Array<Character> characters = new Array<>();
     
 
-    private Array<Vector2> availableKillerSP = new Array<>();
-    private Array<Vector2> availableSurvivalSP = new Array<>();
-    private Array<Vector2> availableProtectorSP = new Array<>();
+    private final Array<Vector2> availableKillerSP = new Array<>();
+    private final Array<Vector2> availableSurvivalSP = new Array<>();
+    private final Array<Vector2> availableProtectorSP = new Array<>();
 
     public MatchPlayers(String chrId, MapDescription worldDesc) {
         this.player = new Character(Characters.get(chrId));
@@ -34,6 +34,10 @@ public class MatchPlayers {
 
         createSelection();
         createKiller();
+
+        if (killer == null){
+            killer = new Character(Characters.NULL_CHARACTER);
+        }
     }
 
     public void setWorldBlocks(Array<TileBlock> blocks){

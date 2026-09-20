@@ -1,7 +1,7 @@
 package com.bestdaemon.returntosirandora.characters.defenition;
 
 import com.badlogic.gdx.files.FileHandle;
-import com.bestdaemon.utils.Johnson;
+import com.bestdaemon.utils.JsonUtils;
 
 public class CharacterAbilityDescription {
     public static final String DEFAULT_ICON_ID = "abilityUndefined";
@@ -40,7 +40,7 @@ public class CharacterAbilityDescription {
     }
 
     public CharacterAbilityDescription(FileHandle jsonMetaPath) {
-        Johnson jsonMeta = new Johnson(jsonMetaPath);
+        JsonUtils jsonMeta = new JsonUtils(jsonMetaPath);
 
         this.chrId = jsonMeta.getStr("ref.chrId");
         this.chrWhichAbility = jsonMeta.getInt("ref.whichAbility", -1);

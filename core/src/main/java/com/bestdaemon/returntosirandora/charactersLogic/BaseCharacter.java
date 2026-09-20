@@ -2,9 +2,7 @@ package com.bestdaemon.returntosirandora.charactersLogic;
 
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.utils.ObjectMap;
 
-import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -12,13 +10,17 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 
 import com.bestdaemon.returntosirandora.abilityLogic.BaseAbility;
+import com.bestdaemon.returntosirandora.characters.content.CharacterAbilities;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
+
+import com.bestdaemon.returntosirandora.graphics.animations.AnimationController;
+
 import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.utils.UPath;
 
 public class BaseCharacter {
     // Meta
-    private CharacterDescription character;
+    private final CharacterDescription character;
 
     // Health
     protected int health;
@@ -52,9 +54,8 @@ public class BaseCharacter {
     protected BaseAbility ability2;
 
     // Animation
-    private ObjectMap<String, Animation<TextureRegion>> animations = new ObjectMap<>();
+    private final AnimationController animController;
     private String animState = "idle";
-    private float animTimer;
 
     protected Sprite mainSprite;
     
@@ -74,24 +75,33 @@ public class BaseCharacter {
         this.health = character.getHealth();
 
         // Ability
-        this.ability1 = new BaseAbility(character.getAbility1());
-        this.ability2 = new BaseAbility(character.getAbility2());
+        if (character.getAbility1() != null){
+            this.ability1 = new BaseAbility(character.getAbility1());
+        } else {
+            this.ability1 = new BaseAbility(CharacterAbilities.NULL_ABILITIY);
+        }
+        
+        if (character.getAbility2() != null){
+            this.ability2 = new BaseAbility(character.getAbility2());
+        } else {
+            this.ability2 = new BaseAbility(CharacterAbilities.NULL_ABILITIY);
+        }
 
        
         // Animations and sprite
         TextureAtlas mainAtlas = UAssets.get(UPath.images(character.getAtlasPath()), TextureAtlas.class);
+        animController = new AnimationController(mainAtlas);
+
+        animController.register("idle", "chrIdle");
+        animController.register("walk", "chrWalk");
+        animController.register("run", "chrRun");
+        animController.register("stun", "chrStun");
 
         this.mainSprite = new Sprite();
         this.mainSprite.setSize(64, 96);
 
 
-        this.animations.put("idle", new Animation<>(0.1f, mainAtlas.findRegions("chrIdle"), Animation.PlayMode.LOOP));
-        this.animations.put("walk", new Animation<>(0.1f, mainAtlas.findRegions("chrWalk"), Animation.PlayMode.LOOP));
-        this.animations.put("run", new Animation<>(0.1f, mainAtlas.findRegions("chrRun"), Animation.PlayMode.LOOP));
-        this.animations.put("stun", new Animation<>(0.1f, mainAtlas.findRegions("chrStun"), Animation.PlayMode.LOOP));
-
         
-
     }
 
 
@@ -135,15 +145,10 @@ public class BaseCharacter {
 
     // Finally rendering
     public void render(SpriteBatch batch, float deltaTime) {
-        animTimer += deltaTime;
-
-        Animation<TextureRegion> animation = animations.get(animState);
-
-        if (animation == null || animation.getKeyFrames().length == 0) {
-            return;
-        }
-
-        TextureRegion currentFrame = animation.getKeyFrame(animTimer);
+    
+        TextureRegion currentFrame = animController.getFrame(deltaTime, animState);
+        
+        if (currentFrame == null) return;
 
         mainSprite.setRegion(currentFrame);
         

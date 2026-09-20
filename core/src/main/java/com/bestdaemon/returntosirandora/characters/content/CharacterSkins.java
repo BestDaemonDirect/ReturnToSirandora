@@ -15,7 +15,7 @@ public class CharacterSkins {
         public static CharacterSkinDescription DREADMATRIX_SKIN_1;
 
         // Main
-        private static final CharacterSkinDescription NULL_SKIN = new CharacterSkinDescription();
+        public static final CharacterSkinDescription NULL_SKIN = new CharacterSkinDescription();
         private static final HashMap<String, CharacterSkinDescription> SKINS = new HashMap<>();
 
         public static void init() {

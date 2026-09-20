@@ -6,6 +6,8 @@ import com.bestdaemon.returntosirandora.camera.GameCamera;
 import com.bestdaemon.returntosirandora.content.maps.MapDescription;
 import com.bestdaemon.returntosirandora.content.maps.Maps;
 
+import com.bestdaemon.returntosirandora.graphics.renderers.MatchRenderer;
+
 public class Match {
 
 

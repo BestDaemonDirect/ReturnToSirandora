@@ -2,8 +2,9 @@ package com.bestdaemon.returntosirandora.abilityLogic;
 
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterAbilityDescription;
 
+
 public class BaseAbility {
-    private CharacterAbilityDescription ability;
+    private final CharacterAbilityDescription ability;
 
     protected boolean isBlocked;
 

@@ -27,7 +27,8 @@ public class MatchAudio {
 
     public MatchAudio(FileHandle worldMusicPath, FileHandle chaseMusicPath) {
         WORLD_THEME = Gdx.audio.newMusic(worldMusicPath);
-        CHASE_THEME = Gdx.audio.newMusic(chaseMusicPath);
+        
+        CHASE_THEME = Gdx.audio.newMusic(chaseMusicPath.exists() ? chaseMusicPath : worldMusicPath);
 
         WORLD_THEME.setLooping(true);
         CHASE_THEME.setLooping(true);
