@@ -1,12 +1,12 @@
 package com.bestdaemon.returntosirandora.characters.defenition;
 
 import com.badlogic.gdx.files.FileHandle;
+import com.bestdaemon.returntosirandora.game.interfaces.Description;
 import com.bestdaemon.utils.JsonUtils;
 
-public class CharacterAbilityDescription {
+public class CharacterAbilityDescription extends Description{
     public static final String DEFAULT_ICON_ID = "abilityUndefined";
     
-    private boolean isNull = false;
 
     private String chrId;
     private String abilityId;
@@ -20,7 +20,7 @@ public class CharacterAbilityDescription {
     private int coolDown = 999;
 
     public CharacterAbilityDescription() {
-        this.isNull = true;
+        super(true);
         this.chrWhichAbility = -1;
 
         this.name = "NULL ABILITY";
@@ -28,6 +28,7 @@ public class CharacterAbilityDescription {
     }
 
     public CharacterAbilityDescription(String stubChrId, int whichAbility) {
+        super(false);
 
         this.chrId = stubChrId;
         this.chrWhichAbility = whichAbility;
@@ -40,6 +41,8 @@ public class CharacterAbilityDescription {
     }
 
     public CharacterAbilityDescription(FileHandle jsonMetaPath) {
+        super(false);
+        
         JsonUtils jsonMeta = new JsonUtils(jsonMetaPath);
 
         this.chrId = jsonMeta.getStr("ref.chrId");
@@ -53,9 +56,6 @@ public class CharacterAbilityDescription {
         this.coolDown = jsonMeta.getInt("attribute.coolDown", 999);
     }
 
-    public boolean isNull() {
-        return isNull;
-    }
 
     public String getChrId() {
         return chrId;

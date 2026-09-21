@@ -1,20 +1,15 @@
 package com.bestdaemon.returntosirandora.charactersLogic;
 
-import com.badlogic.gdx.math.Rectangle;
-import com.badlogic.gdx.math.Vector2;
-
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-
-
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector2;
 import com.bestdaemon.returntosirandora.abilityLogic.BaseAbility;
 import com.bestdaemon.returntosirandora.characters.content.CharacterAbilities;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
-
 import com.bestdaemon.returntosirandora.graphics.animations.AnimationController;
-
 import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.utils.UPath;
 
@@ -26,13 +21,10 @@ public class BaseCharacter {
     protected int health;
 
     // Speed
-    protected boolean isRunning;
-
-    protected int speed;
+    protected float speed;
     protected float currentSpeed;
 
     // Stamina
-    
     protected float staminaTimer;
 
     protected float staminaRegen;
@@ -148,9 +140,8 @@ public class BaseCharacter {
     
         TextureRegion currentFrame = animController.getFrame(deltaTime, animState);
         
-        if (currentFrame == null) return;
-
-        mainSprite.setRegion(currentFrame);
+        if (currentFrame != null);
+            mainSprite.setRegion(currentFrame);
         
         mainSprite.setPosition(hitbox.x, hitbox.y);
         mainSprite.setFlip(flipX, false);

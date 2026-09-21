@@ -1,24 +1,21 @@
 package com.bestdaemon.returntosirandora.game;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
+import com.badlogic.gdx.utils.ObjectMap;
 import com.bestdaemon.returntosirandora.Bootloader;
 import com.bestdaemon.returntosirandora.GameApplication;
 import com.bestdaemon.returntosirandora.game.interfaces.SceneInterface;
 
 public class RTSRouter {
 
-    private final HashMap<String, Supplier<SceneInterface>> sceneDict = new HashMap<>();
+    private final ObjectMap<String, Supplier<SceneInterface>> sceneDict = new ObjectMap<>();
     private final HashMap<String, String> sceneData = new HashMap<>();
     private SceneInterface currentScene;
 
     private final GameApplication game;
-
-    private final List<String> allScenes = new ArrayList<>();
 
     private final String StartScene;
     private String currentName;
@@ -30,12 +27,11 @@ public class RTSRouter {
             sceneDict.put(key, () -> {
                 try {
                     return sceneClass.getDeclaredConstructor().newInstance().initScene(game);
-                } catch (Exception exception) {
-                    throw new RuntimeException("Failed to create scene: " + className, exception);
-                }
+                } catch (Exception e) {
+                    throw new RuntimeException("Failed " + className, e);
+                } 
             });
 
-            allScenes.add(key);
 
         } catch (ClassNotFoundException e) {
             System.out.println("Class not found");
@@ -86,9 +82,6 @@ public class RTSRouter {
         return currentName;
     }
 
-    public List<String> getAllScenes() {
-        return allScenes;
-    }
 
     public Map<String, String> getSceneData() {
         return sceneData;

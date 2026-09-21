@@ -4,20 +4,17 @@ package com.bestdaemon.returntosirandora.characters.defenition;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
-
-
 import com.bestdaemon.returntosirandora.characters.enums.CharacterClass;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterRarity;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
 import com.bestdaemon.returntosirandora.content.titles.Title;
+import com.bestdaemon.returntosirandora.game.interfaces.Description;
 import com.bestdaemon.utils.JsonUtils;
 
-public class CharacterDescription {
+public class CharacterDescription extends Description{
     public static final String DEFAULT_ATLAS_PATH = "atlas/characters/test/test.atlas";
     public static final String DEFAULT_PORTRAIT_ID = "chrUndefined";
     public static final String NOT_EVEN_EXISTS_PATH = "null.ogg";
-
-    private boolean isNull = false;
 
     private Title chrTitle;
     private Array<CharacterSkinDescription> chrSkins = new Array<>();
@@ -45,19 +42,22 @@ public class CharacterDescription {
     private CharacterRarity chrRarity = CharacterRarity.COMMON;
 
     public CharacterDescription() {
-        this.isNull = true;
+        super(true);
 
         this.chrName = "NULL CHARACTER";
         this.chrDescription = "Null";
     }
 
     public CharacterDescription(String stubId) {
+        super(false);
         this.chrId = stubId;
         this.chrName = this.chrDescription = stubId.toUpperCase();
 
     }
 
     public CharacterDescription(FileHandle jsonMetaPath) {
+        super(false);
+        
         JsonUtils jsonMeta = new JsonUtils(jsonMetaPath);
 
         // Basic
@@ -98,8 +98,6 @@ public class CharacterDescription {
     public boolean isSurvival() {return chrType == CharacterType.SURVIVAL;}
     public boolean isProtector() {return chrType == CharacterType.PROTECTOR;}
 
-    // Null protector
-    public boolean isNull() {return isNull;}
 
     // Meta
     public String getId() {return chrId;}

@@ -4,14 +4,14 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.utils.Array;
-
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
+import com.bestdaemon.returntosirandora.content.maps.MapDescription;
 import com.bestdaemon.returntosirandora.game.RTSOptions;
 import com.bestdaemon.utils.DistanceUtils;
+import com.bestdaemon.utils.UPath;
 
 public class MatchAudio {
-    private static final float CHASE_DISTANCE = 2000f;
+    private static final float CHASE_DISTANCE = 1550f;
 
     private float chaseVolume = 0f;
     private float worldVolume = 0f;
@@ -19,89 +19,76 @@ public class MatchAudio {
     private Music WORLD_THEME;
     private Music CHASE_THEME;
 
-    private float MASTER_VOLUME = RTSOptions.instance.musicVolume;
-
     // For chase theme
-    private Array<Character> characters = new Array<>();
-    private Character player;
+    private final Character player;
+    private final Character killer;
 
-    public MatchAudio(FileHandle worldMusicPath, FileHandle chaseMusicPath) {
-        WORLD_THEME = Gdx.audio.newMusic(worldMusicPath);
+    public MatchAudio(MapDescription world, Character player, Character killer){
+        FileHandle worldThemePath = UPath.music(world.getWorldThemePath());
+        FileHandle chaseThemePath = UPath.music(killer.getDescription().getChaseThemePath());
+
+        if (worldThemePath.exists()){
+            WORLD_THEME = Gdx.audio.newMusic(worldThemePath);
+            WORLD_THEME.setLooping(true);
+            WORLD_THEME.setVolume(0f);
+            WORLD_THEME.play();
+        }
+
+        if (chaseThemePath.exists()){
+            CHASE_THEME = Gdx.audio.newMusic(chaseThemePath);
+            CHASE_THEME.setLooping(true);
+            CHASE_THEME.setVolume(0f);
+            CHASE_THEME.play();
+        }
         
-        CHASE_THEME = Gdx.audio.newMusic(chaseMusicPath.exists() ? chaseMusicPath : worldMusicPath);
 
-        WORLD_THEME.setLooping(true);
-        CHASE_THEME.setLooping(true);
-
-        WORLD_THEME.setVolume(0f);
-        CHASE_THEME.setVolume(0f);
-
-        WORLD_THEME.play();
-        CHASE_THEME.play();
-    }
-
-    public void setPlayer(Character player) {
         this.player = player;
+        this.killer = killer;
     }
 
-    public void setCharacters(Array<Character> characters) {
-        this.characters.addAll(characters);
-    }
+    
+    
 
     public void update(float deltaTime) {
-        if (!player.isKiller()) {
-            playAsEscaper(deltaTime);
+        if (player.isKiller()) {
+            setVolume(1f, CHASE_THEME);
+            
         } else {
-            setChaseVolume(1f);
+            playAsEscaper(deltaTime);
         }
     }
 
     private void playAsEscaper(float deltaTime) {
-        float closestDistance = Float.MAX_VALUE;
-        float targetVolume = 0f;
+    
+        float distance = DistanceUtils.between(player.getPosition(), killer.getPosition());
 
-        for (Character character : characters) {
-
-            if (character.isKiller()) {
-                float distance = DistanceUtils.between(player.getPosition(), character.getPosition());
-
-                closestDistance = Math.min(closestDistance, distance);
-                break;
-            }
-
-        }
-
-        if (closestDistance != Float.MAX_VALUE) {
-            targetVolume = DistanceUtils.proximity(closestDistance, CHASE_DISTANCE);
-        }
+        float targetVolume = DistanceUtils.proximity(distance, CHASE_DISTANCE);
+        
 
         chaseVolume = MathUtils.lerp(chaseVolume, targetVolume, 5f * deltaTime);
         worldVolume = MathUtils.lerp(worldVolume, 1f - targetVolume, 5f * deltaTime);
 
-        setWorldVolume(worldVolume * MASTER_VOLUME);
-        setChaseVolume(chaseVolume * MASTER_VOLUME);
+        setVolume(worldVolume * RTSOptions.instance.musicVolume, WORLD_THEME);
+        setVolume(chaseVolume * RTSOptions.instance.musicVolume, CHASE_THEME);
     }
 
 
     // Change volume for World and Chase theme
-    private void setWorldVolume(float volume) {
+    private void setVolume(float volume, Music music){
+        if (music == null) return;
+
         volume = MathUtils.clamp(volume, 0f, 1f);
 
-        if (!MathUtils.isEqual(WORLD_THEME.getVolume(), volume)) {
-            WORLD_THEME.setVolume(volume);
+        if (!MathUtils.isEqual(music.getVolume(), volume)) {
+            music.setVolume(volume);
         }
     }
 
-    private void setChaseVolume(float volume) {
-        volume = MathUtils.clamp(volume, 0f, 1f);
+    
 
-        if (!MathUtils.isEqual(CHASE_THEME.getVolume(), volume)) {
-            CHASE_THEME.setVolume(volume);
-        }
-    }
-
+    // Dispose
     public void dispose() {
-        WORLD_THEME.dispose();
-        CHASE_THEME.dispose();
+        if (WORLD_THEME != null) WORLD_THEME.dispose();
+        if (CHASE_THEME != null) CHASE_THEME.dispose();
     }
 }

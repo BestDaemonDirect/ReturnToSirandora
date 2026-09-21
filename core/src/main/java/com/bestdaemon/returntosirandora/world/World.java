@@ -7,7 +7,6 @@ import com.badlogic.gdx.maps.tiled.TiledMapTile;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.utils.Array;
-
 import com.bestdaemon.returntosirandora.tiles.BushTile;
 import com.bestdaemon.returntosirandora.tiles.FastTile;
 import com.bestdaemon.returntosirandora.tiles.SlowTile;
@@ -20,19 +19,22 @@ public class World {
     private static final int TILE_SIZE = 64;
 
     private TiledMap map;
-    private Array<TileBlock> blocks = new Array<>();
+    private final Array<TileBlock> tiles = new Array<>();
     
 
-    public World(FileHandle file) {
+    public World(FileHandle mapPath) {
         TmxMapLoader.Parameters params = new TmxMapLoader.Parameters();
+
         params.generateMipMaps = false;
         params.textureMinFilter = Texture.TextureFilter.Nearest;
         params.textureMagFilter = Texture.TextureFilter.Nearest;
-        map = new TmxMapLoader().load(file.path(), params);
-        createTiles();
+
+        if (mapPath.exists()){
+            map = new TmxMapLoader().load(mapPath.path(), params);
+            createTiles();
+        }
 
         
-      
     }
 
     private void createTiles() {
@@ -55,11 +57,11 @@ public class World {
 
             
                 switch (blockType) {
-                    case "solid" -> blocks.add(new SolidTile(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE));
-                    case "bolid" -> blocks.add(new SolidTile(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE, false));
-                    case "fast" -> blocks.add(new FastTile(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE));
-                    case "slow" -> blocks.add(new SlowTile(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE));
-                    case "bush" -> blocks.add(new BushTile(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE));
+                    case "solid" -> tiles.add(new SolidTile(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE));
+                    case "bolid" -> tiles.add(new SolidTile(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE, false));
+                    case "fast" -> tiles.add(new FastTile(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE));
+                    case "slow" -> tiles.add(new SlowTile(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE));
+                    case "bush" -> tiles.add(new BushTile(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE));
                 
                     
                 }
@@ -69,7 +71,7 @@ public class World {
     }
 
     public Array<TileBlock> getTiles() {
-        return blocks;
+        return tiles;
     }
 
     public TiledMap getMap() {

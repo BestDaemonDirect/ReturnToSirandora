@@ -2,8 +2,8 @@ package com.bestdaemon.returntosirandora.charactersLogic;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
-import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.charactersLogic.effects.BaseEffect;
 import com.bestdaemon.returntosirandora.charactersLogic.utils.PerceptStats;
@@ -29,6 +29,7 @@ public class Character extends BaseCharacter {
     protected final Array<TileBlock> tiles = new Array<>();
 
     // Modificators 
+    protected boolean isRunning;
     public boolean isExhausted;
     public boolean isInfiniteStamina;
     public boolean isStunned;

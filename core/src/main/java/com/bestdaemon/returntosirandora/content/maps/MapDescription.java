@@ -4,31 +4,34 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.JsonValue;
-
-
+import com.bestdaemon.returntosirandora.game.interfaces.Description;
 import com.bestdaemon.utils.JsonUtils;
 
-public class MapDescription {
-    private boolean isNull = false;
+public class MapDescription extends Description{
+    public static final String NULL_TMX = "null.tmx";
+    public static final String NOT_EVEN_EXISTS = "null.ogg";
+
     private String mapId;
 
-    private String tmxPath;
-    private String worldThemePath;
+    private String tmxPath = NULL_TMX;
+    private String worldThemePath = NOT_EVEN_EXISTS;
 
     private final Array<Vector2> protectorSpawnPoints = new Array<>();
     private final Array<Vector2> survivalSpawnPoints = new Array<>();
     private final Array<Vector2> killerSpawnPoints = new Array<>();
 
     public MapDescription() {
-        this.isNull = true;
+        super(true);
     }
 
     public MapDescription(FileHandle jsonMetaPath) {
+        super(false);
+        
         JsonUtils jsonMeta = new JsonUtils(jsonMetaPath);
 
         this.mapId = jsonMeta.getStr("mapId");
-        this.tmxPath = jsonMeta.getStr("path.tmx");
-        this.worldThemePath = jsonMeta.getStr("path.worldTheme");
+        this.tmxPath = jsonMeta.getStr("path.tmx", NULL_TMX);
+        this.worldThemePath = jsonMeta.getStr("path.worldTheme", NOT_EVEN_EXISTS);
 
 
         JsonValue spawn = jsonMeta.getValue("spawn");
@@ -65,9 +68,6 @@ public class MapDescription {
 
     }
 
-    public boolean isNull() {
-        return isNull;
-    }
 
     public String getId() {
         return mapId;

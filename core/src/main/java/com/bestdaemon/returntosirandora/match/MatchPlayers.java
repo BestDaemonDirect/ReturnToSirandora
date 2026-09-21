@@ -4,20 +4,17 @@ package com.bestdaemon.returntosirandora.match;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
-
-
-import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
 import com.bestdaemon.returntosirandora.characters.content.Characters;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
+import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
 import com.bestdaemon.returntosirandora.content.maps.MapDescription;
 import com.bestdaemon.returntosirandora.tiles.TileBlock;
 
 public class MatchPlayers {
   
-
-    private Character player;
     private Character killer;
+    private final Character player;
     private final Array<Character> characters = new Array<>();
     
 
@@ -80,6 +77,8 @@ public class MatchPlayers {
             addRandomPlayers(CharacterType.SURVIVAL, 4, availableSurvivalSP);
             addRandomPlayers(CharacterType.KILLER, 1, availableKillerSP);
     
+        } else {
+            spawn(player, availableSurvivalSP);
         }
 
     }

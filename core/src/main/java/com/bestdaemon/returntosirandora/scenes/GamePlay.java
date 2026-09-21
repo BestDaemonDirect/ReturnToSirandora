@@ -16,7 +16,7 @@ public class GamePlay extends BaseScene {
     public void create(String sceneName) {
 
         String chrId = router.getSceneData().getOrDefault("chrId", "lou");
-        String mapId = router.getSceneData().getOrDefault("mapId", "castle");
+        String mapId = router.getSceneData().getOrDefault("mapId", "fallen-garden");
 
         match = new Match(chrId, mapId);
         matchGui = new MatchGui(match, mainStage);

@@ -45,6 +45,7 @@ public class Title {
         return titleType;
     }
 
+    @Override
     public String toString() {
         return "<" + titleName + " - " + titleId + ">";
     }

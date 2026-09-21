@@ -6,7 +6,7 @@ import com.bestdaemon.returntosirandora.camera.GameCamera;
 import com.bestdaemon.returntosirandora.match.Match;
 
 public class MatchInput extends InputAdapter{
-    private GameCamera camera;
+    private final GameCamera camera;
 
     public MatchInput(Match match){
         this.camera = match.gameCamera;
@@ -18,7 +18,7 @@ public class MatchInput extends InputAdapter{
             return true;
         }
 
-        if (keycode == Input.Keys.E){
+        else if (keycode == Input.Keys.E){
             return true;
         }
 

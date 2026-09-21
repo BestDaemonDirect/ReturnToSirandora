@@ -1,7 +1,23 @@
 {
     "mapId": "fallen-garden",
     "path.tmx": "test.tmx",
-    "path.worldTheme": "world/fallen-garden.ogg"
+    "path.worldTheme": "world/fallen-garden.ogg",
 
-    
+    "spawn": {
+        "survivals": [
+            [1216, 2560],
+            [4352, 3200],
+            [4416, 5824],
+            [3968, 2176]
+        ],
+
+        "killers": [
+            [1216, 512]
+        ],
+
+        "protectors":[
+            [5248, 704],
+            [2112, 3584]
+        ]
+    }
 }
