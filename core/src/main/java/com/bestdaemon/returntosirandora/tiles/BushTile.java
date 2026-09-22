@@ -7,13 +7,5 @@ public class BushTile extends TileBlock{
         super(x, y, w, h);
     }
 
-    @Override 
-    public void collisionWithX(Character player){
-
-    }
-
-    @Override 
-    public void collisionWithY(Character player){
-        
-    }
+    
 }

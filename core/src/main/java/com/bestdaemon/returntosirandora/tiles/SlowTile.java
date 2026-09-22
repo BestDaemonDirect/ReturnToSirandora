@@ -8,12 +8,12 @@ public class SlowTile extends TileBlock{
     }
 
     @Override 
-    public void collisionWithX(Character player){
-        
+    public boolean collisionWithX(Character player){
+        return true;
     }
 
     @Override 
-    public void collisionWithY(Character player){
-        
+    public boolean collisionWithY(Character player){
+        return true;
     }
 }

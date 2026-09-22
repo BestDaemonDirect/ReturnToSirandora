@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectSet;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.charactersLogic.effects.BaseEffect;
 import com.bestdaemon.returntosirandora.charactersLogic.utils.PerceptStats;
@@ -25,8 +26,11 @@ public class Character extends BaseCharacter {
     // Effects
     protected final Array<BaseEffect> effects = new Array<>();
 
-    // Blocks
+    // Tiles
+    public int collisionCount;
     protected final Array<TileBlock> tiles = new Array<>();
+    protected final ObjectSet<TileBlock> touchingTiles = new ObjectSet<>();
+    protected final ObjectSet<TileBlock> preTouchingTiles = new ObjectSet<>();
 
     // Modificators 
     protected boolean isRunning;
@@ -50,12 +54,10 @@ public class Character extends BaseCharacter {
     }
 
     // Tiles
-    public void setBlocks(Array<TileBlock> tiles){
+    public void setTiles(Array<TileBlock> tiles){
         this.tiles.clear();
         this.tiles.addAll(tiles);
-      
     }
-
 
 
 
@@ -147,15 +149,37 @@ public class Character extends BaseCharacter {
 
     // ** Moving by X & Y axis ** 
     protected void controlXY(float deltaTime){
+        preTouchingTiles.clear();
+        preTouchingTiles.addAll(touchingTiles);
+
+        touchingTiles.clear();
+
+        // Move character and collide with his tiles
         hitbox.x += velocity.x * deltaTime;
         for (TileBlock tile : tiles){
-            tile.collisionWithX(this);
+            if (tile.collisionWithX(this)){
+                touchingTiles.add(tile);
+            }
         }
     
         hitbox.y += velocity.y * deltaTime;
         for (TileBlock tile : tiles){
-            tile.collisionWithY(this);
+            if (tile.collisionWithY(this)){
+                touchingTiles.add(tile);
+            }
         }
+
+        // Enter and Exit
+        for (TileBlock tile : touchingTiles) {
+            if (!preTouchingTiles.contains(tile))
+                tile.enter(this);
+        }
+
+        for (TileBlock tile : preTouchingTiles){
+            if (!touchingTiles.contains(tile))
+                tile.exit(this);
+        }
+
     }
 
     // ** control effects ** 
@@ -176,6 +200,8 @@ public class Character extends BaseCharacter {
 
     // ** Animation controller **
     protected void controlAnimation(float deltaTime) {
+        if (!isBasicCondition) return;
+
         if (isStunned) {
             setAnim("stun");
         } else if (isMoving()) {

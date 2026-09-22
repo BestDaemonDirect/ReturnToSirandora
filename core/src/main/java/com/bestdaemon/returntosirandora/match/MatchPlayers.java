@@ -17,6 +17,7 @@ public class MatchPlayers {
     private final Character player;
     private final Array<Character> characters = new Array<>();
     
+    
 
     private final Array<Vector2> availableKillerSP = new Array<>();
     private final Array<Vector2> availableSurvivalSP = new Array<>();
@@ -37,8 +38,8 @@ public class MatchPlayers {
         }
     }
 
-    public void setWorldBlocks(Array<TileBlock> blocks){
-        player.setBlocks(blocks);
+    public void setTiles(Array<TileBlock> blocks){
+        player.setTiles(blocks);
     }
 
 
@@ -116,6 +117,7 @@ public class MatchPlayers {
 
 
 
+    
 
     public Character getPlayer() {
         return player;
@@ -123,6 +125,14 @@ public class MatchPlayers {
 
     public Character getKiller(){
         return killer;
+    }
+
+    public Array<Character> getAll(){
+        Array<Character> all = new Array<>();
+        all.add(player);
+        all.addAll(characters);
+
+        return all;
     }
 
     public Array<Character> getCharacters() {

@@ -79,6 +79,6 @@ public class World {
     }
 
     public void dispose() {
-        map.dispose();
+        if (map != null) map.dispose();
     }
 }

@@ -23,22 +23,22 @@ public class Match {
         MapDescription worldDesc = Maps.get(mapId);
 
         // World
-        this.world = new World(UPath.maps(worldDesc.getTmxPath()));
+        world = new World(UPath.maps(worldDesc.getTmxPath()));
 
         // Players
-        this.players = new MatchPlayers(chrId, worldDesc);
-        this.players.setWorldBlocks(this.world.getTiles());
+        players = new MatchPlayers(chrId, worldDesc);
+        players.setTiles(world.getTiles());
 
 
         // Audio
-        this.audio = new MatchAudio(worldDesc, players.getPlayer(), players.getKiller());
+        audio = new MatchAudio(worldDesc, players.getPlayer(), players.getKiller());
 
 
         // Camera
-        this.gameCamera = new GameCamera();
+        gameCamera = new GameCamera();
 
         // Renderer
-        this.renderer = new MatchRenderer(world, players, gameCamera);
+        renderer = new MatchRenderer(world, players, gameCamera);
 
     }
 

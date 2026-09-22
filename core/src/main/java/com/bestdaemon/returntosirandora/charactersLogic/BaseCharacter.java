@@ -49,6 +49,9 @@ public class BaseCharacter {
     private final AnimationController animController;
     private String animState = "idle";
 
+    // Can Character work with his basic animation condition?
+    protected boolean isBasicCondition = true;
+
     protected Sprite mainSprite;
     
     
@@ -98,7 +101,14 @@ public class BaseCharacter {
 
 
 
-    public void setAnim(String anim){animState = anim;}
+    public void setAnim(String anim){
+        setAnim(anim, true);
+    }
+
+    public void setAnim(String anim, boolean basicCondition){
+        isBasicCondition = basicCondition;
+        animState = anim;
+    }
 
     public void setPosition(Vector2 pos){hitbox.setPosition(pos.x, pos.y);}
     public Vector2 getPosition() {return new Vector2(hitbox.x, hitbox.y);}
@@ -140,8 +150,7 @@ public class BaseCharacter {
     
         TextureRegion currentFrame = animController.getFrame(deltaTime, animState);
         
-        if (currentFrame != null);
-            mainSprite.setRegion(currentFrame);
+        if (currentFrame != null) mainSprite.setRegion(currentFrame);
         
         mainSprite.setPosition(hitbox.x, hitbox.y);
         mainSprite.setFlip(flipX, false);

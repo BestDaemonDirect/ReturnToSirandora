@@ -14,8 +14,6 @@ public class MatchRenderer {
 
     private final SpriteBatch batch;
     
-
-    private final Character player;
     private final Array<Character> characters;
 
     // It can be Null or not
@@ -31,12 +29,8 @@ public class MatchRenderer {
             this.worldRenderer = new OrthogonalTiledMapRenderer(world.getMap());
         }
         
-        
-        this.player = players.getPlayer();
-        this.characters = players.getCharacters();
-
-     
-
+    
+        this.characters = players.getAll();
     }
 
 
@@ -56,7 +50,6 @@ public class MatchRenderer {
             character.render(batch, deltaTime);
         }
 
-        player.render(batch, deltaTime);
 
         batch.end();
 

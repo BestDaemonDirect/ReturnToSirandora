@@ -2,6 +2,7 @@ package com.bestdaemon.returntosirandora.tiles;
 
 import com.badlogic.gdx.math.Rectangle;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
+import com.bestdaemon.utils.ULogs;
 
 public class SolidTile extends TileBlock{
     protected boolean forGhost;
@@ -15,16 +16,29 @@ public class SolidTile extends TileBlock{
         this.forGhost = forGhost;
     }
 
+
+    @Override
+    public void enter(Character player){
+        
+        
+    }
+
+    @Override
+    public void exit(Character player){
+        
+    }
+
+
+
+
     @Override 
-    public void collisionWithX(Character player) {
-        if (forGhost && player.isGhost) return;
+    public boolean collisionWithX(Character player) {
+        if (forGhost && player.isGhost) return false;
 
         Rectangle playerHitbox = player.getHitbox();
         float dx = player.getVelocity().x;
 
         
-        
-
         if (hitbox.overlaps(playerHitbox)) {
             if (dx > 0) {
                 playerHitbox.x = hitbox.x - playerHitbox.width;
@@ -35,13 +49,17 @@ public class SolidTile extends TileBlock{
             }
 
             player.getVelocity().x = 0;
+
+            return true;
         }
+
+        return false;
 
     }
 
     @Override 
-    public void collisionWithY(Character player) {
-        if (forGhost && player.isGhost) return;
+    public boolean collisionWithY(Character player) {
+        if (forGhost && player.isGhost) return false;
 
         Rectangle playerHitbox = player.getHitbox();
         float dy = player.getVelocity().y;
@@ -57,6 +75,9 @@ public class SolidTile extends TileBlock{
             }
 
             player.getVelocity().y = 0;
+            return true;
         }
+
+        return false;
     }
 }

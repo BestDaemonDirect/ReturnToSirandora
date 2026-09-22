@@ -10,6 +10,10 @@ public abstract class TileBlock {
         hitbox = new Rectangle(x, y, w, h);
     }
 
-    abstract public void collisionWithX(Character player);
-    abstract public void collisionWithY(Character player);
+
+    public void enter(Character player){}
+    public void exit(Character player){}
+
+    public boolean collisionWithX(Character player){return false;}
+    public boolean collisionWithY(Character player){return false;}
 }

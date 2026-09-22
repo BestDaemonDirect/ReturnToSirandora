@@ -7,23 +7,5 @@ public class FastTile extends TileBlock{
         super(x, y, w, h);
     }
 
-    @Override 
-    public void collisionWithX(Character player){
-        if (!hitbox.overlaps(player.getHitbox())){
-            player.speedPercept.reset();;
-            return;
-        }
-
-        player.speedPercept.increase(0.25f);
-    }
-
-    @Override 
-    public void collisionWithY(Character player){
-        if (!hitbox.overlaps(player.getHitbox())){
-            player.speedPercept.reset();;
-            return;
-        }
-
-        player.speedPercept.increase(0.25f);
-    }
+   
 }
