@@ -42,8 +42,8 @@ public class BaseCharacter {
     protected Vector2 velocity = new Vector2();
 
     // Abilities
-    protected BaseAbility ability1;
-    protected BaseAbility ability2;
+    public final BaseAbility ability1;
+    public final BaseAbility ability2;
 
     // Animation
     private final AnimationController animController;
@@ -52,7 +52,8 @@ public class BaseCharacter {
     // Can Character work with his basic animation condition?
     protected boolean isBasicCondition = true;
 
-    protected Sprite mainSprite;
+    // Hot to draw a character
+    private Sprite mainSprite;
     
     
 
@@ -110,9 +111,9 @@ public class BaseCharacter {
         animState = anim;
     }
 
-    public void setPosition(Vector2 pos){hitbox.setPosition(pos.x, pos.y);}
-    public Vector2 getPosition() {return new Vector2(hitbox.x, hitbox.y);}
     
+    // Meta
+    public CharacterDescription getDescription() {return character;}
 
     // Ability get
     public BaseAbility getAbility1(){return ability1;}
@@ -128,20 +129,23 @@ public class BaseCharacter {
     public boolean isMoving() {return velocity.len2() > 0.01f;}
 
     
-    // Meta
-    public CharacterDescription getDescription() {return character;}
-
+    
     // Attributes
     public int getHealth() {return health;}
 
-    public float getStamina() {return stamina;}
 
+    public float getStamina() {return stamina;}
     public float getMaxStamina(){return staminaMax;}
+    public float getStaminaTimer(){return staminaTimer;}
 
     public float getSpeed(){return currentSpeed;}
 
-    public Rectangle getHitbox() {return hitbox;}
 
+    // Physic
+    public void setPosition(Vector2 pos){hitbox.setPosition(pos.x, pos.y);}
+    public Vector2 getPosition() {return new Vector2(hitbox.x, hitbox.y);}
+
+    public Rectangle getHitbox() {return hitbox;}
     public Vector2 getVelocity() {return velocity;}
 
 

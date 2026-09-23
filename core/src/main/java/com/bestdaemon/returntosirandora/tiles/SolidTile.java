@@ -17,16 +17,7 @@ public class SolidTile extends TileBlock{
     }
 
 
-    @Override
-    public void enter(Character player){
-        
-        
-    }
-
-    @Override
-    public void exit(Character player){
-        
-    }
+    
 
 
 

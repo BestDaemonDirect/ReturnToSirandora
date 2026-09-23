@@ -56,6 +56,11 @@ public class GamePlay extends BaseScene {
     }
 
     @Override
+    protected void renderDebug(float deltaTime){
+        match.renderDebug(deltaTime);
+    }
+
+    @Override
     public void dispose() {
         super.dispose();
 

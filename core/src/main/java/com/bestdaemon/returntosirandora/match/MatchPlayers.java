@@ -16,6 +16,7 @@ public class MatchPlayers {
     private Character killer;
     private final Character player;
     private final Array<Character> characters = new Array<>();
+    private final Array<Character> all = new Array<>();
     
     
 
@@ -82,6 +83,9 @@ public class MatchPlayers {
             spawn(player, availableSurvivalSP);
         }
 
+        all.addAll(characters);
+        all.add(player);
+
     }
 
     private void addRandomPlayers(CharacterType type, int amount, Array<Vector2> playerSp) {
@@ -128,10 +132,6 @@ public class MatchPlayers {
     }
 
     public Array<Character> getAll(){
-        Array<Character> all = new Array<>();
-        all.add(player);
-        all.addAll(characters);
-
         return all;
     }
 

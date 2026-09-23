@@ -27,10 +27,16 @@ public class Character extends BaseCharacter {
     protected final Array<BaseEffect> effects = new Array<>();
 
     // Tiles
-    public int collisionCount;
     protected final Array<TileBlock> tiles = new Array<>();
     protected final ObjectSet<TileBlock> touchingTiles = new ObjectSet<>();
     protected final ObjectSet<TileBlock> preTouchingTiles = new ObjectSet<>();
+
+
+    // Collision count
+    public int slowCount = 0;
+    public int fastCount = 0;     
+
+
 
     // Modificators 
     protected boolean isRunning;
@@ -48,19 +54,14 @@ public class Character extends BaseCharacter {
 
 
     // Effect
-    public void addEffect(BaseEffect effect) {
-        effects.add(effect);
-        effect.onApply(this);
-    }
+    public void addEffect(BaseEffect effect) {effects.add(effect); effect.onApply(this);}
 
     // Tiles
-    public void setTiles(Array<TileBlock> tiles){
-        this.tiles.clear();
-        this.tiles.addAll(tiles);
-    }
+    public void setTiles(Array<TileBlock> tiles){this.tiles.addAll(tiles);}
 
+    
 
-
+    // Regen and Drain stamina
     public void regenStamina(float deltaTime){
         if (staminaTimer < 0f) {
             float targetStaminaRegen = staminaRegen * staminaRegenPercept.getPercent();
@@ -168,6 +169,7 @@ public class Character extends BaseCharacter {
                 touchingTiles.add(tile);
             }
         }
+
 
         // Enter and Exit
         for (TileBlock tile : touchingTiles) {

@@ -5,15 +5,28 @@ import com.bestdaemon.returntosirandora.charactersLogic.Character;
 public class SlowTile extends TileBlock{
     public SlowTile(float x, float y, float w, float h){
         super(x, y, w, h);
+        
     }
 
-    @Override 
-    public boolean collisionWithX(Character player){
-        return true;
+    @Override
+    public void enter(Character player){
+        player.slowCount++;
+
+        if (player.slowCount == 1){
+            player.speedPercept.decrease(0.5f);
+        }
+
     }
 
-    @Override 
-    public boolean collisionWithY(Character player){
-        return true;
+    @Override
+    public void exit(Character player){ 
+        player.slowCount--;
+
+        if (player.slowCount == 0){
+            player.speedPercept.increase(0.5f);
+        }
     }
+
+
+    
 }

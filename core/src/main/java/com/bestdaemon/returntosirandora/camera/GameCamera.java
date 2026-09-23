@@ -25,12 +25,10 @@ public class GameCamera {
         camera.zoom = 1.0f;
     }
 
-    private void setZoom(float zoom) {
-        camera.zoom = MathUtils.clamp(zoom, MIN_ZOOM, MAX_ZOOM);
-    }
+   
 
     public void changeZoom(float amount) {
-        setZoom(camera.zoom + amount);
+        camera.zoom = MathUtils.clamp(camera.zoom + amount, MIN_ZOOM, MAX_ZOOM);
     }
 
     public void update(float deltaTime, Vector2 targetPosition) {

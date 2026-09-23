@@ -10,7 +10,7 @@ public class MatchInput extends InputAdapter{
 
     public MatchInput(Match match){
         this.camera = match.gameCamera;
-    }
+    }   
 
     @Override
     public boolean keyDown(int keycode) {
@@ -30,5 +30,20 @@ public class MatchInput extends InputAdapter{
     public boolean scrolled(float amountX, float amountY){
         camera.changeZoom(amountY * 0.1f);
         return true;
+    }
+
+    @Override
+    public boolean touchDown(int screenX, int screenY, int pointer, int button){
+        return false;
+    }
+
+    @Override
+    public boolean touchUp(int screenX, int screenY, int pointer, int button){
+        return false;
+    }
+
+    @Override
+    public boolean touchDragged(int screenX, int screenY, int pointer){
+        return false;
     }
 }

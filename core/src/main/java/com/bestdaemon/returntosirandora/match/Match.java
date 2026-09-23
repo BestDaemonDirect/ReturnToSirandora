@@ -61,6 +61,10 @@ public class Match {
         renderer.render(deltaTime);
     }
 
+    public void renderDebug(float deltaTime){
+        
+    }
+
     public void dispose() {
         renderer.dispose();
 

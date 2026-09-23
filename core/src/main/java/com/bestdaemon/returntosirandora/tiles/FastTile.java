@@ -7,5 +7,23 @@ public class FastTile extends TileBlock{
         super(x, y, w, h);
     }
 
+
+    @Override 
+    public void enter(Character player){
+        player.fastCount++;
+
+        if (player.fastCount == 1){
+            player.speedPercept.increase(0.5f);
+        }
+    }
+
+    @Override
+    public void exit(Character player){
+        player.fastCount--;
+
+        if (player.fastCount == 0){
+            player.speedPercept.decrease(0.5f);
+        }
+    }
    
 }

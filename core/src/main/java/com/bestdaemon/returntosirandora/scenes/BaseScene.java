@@ -15,11 +15,9 @@ public class BaseScene implements SceneInterface {
     public RTSRouter router;
     public Stage mainStage;
 
-    private boolean isDebug;
+    private boolean isStageDebug;
+    private boolean isPlayerDebug;
 
-    protected void setInput(){
-        Gdx.input.setInputProcessor(mainStage);
-    }
 
     @Override
     public BaseScene initScene(GameApplication game) {
@@ -38,13 +36,26 @@ public class BaseScene implements SceneInterface {
         setInput();
     }
 
+    protected void setInput(){
+        Gdx.input.setInputProcessor(mainStage);
+    }
+
     @Override
     public void update(float deltaTime) {
         mainStage.act(deltaTime);
         
+        // Debug output
         if (Gdx.input.isKeyJustPressed(Input.Keys.F3)){
-            isDebug = !isDebug;
-            mainStage.setDebugAll(isDebug);
+            isStageDebug = !isStageDebug;
+            mainStage.setDebugAll(isStageDebug);
+
+        } else if (Gdx.input.isKeyJustPressed(Input.Keys.F4)){
+            isPlayerDebug = !isPlayerDebug;
+
+        } else if (Gdx.input.isKeyJustPressed(Input.Keys.F5)){
+            isStageDebug = !isStageDebug;
+            isPlayerDebug = !isPlayerDebug;
+            mainStage.setDebugAll(isStageDebug);
         }
 
     }
@@ -56,8 +67,13 @@ public class BaseScene implements SceneInterface {
 
     @Override
     public void render(float deltaTime) {
+        if (isPlayerDebug){
+            renderDebug(deltaTime);
+        }
         mainStage.draw();
     }
+
+    protected void renderDebug(float deltaTime){}
 
     @Override
     public void dispose() {
