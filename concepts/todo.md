@@ -19,11 +19,12 @@
 
 Здоровье
 * придумать функцию здоровья
+* состояние персонажа NORMAL - LOW - DEAD - GHOST (NORMAL пользуется Sprint, LOW - не может, DEAD - мертв (проиграл), GHOST - призрак посмотр матча)
 
 
 Атака
-* CombatLogic for [KILLER, PROTECTOR]
-* AbilityLogic [Q] и [E]
+* CombatLogic for [KILLER, PROTECTOR] - Джостик и запросы
+* Написать логику BUTTON системы и написать будущие чертежи способностей
 
   
 BaseCharacter Animations
@@ -32,7 +33,7 @@ BaseCharacter Animations
 
 UI матча
 * Показатель здоровья, стамины, модификаторов и время
-* Показатель кнопок способностей 
+* Джостик способностей
 * Джостик атаки
 
 

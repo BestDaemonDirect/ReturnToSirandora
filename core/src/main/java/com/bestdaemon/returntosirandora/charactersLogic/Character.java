@@ -184,6 +184,14 @@ public class Character extends BaseCharacter {
 
     }
 
+
+    // ** control abilities
+    protected void controlAbilities(float deltaTime){
+        ability1.update(deltaTime);
+        ability2.update(deltaTime);
+    }
+
+
     // ** control effects ** 
     protected void controlEffects(float deltaTime) {
 
@@ -215,6 +223,7 @@ public class Character extends BaseCharacter {
 
     // ** Main **
     public void update(float deltaTime) {
+        controlAbilities(deltaTime);
         controlEffects(deltaTime);
         
         controlWASD(deltaTime);

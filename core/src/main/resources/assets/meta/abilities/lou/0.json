@@ -5,6 +5,6 @@
     "name": "Turbo mode",
     "desc": "",
      "path.icon": "abilityLou0",
-    "attribute.coolDown": 20
+    "attribute.coolDown": 5
 
 }
