@@ -10,6 +10,7 @@ import com.bestdaemon.returntosirandora.charactersLogic.effects.BaseEffect;
 import com.bestdaemon.returntosirandora.charactersLogic.utils.PerceptStats;
 import com.bestdaemon.returntosirandora.tiles.TileBlock;
 
+// Vs code for nuts
 public class Character extends BaseCharacter {
     // statics
     public static final float EXHAUSTED_PERCEPT = 0.45f;
