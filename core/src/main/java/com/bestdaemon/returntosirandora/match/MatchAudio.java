@@ -25,7 +25,7 @@ public class MatchAudio {
 
     public MatchAudio(MapDescription world, Character player, Character killer){
         FileHandle worldThemePath = UPath.music(world.getWorldThemePath());
-        FileHandle chaseThemePath = UPath.music(killer.getDescription().getChaseThemePath());
+        FileHandle chaseThemePath = UPath.music(killer.description.getChaseThemePath());
 
         if (worldThemePath.exists()){
             WORLD_THEME = Gdx.audio.newMusic(worldThemePath);

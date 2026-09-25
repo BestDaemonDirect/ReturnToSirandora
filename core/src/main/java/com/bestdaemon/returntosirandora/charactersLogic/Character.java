@@ -15,7 +15,8 @@ public class Character extends BaseCharacter {
     // statics
     public static final float EXHAUSTED_PERCEPT = 0.45f;
     public static final float STAMINA_DELAY = 0.3f;
-    public static final float SPEED_LIMIT = 2000f;
+    public static final float SPEED_FOR_RUN = 160000f;
+    public static final float SPEED_LIMIT = 1250f;
     public static final float SPEED_LERP = 5f;
     public static final float SPEED_UP = 1.4f;
 
@@ -39,8 +40,9 @@ public class Character extends BaseCharacter {
 
 
 
-    // Modificators 
+    // Modificators
     protected boolean isRunning;
+
     public boolean isExhausted;
     public boolean isInfiniteStamina;
     public boolean isStunned;
@@ -53,12 +55,23 @@ public class Character extends BaseCharacter {
     }
 
 
+    // Public getter
+    public boolean isMoving(){return velocity.len2() > 0.01f;}
+    public boolean isRunning(){return isRunning;}
+
 
     // Effect
-    public void addEffect(BaseEffect effect) {effects.add(effect); effect.onApply(this);}
+    public void addEffect(BaseEffect effect) {
+        effects.add(effect);
+        effect.onApply(this);
+    }
+
 
     // Tiles
-    public void setTiles(Array<TileBlock> tiles){this.tiles.addAll(tiles);}
+    public void setTiles(Array<TileBlock> tiles){
+        this.tiles.clear();
+        this.tiles.addAll(tiles);
+    }
 
     
 
@@ -88,7 +101,9 @@ public class Character extends BaseCharacter {
             staminaTimer = STAMINA_DELAY;                
         }
     }
-    
+
+
+
 
 
     // ** How to control stamina? **
@@ -111,11 +126,19 @@ public class Character extends BaseCharacter {
 
 
 
+
+
+
+
     // ** WASD - Moving **
     protected void controlWASD(float deltaTime) {
+        // If character dead do nothing
+        if (currentState == CharacterState.DEAD) return;
+
+
     
         // Can i run?
-        boolean isShift = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT);
+        boolean isShift = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT) && currentState != CharacterState.LOW_HEALTH;
         isRunning = isShift && !isExhausted && isMoving();
 
         // Which speed do i use?
@@ -145,7 +168,15 @@ public class Character extends BaseCharacter {
         } else {
             velocity.y = 0;
         }
+
+
     }
+
+
+
+
+
+
 
 
 
@@ -186,11 +217,20 @@ public class Character extends BaseCharacter {
     }
 
 
+
+
+
+
+
     // ** control abilities
     protected void controlAbilities(float deltaTime){
         ability1.update(deltaTime);
         ability2.update(deltaTime);
     }
+
+
+
+
 
 
     // ** control effects ** 
@@ -209,6 +249,12 @@ public class Character extends BaseCharacter {
         }
     }
 
+
+
+
+
+
+
     // ** Animation controller **
     protected void controlAnimation(float deltaTime) {
         if (!isBasicCondition) return;
@@ -216,11 +262,17 @@ public class Character extends BaseCharacter {
         if (isStunned) {
             setAnim("stun");
         } else if (isMoving()) {
-            setAnim(isRunning ? "run" : "walk");
+            setAnim(velocity.len2() > SPEED_FOR_RUN && isRunning ? "run" : "walk");
         } else {
             setAnim("idle");
         }
     }
+
+
+
+
+
+
 
     // ** Main **
     public void update(float deltaTime) {

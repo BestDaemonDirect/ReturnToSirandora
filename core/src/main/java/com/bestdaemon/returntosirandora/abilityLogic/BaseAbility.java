@@ -11,7 +11,8 @@ public class BaseAbility {
     }
 
 
-    private final CharacterAbilityDescription ability;
+    // Meta
+    public final CharacterAbilityDescription description;
 
     protected boolean isBlocked;
 
@@ -20,10 +21,10 @@ public class BaseAbility {
 
     protected AbilityType ablType;
 
-    public BaseAbility(CharacterAbilityDescription ability){
-        this.ability = ability;
+    public BaseAbility(CharacterAbilityDescription description){
+        this.description = description;
   
-        this.coolDown = ability.getCoolDown();
+        this.coolDown = description.getCoolDown();
 
         this.ablType = AbilityType.BUTTON;
 
@@ -57,8 +58,7 @@ public class BaseAbility {
     }
 
 
-    // Meta
-    public CharacterAbilityDescription getDescription(){return ability;}
+
 
 
     // Attribute

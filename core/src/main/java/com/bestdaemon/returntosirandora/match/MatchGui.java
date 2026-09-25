@@ -40,8 +40,8 @@ public class MatchGui {
 
         TextureAtlas abilityIcons = UAssets.get(ContentPaths.CHARACTER_ABILITY_ATLAS, TextureAtlas.class);
       
-        TextureRegion ability1Region = abilityIcons.findRegion(match.players.getPlayer().getAbility1().getDescription().getIconKey());
-        TextureRegion ability2Region = abilityIcons.findRegion(match.players.getPlayer().getAbility2().getDescription().getIconKey());
+        TextureRegion ability1Region = abilityIcons.findRegion(match.players.getPlayer().ability1.description.getIconKey());
+        TextureRegion ability2Region = abilityIcons.findRegion(match.players.getPlayer().ability2.description.getIconKey());
         
         
 
@@ -100,7 +100,7 @@ public class MatchGui {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
                     if (!abilityButton1.isDisabled())
-                        match.players.getPlayer().getAbility1().apply();
+                        match.players.getPlayer().ability1.apply();
                 }
             });
 
@@ -108,7 +108,7 @@ public class MatchGui {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
                     if (!abilityButton2.isDisabled())
-                        match.players.getPlayer().getAbility2().apply();
+                        match.players.getPlayer().ability2.apply();
                 }
             });
 
@@ -146,8 +146,8 @@ public class MatchGui {
         labelStamina.setText("Stamina: " + (int) player.getStamina());
         labelSpeed.setText("Speed: " + (int) player.getSpeed());
 
-        float ability1Timer = player.getAbility1().getTimer();
-        float ability2Timer = player.getAbility2().getTimer();
+        float ability1Timer = player.ability1.getTimer();
+        float ability2Timer = player.ability2.getTimer();
 
         if (ability1Timer > 0) {
             labelAbility1Timer.setText(String.format("%.1f", ability1Timer));
@@ -161,8 +161,10 @@ public class MatchGui {
             labelAbility2Timer.setText("");
         }
 
-        abilityButton1.setDisabled(player.getAbility1().isBlocked() || player.getAbility2().isBlocked());
-        abilityButton2.setDisabled(player.getAbility2().isBlocked() || player.getAbility1().isBlocked());
+        boolean allBlocked = player.ability1.isBlocked() || player.ability2.isBlocked();
+
+        abilityButton1.setDisabled(allBlocked);
+        abilityButton2.setDisabled(allBlocked);
         
     }
 

@@ -2,6 +2,7 @@ package com.bestdaemon.returntosirandora.input;
 
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
+import com.bestdaemon.returntosirandora.abilityLogic.BaseAbility.AbilityType;
 import com.bestdaemon.returntosirandora.camera.GameCamera;
 import com.bestdaemon.returntosirandora.match.Match;
 
@@ -19,14 +20,15 @@ public class MatchInput extends InputAdapter{
     @Override
     public boolean keyDown(int keycode) {
         // Ability 1
-        if (keycode == Input.Keys.Q && !player.getAbility2().isBlocked()){
-            player.getAbility1().apply();
+        if (keycode == Input.Keys.Q && !player.ability2.isBlocked() && player.ability1.getType() == AbilityType.BUTTON){
+            player.ability1.apply();
+
             return true;
         }
 
         // Ability 2
-        else if (keycode == Input.Keys.E && !player.getAbility1().isBlocked()){
-            player.getAbility2().apply();
+        else if (keycode == Input.Keys.E && !player.ability1.isBlocked() && player.ability2.getType() == AbilityType.BUTTON){
+            player.ability2.apply();
             return true;
         }
 

@@ -14,8 +14,19 @@ import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.utils.UPath;
 
 public class BaseCharacter {
+    public static enum CharacterState {
+        NORMAL,
+        LOW_HEALTH,
+        DEAD,
+        GHOST
+    }
+
+
     // Meta
-    private final CharacterDescription character;
+    public final CharacterDescription description;
+
+    // Character state
+    protected CharacterState currentState = CharacterState.NORMAL;
 
     // Health
     protected int health;
@@ -42,14 +53,14 @@ public class BaseCharacter {
     protected Vector2 velocity = new Vector2();
 
     // Abilities
-    protected final BaseAbility ability1;
-    protected final BaseAbility ability2;
+    public final BaseAbility ability1;
+    public final BaseAbility ability2;
 
     // Animation
     private final AnimationController animController;
     private String animState = "idle";
 
-    // Can Character work with his basic animation condition?
+    // Can animation work with his basic animation condition?
     protected boolean isBasicCondition = true;
 
     // Hot to draw a character
@@ -57,35 +68,35 @@ public class BaseCharacter {
     
     
 
-    public BaseCharacter(CharacterDescription character) {
-        this.character = character;
+    public BaseCharacter(CharacterDescription description) {
+        this.description = description;
 
-        this.speed = character.getSpeed();
+        this.speed = description.getSpeed();
 
-        this.staminaDrain = character.getStaminaDrain();
-        this.staminaRegen = character.getStaminaRegen();
+        this.staminaDrain = description.getStaminaDrain();
+        this.staminaRegen = description.getStaminaRegen();
 
-        this.staminaMax = character.getStamina();
+        this.staminaMax = description.getStamina();
         this.stamina = staminaMax;
 
-        this.health = character.getHealth();
+        this.health = description.getHealth();
 
         // Ability
-        if (character.getAbility1() != null){
-            this.ability1 = new BaseAbility(character.getAbility1());
+        if (description.getAbility1() != null){
+            this.ability1 = new BaseAbility(description.getAbility1());
         } else {
             this.ability1 = new BaseAbility(CharacterAbilities.NULL_ABILITIY);
         }
         
-        if (character.getAbility2() != null){
-            this.ability2 = new BaseAbility(character.getAbility2());
+        if (description.getAbility2() != null){
+            this.ability2 = new BaseAbility(description.getAbility2());
         } else {
             this.ability2 = new BaseAbility(CharacterAbilities.NULL_ABILITIY);
         }
 
        
         // Animations and sprite
-        TextureAtlas mainAtlas = UAssets.get(UPath.images(character.getAtlasPath()), TextureAtlas.class);
+        TextureAtlas mainAtlas = UAssets.get(UPath.images(description.getAtlasPath()), TextureAtlas.class);
         animController = new AnimationController(mainAtlas);
 
         animController.register("idle", "chrIdle");
@@ -111,25 +122,13 @@ public class BaseCharacter {
         animState = anim;
     }
 
-    
-    // Meta
-    public CharacterDescription getDescription() {return character;}
-
-    // Ability get
-    public BaseAbility getAbility1(){return ability1;}
-    public BaseAbility getAbility2(){return ability2;}
-
 
     // Roles
-    public boolean isKiller() {return character.isKiller();}
-    public boolean isSurvival() {return character.isSurvival();}
-    public boolean isProtector() {return character.isProtector();}
+    public boolean isKiller() {return description.isKiller();}
+    public boolean isSurvival() {return description.isSurvival();}
+    public boolean isProtector() {return description.isProtector();}
 
-    // Moving
-    public boolean isMoving() {return velocity.len2() > 0.01f;}
 
-    
-    
     // Attributes
     public int getHealth() {return health;}
 
