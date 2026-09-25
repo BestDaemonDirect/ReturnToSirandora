@@ -99,7 +99,7 @@ public class MatchGui {
         abilityButton1.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
-                    if (!match.players.getPlayer().getAbility2().isBlocked())
+                    if (!abilityButton1.isDisabled())
                         match.players.getPlayer().getAbility1().apply();
                 }
             });
@@ -107,7 +107,7 @@ public class MatchGui {
             abilityButton2.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
-                    if (!match.players.getPlayer().getAbility1().isBlocked())
+                    if (!abilityButton2.isDisabled())
                         match.players.getPlayer().getAbility2().apply();
                 }
             });

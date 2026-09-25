@@ -42,8 +42,8 @@ public class BaseCharacter {
     protected Vector2 velocity = new Vector2();
 
     // Abilities
-    public final BaseAbility ability1;
-    public final BaseAbility ability2;
+    protected final BaseAbility ability1;
+    protected final BaseAbility ability2;
 
     // Animation
     private final AnimationController animController;
@@ -53,7 +53,7 @@ public class BaseCharacter {
     protected boolean isBasicCondition = true;
 
     // Hot to draw a character
-    private Sprite mainSprite;
+    private final Sprite mainSprite;
     
     
 
@@ -93,8 +93,8 @@ public class BaseCharacter {
         animController.register("run", "chrRun");
         animController.register("stun", "chrStun");
 
-        this.mainSprite = new Sprite();
-        this.mainSprite.setSize(64, 96);
+        mainSprite = new Sprite();
+        mainSprite.setSize(64, 96);
 
 
         
