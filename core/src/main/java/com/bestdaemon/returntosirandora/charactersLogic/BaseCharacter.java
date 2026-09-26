@@ -1,12 +1,10 @@
 package com.bestdaemon.returntosirandora.charactersLogic;
 
-import com.badlogic.gdx.graphics.g2d.Sprite;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
-import com.bestdaemon.returntosirandora.abilityLogic.BaseAbility;
+import com.bestdaemon.returntosirandora.abilityLogic.AbilityManager;
 import com.bestdaemon.returntosirandora.characters.content.CharacterAbilities;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.graphics.animations.AnimationController;
@@ -29,7 +27,8 @@ public class BaseCharacter {
     protected CharacterState currentState = CharacterState.NORMAL;
 
     // Health
-    protected int health;
+    protected float healthMax;
+    protected float health;
 
     // Speed
     protected float speed;
@@ -53,8 +52,8 @@ public class BaseCharacter {
     protected Vector2 velocity = new Vector2();
 
     // Abilities
-    public final BaseAbility ability1;
-    public final BaseAbility ability2;
+    public final AbilityManager ability1;
+    public final AbilityManager ability2;
 
     // Animation
     private final AnimationController animController;
@@ -63,8 +62,6 @@ public class BaseCharacter {
     // Can animation work with his basic animation condition?
     protected boolean isBasicCondition = true;
 
-    // Hot to draw a character
-    private final Sprite mainSprite;
     
     
 
@@ -79,19 +76,20 @@ public class BaseCharacter {
         this.staminaMax = description.getStamina();
         this.stamina = staminaMax;
 
-        this.health = description.getHealth();
+        this.healthMax = description.getHealth();
+        this.health = healthMax;
 
         // Ability
         if (description.getAbility1() != null){
-            this.ability1 = new BaseAbility(description.getAbility1());
+            this.ability1 = new AbilityManager(description.getAbility1());
         } else {
-            this.ability1 = new BaseAbility(CharacterAbilities.NULL_ABILITIY);
+            this.ability1 = new AbilityManager(CharacterAbilities.NULL_ABILITIY);
         }
         
         if (description.getAbility2() != null){
-            this.ability2 = new BaseAbility(description.getAbility2());
+            this.ability2 = new AbilityManager(description.getAbility2());
         } else {
-            this.ability2 = new BaseAbility(CharacterAbilities.NULL_ABILITIY);
+            this.ability2 = new AbilityManager(CharacterAbilities.NULL_ABILITIY);
         }
 
        
@@ -104,11 +102,6 @@ public class BaseCharacter {
         animController.register("run", "chrRun");
         animController.register("stun", "chrStun");
 
-        mainSprite = new Sprite();
-        mainSprite.setSize(64, 96);
-
-
-        
     }
 
 
@@ -122,6 +115,13 @@ public class BaseCharacter {
         animState = anim;
     }
 
+    public TextureRegion getFrame(float deltaTime){
+        return animController.getFrame(deltaTime, animState);
+    }
+
+    public boolean isFlipX(){return flipX;}
+    public float getAlpha(){return alpha;}
+
 
     // Roles
     public boolean isKiller() {return description.isKiller();}
@@ -130,7 +130,8 @@ public class BaseCharacter {
 
 
     // Attributes
-    public int getHealth() {return health;}
+    public float getHealthMax(){return healthMax;}
+    public float getHealth() {return health;}
 
 
     public float getStamina() {return stamina;}
@@ -147,19 +148,4 @@ public class BaseCharacter {
     public Rectangle getHitbox() {return hitbox;}
     public Vector2 getVelocity() {return velocity;}
 
-
-    // Finally rendering
-    public void render(SpriteBatch batch, float deltaTime) {
-    
-        TextureRegion currentFrame = animController.getFrame(deltaTime, animState);
-        
-        if (currentFrame != null) mainSprite.setRegion(currentFrame);
-        
-        mainSprite.setPosition(hitbox.x, hitbox.y);
-        mainSprite.setFlip(flipX, false);
-        mainSprite.setAlpha(alpha);
-
-        mainSprite.draw(batch);
-
-    }
 }

@@ -100,7 +100,7 @@ public class MatchGui {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
                     if (!abilityButton1.isDisabled())
-                        match.players.getPlayer().ability1.apply();
+                        match.players.getPlayer().ability1.apply(match.players.getPlayer());
                 }
             });
 
@@ -108,7 +108,7 @@ public class MatchGui {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
                     if (!abilityButton2.isDisabled())
-                        match.players.getPlayer().ability2.apply();
+                        match.players.getPlayer().ability2.apply(match.players.getPlayer());
                 }
             });
 
@@ -161,10 +161,23 @@ public class MatchGui {
             labelAbility2Timer.setText("");
         }
 
-        boolean allBlocked = player.ability1.isBlocked() || player.ability2.isBlocked();
 
-        abilityButton1.setDisabled(allBlocked);
-        abilityButton2.setDisabled(allBlocked);
+
+        abilityButton1.setDisabled(
+                !player.ability1.isWorking()
+                        && (
+                        player.ability1.getTimer() > 0
+                                || player.ability2.isWorking()
+                )
+        );
+
+        abilityButton2.setDisabled(
+                !player.ability2.isWorking()
+                        && (
+                        player.ability2.getTimer() > 0
+                                || player.ability1.isWorking()
+                )
+        );
         
     }
 

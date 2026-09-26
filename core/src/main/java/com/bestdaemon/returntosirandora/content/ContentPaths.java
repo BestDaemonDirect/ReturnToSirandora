@@ -5,6 +5,16 @@ import com.bestdaemon.utils.UPath;
 
 
 public class ContentPaths{
+    public static final String STRING_NULL_MUSIC = "not-even-exists.ogg";
+    public static final String STRING_NULL_TMX = "not-even-exists.tmx";
+
+    public static final String STRING_DEFAULT_ATLAS = "spritesheet/characters/test/test.atlas";
+    public static final String STRING_DEFAULT_PORTRAIT_ID = "chrUndefined";
+
+    public static final String STRING_DEFAULT_ABILITY_ICON_ID = "abilityUndefined";
+
+
+
     public static final FileHandle PIXEL_FONT = UPath.font("PixelFont.ttf");
 
 
@@ -16,5 +26,7 @@ public class ContentPaths{
     public static final FileHandle CHARACTER_PORTRAIT_ATLAS = UPath.images("portrait/characters-portrait.atlas");
     public static final FileHandle CHARACTER_MODIFICATOR_ATLAS = UPath.images("modificators/icons.atlas");
     public static final FileHandle CHARACTER_ABILITY_ATLAS = UPath.images("abilityicons/icons.atlas");
+
+
 
 }

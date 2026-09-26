@@ -25,6 +25,7 @@ public class Characters {
         public static CharacterDescription ALGOL;
         public static CharacterDescription DREADMATRIX;
         public static CharacterDescription LEXUTLTRAMAN;
+        public static CharacterDescription VERILOG;
 
         // Survivals
         public static CharacterDescription LOU;
@@ -52,7 +53,7 @@ public class Characters {
         public static CharacterDescription GOODWIN;
         public static CharacterDescription DESERTER;
         public static CharacterDescription MAGICMAG;
-        public static CharacterDescription LEXMONTALO;
+        public static CharacterDescription FLEXMONTALO;
         public static CharacterDescription MRTEA;
         public static CharacterDescription BOB;
         public static CharacterDescription DARRYL;

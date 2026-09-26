@@ -1,11 +1,12 @@
 package com.bestdaemon.returntosirandora.match;
 
 import com.bestdaemon.returntosirandora.camera.GameCamera;
-import com.bestdaemon.returntosirandora.content.maps.MapDescription;
-import com.bestdaemon.returntosirandora.content.maps.Maps;
+import com.bestdaemon.returntosirandora.characters.content.Characters;
+import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.graphics.renderers.MatchRenderer;
+import com.bestdaemon.returntosirandora.content.world.WorldDescription;
+import com.bestdaemon.returntosirandora.content.world.Worlds;
 import com.bestdaemon.returntosirandora.world.World;
-import com.bestdaemon.utils.UPath;
 
 public class Match {
 
@@ -20,19 +21,17 @@ public class Match {
    
 
     public Match(String chrId, String mapId) {
-        MapDescription worldDesc = Maps.get(mapId);
+        WorldDescription worldDescription = Worlds.get(mapId);
+        CharacterDescription characterDescription = Characters.get(chrId);
 
         // World
-        world = new World(UPath.maps(worldDesc.getTmxPath()));
+        world = new World(worldDescription);
 
         // Players
-        players = new MatchPlayers(chrId, worldDesc);
-        players.setTiles(world.getTiles());
-
+        players = new MatchPlayers(characterDescription, world);
 
         // Audio
-        audio = new MatchAudio(worldDesc, players.getPlayer(), players.getKiller());
-
+        audio = new MatchAudio(worldDescription, players.getPlayer(), players.getKiller());
 
         // Camera
         gameCamera = new GameCamera();

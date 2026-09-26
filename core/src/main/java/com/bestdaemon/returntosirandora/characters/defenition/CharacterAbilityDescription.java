@@ -1,18 +1,16 @@
 package com.bestdaemon.returntosirandora.characters.defenition;
 
 import com.badlogic.gdx.files.FileHandle;
+import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.game.interfaces.Description;
 import com.bestdaemon.utils.JsonUtils;
 
 public class CharacterAbilityDescription extends Description{
-    public static final String DEFAULT_ICON_ID = "abilityUndefined";
-    
-
     private String chrId;
     private String abilityId;
     private int chrWhichAbility;
 
-    private String iconKey = DEFAULT_ICON_ID;
+    private String iconKey = ContentPaths.STRING_DEFAULT_ABILITY_ICON_ID;
 
     private final String name;
 
@@ -50,7 +48,7 @@ public class CharacterAbilityDescription extends Description{
 
         this.abilityId = this.chrId + "-" + this.chrWhichAbility;
 
-        this.iconKey = jsonMeta.getStr("path.icon", DEFAULT_ICON_ID);
+        this.iconKey = jsonMeta.getStr("path.icon", ContentPaths.STRING_DEFAULT_ABILITY_ICON_ID);
         this.name = jsonMeta.getStr("name", "UNNAMED ABILITY");
         this.description = jsonMeta.getStr("desc", "Description");
         this.coolDown = jsonMeta.getInt("attribute.coolDown", 999);

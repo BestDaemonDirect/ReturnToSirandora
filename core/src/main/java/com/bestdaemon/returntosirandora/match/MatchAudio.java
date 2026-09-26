@@ -5,7 +5,7 @@ import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.math.MathUtils;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
-import com.bestdaemon.returntosirandora.content.maps.MapDescription;
+import com.bestdaemon.returntosirandora.content.world.WorldDescription;
 import com.bestdaemon.returntosirandora.game.RTSOptions;
 import com.bestdaemon.utils.DistanceUtils;
 import com.bestdaemon.utils.UPath;
@@ -23,7 +23,7 @@ public class MatchAudio {
     private final Character player;
     private final Character killer;
 
-    public MatchAudio(MapDescription world, Character player, Character killer){
+    public MatchAudio(WorldDescription world, Character player, Character killer){
         FileHandle worldThemePath = UPath.music(world.getWorldThemePath());
         FileHandle chaseThemePath = UPath.music(killer.description.getChaseThemePath());
 

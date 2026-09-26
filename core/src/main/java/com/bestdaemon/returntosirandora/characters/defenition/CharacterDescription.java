@@ -7,15 +7,12 @@ import com.badlogic.gdx.utils.ObjectMap;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterClass;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterRarity;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
+import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.content.titles.Title;
 import com.bestdaemon.returntosirandora.game.interfaces.Description;
 import com.bestdaemon.utils.JsonUtils;
 
 public class CharacterDescription extends Description{
-    public static final String DEFAULT_ATLAS_PATH = "atlas/characters/test/test.atlas";
-    public static final String DEFAULT_PORTRAIT_ID = "chrUndefined";
-    public static final String NOT_EVEN_EXISTS_PATH = "null.ogg";
-
     private Title chrTitle;
     private Array<CharacterSkinDescription> chrSkins = new Array<>();
     private CharacterAbilityDescription ability1;
@@ -25,9 +22,9 @@ public class CharacterDescription extends Description{
     private String chrName;
     private String chrDescription;
 
-    private String chrChaseThemePath = NOT_EVEN_EXISTS_PATH;
-    private String chrPortraitPath = DEFAULT_PORTRAIT_ID;
-    private String chrAtlasPath = DEFAULT_ATLAS_PATH;
+    private String chrChaseThemePath = ContentPaths.STRING_NULL_MUSIC;
+    private String chrPortraitPath = ContentPaths.STRING_DEFAULT_PORTRAIT_ID;
+    private String chrAtlasPath = ContentPaths.STRING_DEFAULT_ATLAS;
 
     private Array<ObjectMap<String, Object>> chrAnims = new Array<>();
 
@@ -75,9 +72,9 @@ public class CharacterDescription extends Description{
         this.chrRarity = jsonMeta.getEnum("rarity", CharacterRarity.class, CharacterRarity.COMMON);
 
         // Assets
-        this.chrAtlasPath = jsonMeta.getStr("path.atlas", DEFAULT_ATLAS_PATH);
-        this.chrPortraitPath = jsonMeta.getStr("path.portrait", DEFAULT_PORTRAIT_ID);
-        this.chrChaseThemePath = jsonMeta.getStr("path.chaseTheme", NOT_EVEN_EXISTS_PATH);
+        this.chrAtlasPath = jsonMeta.getStr("path.atlas", ContentPaths.STRING_DEFAULT_ATLAS);
+        this.chrPortraitPath = jsonMeta.getStr("path.portrait", ContentPaths.STRING_DEFAULT_PORTRAIT_ID);
+        this.chrChaseThemePath = jsonMeta.getStr("path.chaseTheme", ContentPaths.STRING_NULL_MUSIC);
 
         // Attribute
         if (this.chrType == CharacterType.KILLER){

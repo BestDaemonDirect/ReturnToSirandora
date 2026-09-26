@@ -8,8 +8,7 @@ import com.bestdaemon.returntosirandora.characters.content.Characters;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
-import com.bestdaemon.returntosirandora.content.maps.MapDescription;
-import com.bestdaemon.returntosirandora.tiles.TileBlock;
+import com.bestdaemon.returntosirandora.world.World;
 
 public class MatchPlayers {
   
@@ -18,32 +17,28 @@ public class MatchPlayers {
     private final Array<Character> characters = new Array<>();
     private final Array<Character> all = new Array<>();
     
-    
+    private final World world;
 
     private final Array<Vector2> availableKillerSP = new Array<>();
     private final Array<Vector2> availableSurvivalSP = new Array<>();
     private final Array<Vector2> availableProtectorSP = new Array<>();
 
-    public MatchPlayers(String chrId, MapDescription worldDesc) {
-        this.player = new Character(Characters.get(chrId));
+    public MatchPlayers(CharacterDescription playerDescription, World world) {
+        this.world = world;
 
-        availableKillerSP.addAll(worldDesc.getKillerSP());
-        availableSurvivalSP.addAll(worldDesc.getSurvivalSP());
-        availableProtectorSP.addAll(worldDesc.getProtectorSP());
+        this.player = new Character(playerDescription, world);
+
+        availableKillerSP.addAll(world.description.getKillerSP());
+        availableSurvivalSP.addAll(world.description.getSurvivalSP());
+        availableProtectorSP.addAll(world.description.getProtectorSP());
 
         createSelection();
         createKiller();
 
         if (killer == null){
-            killer = new Character(Characters.NULL_CHARACTER);
+            killer = new Character(Characters.NULL_CHARACTER, world);
         }
     }
-
-    public void setTiles(Array<TileBlock> blocks){
-        player.setTiles(blocks);
-    }
-
-
 
     private void createKiller(){
         if (player.isKiller()){
@@ -98,7 +93,7 @@ public class MatchPlayers {
         for (int i = 0; i < actualAmount; i++) {
             CharacterDescription description = candidates.get(i);
 
-            Character character = new Character(description);
+            Character character = new Character(description, world);
 
             spawn(character, playerSp);
 

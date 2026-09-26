@@ -9,9 +9,8 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.bestdaemon.returntosirandora.characters.content.CharacterAbilities;
 import com.bestdaemon.returntosirandora.characters.content.CharacterSkins;
 import com.bestdaemon.returntosirandora.characters.content.Characters;
-import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
-import com.bestdaemon.returntosirandora.content.maps.Maps;
+import com.bestdaemon.returntosirandora.content.world.Worlds;
 import com.bestdaemon.returntosirandora.content.titles.Titles;
 import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.utils.UPath;
@@ -30,10 +29,10 @@ public class Bootloader {
         CharacterSkins.init();
         CharacterAbilities.init();
         Titles.init();
-        Maps.init();
+        Worlds.init();
 
 
-        UAssets.load(UPath.images(CharacterDescription.DEFAULT_ATLAS_PATH), TextureAtlas.class);
+        UAssets.load(UPath.images(ContentPaths.STRING_DEFAULT_ATLAS), TextureAtlas.class);
 
         UAssets.load(ContentPaths.UI_ATLAS, TextureAtlas.class);
         UAssets.load(ContentPaths.CLASSIFICATION_ATLAS, TextureAtlas.class);

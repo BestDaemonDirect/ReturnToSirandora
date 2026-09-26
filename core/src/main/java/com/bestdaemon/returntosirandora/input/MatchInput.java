@@ -2,7 +2,7 @@ package com.bestdaemon.returntosirandora.input;
 
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
-import com.bestdaemon.returntosirandora.abilityLogic.BaseAbility.AbilityType;
+import com.bestdaemon.returntosirandora.abilityLogic.AbilityManager.AbilityType;
 import com.bestdaemon.returntosirandora.camera.GameCamera;
 import com.bestdaemon.returntosirandora.match.Match;
 
@@ -20,15 +20,15 @@ public class MatchInput extends InputAdapter{
     @Override
     public boolean keyDown(int keycode) {
         // Ability 1
-        if (keycode == Input.Keys.Q && !player.ability2.isBlocked() && player.ability1.getType() == AbilityType.BUTTON){
-            player.ability1.apply();
+        if (keycode == Input.Keys.Q && !player.ability2.isWorking() && player.ability1.getType() == AbilityType.BUTTON){
+            player.ability1.apply(player);
 
             return true;
         }
 
         // Ability 2
-        else if (keycode == Input.Keys.E && !player.ability1.isBlocked() && player.ability2.getType() == AbilityType.BUTTON){
-            player.ability2.apply();
+        else if (keycode == Input.Keys.E && !player.ability1.isWorking() && player.ability2.getType() == AbilityType.BUTTON){
+            player.ability2.apply(player);
             return true;
         }
 
@@ -40,20 +40,5 @@ public class MatchInput extends InputAdapter{
     public boolean scrolled(float amountX, float amountY){
         camera.changeZoom(amountY * 0.1f);
         return true;
-    }
-
-    @Override
-    public boolean touchDown(int screenX, int screenY, int pointer, int button){
-        return false;
-    }
-
-    @Override
-    public boolean touchUp(int screenX, int screenY, int pointer, int button){
-        return false;
-    }
-
-    @Override
-    public boolean touchDragged(int screenX, int screenY, int pointer){
-        return false;
     }
 }

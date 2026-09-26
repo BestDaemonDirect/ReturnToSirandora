@@ -24,7 +24,7 @@
 
 Атака
 * CombatLogic for [KILLER, PROTECTOR] - Джостик и запросы
-* Написать логику BUTTON системы и написать будущие чертежи способностей
+* Combat логика для способностей
 
   
 BaseCharacter Animations

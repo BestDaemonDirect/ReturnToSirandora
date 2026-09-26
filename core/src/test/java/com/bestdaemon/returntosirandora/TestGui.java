@@ -6,17 +6,24 @@ import com.badlogic.gdx.Graphics.DisplayMode;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.utils.viewport.FillViewport;
 
 
 public class TestGui extends ApplicationAdapter {
+    Stage stage;
+
     @Override
     public void create() {
+        // Create Stage
+        stage = new Stage(new FillViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
+
 
     }
 
     @Override
     public void resize(int width, int height) {
-
+        stage.getViewport().update(width, height, true);
     }
 
     @Override
@@ -27,7 +34,7 @@ public class TestGui extends ApplicationAdapter {
 
     @Override
     public void dispose() {
-
+        stage.dispose();
     }
 
     public static void main(String[] argv){

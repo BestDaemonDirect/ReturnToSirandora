@@ -2,37 +2,45 @@ package com.bestdaemon.returntosirandora.world;
 
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.maps.tiled.TiledMap;
-import com.badlogic.gdx.maps.tiled.TiledMapTile;
-import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
-import com.badlogic.gdx.maps.tiled.TmxMapLoader;
+import com.badlogic.gdx.maps.tiled.*;
 import com.badlogic.gdx.utils.Array;
+import com.bestdaemon.returntosirandora.content.world.WorldDescription;
 import com.bestdaemon.returntosirandora.tiles.BushTile;
 import com.bestdaemon.returntosirandora.tiles.FastTile;
 import com.bestdaemon.returntosirandora.tiles.SlowTile;
 import com.bestdaemon.returntosirandora.tiles.SolidTile;
 import com.bestdaemon.returntosirandora.tiles.TileBlock;
-
+import com.bestdaemon.utils.UPath;
 
 
 public class World {
     private static final int TILE_SIZE = 64;
 
+    public final WorldDescription description;
+
     private TiledMap map;
     private final Array<TileBlock> tiles = new Array<>();
-    
 
-    public World(FileHandle mapPath) {
+
+    public World(WorldDescription description) {
+        this.description = description;
+
+
+
+        // Create TileMap
         TmxMapLoader.Parameters params = new TmxMapLoader.Parameters();
 
         params.generateMipMaps = false;
         params.textureMinFilter = Texture.TextureFilter.Nearest;
         params.textureMagFilter = Texture.TextureFilter.Nearest;
 
+        FileHandle mapPath = UPath.maps(description.getTmxPath());
+
         if (mapPath.exists()){
             map = new TmxMapLoader().load(mapPath.path(), params);
             createTiles();
         }
+
 
         
     }
@@ -69,6 +77,8 @@ public class World {
         }
 
     }
+
+
 
     public Array<TileBlock> getTiles() {
         return tiles;

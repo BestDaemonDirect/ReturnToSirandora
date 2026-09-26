@@ -9,6 +9,7 @@ import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescripti
 import com.bestdaemon.returntosirandora.charactersLogic.effects.BaseEffect;
 import com.bestdaemon.returntosirandora.charactersLogic.utils.PerceptStats;
 import com.bestdaemon.returntosirandora.tiles.TileBlock;
+import com.bestdaemon.returntosirandora.world.World;
 
 // Vs code for nuts
 public class Character extends BaseCharacter {
@@ -19,17 +20,20 @@ public class Character extends BaseCharacter {
     public static final float SPEED_LIMIT = 1250f;
     public static final float SPEED_LERP = 5f;
     public static final float SPEED_UP = 1.4f;
+    public static final float SPEED_LOW_HEALTH = 0.55f;
 
     // Speed and stamina
     public final PerceptStats speedPercept = new PerceptStats();
     public final PerceptStats staminaRegenPercept = new PerceptStats();
     public final PerceptStats staminaDrainPercept = new PerceptStats();
 
+    // World
+    protected final World world;
+
     // Effects
     protected final Array<BaseEffect> effects = new Array<>();
 
     // Tiles
-    protected final Array<TileBlock> tiles = new Array<>();
     protected final ObjectSet<TileBlock> touchingTiles = new ObjectSet<>();
     protected final ObjectSet<TileBlock> preTouchingTiles = new ObjectSet<>();
 
@@ -48,11 +52,16 @@ public class Character extends BaseCharacter {
     public boolean isStunned;
     public boolean isGhost;
 
-    
 
-    public Character(CharacterDescription character) {
+
+    public Character(CharacterDescription character, World world) {
         super(character);
+
+        this.world = world;
     }
+
+    // World
+    public World getWorld(){return world;}
 
 
     // Public getter
@@ -66,12 +75,6 @@ public class Character extends BaseCharacter {
         effect.onApply(this);
     }
 
-
-    // Tiles
-    public void setTiles(Array<TileBlock> tiles){
-        this.tiles.clear();
-        this.tiles.addAll(tiles);
-    }
 
     
 
@@ -124,12 +127,6 @@ public class Character extends BaseCharacter {
     }
 
 
-
-
-
-
-
-
     // ** WASD - Moving **
     protected void controlWASD(float deltaTime) {
         // If character dead do nothing
@@ -143,6 +140,7 @@ public class Character extends BaseCharacter {
 
         // Which speed do i use?
         float targetSpeed = isRunning ? speed * SPEED_UP : speed;
+        targetSpeed = currentState == CharacterState.LOW_HEALTH ? targetSpeed * SPEED_LOW_HEALTH : targetSpeed;
         targetSpeed *= speedPercept.getPercent();
         currentSpeed = MathUtils.lerp(currentSpeed, targetSpeed, SPEED_LERP * deltaTime);
         currentSpeed = MathUtils.clamp(currentSpeed, -SPEED_LIMIT, SPEED_LIMIT);
@@ -177,9 +175,6 @@ public class Character extends BaseCharacter {
 
 
 
-
-
-
     // ** Moving by X & Y axis ** 
     protected void controlXY(float deltaTime){
         preTouchingTiles.clear();
@@ -189,14 +184,14 @@ public class Character extends BaseCharacter {
 
         // Move character and collide with his tiles
         hitbox.x += velocity.x * deltaTime;
-        for (TileBlock tile : tiles){
+        for (TileBlock tile : world.getTiles()){
             if (tile.collisionWithX(this)){
                 touchingTiles.add(tile);
             }
         }
     
         hitbox.y += velocity.y * deltaTime;
-        for (TileBlock tile : tiles){
+        for (TileBlock tile : world.getTiles()){
             if (tile.collisionWithY(this)){
                 touchingTiles.add(tile);
             }
@@ -220,16 +215,11 @@ public class Character extends BaseCharacter {
 
 
 
-
-
     // ** control abilities
     protected void controlAbilities(float deltaTime){
-        ability1.update(deltaTime);
-        ability2.update(deltaTime);
+        ability1.update(this, deltaTime);
+        ability2.update(this, deltaTime);
     }
-
-
-
 
 
 

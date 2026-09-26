@@ -1,37 +1,35 @@
-package com.bestdaemon.returntosirandora.content.maps;
+package com.bestdaemon.returntosirandora.content.world;
 
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.JsonValue;
+import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.game.interfaces.Description;
 import com.bestdaemon.utils.JsonUtils;
 
-public class MapDescription extends Description{
-    public static final String NULL_TMX = "null.tmx";
-    public static final String NOT_EVEN_EXISTS = "null.ogg";
-
+public class WorldDescription extends Description{
     private String mapId;
 
-    private String tmxPath = NULL_TMX;
-    private String worldThemePath = NOT_EVEN_EXISTS;
+    private String tmxPath = ContentPaths.STRING_NULL_TMX;
+    private String worldThemePath = ContentPaths.STRING_NULL_MUSIC;
 
     private final Array<Vector2> protectorSpawnPoints = new Array<>();
     private final Array<Vector2> survivalSpawnPoints = new Array<>();
     private final Array<Vector2> killerSpawnPoints = new Array<>();
 
-    public MapDescription() {
+    public WorldDescription() {
         super(true);
     }
 
-    public MapDescription(FileHandle jsonMetaPath) {
+    public WorldDescription(FileHandle jsonMetaPath) {
         super(false);
         
         JsonUtils jsonMeta = new JsonUtils(jsonMetaPath);
 
         this.mapId = jsonMeta.getStr("mapId");
-        this.tmxPath = jsonMeta.getStr("path.tmx", NULL_TMX);
-        this.worldThemePath = jsonMeta.getStr("path.worldTheme", NOT_EVEN_EXISTS);
+        this.tmxPath = jsonMeta.getStr("path.tmx", ContentPaths.STRING_NULL_TMX);
+        this.worldThemePath = jsonMeta.getStr("path.worldTheme", ContentPaths.STRING_NULL_MUSIC);
 
 
         JsonValue spawn = jsonMeta.getValue("spawn");
