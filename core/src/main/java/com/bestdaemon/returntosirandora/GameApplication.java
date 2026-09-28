@@ -8,6 +8,8 @@ import com.bestdaemon.returntosirandora.game.RTSRouter;
 
 public class GameApplication extends Game {
     public static final String GAME_VERSION = "1.0.0";
+    public static boolean DEBUG = false;
+
     public RTSRouter router;
 
     @Override

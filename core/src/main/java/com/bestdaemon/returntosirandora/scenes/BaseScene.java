@@ -45,17 +45,13 @@ public class BaseScene implements SceneInterface {
         mainStage.act(deltaTime);
         
         // Debug output
-        if (Gdx.input.isKeyJustPressed(Input.Keys.F3)){
+        if (Gdx.input.isKeyJustPressed(Input.Keys.F3) && GameApplication.DEBUG){
             isStageDebug = !isStageDebug;
             mainStage.setDebugAll(isStageDebug);
 
-        } else if (Gdx.input.isKeyJustPressed(Input.Keys.F4)){
+        } else if (Gdx.input.isKeyJustPressed(Input.Keys.F4) && GameApplication.DEBUG){
             isPlayerDebug = !isPlayerDebug;
 
-        } else if (Gdx.input.isKeyJustPressed(Input.Keys.F5)){
-            isStageDebug = !isStageDebug;
-            isPlayerDebug = !isPlayerDebug;
-            mainStage.setDebugAll(isStageDebug);
         }
 
     }
