@@ -8,6 +8,10 @@
     "class": "TRICKSTER",
     "rarity": "COMMON",
 
+    "render.width": 128,
+    "render.height": 128,
+    "render.flipX": true,
+
    
     
     "attribute.health": 700,

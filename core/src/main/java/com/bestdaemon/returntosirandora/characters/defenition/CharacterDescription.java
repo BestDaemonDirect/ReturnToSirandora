@@ -13,27 +13,42 @@ import com.bestdaemon.returntosirandora.game.interfaces.Description;
 import com.bestdaemon.utils.JsonUtils;
 
 public class CharacterDescription extends Description{
+
+    // Title
     private Title chrTitle;
-    private Array<CharacterSkinDescription> chrSkins = new Array<>();
+
+    // Skins
+    private final Array<CharacterSkinDescription> chrSkins = new Array<>();
+
+    // Ability
     private CharacterAbilityDescription ability1;
     private CharacterAbilityDescription ability2;
 
+    // Info
     private String chrId;
-    private String chrName;
-    private String chrDescription;
+    private final String chrName;
+    private final String chrDescription;
 
+    // Content
     private String chrChaseThemePath = ContentPaths.STRING_NULL_MUSIC;
     private String chrPortraitPath = ContentPaths.STRING_DEFAULT_PORTRAIT_ID;
     private String chrAtlasPath = ContentPaths.STRING_DEFAULT_ATLAS;
 
-    private Array<ObjectMap<String, Object>> chrAnims = new Array<>();
+    private final Array<ObjectMap<String, Object>> chrAnimations = new Array<>();
 
+    // Render
+    private int chrRenderWidth;
+    private int chrRenderHeight;
+    private boolean chrInversedFlipX;
+
+    // Attribute
     private int chrHealth;
     private int chrSpeed;
     private int chrStamina;
     private int chrStaminaDrain;
     private int chrStaminaRegen;
 
+    // Types
     private CharacterClass chrClass = CharacterClass.UNDEFINED;
     private CharacterType chrType = CharacterType.NOT_ANYBODY;
     private CharacterRarity chrRarity = CharacterRarity.COMMON;
@@ -67,6 +82,7 @@ public class CharacterDescription extends Description{
         this.chrName = jsonMeta.getStr("name", "Base Character");
         this.chrDescription = jsonMeta.getStr("desc", "Description");
 
+        // Types
         this.chrType = jsonMeta.getEnum("type", CharacterType.class, CharacterType.NOT_ANYBODY);
         this.chrClass = jsonMeta.getEnum("class", CharacterClass.class, CharacterClass.UNDEFINED);
         this.chrRarity = jsonMeta.getEnum("rarity", CharacterRarity.class, CharacterRarity.COMMON);
@@ -75,6 +91,11 @@ public class CharacterDescription extends Description{
         this.chrAtlasPath = jsonMeta.getStr("path.atlas", ContentPaths.STRING_DEFAULT_ATLAS);
         this.chrPortraitPath = jsonMeta.getStr("path.portrait", ContentPaths.STRING_DEFAULT_PORTRAIT_ID);
         this.chrChaseThemePath = jsonMeta.getStr("path.chaseTheme", ContentPaths.STRING_NULL_MUSIC);
+
+        // Render
+        this.chrRenderWidth = jsonMeta.getInt("render.width", 128);
+        this.chrRenderHeight = jsonMeta.getInt("render.height", 128);
+        this.chrInversedFlipX = jsonMeta.getBool("render.flipX", false);
 
         // Attribute
         if (this.chrType == CharacterType.KILLER){
@@ -103,6 +124,14 @@ public class CharacterDescription extends Description{
 
     public String getDescription() {return chrDescription;}
 
+
+    // Render
+    public int getRenderWidth(){return chrRenderWidth;}
+    public int getRenderHeight(){return chrRenderHeight;}
+    public boolean isInversedFlipX(){return chrInversedFlipX;}
+
+
+
     // Attribute
     public int getHealth() {return chrHealth;}
 
@@ -128,15 +157,19 @@ public class CharacterDescription extends Description{
 
     public String getChaseThemePath() {return chrChaseThemePath;}
 
-    public Array<ObjectMap<String, Object>> getAnimations(){ return chrAnims;}
+    public Array<ObjectMap<String, Object>> getAnimations(){ return chrAnimations;}
 
-    // Unique
+    // Skins
     public Array<CharacterSkinDescription> getSkins() {return chrSkins;}
 
+
+    // Title
     public Title getTitle() {return chrTitle;}
 
     public void setTitle(Title title) {chrTitle = title;}
 
+
+    // Ability
     public CharacterAbilityDescription getAbility1() {return ability1;}
     public CharacterAbilityDescription getAbility2() {return ability2;}
 

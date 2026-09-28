@@ -45,7 +45,7 @@ public class MatchRenderer {
         
 
         if (worldRenderer != null){
-            worldRenderer.setView(camera.getCamera());
+            worldRenderer.setView(camera.getOrtho());
             worldRenderer.render();
         }
 
@@ -59,8 +59,9 @@ public class MatchRenderer {
 
 
         batch.end();
+    }
 
-        
+    public void renderDebug(float deltaTime){
 
     }
 

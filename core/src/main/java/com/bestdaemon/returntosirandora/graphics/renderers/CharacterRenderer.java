@@ -11,16 +11,16 @@ public class CharacterRenderer {
 
     public CharacterRenderer(){
         sprite = new Sprite();
-        sprite.setSize(64, 96);
+
     }
 
     public void render(Character player, SpriteBatch batch, float deltaTime){
 
         TextureRegion frame = player.getFrame(deltaTime);
-        if (frame != null){
-            sprite.setRegion(frame);
-        }
+        if (frame == null) return;
 
+        sprite.setRegion(frame);
+        sprite.setSize(player.getRenderWidth(), player.getRenderHeight());
         sprite.setPosition(player.getPosition().x, player.getPosition().y);
         sprite.setFlip(player.isFlipX(), false);
         sprite.setAlpha(player.getAlpha());

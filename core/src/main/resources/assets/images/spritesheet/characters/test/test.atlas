@@ -1,54 +1,41 @@
 test.png
-size: 1024, 1024
+size: 128, 128
 format: RGBA8888
 filter: Nearest, Nearest
 repeat: none,
 chrIdle
-    rotate: false
-    xy: 23, 48
-    size: 16, 24
-    orig: 16, 24
-    offset: 0, 0
+    xy: 4, 4
+    size: 26, 25
     index: 0
 chrWalk
-    rotate: false
-    xy: 180, 48
-    size: 16, 24
-    orig: 16, 24
-    offset: 0, 0
+    xy: 4, 35
+    size: 26, 25
     index: 0
 chrWalk
-    rotate: false
-    xy: 23, 48
-    size: 16, 24
-    orig: 16, 24
-    offset: 0, 0
+    xy: 34, 4
+    size: 26, 25
     index: 1
+chrWalk
+    xy: 65, 4
+    size: 26, 25
+    index: 2
+chrWalk
+    xy: 97, 4
+    size: 26, 25
+    index: 3
 chrRun
-    rotate: false
-    xy: 336, 48
-    size: 16, 24
-    orig: 16, 24
-    offset: 0, 0
+    xy: 4, 35
+    size: 26, 25
     index: 0
 chrRun
-    rotate: false
-    xy: 440, 48
-    size: 16, 24
-    orig: 16, 24
-    offset: 0, 0
+    xy: 34, 4
+    size: 26, 25
     index: 1
-chrStun
-    rotate: false
-    xy: 76, 48
-    size: 16, 24
-    orig: 16, 24
-    offset: 0, 0
-    index: 0
-chrStun
-    rotate: false
-    xy: 126, 48
-    size: 16, 24
-    orig: 16, 24
-    offset: 0, 0
-    index: 1
+chrRun
+    xy: 65, 4
+    size: 26, 25
+    index: 2
+chrRun
+    xy: 97, 4
+    size: 26, 25
+    index: 3

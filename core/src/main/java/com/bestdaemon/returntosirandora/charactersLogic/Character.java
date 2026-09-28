@@ -11,16 +11,21 @@ import com.bestdaemon.returntosirandora.charactersLogic.utils.PerceptStats;
 import com.bestdaemon.returntosirandora.tiles.TileBlock;
 import com.bestdaemon.returntosirandora.world.World;
 
-// Vs code for nuts
+
 public class Character extends BaseCharacter {
     // statics
-    public static final float EXHAUSTED_PERCEPT = 0.45f;
+    public static final float SAVE_ME_TIME = 5f;
+
+    public static final float EXHAUSTED_PERCEPT = 0.35f;
     public static final float STAMINA_DELAY = 0.3f;
     public static final float SPEED_FOR_RUN = 160000f;
     public static final float SPEED_LIMIT = 1250f;
-    public static final float SPEED_LERP = 5f;
-    public static final float SPEED_UP = 1.4f;
-    public static final float SPEED_LOW_HEALTH = 0.55f;
+    public static final float SPEED_GAIN_RATE = 5f;
+
+    public static final float SPEED_SPRINT = 1.4f;
+    public static final float SPEED_LOW_HP = 0.55f;
+    public static final float SPEED_NEAR_DEATH = 0.15f;
+
 
     // Speed and stamina
     public final PerceptStats speedPercept = new PerceptStats();
@@ -44,9 +49,10 @@ public class Character extends BaseCharacter {
 
 
 
-    // Modificators
+    // Attribute for purposes
     protected boolean isRunning;
 
+    // Public modificators
     public boolean isExhausted;
     public boolean isInfiniteStamina;
     public boolean isStunned;
@@ -127,6 +133,22 @@ public class Character extends BaseCharacter {
     }
 
 
+
+    // ** Control health and character state **
+    protected void controlHealth(float deltaTime){
+        if (currentState == CharacterState.GHOST || currentState == CharacterState.DEAD) return;
+
+        if (health <= 0){
+            currentState = CharacterState.ALMOST_DEAD;
+        } else if (health <= healthMax * 0.35f){
+            currentState = CharacterState.LOW_HEALTH;
+        } else {
+            currentState = CharacterState.NORMAL;
+        }
+    }
+
+
+
     // ** WASD - Moving **
     protected void controlWASD(float deltaTime) {
         // If character dead do nothing
@@ -134,25 +156,35 @@ public class Character extends BaseCharacter {
 
 
     
-        // Can i run?
-        boolean isShift = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT) && currentState != CharacterState.LOW_HEALTH;
+        // Can character run?
+        boolean isInjured = currentState == CharacterState.ALMOST_DEAD || currentState == CharacterState.LOW_HEALTH;
+
+        boolean isShift = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT) && !isInjured;
         isRunning = isShift && !isExhausted && isMoving();
 
-        // Which speed do i use?
-        float targetSpeed = isRunning ? speed * SPEED_UP : speed;
-        targetSpeed = currentState == CharacterState.LOW_HEALTH ? targetSpeed * SPEED_LOW_HEALTH : targetSpeed;
-        targetSpeed *= speedPercept.getPercent();
-        currentSpeed = MathUtils.lerp(currentSpeed, targetSpeed, SPEED_LERP * deltaTime);
+        // How fast can character run?
+        float targetSpeed = isRunning ? (speed * SPEED_SPRINT) : speed;
+
+        float healthMultiplier = 1.0f;
+        if (currentState == CharacterState.LOW_HEALTH) {
+            healthMultiplier = SPEED_LOW_HP;
+        } else if (currentState == CharacterState.ALMOST_DEAD) {
+            healthMultiplier = SPEED_NEAR_DEATH;
+        }
+
+        targetSpeed *= healthMultiplier * speedPercept.getPercent();
+        currentSpeed = MathUtils.lerp(currentSpeed, targetSpeed, SPEED_GAIN_RATE * deltaTime);
         currentSpeed = MathUtils.clamp(currentSpeed, -SPEED_LIMIT, SPEED_LIMIT);
 
         // X direction
         if (Gdx.input.isKeyPressed(Input.Keys.D) && !isStunned) {
             velocity.x = currentSpeed;
-            flipX = true;
+            flipX = !inversedFlipX;
 
         } else if (Gdx.input.isKeyPressed(Input.Keys.A) && !isStunned) {
             velocity.x = -currentSpeed;
-            flipX = false;
+            flipX = inversedFlipX;
+
         } else {
             velocity.x = 0;
         }
@@ -184,6 +216,7 @@ public class Character extends BaseCharacter {
 
         // Move character and collide with his tiles
         hitbox.x += velocity.x * deltaTime;
+        hitbox.x = MathUtils.clamp(hitbox.x, 0, 6400 - hitbox.width);
         for (TileBlock tile : world.getTiles()){
             if (tile.collisionWithX(this)){
                 touchingTiles.add(tile);
@@ -191,6 +224,7 @@ public class Character extends BaseCharacter {
         }
     
         hitbox.y += velocity.y * deltaTime;
+        hitbox.y = MathUtils.clamp(hitbox.y, 0, 6400 - hitbox.height);
         for (TileBlock tile : world.getTiles()){
             if (tile.collisionWithY(this)){
                 touchingTiles.add(tile);
@@ -268,7 +302,8 @@ public class Character extends BaseCharacter {
     public void update(float deltaTime) {
         controlAbilities(deltaTime);
         controlEffects(deltaTime);
-        
+
+        controlHealth(deltaTime);
         controlWASD(deltaTime);
         controlStamina(deltaTime);
         controlAnimation(deltaTime);

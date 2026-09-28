@@ -25,13 +25,26 @@ public class AnimationController {
         register(name, atlasName, 0.1f, true);
     }
 
+    public void register(String name, String atlasName, float duration){
+        register(name, atlasName, duration, true);
+    }
+
+    public void register(String name, String atlasName, boolean isLoop){
+        register(name, atlasName, 0.1f, isLoop);
+    }
+
 
     public void register(String name, String atlasName, float duration, boolean isLoop){
         Array<AtlasRegion> frames = animAtlas.findRegions(atlasName);
         Animation.PlayMode animMode = isLoop ? Animation.PlayMode.LOOP : Animation.PlayMode.NORMAL;
 
         if (frames.size == 0){
-            ULogs.warning(atlasName + " is empty");
+            ULogs.warning(name + ":" + atlasName + " is empty");
+            return;
+        }
+
+        if (animations.containsKey(name)){
+            ULogs.warning(name + ":" + atlasName + " already exists");
             return;
         }
 
@@ -48,9 +61,8 @@ public class AnimationController {
             return null;
         }
 
-        TextureRegion currentFrame = animation.getKeyFrame(animTimer);
+        return animation.getKeyFrame(animTimer);
 
-        return currentFrame;
 
     }
 }

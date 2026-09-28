@@ -6,6 +6,8 @@ import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescripti
 import com.bestdaemon.returntosirandora.graphics.renderers.MatchRenderer;
 import com.bestdaemon.returntosirandora.content.world.WorldDescription;
 import com.bestdaemon.returntosirandora.content.world.Worlds;
+import com.bestdaemon.returntosirandora.match.gamemode.GameMode;
+import com.bestdaemon.returntosirandora.match.gamemode.GameModeTimeDealer;
 import com.bestdaemon.returntosirandora.world.World;
 
 public class Match {
@@ -16,8 +18,12 @@ public class Match {
     public final GameCamera gameCamera;
 
     // Only this is private
+    private final GameMode gameMode;
     private final MatchAudio audio;
     private final MatchRenderer renderer;
+
+    // Redirect
+    private boolean goToMenu;
    
 
     public Match(String chrId, String mapId) {
@@ -39,7 +45,12 @@ public class Match {
         // Renderer
         renderer = new MatchRenderer(world, players, gameCamera);
 
+        // GameMode
+        gameMode = new GameModeTimeDealer();
+
     }
+
+    public boolean isGoToMenu(){return goToMenu;}
 
 
     public void update(float deltaTime) {
@@ -48,6 +59,12 @@ public class Match {
         gameCamera.update(deltaTime, players.getPlayer().getPosition());
         
         audio.update(deltaTime);
+
+        gameMode.update(deltaTime);
+
+        if (gameMode.getState() == GameMode.GameModeState.END){
+            goToMenu = true;
+        }
 
 
     }
@@ -61,7 +78,7 @@ public class Match {
     }
 
     public void renderDebug(float deltaTime){
-        
+        renderer.renderDebug(deltaTime);
     }
 
     public void dispose() {
@@ -69,7 +86,6 @@ public class Match {
 
         world.dispose();
         audio.dispose();
-
     }
 
 }

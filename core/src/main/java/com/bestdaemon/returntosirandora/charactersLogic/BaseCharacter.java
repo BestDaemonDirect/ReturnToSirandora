@@ -11,10 +11,21 @@ import com.bestdaemon.returntosirandora.graphics.animations.AnimationController;
 import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.utils.UPath;
 
+// Если здоровья меньше 35% - LOW_HEALTH
+// Если здоровья 0 - ALMOST_DEAD
+// Если ALMOST_DEAD и посчитали 5 секунд и игрок не востановил здоровье - DEAD
+// Есть кнопка выхода в меню или кнопка слежение - GHOST
+
+// LOW_HEALTH = 45% процентов движется медленнее
+// ALMOST_DEAD = 95% процентов движется медленее
+// DEAD - не движется
+// GHOST - обычное состояние игрока и проход сквозь стены
+
 public class BaseCharacter {
     public static enum CharacterState {
         NORMAL,
         LOW_HEALTH,
+        ALMOST_DEAD,
         DEAD,
         GHOST
     }
@@ -27,8 +38,10 @@ public class BaseCharacter {
     protected CharacterState currentState = CharacterState.NORMAL;
 
     // Health
-    protected float healthMax;
+    protected float nearDeathTimer;
+
     protected float health;
+    protected float healthMax;
 
     // Speed
     protected float speed;
@@ -45,10 +58,14 @@ public class BaseCharacter {
 
     // Sprite attr
     protected float alpha = 1f;
+    protected boolean inversedFlipX;
     protected boolean flipX;
 
+    protected float renderWidth;
+    protected float renderHeight;
+
     // Position
-    protected Rectangle hitbox = new Rectangle(0, 0, 64, 96);
+    protected Rectangle hitbox = new Rectangle(0, 0, 64, 64);
     protected Vector2 velocity = new Vector2();
 
     // Abilities
@@ -79,6 +96,10 @@ public class BaseCharacter {
         this.healthMax = description.getHealth();
         this.health = healthMax;
 
+        this.renderWidth = description.getRenderWidth();
+        this.renderHeight = description.getRenderHeight();
+        this.inversedFlipX = description.isInversedFlipX();
+
         // Ability
         if (description.getAbility1() != null){
             this.ability1 = new AbilityManager(description.getAbility1());
@@ -93,7 +114,7 @@ public class BaseCharacter {
         }
 
        
-        // Animations and sprite
+        // Animations
         TextureAtlas mainAtlas = UAssets.get(UPath.images(description.getAtlasPath()), TextureAtlas.class);
         animController = new AnimationController(mainAtlas);
 
@@ -101,6 +122,13 @@ public class BaseCharacter {
         animController.register("walk", "chrWalk");
         animController.register("run", "chrRun");
         animController.register("stun", "chrStun");
+
+        // Soon...
+        //animController.register("idleLH", "chrIdleLH");
+        //animController.register("walkLH", "chrWalkLH");
+        //animController.register("idleND", "chrIdleND");
+        //animController.register("walkND", "chrWalkND");
+        //animController.register("dead", "chrDead", false);
 
     }
 
@@ -115,9 +143,11 @@ public class BaseCharacter {
         animState = anim;
     }
 
-    public TextureRegion getFrame(float deltaTime){
-        return animController.getFrame(deltaTime, animState);
-    }
+    // For render
+    public TextureRegion getFrame(float deltaTime){return animController.getFrame(deltaTime, animState);}
+
+    public float getRenderWidth(){return renderWidth;}
+    public float getRenderHeight(){return renderHeight;}
 
     public boolean isFlipX(){return flipX;}
     public float getAlpha(){return alpha;}

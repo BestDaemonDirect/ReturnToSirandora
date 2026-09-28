@@ -8,21 +8,29 @@ import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
 public class GameCamera {
-    public static final float MIN_ZOOM = 0.5f;
-    public static final float MAX_ZOOM = 1.5f;
+    private static final float MIN_ZOOM = 0.8f;
+    private static final float MAX_ZOOM = 1.7f;
 
-    public static final float MIN_B = 0f;
-    public static final float MAX_B = 6400f;
+    private static final float MIN_B = 0f;
+    private static final float MAX_B = 6400f;
 
     private final OrthographicCamera camera;
     private final Viewport viewport;
 
-    public GameCamera() {
+    private final float minBorder;
+    private final float maxBorder;
+
+    public GameCamera(){
+        this(MIN_B, MAX_B);
+    }
+
+    public GameCamera(float minBorder, float maxBorder) {
         camera = new OrthographicCamera();
 
         viewport = new ScreenViewport(camera);
 
-        camera.zoom = 1.0f;
+        this.minBorder = minBorder;
+        this.maxBorder = maxBorder;
     }
 
    
@@ -36,9 +44,9 @@ public class GameCamera {
         float halfWidth = camera.viewportWidth * camera.zoom / 2f;
         float halfHeight = camera.viewportHeight * camera.zoom / 2f;
 
-        camera.position.x = MathUtils.clamp(targetPosition.x, halfWidth + MIN_B, MAX_B - halfWidth);
+        camera.position.x = MathUtils.clamp(targetPosition.x, halfWidth + minBorder, maxBorder - halfWidth);
 
-        camera.position.y = MathUtils.clamp(targetPosition.y, halfHeight + MIN_B, MAX_B - halfHeight);
+        camera.position.y = MathUtils.clamp(targetPosition.y, halfHeight + minBorder, maxBorder - halfHeight);
 
         camera.update();
     }
@@ -52,7 +60,7 @@ public class GameCamera {
         return camera.zoom;
     }
 
-    public OrthographicCamera getCamera() {
+    public OrthographicCamera getOrtho() {
         return camera;
     }
 

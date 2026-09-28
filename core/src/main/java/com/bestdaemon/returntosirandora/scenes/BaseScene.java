@@ -25,7 +25,7 @@ public class BaseScene implements SceneInterface {
 
         router = game.router;
 
-        mainStage = new Stage(new FillViewport(1280f, 780f));
+        mainStage = new Stage(new FillViewport(game.getWidth(), game.getHeight()));
         
         return this;
 

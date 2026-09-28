@@ -12,6 +12,8 @@ public class GameApplication extends Game {
 
     @Override
     public void create() {
+        Gdx.app.log("BestDaemonEngine", "Return to Sirandora " + GAME_VERSION);
+
         router = new RTSRouter(this);
         router.afterInit();
 
@@ -53,10 +55,6 @@ public class GameApplication extends Game {
         } else {
             Gdx.graphics.setWindowedMode((int) (defaultMode.width * 0.8), (int) (defaultMode.height * 0.8));
         }
-    }
-
-    public void exit() {
-        Gdx.app.exit();
     }
 
     public int getWidth() {
