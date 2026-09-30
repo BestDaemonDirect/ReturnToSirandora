@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectSet;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.charactersLogic.effects.BaseEffect;
@@ -44,8 +45,7 @@ public class Character extends BaseCharacter {
 
 
     // Collision count
-    public int slowCount = 0;
-    public int fastCount = 0;     
+    protected final ObjectMap<String, Integer> collisionCount = new ObjectMap<>();
 
 
 
@@ -63,6 +63,8 @@ public class Character extends BaseCharacter {
     public Character(CharacterDescription character, World world) {
         super(character);
 
+        this.nearDeathTimer = SAVE_ME_TIME;
+
         this.world = world;
     }
 
@@ -73,6 +75,19 @@ public class Character extends BaseCharacter {
     // Public getter
     public boolean isMoving(){return velocity.len2() > 0.01f;}
     public boolean isRunning(){return isRunning;}
+
+    // Collisions count
+    public Integer getByTileType(String tileType){
+        return collisionCount.get(tileType, 0);
+    }
+
+    public void plusTileType(String tileType){
+        collisionCount.put(tileType, collisionCount.get(tileType, 0) + 1);
+    }
+
+    public void minusTileType(String tileType){
+        collisionCount.put(tileType, collisionCount.get(tileType, 0) - 1);
+    }
 
 
     // Effect
@@ -134,16 +149,45 @@ public class Character extends BaseCharacter {
 
 
 
+
+
+
     // ** Control health and character state **
     protected void controlHealth(float deltaTime){
         if (currentState == CharacterState.GHOST || currentState == CharacterState.DEAD) return;
 
+        //
         if (health <= 0){
             currentState = CharacterState.ALMOST_DEAD;
+
+            nearDeathTimer -= deltaTime;
+
+            if (nearDeathTimer <= 0 ){
+                currentState = CharacterState.DEAD;
+            }
+
+        // Just states
         } else if (health <= healthMax * 0.35f){
             currentState = CharacterState.LOW_HEALTH;
         } else {
             currentState = CharacterState.NORMAL;
+        }
+
+        // Clear timer
+        if (currentState != CharacterState.ALMOST_DEAD){
+            nearDeathTimer = SAVE_ME_TIME;
+        }
+    }
+
+
+    // ** Test case **
+    protected void controlTest(float deltaTime){
+        if (Gdx.input.isKeyJustPressed(Input.Keys.T)){
+            health = 10;
+        } else if (Gdx.input.isKeyJustPressed(Input.Keys.Y)){
+            health = healthMax;
+        } else if (Gdx.input.isKeyJustPressed(Input.Keys.U)){
+            health = 0;
         }
     }
 
@@ -152,7 +196,10 @@ public class Character extends BaseCharacter {
     // ** WASD - Moving **
     protected void controlWASD(float deltaTime) {
         // If character dead do nothing
-        if (currentState == CharacterState.DEAD) return;
+        if (currentState == CharacterState.DEAD){
+            velocity.setZero();
+            return;
+        }
 
 
     
@@ -247,8 +294,6 @@ public class Character extends BaseCharacter {
 
 
 
-
-
     // ** control abilities
     protected void controlAbilities(float deltaTime){
         ability1.update(this, deltaTime);
@@ -275,38 +320,54 @@ public class Character extends BaseCharacter {
 
 
 
-
-
-
-
     // ** Animation controller **
-    protected void controlAnimation(float deltaTime) {
+    protected void controlAnimation() {
         if (!isBasicCondition) return;
 
-        if (isStunned) {
-            setAnim("stun");
-        } else if (isMoving()) {
-            setAnim(velocity.len2() > SPEED_FOR_RUN && isRunning ? "run" : "walk");
-        } else {
-            setAnim("idle");
+        // If dead play this
+        if (currentState == CharacterState.DEAD) {
+            setAnim("dead");
+            return;
         }
+
+        // Define prefix
+        String prefix = switch (currentState) {
+            case LOW_HEALTH -> "LH";
+            case ALMOST_DEAD -> "ND";
+            default -> "";
+        };
+
+        // Conditions
+        if (isStunned) {
+            setAnim("stun" + prefix);
+        }
+        else if (isMoving()) {
+            if (velocity.len2() > SPEED_FOR_RUN && isRunning) {
+                setAnim("run" + prefix);
+            } else {
+                setAnim("walk" + prefix);
+            }
+        }
+        else {
+            setAnim("idle" + prefix);
+        }
+
     }
-
-
-
-
-
 
 
     // ** Main **
     public void update(float deltaTime) {
+        // delete this soon
+        controlTest(deltaTime);
+
         controlAbilities(deltaTime);
         controlEffects(deltaTime);
 
         controlHealth(deltaTime);
         controlWASD(deltaTime);
         controlStamina(deltaTime);
-        controlAnimation(deltaTime);
+
+        controlAnimation();
 
         controlXY(deltaTime);
 

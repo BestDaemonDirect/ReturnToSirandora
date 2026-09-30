@@ -10,19 +10,19 @@ public class SlowTile extends TileBlock{
 
     @Override
     public void enter(Character player){
-        player.slowCount++;
+        player.plusTileType("slowCount");
 
-        if (player.slowCount == 1){
+        if (player.getByTileType("slowCount") == 1) {
             player.speedPercept.decrease(0.5f);
         }
 
     }
 
     @Override
-    public void exit(Character player){ 
-        player.slowCount--;
+    public void exit(Character player){
+        player.minusTileType("slowCount");
 
-        if (player.slowCount == 0){
+        if (player.getByTileType("slowCount") == 0) {
             player.speedPercept.increase(0.5f);
         }
     }

@@ -143,8 +143,9 @@ public class MatchGui {
     public void update(float deltaTime){
         Character player = match.players.getPlayer();
 
-        labelStamina.setText("Stamina: " + (int) player.getStamina());
-        labelSpeed.setText("Speed: " + (int) player.getSpeed());
+        labelStamina.setText("Near to Death: " + (int) player.getHealthTimer());
+        labelSpeed.setText((int)player.getSpeed());
+
 
         float ability1Timer = player.ability1.getTimer();
         float ability2Timer = player.ability2.getTimer();

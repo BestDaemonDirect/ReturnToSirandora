@@ -4,25 +4,20 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
+
+
+import com.badlogic.gdx.utils.ObjectMap;
 import com.bestdaemon.returntosirandora.abilityLogic.AbilityManager;
+import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.characters.content.CharacterAbilities;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.graphics.animations.AnimationController;
 import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.utils.UPath;
 
-// Если здоровья меньше 35% - LOW_HEALTH
-// Если здоровья 0 - ALMOST_DEAD
-// Если ALMOST_DEAD и посчитали 5 секунд и игрок не востановил здоровье - DEAD
-// Есть кнопка выхода в меню или кнопка слежение - GHOST
-
-// LOW_HEALTH = 45% процентов движется медленнее
-// ALMOST_DEAD = 95% процентов движется медленее
-// DEAD - не движется
-// GHOST - обычное состояние игрока и проход сквозь стены
 
 public class BaseCharacter {
-    public static enum CharacterState {
+    public enum CharacterState {
         NORMAL,
         LOW_HEALTH,
         ALMOST_DEAD,
@@ -74,11 +69,24 @@ public class BaseCharacter {
 
     // Animation
     private final AnimationController animController;
-    private String animState = "idle";
 
     // Can animation work with his basic animation condition?
     protected boolean isBasicCondition = true;
 
+    public final String DEAD_ANIM = "dead";
+
+    public final String IDLE_ANIM = "idle";
+    public final String WALK_ANIM = "walk";
+    public final String RUN_ANIM = "run";
+    public final String STUN_ANIM = "stun";
+
+    public final String IDLE_LH_ANIM = "idleLH";
+    public final String WALK_LH_ANIM = "walkLH";
+    public final String STUN_LH_ANIM = "stunLH";
+
+    public final String IDLE_ND_ANIM = "idleND";
+    public final String WALK_ND_ANIM = "walkND";
+    public final String STUN_ND_ANIM = "stunND";
     
     
 
@@ -115,36 +123,61 @@ public class BaseCharacter {
 
        
         // Animations
-        TextureAtlas mainAtlas = UAssets.get(UPath.images(description.getAtlasPath()), TextureAtlas.class);
-        animController = new AnimationController(mainAtlas);
+        TextureAtlas mainAtlas;
 
-        animController.register("idle", "chrIdle");
-        animController.register("walk", "chrWalk");
-        animController.register("run", "chrRun");
-        animController.register("stun", "chrStun");
+        if (UPath.images(description.getAtlasPath()).exists()){
+            mainAtlas = UAssets.get(UPath.images(description.getAtlasPath()), TextureAtlas.class);
+        } else {
+            mainAtlas = UAssets.get(UPath.images(ContentPaths.STRING_DEFAULT_ATLAS), TextureAtlas.class);
+        }
 
-        // Soon...
-        //animController.register("idleLH", "chrIdleLH");
-        //animController.register("walkLH", "chrWalkLH");
-        //animController.register("idleND", "chrIdleND");
-        //animController.register("walkND", "chrWalkND");
-        //animController.register("dead", "chrDead", false);
+
+        animController = new AnimationController(mainAtlas, IDLE_ANIM);
+
+
+        // Custom animations
+        for (ObjectMap<String, Object> animation : description.getAnimations()){
+            animController.register(
+                    (String)animation.get("name", "null"),
+                    (String)animation.get("atlasName", "null"),
+                    (float)animation.get("dur", 0.1f),
+                    (boolean)animation.get("loop", true)
+            );
+        }
+
+        // Basic animations
+        animController.register(IDLE_ANIM, "chrIdle");
+        animController.register(WALK_ANIM, "chrWalk");
+        animController.register(RUN_ANIM, "chrRun");
+        animController.register(STUN_ANIM, "chrStun");
+
+        animController.register(IDLE_LH_ANIM, "chrIdleLH");
+        animController.register(WALK_LH_ANIM, "chrWalkLH");
+        animController.register(STUN_LH_ANIM, "chrStunLH");
+
+        animController.register(IDLE_ND_ANIM, "chrIdleND");
+        animController.register(WALK_ND_ANIM, "chrWalkND");
+        animController.register(STUN_ND_ANIM, "chrStunND");
+
+        animController.register(DEAD_ANIM, "chrDead", 0.25f, false);
 
     }
 
 
-
-    public void setAnim(String anim){
-        setAnim(anim, true);
+    // Animation
+    public void setAnim(String animState){
+        setAnim(animState, true);
     }
 
-    public void setAnim(String anim, boolean basicCondition){
+    public void setAnim(String animState, boolean basicCondition){
         isBasicCondition = basicCondition;
-        animState = anim;
+        animController.setAnimState(animState);
     }
 
     // For render
-    public TextureRegion getFrame(float deltaTime){return animController.getFrame(deltaTime, animState);}
+    public TextureRegion getFrame(float deltaTime){
+        return animController.getFrame(deltaTime);
+    }
 
     public float getRenderWidth(){return renderWidth;}
     public float getRenderHeight(){return renderHeight;}
@@ -159,7 +192,14 @@ public class BaseCharacter {
     public boolean isProtector() {return description.isProtector();}
 
 
+    // Game logic
+    public boolean isPlayerLost(){return currentState == CharacterState.DEAD;}
+    public CharacterState getCurrentState(){ return currentState;}
+
+
     // Attributes
+    public float getHealthTimer(){return nearDeathTimer;}
+
     public float getHealthMax(){return healthMax;}
     public float getHealth() {return health;}
 
@@ -178,4 +218,9 @@ public class BaseCharacter {
     public Rectangle getHitbox() {return hitbox;}
     public Vector2 getVelocity() {return velocity;}
 
+
+    @Override
+    public String toString(){
+        return "<Character: " + description + ">";
+    }
 }

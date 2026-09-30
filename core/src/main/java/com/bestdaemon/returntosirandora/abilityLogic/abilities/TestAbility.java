@@ -22,6 +22,7 @@ public class TestAbility implements BaseAbility {
     public void update(Character player, float deltaTime){
         duration += deltaTime;
 
+
         if (duration >= 5){
             finished(player);
 
@@ -33,6 +34,9 @@ public class TestAbility implements BaseAbility {
     @Override
     public void finished(Character player){
         player.speedPercept.decrease(0.2f);
+
+
+
     }
 
 }

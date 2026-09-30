@@ -40,6 +40,7 @@ public class AbilityManager {
 
 
     public void apply(Character player){
+        if (player.isPlayerLost()) return;
 
         if (isWorking || ablTimer > 0) return;
 

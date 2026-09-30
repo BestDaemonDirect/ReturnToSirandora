@@ -15,14 +15,6 @@ public class BaseEffect {
         return timer <= 0;
     }
 
-    public String getName(){
-        return name;
-    }
-
-    public float getTimer(){
-        return timer;
-    }
-
 
     public void update(Character player, float deltaTime){
         timer -= deltaTime;

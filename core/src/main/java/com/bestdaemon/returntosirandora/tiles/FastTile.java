@@ -10,18 +10,18 @@ public class FastTile extends TileBlock{
 
     @Override 
     public void enter(Character player){
-        player.fastCount++;
+        player.plusTileType("fastCount");
 
-        if (player.fastCount == 1){
+        if (player.getByTileType("fastCount") == 1){
             player.speedPercept.increase(0.5f);
         }
     }
 
     @Override
     public void exit(Character player){
-        player.fastCount--;
+        player.minusTileType("fastCount");
 
-        if (player.fastCount == 0){
+        if (player.getByTileType("fastCount") == 0){
             player.speedPercept.decrease(0.5f);
         }
     }

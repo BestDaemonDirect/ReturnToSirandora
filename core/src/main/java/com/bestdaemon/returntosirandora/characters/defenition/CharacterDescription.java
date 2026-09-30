@@ -3,7 +3,9 @@ package com.bestdaemon.returntosirandora.characters.defenition;
 
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.JsonValue;
 import com.badlogic.gdx.utils.ObjectMap;
+
 import com.bestdaemon.returntosirandora.characters.enums.CharacterClass;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterRarity;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
@@ -34,7 +36,7 @@ public class CharacterDescription extends Description{
     private String chrPortraitPath = ContentPaths.STRING_DEFAULT_PORTRAIT_ID;
     private String chrAtlasPath = ContentPaths.STRING_DEFAULT_ATLAS;
 
-    private final Array<ObjectMap<String, Object>> chrAnimations = new Array<>();
+    private Array<ObjectMap<String, Object>> chrAnimations;
 
     // Render
     private int chrRenderWidth;
@@ -92,6 +94,8 @@ public class CharacterDescription extends Description{
         this.chrPortraitPath = jsonMeta.getStr("path.portrait", ContentPaths.STRING_DEFAULT_PORTRAIT_ID);
         this.chrChaseThemePath = jsonMeta.getStr("path.chaseTheme", ContentPaths.STRING_NULL_MUSIC);
 
+        this.chrAnimations = readAnimationListDict(jsonMeta.getValue("path.anim"));
+  
         // Render
         this.chrRenderWidth = jsonMeta.getInt("render.width", 128);
         this.chrRenderHeight = jsonMeta.getInt("render.height", 128);
@@ -110,6 +114,32 @@ public class CharacterDescription extends Description{
         this.chrStaminaRegen = jsonMeta.getInt("attribute.staminaRegen", 15);
 
     }
+
+
+    private Array<ObjectMap<String, Object>> readAnimationListDict(JsonValue value){
+        Array<ObjectMap<String, Object>> animations = new Array<>();
+
+        if (value == null || !value.isArray()) {
+            return animations;
+        }
+
+        for (JsonValue animation : value) {
+            ObjectMap<String, Object> map = new ObjectMap<>();
+
+            map.put("name", animation.getString("name", "null"));
+            map.put("atlasName", animation.getString("atlasName", "null"));
+            map.put("dur", animation.getFloat("dur", 0.1f));
+            map.put("loop", animation.getBoolean("loop", true));
+
+            animations.add(map);
+        }
+
+        return animations;
+
+    }
+
+
+
 
     // Roles
     public boolean isKiller() {return chrType == CharacterType.KILLER;}

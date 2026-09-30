@@ -12,6 +12,10 @@
     "render.height": 128,
     "render.flipX": true,
 
+    "path.anim": [
+        {"name":  "testIdle", "atlasName":  "chrIdleND"},
+        {"name":  "testWalk", "atlasName":  "chrWalkND"}
+    ],
    
     
     "attribute.health": 700,

@@ -8,7 +8,6 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas.AtlasRegion;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
-import com.bestdaemon.utils.ULogs;
 
 
 public class AnimationController {
@@ -16,8 +15,13 @@ public class AnimationController {
     private final TextureAtlas animAtlas;
     private float animTimer;
 
-    public AnimationController(TextureAtlas animAtlas){
+    private String curState;
+    private String lastState;
+
+    public AnimationController(TextureAtlas animAtlas, String animState){
         this.animAtlas = animAtlas;
+        this.curState = animState;
+        this.lastState = curState;
 
     }
 
@@ -36,30 +40,33 @@ public class AnimationController {
 
     public void register(String name, String atlasName, float duration, boolean isLoop){
         Array<AtlasRegion> frames = animAtlas.findRegions(atlasName);
+
+        if (frames.size == 0 || animations.containsKey(name)){
+            return;
+        }
+
         Animation.PlayMode animMode = isLoop ? Animation.PlayMode.LOOP : Animation.PlayMode.NORMAL;
-
-        if (frames.size == 0){
-            ULogs.warning(name + ":" + atlasName + " is empty");
-            return;
-        }
-
-        if (animations.containsKey(name)){
-            ULogs.warning(name + ":" + atlasName + " already exists");
-            return;
-        }
-
         animations.put(name, new Animation<>(duration, frames, animMode));
-    }   
+    }
+
+    public void setAnimState(String animState){
+        curState = animState;
+    }
 
 
-    public TextureRegion getFrame(float deltaTime, String curState){
-        animTimer += deltaTime;
+    public TextureRegion getFrame(float deltaTime){
+        if (!lastState.equals(curState)){
+            animTimer = 0;
+            lastState = curState;
+        }
 
         Animation<TextureRegion> animation = animations.get(curState);
 
         if (animation == null || animation.getKeyFrames().length == 0) {
             return null;
         }
+
+        animTimer += deltaTime;
 
         return animation.getKeyFrame(animTimer);
 
