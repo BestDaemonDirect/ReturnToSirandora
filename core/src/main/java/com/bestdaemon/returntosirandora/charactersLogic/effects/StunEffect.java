@@ -4,7 +4,7 @@ import com.bestdaemon.returntosirandora.charactersLogic.Character;
 
 public class StunEffect extends BaseEffect{
     public StunEffect(float duration) {
-        super(duration, "stun");
+        super(duration, "modStun");
     }
 
 

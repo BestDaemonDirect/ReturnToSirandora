@@ -3,22 +3,18 @@ package com.bestdaemon.returntosirandora.scenes;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
 import com.bestdaemon.returntosirandora.input.MatchInput;
-import com.bestdaemon.returntosirandora.match.Match;
-import com.bestdaemon.returntosirandora.match.MatchGui;
+import com.bestdaemon.returntosirandora.game.match.Match;
+import com.bestdaemon.returntosirandora.game.match.MatchGui;
 
 public class GamePlay extends BaseScene {
     Match match;
     MatchGui matchGui;
     MatchInput matchInput;
-  
 
     @Override
     public void create(String sceneName) {
 
-        String chrId = router.getSceneData().getOrDefault("chrId", "lou");
-        String mapId = router.getSceneData().getOrDefault("mapId", "fallen-garden");
-
-        match = new Match(chrId, mapId);
+        match = new Match(router.getSceneData().get("chrId"), router.getSceneData().get("mapId"));
         matchGui = new MatchGui(match, mainStage);
         matchInput = new MatchInput(match);
         
@@ -38,7 +34,9 @@ public class GamePlay extends BaseScene {
         super.update(deltaTime);
 
         match.update(deltaTime);  
-        matchGui.update(deltaTime);  
+        matchGui.update(deltaTime);
+
+
 
     }
 

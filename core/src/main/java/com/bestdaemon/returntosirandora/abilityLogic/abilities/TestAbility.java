@@ -13,18 +13,18 @@ public class TestAbility implements BaseAbility {
     }
 
     @Override
-    public void apply(Character player){
+    public void onApply(Character player){
         player.speedPercept.increase(0.2f);
 
     }
 
     @Override
-    public void update(Character player, float deltaTime){
+    public void onUpdate(Character player, float deltaTime){
         duration += deltaTime;
 
 
         if (duration >= 5){
-            finished(player);
+            onFinished(player);
 
             manager.setWorking(false);
             duration = 0;
@@ -32,7 +32,7 @@ public class TestAbility implements BaseAbility {
     }
 
     @Override
-    public void finished(Character player){
+    public void onFinished(Character player){
         player.speedPercept.decrease(0.2f);
 
 

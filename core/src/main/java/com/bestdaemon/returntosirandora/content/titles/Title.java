@@ -1,27 +1,36 @@
 package com.bestdaemon.returntosirandora.content.titles;
 
-public class Title {
-    public static enum TitleType {
+import com.bestdaemon.returntosirandora.game.RTSDescription;
+
+public class Title extends RTSDescription {
+    public enum TitleType {
         CHARACTER,
         RARE
     }
 
-    private static int count = 0;
-    private int titleId;
-
+    private String titleId;
     private String chrId;
-    private String titleName;
-    private TitleType titleType;
 
-    public Title(String titleName, TitleType titleType) {
-        this.titleId = count++;
+    private String titleName = "Null Title";
+    private TitleType titleType = TitleType.RARE;
+
+    public Title(){
+        super(true);
+    }
+
+    public Title(String titleId, String titleName, TitleType titleType) {
+        super(false);
+
+        this.titleId = titleId;
 
         this.titleName = titleName;
         this.titleType = titleType;
     }
 
     public Title(String titleName, String chrId) {
-        this.titleId = count++;
+        super(false);
+
+        this.titleId = chrId;
 
         this.titleName = titleName;
         this.titleType = TitleType.CHARACTER;
@@ -29,7 +38,7 @@ public class Title {
         this.chrId = chrId;
     }
 
-    public int getTitleId() {
+    public String getTitleId() {
         return titleId;
     }
 

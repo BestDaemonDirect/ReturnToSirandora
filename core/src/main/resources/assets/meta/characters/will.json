@@ -9,6 +9,23 @@
     "rarity": "RARE",
 
     "path.portrait": "chrRayan",
+
+    "content.abilities": {
+        "ability1": {
+            "name": "Go on!",
+            "desc": "...",
+            "path.icon": "abilityWill0",
+            "attribute.coolDown": 17
+        },
+        "ability2": {
+            "name": "Go sparky!",
+            "desc": "...",
+            "path.icon": "abilityWill1",
+            "attribute.coolDown": 15
+        }
+    },
+
+    "title": "Like a Wind",
    
 
     "attribute.health": 1200,

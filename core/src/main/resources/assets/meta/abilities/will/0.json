@@ -1,9 +1,0 @@
-{
-    "ref.chrId": "will",
-    "ref.whichAbility": 0,
-
-    "name": "Get Away",
-    "desc": "",
-     "path.icon": "abilityWill0",
-    "attribute.coolDown": 17
-}

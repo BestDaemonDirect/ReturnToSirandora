@@ -6,8 +6,12 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectSet;
+
+
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.charactersLogic.effects.BaseEffect;
+import com.bestdaemon.returntosirandora.charactersLogic.effects.StunEffect;
+import com.bestdaemon.returntosirandora.charactersLogic.utils.CharacterListener;
 import com.bestdaemon.returntosirandora.charactersLogic.utils.PerceptStats;
 import com.bestdaemon.returntosirandora.tiles.TileBlock;
 import com.bestdaemon.returntosirandora.world.World;
@@ -47,21 +51,30 @@ public class Character extends BaseCharacter {
     // Collision count
     protected final ObjectMap<String, Integer> collisionCount = new ObjectMap<>();
 
+    // Listeners
+    protected final Array<CharacterListener> characterListeners = new Array<>();
 
 
     // Attribute for purposes
     protected boolean isRunning;
 
-    // Public modificators
+    // Public effects
     public boolean isExhausted;
     public boolean isInfiniteStamina;
     public boolean isStunned;
     public boolean isGhost;
 
+    // Main player
+    protected boolean isMain;
 
+    public Character(CharacterDescription character, World world){
+        this(character, world, false);
+    }
 
-    public Character(CharacterDescription character, World world) {
+    public Character(CharacterDescription character, World world, boolean isMain) {
         super(character);
+
+        this.isMain = isMain;
 
         this.nearDeathTimer = SAVE_ME_TIME;
 
@@ -73,29 +86,63 @@ public class Character extends BaseCharacter {
 
 
     // Public getter
+    public boolean isMain(){return isMain;}
     public boolean isMoving(){return velocity.len2() > 0.01f;}
     public boolean isRunning(){return isRunning;}
 
     // Collisions count
-    public Integer getByTileType(String tileType){
-        return collisionCount.get(tileType, 0);
-    }
-
-    public void plusTileType(String tileType){
+    public int plusTileType(String tileType){
         collisionCount.put(tileType, collisionCount.get(tileType, 0) + 1);
+        return collisionCount.get(tileType);
     }
 
-    public void minusTileType(String tileType){
+    public int minusTileType(String tileType){
         collisionCount.put(tileType, collisionCount.get(tileType, 0) - 1);
+        return collisionCount.get(tileType);
     }
+
+
+    // Listeners
+    public void addListener(CharacterListener listener){
+        characterListeners.add(listener);
+    }
+
 
 
     // Effect
     public void addEffect(BaseEffect effect) {
         effects.add(effect);
         effect.onApply(this);
+
+        for (CharacterListener listener : characterListeners){
+            listener.onEffectAdded(effect);
+        }
     }
 
+    // ** control effects **
+    protected void controlEffects(float deltaTime) {
+
+        for (int i = effects.size - 1; i >= 0; i--) {
+
+            BaseEffect effect = effects.get(i);
+
+            effect.update(this, deltaTime);
+
+            if (effect.isFinished()) {
+                effect.onRemove(this);
+                effects.removeIndex(i);
+                for (CharacterListener listener : characterListeners){
+                    listener.onEffectRemoved(effect);
+                }
+            }
+        }
+    }
+
+    // ** control abilities
+    protected void controlAbilities(float deltaTime){
+        ability1.update(this, deltaTime);
+        ability2.update(this, deltaTime);
+    }
 
     
 
@@ -180,16 +227,6 @@ public class Character extends BaseCharacter {
     }
 
 
-    // ** Test case **
-    protected void controlTest(float deltaTime){
-        if (Gdx.input.isKeyJustPressed(Input.Keys.T)){
-            health = 10;
-        } else if (Gdx.input.isKeyJustPressed(Input.Keys.Y)){
-            health = healthMax;
-        } else if (Gdx.input.isKeyJustPressed(Input.Keys.U)){
-            health = 0;
-        }
-    }
 
 
 
@@ -252,8 +289,6 @@ public class Character extends BaseCharacter {
 
 
 
-
-
     // ** Moving by X & Y axis ** 
     protected void controlXY(float deltaTime){
         preTouchingTiles.clear();
@@ -264,6 +299,7 @@ public class Character extends BaseCharacter {
         // Move character and collide with his tiles
         hitbox.x += velocity.x * deltaTime;
         hitbox.x = MathUtils.clamp(hitbox.x, 0, 6400 - hitbox.width);
+
         for (TileBlock tile : world.getTiles()){
             if (tile.collisionWithX(this)){
                 touchingTiles.add(tile);
@@ -272,6 +308,7 @@ public class Character extends BaseCharacter {
     
         hitbox.y += velocity.y * deltaTime;
         hitbox.y = MathUtils.clamp(hitbox.y, 0, 6400 - hitbox.height);
+
         for (TileBlock tile : world.getTiles()){
             if (tile.collisionWithY(this)){
                 touchingTiles.add(tile);
@@ -290,32 +327,6 @@ public class Character extends BaseCharacter {
                 tile.exit(this);
         }
 
-    }
-
-
-
-    // ** control abilities
-    protected void controlAbilities(float deltaTime){
-        ability1.update(this, deltaTime);
-        ability2.update(this, deltaTime);
-    }
-
-
-
-    // ** control effects ** 
-    protected void controlEffects(float deltaTime) {
-
-        for (int i = effects.size - 1; i >= 0; i--) {
-
-            BaseEffect effect = effects.get(i);
-
-            effect.update(this, deltaTime);
-
-            if (effect.isFinished()) {
-                effect.onRemove(this);
-                effects.removeIndex(i);
-            }
-        }
     }
 
 
@@ -352,6 +363,13 @@ public class Character extends BaseCharacter {
             setAnim("idle" + prefix);
         }
 
+    }
+
+    // ** Test case **
+    protected void controlTest(float deltaTime){
+        if (Gdx.input.isKeyJustPressed(Input.Keys.Y)){
+            addEffect(new StunEffect(5));
+        }
     }
 
 

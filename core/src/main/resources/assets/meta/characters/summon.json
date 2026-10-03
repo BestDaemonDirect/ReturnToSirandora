@@ -9,6 +9,24 @@
     "rarity": "EPIC",
 
     "path.portrait": "chrSummon",
+
+    "content.abilities": {
+        "ability1":{
+            "name": "My eyes everywhere",
+            "desc": "...",
+            "path.icon": "abilitySummon0",
+            "attribute.coolDown": 20
+        },
+        "ability2": {
+            "name": "Stun gun",
+            "desc": "...",
+            "path.icon": "abilitySummon1",
+            "attribute.coolDown": 10
+        }
+    },
+
+    "title": "I am the Leader!",
+
  
     "attribute.health": "1300",
     "attribute.speed": 200,

@@ -1,10 +1,9 @@
 package com.bestdaemon.returntosirandora.characters.defenition;
 
-import com.badlogic.gdx.files.FileHandle;
-import com.bestdaemon.returntosirandora.game.interfaces.Description;
-import com.bestdaemon.utils.JsonUtils;
 
-public class CharacterSkinDescription extends Description{
+import com.bestdaemon.returntosirandora.game.RTSDescription;
+
+public class CharacterSkinDescription extends RTSDescription {
     public enum SkinCategory {
         NONE,
         COMMON,
@@ -13,77 +12,42 @@ public class CharacterSkinDescription extends Description{
     }
     
 
+    private final String skinName;
+    private final String skinAtlasPath;
+    private final int skinCost;
 
-    private String chrId;
-    private String skinId;
 
-    private String chrSkinName = "NULL SKIN";
-    private int chrSkinCost;
+    private final SkinCategory skinCategory = SkinCategory.NONE;
 
-    private String chrAtlasPath;
-    private SkinCategory chrSkinCategory = SkinCategory.COMMON;
 
-    public CharacterSkinDescription() {
-        super(true);
-    }
-
-    public CharacterSkinDescription(String stubChrId, String skinId) {
+    public CharacterSkinDescription(String name, String atlasPath, int cost){
         super(false);
 
-        this.chrId = stubChrId;
-        this.skinId = skinId;
-
-        this.chrSkinName = "UNNAMED: " + stubChrId;
+        this.skinName = name;
+        this.skinAtlasPath = atlasPath;
+        this.skinCost = cost;
     }
 
-    public CharacterSkinDescription(FileHandle jsonMetaPath, String skinId) {
-        super(false);
-
-        JsonUtils jsonMeta = new JsonUtils(jsonMetaPath);
-
-        this.chrId = jsonMeta.getStr("ref.chrId");
-
-        this.skinId = skinId;
-
-        if (this.skinId == null){
-            this.isNull = true;
-        }
-
-        this.chrSkinName = jsonMeta.getStr("name", "Unnamed");
-        this.chrSkinCost = jsonMeta.getInt("cost", 0);
-        this.chrAtlasPath = jsonMeta.getStr("path.atlas");
-        this.chrSkinCategory = jsonMeta.getEnum("category", SkinCategory.class, SkinCategory.NONE);
-
-    }
-
-
-    public String getChrId() {
-        return chrId;
-    }
-
-    public String getId() {
-        return skinId;
-    }
 
     public String getSkinName() {
-        return chrSkinName;
+        return skinName;
     }
 
     public int getSkinCost() {
-        return chrSkinCost;
+        return skinCost;
     }
 
     public SkinCategory getCategory() {
-        return chrSkinCategory;
+        return skinCategory;
     }
 
     public String getAtlasPath() {
-        return chrAtlasPath;
+        return skinAtlasPath;
     }
 
     @Override
     public String toString() {
-        return "<" + chrSkinName + " - " + skinId + ">";
+        return "<" + skinName + " " + skinCost + ">";
     }
 
 }

@@ -7,23 +7,25 @@ import java.util.function.Supplier;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.bestdaemon.returntosirandora.Bootloader;
 import com.bestdaemon.returntosirandora.GameApplication;
-import com.bestdaemon.returntosirandora.game.interfaces.SceneInterface;
+import com.bestdaemon.returntosirandora.scenes.BaseScene;
 
 public class RTSRouter {
 
-    private final ObjectMap<String, Supplier<SceneInterface>> sceneDict = new ObjectMap<>();
+    // Scene
+    private final ObjectMap<String, Supplier<BaseScene>> sceneDict = new ObjectMap<>();
     private final HashMap<String, String> sceneData = new HashMap<>();
-    private SceneInterface currentScene;
+    private BaseScene currentScene;
 
+    // Main Game
     private final GameApplication game;
 
-    private final String StartScene;
+    // Caches
     private String currentName;
-    private String whichScene;
+    private String lastName;
 
     private void registerScene(String key, String className) {
         try {
-            Class<? extends SceneInterface> sceneClass = Class.forName(className).asSubclass(SceneInterface.class);
+            Class<? extends BaseScene> sceneClass = Class.forName(className).asSubclass(BaseScene.class);
             sceneDict.put(key, () -> {
                 try {
                     return sceneClass.getDeclaredConstructor().newInstance().initScene(game);
@@ -41,10 +43,6 @@ public class RTSRouter {
     public RTSRouter(GameApplication game) {
         this.game = game;
 
-        Bootloader.init();
-
-        StartScene = Bootloader.START_SCENE;
-
         HashMap<String, String> scenes = Bootloader.SCENES;
 
         for (HashMap.Entry<String, String> entry : scenes.entrySet()) {
@@ -58,8 +56,8 @@ public class RTSRouter {
 
     public void afterInit() {
 
-        whichScene = StartScene;
-        currentName = StartScene;
+        currentName = Bootloader.START_SCENE;
+        lastName = currentName;
 
         currentScene = sceneDict.get(currentName).get();
 
@@ -68,14 +66,13 @@ public class RTSRouter {
     }
 
     public void redirectingTo(String sceneName) {
-        currentName = sceneName;
-        sceneData.clear();
+        redirectingTo(sceneName, Map.of());
     }
 
-    public void redirectingTo(String sceneName, Map<String, String> dictInformation) {
+    public void redirectingTo(String sceneName, Map<String, String> dictInfo) {
         currentName = sceneName;
         sceneData.clear();
-        sceneData.putAll(dictInformation);
+        sceneData.putAll(dictInfo);
     }
 
     public String getName() {
@@ -88,13 +85,12 @@ public class RTSRouter {
     }
 
     public void update(float deltaTime) {
-        String stateScene = currentName;
 
-        if (!stateScene.equals(whichScene)) {
-            whichScene = stateScene;
+        if (!currentName.equals(lastName)) {
+            lastName = currentName;
             currentScene.dispose();
 
-            currentScene = sceneDict.get(whichScene).get();
+            currentScene = sceneDict.get(lastName).get();
 
             currentScene.create(currentName);
             currentScene.resize(game.getWidth(), game.getHeight());
@@ -112,8 +108,5 @@ public class RTSRouter {
         currentScene.render(deltaTime);
     }
 
-    public void dispose() {
-        Bootloader.dispose();
-    }
 
 }

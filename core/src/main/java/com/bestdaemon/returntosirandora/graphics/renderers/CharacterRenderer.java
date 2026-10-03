@@ -19,9 +19,16 @@ public class CharacterRenderer {
         TextureRegion frame = player.getFrame(deltaTime);
         if (frame == null) return;
 
+        float width = player.getRenderWidth();
+        float height = player.getRenderHeight();
+
+        float x = player.getPosition().x - width / 4;
+
         sprite.setRegion(frame);
-        sprite.setSize(player.getRenderWidth(), player.getRenderHeight());
-        sprite.setPosition(player.getPosition().x, player.getPosition().y);
+
+        sprite.setSize(width, height);
+        sprite.setPosition(x, player.getPosition().y);
+
         sprite.setFlip(player.isFlipX(), false);
         sprite.setAlpha(player.getAlpha());
 

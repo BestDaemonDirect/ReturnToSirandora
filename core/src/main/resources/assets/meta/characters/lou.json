@@ -16,7 +16,24 @@
         {"name":  "testIdle", "atlasName":  "chrIdleND"},
         {"name":  "testWalk", "atlasName":  "chrWalkND"}
     ],
-   
+
+    "content.abilities": {
+        "ability1": {
+            "name": "Turbo mode",
+            "desc": "...",
+            "path.icon": "abilityLou0",
+            "attribute.coolDown": 8
+        },
+
+        "ability2": {
+            "name": "Ecology",
+            "desc": "...",
+            "path.icon": "abilityLou1",
+            "attribute.coolDown": 3
+        }
+    },
+
+    "title": "Smart and Fast",
     
     "attribute.health": 700,
     "attribute.speed": 500,

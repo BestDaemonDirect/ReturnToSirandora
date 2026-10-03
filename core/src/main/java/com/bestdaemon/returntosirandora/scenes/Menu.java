@@ -11,10 +11,10 @@ import com.badlogic.gdx.scenes.scene2d.ui.Button.ButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 
-import com.bestdaemon.returntosirandora.subscenes.BaseSubScene;
-import com.bestdaemon.returntosirandora.subscenes.CharacterList;
-import com.bestdaemon.returntosirandora.subscenes.CurrentCharacter;
-import com.bestdaemon.returntosirandora.subscenes.Lobby;
+import com.bestdaemon.returntosirandora.scenes.subscenes.BaseSubScene;
+import com.bestdaemon.returntosirandora.scenes.subscenes.CharacterList;
+import com.bestdaemon.returntosirandora.scenes.subscenes.CurrentCharacter;
+import com.bestdaemon.returntosirandora.scenes.subscenes.Lobby;
 import com.bestdaemon.returntosirandora.ui.TrueTypeFont;
 import com.bestdaemon.returntosirandora.ui.UIThemes;
 
@@ -57,7 +57,7 @@ public class Menu extends BaseScene {
         super.create(sceneName);
         
 
-        classification = UAssets.get(ContentPaths.CLASSIFICATION_ATLAS, TextureAtlas.class);
+        classification = UAssets.get(ContentPaths.CHARACTER_CLASS_ATLAS, TextureAtlas.class);
         portraitAtlas = UAssets.get(ContentPaths.CHARACTER_PORTRAIT_ATLAS, TextureAtlas.class);
 
         TextureAtlas ui = UAssets.get(ContentPaths.UI_ATLAS, TextureAtlas.class);

@@ -12,9 +12,13 @@ public class GameApplication extends Game {
 
     public RTSRouter router;
 
+
+
     @Override
     public void create() {
         Gdx.app.log("BestDaemonEngine", "Return to Sirandora " + GAME_VERSION);
+
+        Bootloader.init();
 
         router = new RTSRouter(this);
         router.afterInit();
@@ -39,7 +43,9 @@ public class GameApplication extends Game {
 
     @Override
     public void dispose() {
-        router.dispose();
+        Bootloader.dispose();
+
+        Gdx.app.log("BestDaemonEngine", "Exit");
     }
 
     public void setFps(int fps) {

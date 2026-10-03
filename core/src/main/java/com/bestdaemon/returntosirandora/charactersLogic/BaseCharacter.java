@@ -9,7 +9,6 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.bestdaemon.returntosirandora.abilityLogic.AbilityManager;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
-import com.bestdaemon.returntosirandora.characters.content.CharacterAbilities;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.graphics.animations.AnimationController;
 import com.bestdaemon.utils.UAssets;
@@ -60,8 +59,8 @@ public class BaseCharacter {
     protected float renderHeight;
 
     // Position
-    protected Rectangle hitbox = new Rectangle(0, 0, 64, 64);
-    protected Vector2 velocity = new Vector2();
+    protected Rectangle hitbox;
+    protected Vector2 velocity;
 
     // Abilities
     public final AbilityManager ability1;
@@ -109,17 +108,9 @@ public class BaseCharacter {
         this.inversedFlipX = description.isInversedFlipX();
 
         // Ability
-        if (description.getAbility1() != null){
-            this.ability1 = new AbilityManager(description.getAbility1());
-        } else {
-            this.ability1 = new AbilityManager(CharacterAbilities.NULL_ABILITIY);
-        }
-        
-        if (description.getAbility2() != null){
-            this.ability2 = new AbilityManager(description.getAbility2());
-        } else {
-            this.ability2 = new AbilityManager(CharacterAbilities.NULL_ABILITIY);
-        }
+        this.ability1 = new AbilityManager(description.getAbility1());
+        this.ability2 = new AbilityManager(description.getAbility2());
+
 
        
         // Animations
@@ -160,6 +151,11 @@ public class BaseCharacter {
         animController.register(STUN_ND_ANIM, "chrStunND");
 
         animController.register(DEAD_ANIM, "chrDead", 0.25f, false);
+
+
+        // Physic
+        this.velocity = new Vector2();
+        this.hitbox = new Rectangle(0, 0, renderWidth / 2f, renderHeight / 2f);
 
     }
 

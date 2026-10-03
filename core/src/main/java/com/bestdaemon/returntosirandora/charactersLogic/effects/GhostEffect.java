@@ -4,7 +4,7 @@ import com.bestdaemon.returntosirandora.charactersLogic.Character;
 
 public class GhostEffect extends BaseEffect{
     public GhostEffect(float duration){
-        super(duration, "ghost");
+        super(duration, "modGhost");
     }
 
     @Override

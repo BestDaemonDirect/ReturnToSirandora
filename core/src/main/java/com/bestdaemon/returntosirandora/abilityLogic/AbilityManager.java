@@ -48,14 +48,14 @@ public class AbilityManager {
 
         isWorking = true;
 
-        test.apply(player);
+        test.onApply(player);
     } 
 
 
     public void update(Character player, float deltaTime){
         // Working
         if (isWorking){
-            test.update(player, deltaTime);
+            test.onUpdate(player, deltaTime);
 
         // Else counting coolDown
         } else {

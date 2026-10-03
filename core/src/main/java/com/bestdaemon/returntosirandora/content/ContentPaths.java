@@ -12,6 +12,7 @@ public class ContentPaths{
     public static final String STRING_DEFAULT_PORTRAIT_ID = "chrUndefined";
 
     public static final String STRING_DEFAULT_ABILITY_ICON_ID = "abilityUndefined";
+    public static final String STRING_DEFAULT_EFFECT_ICON_ID = "modUndefined";
 
 
 
@@ -21,10 +22,10 @@ public class ContentPaths{
     public static final FileHandle MENU_THEME = UPath.music("menu.ogg");
 
     public static final FileHandle UI_ATLAS = UPath.images("ui/ui.atlas");
-    public static final FileHandle CLASSIFICATION_ATLAS = UPath.images("classification/classification.atlas");
+    public static final FileHandle CHARACTER_CLASS_ATLAS = UPath.images("classification/classification.atlas");
 
     public static final FileHandle CHARACTER_PORTRAIT_ATLAS = UPath.images("portrait/characters-portrait.atlas");
-    public static final FileHandle CHARACTER_MODIFICATOR_ATLAS = UPath.images("modificators/icons.atlas");
+    public static final FileHandle CHARACTER_EFFECT_ATLAS = UPath.images("modificators/icons.atlas");
     public static final FileHandle CHARACTER_ABILITY_ATLAS = UPath.images("abilityicons/icons.atlas");
 
 

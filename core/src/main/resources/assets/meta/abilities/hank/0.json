@@ -1,9 +1,0 @@
-{
-    "ref.chrId": "hank",
-    "ref.whichAbility": 0,
-
-    "name": "Interception",
-    "desc": "",
-     "path.icon": "abilityHank0",
-    "attribute.coolDown": 15
-}

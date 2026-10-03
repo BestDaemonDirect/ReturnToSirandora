@@ -10,6 +10,40 @@
 
     "path.chaseTheme": "chase/dreadmatrix.ogg",
     "path.portrait": "chrDreadMatrix",
+
+    "content.skins": [
+        {
+            "name":  "White Noise Matrix",
+            "cost": 1500
+        },
+
+        {
+            "name": "Vertex Matrix Man",
+            "cost": 3000
+        },
+        {
+            "name": "Void Matrix",
+            "cost": 500
+        }
+    ],
+
+    "content.abilities": {
+        "ability1": {
+            "name": "Sinful Earth",
+            "desc": "...",
+            "path.icon": "abilityDreadMatrix0",
+            "attribute.coolDown": 15
+        },
+
+        "ability2": {
+            "name": "No Math",
+            "desc": "...",
+            "path.icon": "abilityDreadMatrix1",
+            "attribute.coolDown": 30
+        }
+    },
+
+    "title": "The Fallen Angel",
    
 
     "attribute.health": 3500, 

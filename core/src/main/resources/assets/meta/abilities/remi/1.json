@@ -1,9 +1,0 @@
-{
-    "ref.chrId": "remi",
-    "ref.whichAbility": 1,
-
-    "name": "Dirty trick",
-    "desc": "",
-     "path.icon": "abilityRemi1",
-    "attribute.coolDown": 15
-}

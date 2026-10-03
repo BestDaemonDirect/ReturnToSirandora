@@ -5,7 +5,7 @@ import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.camera.GameCamera;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
-import com.bestdaemon.returntosirandora.match.MatchPlayers;
+import com.bestdaemon.returntosirandora.game.match.MatchPlayers;
 import com.bestdaemon.returntosirandora.world.World;
 
 
@@ -18,6 +18,7 @@ public class MatchRenderer {
 
     // Character renderer
     private final CharacterRenderer characterRenderer;
+    private final GeometryRenderer geometryRenderer;
 
     // It can be Null or not
     private OrthogonalTiledMapRenderer worldRenderer;
@@ -33,6 +34,7 @@ public class MatchRenderer {
         }
 
         this.characterRenderer = new CharacterRenderer();
+        this.geometryRenderer = new GeometryRenderer();
         
     
         this.characters = players.getAll();
@@ -62,11 +64,16 @@ public class MatchRenderer {
     }
 
     public void renderDebug(float deltaTime){
+        geometryRenderer.getShapeRenderer().setProjectionMatrix(camera.getCombined());
 
+        for (Character character : characters){
+            geometryRenderer.renderRect(character.getHitbox());
+        }
     }
 
     public void dispose() {
         batch.dispose();
+        geometryRenderer.dispose();
         if (worldRenderer != null) worldRenderer.dispose();
         
     }

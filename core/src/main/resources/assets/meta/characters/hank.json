@@ -8,7 +8,23 @@
     "class": "TANK",
     "rarity": "COMMON",
 
+    "content.abilities": {
+        "ability1": {
+            "name": "Come on!!!",
+            "desc": "...",
+            "path.icon": "abilityHank0",
+            "attribute.coolDown": 15
+        },
 
+        "ability2": {
+            "name": "Bodyguard",
+            "desc": "...",
+            "path.icon": "abilityHank1",
+            "attribute.coolDown": 25
+        }
+    },
+
+    "title": "Big Friend",
 
     "attribute.health": 3200,
     "attribute.speed": 150,

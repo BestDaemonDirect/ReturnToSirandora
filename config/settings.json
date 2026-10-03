@@ -2,6 +2,6 @@
 "vsyncEnabled": false,
 "fullscreen": false,
 "fpsLimit": 165,
-"musicVolume": 1,
-"sfxVolume": 1.0
+"musicVolume": 0,
+"sfxVolume": 0
 }

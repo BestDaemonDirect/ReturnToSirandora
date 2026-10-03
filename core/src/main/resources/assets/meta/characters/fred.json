@@ -10,7 +10,36 @@
 
     "path.chaseTheme": "chase/fred.ogg",
     "path.portrait": "chrFred",
-   
+
+    "content.skins": [
+        {
+            "name": "Bloodsucker Fred",
+            "cost": 1500
+        },
+        {
+            "name": "Corazon Fred",
+            "cost": 3000
+        }
+    ],
+
+    "content.abilities": {
+        "ability1": {
+            "name": "Fear and Trembling",
+            "desc": "...",
+            "path.icon": "abilityFred0",
+            "attribute.coolDown": 20
+        },
+
+        "ability2": {
+            "name": "Bloodbending style",
+            "desc": "...",
+            "path.icon": "abilityFred1",
+            "attribute.coolDown": 25
+        }
+    },
+
+    "title": "Bloodlust",
+
 
     "attribute.health": 3000,
     "attribute.speed": 350,

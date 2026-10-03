@@ -7,6 +7,24 @@
     "type": "SURVIVAL",
     "class": "TRICKSTER",
     "rarity": "RARE",
+
+    "content.abilities": {
+        "ability1": {
+            "name": "Catch me!",
+            "desc": "...",
+            "path.icon": "abilityRemi0",
+            "attribute.coolDown": 10
+        },
+
+        "ability2": {
+            "name": "Dirty trick",
+            "desc": "...",
+            "path.icon": "abilityRemi1",
+            "attribute.coolDown": 15
+        }
+    },
+
+    "title": "Take That!",
    
 
     "attribute.health": 900,

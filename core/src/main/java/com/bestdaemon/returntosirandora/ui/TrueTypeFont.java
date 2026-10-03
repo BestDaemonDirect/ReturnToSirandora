@@ -9,9 +9,8 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFont
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 
 public class TrueTypeFont {
-    private static final String CYRILLIC = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя";
 
-    public static final String CHARS = FreeTypeFontGenerator.DEFAULT_CHARS + CYRILLIC;
+
 
     public static BitmapFont getFont(int fontSize){
         BitmapFont font = getFont(fontSize, Color.WHITE, Color.BLACK);
@@ -35,7 +34,6 @@ public class TrueTypeFont {
 
         parameter.size = fontSize;
         parameter.color = fontColor;
-        parameter.characters = CHARS;
 
         parameter.hinting = FreeTypeFontGenerator.Hinting.None;
         parameter.minFilter = TextureFilter.Nearest;

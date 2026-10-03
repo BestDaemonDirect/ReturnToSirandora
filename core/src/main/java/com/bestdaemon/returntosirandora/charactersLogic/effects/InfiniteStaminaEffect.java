@@ -4,11 +4,11 @@ import com.bestdaemon.returntosirandora.charactersLogic.Character;
 
 public class InfiniteStaminaEffect extends BaseEffect{
     public InfiniteStaminaEffect(float duration){
-        super(duration, "infinite-stamina");
+        super(duration, "modStaminaUp");
     }
 
     @Override
-    protected void onUpdate(Character player, float deltaTime) {
+    public void onUpdate(Character player, float deltaTime) {
         player.regenStamina(deltaTime);
         
     }

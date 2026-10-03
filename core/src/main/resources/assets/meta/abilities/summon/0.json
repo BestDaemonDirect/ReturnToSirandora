@@ -1,9 +1,0 @@
-{
-    "ref.chrId": "summon",
-    "ref.whichAbility": 0,
-
-    "name": "Stun gun",
-    "desc": "",
-     "path.icon": "abilitySummon0",
-    "attribute.coolDown": 10
-}

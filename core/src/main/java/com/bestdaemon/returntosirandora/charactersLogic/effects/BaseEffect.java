@@ -6,6 +6,8 @@ public class BaseEffect {
     protected float timer;
     protected String name;
 
+    public static final String UNDEFINED = "modUndefined";
+
     public BaseEffect(float duration, String name){
         this.timer = duration;
         this.name = name;
@@ -15,6 +17,14 @@ public class BaseEffect {
         return timer <= 0;
     }
 
+    public float getTimer(){
+        return timer;
+    }
+
+    public String getIconKey(){
+        return name;
+    }
+
 
     public void update(Character player, float deltaTime){
         timer -= deltaTime;
@@ -22,15 +32,10 @@ public class BaseEffect {
 
     }
 
-    protected void onUpdate(Character player, float deltaTime){
 
-    }
+    public void onUpdate(Character player, float deltaTime){}
 
-    public void onApply(Character player){
+    public void onApply(Character player){}
 
-    }
-
-    public void onRemove(Character player){
-
-    }
+    public void onRemove(Character player){}
 }

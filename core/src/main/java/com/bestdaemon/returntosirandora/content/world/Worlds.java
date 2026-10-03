@@ -19,11 +19,18 @@ public class Worlds {
     }
 
     private static WorldDescription register(WorldDescription world) {
-        if (!world.isNull() || world.getId().equals("null")) {
-            WORLDS.put(world.getId(), world);
-        } else {
-            ULogs.warning("World is null");
+        if (world.isNull()){
+            ULogs.warning(world + " is null! Check meta.");
+            return world;
         }
+
+        if (WORLDS.containsKey(world.getId())){
+            ULogs.warning(world + " already exists.");
+            return world;
+        }
+
+
+        WORLDS.put(world.getId(), world);
 
         return world;
     }
