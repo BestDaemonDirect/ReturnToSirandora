@@ -142,10 +142,6 @@ public class MatchGui {
         stage.addActor(abilitiesTable);
 
 
-
-
-
-
     }
 
 

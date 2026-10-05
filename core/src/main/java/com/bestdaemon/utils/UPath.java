@@ -10,6 +10,10 @@ public class UPath {
 
     }
 
+    public static FileHandle root(String path){
+        return ASSETS.child(path);
+    }
+
     public static FileHandle meta(String path) {
         return ASSETS.child("meta").child(path);
     }

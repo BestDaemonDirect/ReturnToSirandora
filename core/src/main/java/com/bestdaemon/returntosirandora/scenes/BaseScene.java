@@ -9,9 +9,8 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FillViewport;
 
-public class BaseScene {
+public class BaseScene implements SceneInterface{
 
-    public GameApplication game;
     public RTSRouter router;
     public Stage mainStage;
 
@@ -19,18 +18,21 @@ public class BaseScene {
     private boolean isPlayerDebug;
 
 
-    public BaseScene initScene(GameApplication game) {
-        this.game = game;
 
-        router = game.router;
 
-        mainStage = new Stage(new FillViewport(game.getWidth(), game.getHeight()));
-        
+    @Override
+    public BaseScene initScene() {
+
+        router = GameApplication.instance.router;
+
+        mainStage = new Stage(new FillViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
+
         return this;
 
     }
 
 
+    @Override
     public void create(String sceneName) {
         setInput();
     }
@@ -40,6 +42,7 @@ public class BaseScene {
     }
 
 
+    @Override
     public void update(float deltaTime) {
         mainStage.act(deltaTime);
         
@@ -56,11 +59,13 @@ public class BaseScene {
     }
 
 
+    @Override
     public void resize(int width, int height) {
         mainStage.getViewport().update(width, height, true);
     }
 
 
+    @Override
     public void render(float deltaTime) {
         if (isPlayerDebug){
             renderDebug(deltaTime);
@@ -71,6 +76,7 @@ public class BaseScene {
     protected void renderDebug(float deltaTime){}
 
 
+    @Override
     public void dispose() {
         mainStage.dispose();
     }

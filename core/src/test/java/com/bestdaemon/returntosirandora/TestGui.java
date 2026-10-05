@@ -6,8 +6,16 @@ import com.badlogic.gdx.Graphics.DisplayMode;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.NinePatch;
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.utils.viewport.FillViewport;
+import com.badlogic.gdx.scenes.scene2d.ui.*;
+import com.badlogic.gdx.scenes.scene2d.utils.*;
+import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import com.bestdaemon.utils.ULogs;
+import com.bestdaemon.utils.UPath;
 
 
 public class TestGui extends ApplicationAdapter {
@@ -16,7 +24,42 @@ public class TestGui extends ApplicationAdapter {
     @Override
     public void create() {
         // Create Stage
-        stage = new Stage(new FillViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
+        stage = new Stage(new ScreenViewport());
+        Gdx.input.setInputProcessor(stage);
+
+        Table root = new Table();
+        root.setFillParent(true);
+        stage.addActor(root);
+
+        Skin skin = new Skin(UPath.root("ui/test.json"));
+
+        Texture texture = new Texture(UPath.root("icon256.png"));
+        TextureRegion textureRegion = new TextureRegion(texture);
+
+        Sprite sprite = new Sprite(texture);
+        sprite.setColor(0.1f, 0.1f, 0.7f, 1.0f);
+
+        NinePatch myPatch = new NinePatch(skin.getRegion("up"), 1, 1, 1, 1);
+
+        NinePatch ninePatch = new NinePatch(texture, 50, 50, 20, 20);
+
+
+
+        Drawable drawable1 = new TextureRegionDrawable(texture);
+
+        Drawable drawable2 = new SpriteDrawable(sprite);
+
+        Drawable drawable3 = new NinePatchDrawable(ninePatch);
+
+        Drawable drawable4 = new TiledDrawable(textureRegion);
+
+        Image image = new Image(skin.getRegion("up"));
+
+        Button button = new Button(skin);
+
+
+        root.add(button).width(450).height(130).row();
+        root.add(image).width(450).height(130);
 
 
     }
@@ -28,14 +71,22 @@ public class TestGui extends ApplicationAdapter {
 
     @Override
     public void render() {
+
+
         Gdx.gl20.glClearColor(0.7f, 0.7f, 0.7f, 1f);
         Gdx.gl20.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        stage.act();
+        stage.draw();
     }
 
     @Override
     public void dispose() {
         stage.dispose();
     }
+
+
+
 
     public static void main(String[] argv){
         Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();

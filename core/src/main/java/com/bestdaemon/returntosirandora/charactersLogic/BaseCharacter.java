@@ -8,6 +8,7 @@ import com.badlogic.gdx.math.Vector2;
 
 import com.badlogic.gdx.utils.ObjectMap;
 import com.bestdaemon.returntosirandora.abilityLogic.AbilityManager;
+import com.bestdaemon.returntosirandora.characters.CharacterAnimationDescription;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
 import com.bestdaemon.returntosirandora.graphics.animations.AnimationController;
@@ -127,13 +128,8 @@ public class BaseCharacter {
 
 
         // Custom animations
-        for (ObjectMap<String, Object> animation : description.getAnimations()){
-            animController.register(
-                    (String)animation.get("name", "null"),
-                    (String)animation.get("atlasName", "null"),
-                    (float)animation.get("dur", 0.1f),
-                    (boolean)animation.get("loop", true)
-            );
+        for (CharacterAnimationDescription animation : description.getAnimations()){
+            animController.register(animation.name, animation.atlasName, animation.duration, animation.loop);
         }
 
         // Basic animations

@@ -10,17 +10,18 @@ public class GameApplication extends Game {
     public static final String GAME_VERSION = "1.0.0";
     public static boolean DEBUG = false;
 
-    public RTSRouter router;
+    public static GameApplication instance;
 
+    public RTSRouter router;
 
 
     @Override
     public void create() {
         Gdx.app.log("BestDaemonEngine", "Return to Sirandora " + GAME_VERSION);
 
-        Bootloader.init();
+        instance = this;
 
-        router = new RTSRouter(this);
+        router = new RTSRouter();
         router.afterInit();
 
     }
@@ -32,22 +33,27 @@ public class GameApplication extends Game {
 
     @Override
     public void render() {
-        router.update(Gdx.graphics.getDeltaTime());
+        float deltaTime = Math.min(Gdx.graphics.getDeltaTime(), 1/60f);
+
+        router.update(deltaTime);
 
         Gdx.gl20.glClearColor(0.7f, 0.7f, 0.7f, 1f);
         Gdx.gl20.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        router.render(Gdx.graphics.getDeltaTime());
+        router.render(deltaTime);
+
+        super.render();
 
     }
 
     @Override
     public void dispose() {
-        Bootloader.dispose();
-
+        router.dispose();
         Gdx.app.log("BestDaemonEngine", "Exit");
     }
 
+
+    // Delete this soon
     public void setFps(int fps) {
         Gdx.graphics.setForegroundFPS(fps);
     }
@@ -65,12 +71,5 @@ public class GameApplication extends Game {
         }
     }
 
-    public int getWidth() {
-        return Gdx.graphics.getWidth();
-    }
-
-    public int getHeight() {
-        return Gdx.graphics.getHeight();
-    }
 
 }

@@ -1,0 +1,12 @@
+
+test.png
+size: 128, 128
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+up
+  xy: 1, 1
+  size: 46, 14
+down
+    xy: 1, 18
+    size: 46, 13

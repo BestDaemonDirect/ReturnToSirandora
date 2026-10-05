@@ -12,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Slider;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import com.bestdaemon.returntosirandora.GameApplication;
 import com.bestdaemon.returntosirandora.game.RTSOptions;
 import com.bestdaemon.returntosirandora.ui.ListenerUtils;
 
@@ -116,7 +117,7 @@ public class Settings extends BaseSubScene {
 
                 boolean value = fullscreen.isChecked();
                 RTSOptions.instance.fullscreen = value;
-                menu.game.setFullscreen(value);
+                GameApplication.instance.setFullscreen(value);
             }
         });
 
@@ -127,7 +128,7 @@ public class Settings extends BaseSubScene {
                 boolean value = vsync.isChecked();
 
                 RTSOptions.instance.vsyncEnabled = value;
-                menu.game.setVsync(value);
+                GameApplication.instance.setVsync(value);
             }
         });
 
@@ -142,7 +143,7 @@ public class Settings extends BaseSubScene {
                 }
 
                 RTSOptions.instance.fpsLimit = value;
-                menu.game.setFps(value);
+                GameApplication.instance.setFps(value);
             }
         });
 

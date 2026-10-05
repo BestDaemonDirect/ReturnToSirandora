@@ -1,43 +1,47 @@
 package com.bestdaemon.returntosirandora.graphics.renderers;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Array;
-import com.bestdaemon.returntosirandora.camera.GameCamera;
+
+import com.bestdaemon.returntosirandora.game.GameCamera;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
 import com.bestdaemon.returntosirandora.game.match.MatchPlayers;
 import com.bestdaemon.returntosirandora.world.World;
 
 
+
 public class MatchRenderer {
-    public GameCamera camera;
+    private final GameCamera camera;
 
     private final SpriteBatch batch;
+    private final ShapeRenderer shapeRenderer;
     
     private final Array<Character> characters;
 
     // Character renderer
     private final CharacterRenderer characterRenderer;
-    private final GeometryRenderer geometryRenderer;
 
     // It can be Null or not
     private OrthogonalTiledMapRenderer worldRenderer;
 
 
+
     public MatchRenderer(World world, MatchPlayers players, GameCamera camera) {
         this.camera = camera;
 
-        this.batch = new SpriteBatch();
+        batch = new SpriteBatch();
+        shapeRenderer = new ShapeRenderer();
 
         if (world.getMap() != null){
-            this.worldRenderer = new OrthogonalTiledMapRenderer(world.getMap());
+            worldRenderer = new OrthogonalTiledMapRenderer(world.getMap());
         }
 
-        this.characterRenderer = new CharacterRenderer();
-        this.geometryRenderer = new GeometryRenderer();
-        
-    
-        this.characters = players.getAll();
+        characterRenderer = new CharacterRenderer();
+
+        characters = players.getAll();
 
 
     }
@@ -64,16 +68,21 @@ public class MatchRenderer {
     }
 
     public void renderDebug(float deltaTime){
-        geometryRenderer.getShapeRenderer().setProjectionMatrix(camera.getCombined());
+        shapeRenderer.setProjectionMatrix(camera.getCombined());
+
+        shapeRenderer.begin();
 
         for (Character character : characters){
-            geometryRenderer.renderRect(character.getHitbox());
+            Rectangle characterRect = character.getHitbox();
+            shapeRenderer.rect(characterRect.x, characterRect.y, characterRect.width, characterRect.height);
         }
+
+        shapeRenderer.end();
     }
 
     public void dispose() {
         batch.dispose();
-        geometryRenderer.dispose();
+        shapeRenderer.dispose();
         if (worldRenderer != null) worldRenderer.dispose();
         
     }

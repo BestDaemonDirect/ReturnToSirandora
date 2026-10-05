@@ -12,9 +12,13 @@ public class CharacterAbilityDescription extends RTSDescription{
 
     private final int coolDown;
 
-
     public CharacterAbilityDescription(String abilityName, String abilityDesc, String iconKey, int coolDown){
-        super(false);
+        this(abilityName, abilityDesc, iconKey, coolDown, false);
+    }
+
+
+    public CharacterAbilityDescription(String abilityName, String abilityDesc, String iconKey, int coolDown, boolean isNull){
+        super(isNull);
 
         this.abilityName = abilityName;
         this.abilityDesc = abilityDesc;

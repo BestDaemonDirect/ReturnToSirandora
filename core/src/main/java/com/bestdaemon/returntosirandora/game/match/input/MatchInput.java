@@ -1,9 +1,9 @@
-package com.bestdaemon.returntosirandora.input;
+package com.bestdaemon.returntosirandora.game.match.input;
 
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.bestdaemon.returntosirandora.abilityLogic.AbilityManager.AbilityType;
-import com.bestdaemon.returntosirandora.camera.GameCamera;
+import com.bestdaemon.returntosirandora.game.GameCamera;
 import com.bestdaemon.returntosirandora.game.match.Match;
 
 import com.bestdaemon.returntosirandora.charactersLogic.Character;

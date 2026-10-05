@@ -2,18 +2,12 @@
 
 
 
-Приемленный UI для Menu Settings Characters Current-Chr Profile PlayStop
-* Текстуры атласы 
-* Делема с Drawable и стилями
-* Листенеры и действия
+UI
+* нормальный текст
+* нарисовать приемленный UI для клиента
+* Нормальные листенеры 
+* Переделанние subscenes на screen
 
-* Нарисовать фоны для [SURVIVAL, KILLER, PROTECTOR, NOT_ANYBODY] [CHARACTERS, MENU, PLAYSTOP]
-
-* Сделать векторный шрифт нормального качества
-
-
-Тики
-* Создать тики и их использовать вместо deltaTime
 
 Таймер
 * Нормальный GameMode
@@ -33,7 +27,10 @@ Entity
 Эффекты
 * эффекты
 
-PostProcessingRenderer сделать нормальным
+
+FearRenderer 
+
+Debug Renderer fix
 
 
 UI матча

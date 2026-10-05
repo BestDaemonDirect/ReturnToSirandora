@@ -39,7 +39,7 @@ public class CurrentCharacter extends BaseSubScene {
         character = Characters.get(chrId);
 
         name.setText(character.getName());
-        description.setText(character.getDescription());
+        description.setText(character.getDesc());
 
         if (character.getClassCharacter() != CharacterClass.UNDEFINED) {
             characterClass.setDrawable(new TextureRegionDrawable(menu.classification.findRegion(character.getClassCharacter().name())));

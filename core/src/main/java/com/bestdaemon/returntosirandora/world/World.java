@@ -5,11 +5,11 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.maps.tiled.*;
 import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.content.world.WorldDescription;
-import com.bestdaemon.returntosirandora.tiles.BushTile;
-import com.bestdaemon.returntosirandora.tiles.FastTile;
-import com.bestdaemon.returntosirandora.tiles.SlowTile;
-import com.bestdaemon.returntosirandora.tiles.SolidTile;
-import com.bestdaemon.returntosirandora.tiles.TileBlock;
+import com.bestdaemon.returntosirandora.world.tiles.BushTile;
+import com.bestdaemon.returntosirandora.world.tiles.FastTile;
+import com.bestdaemon.returntosirandora.world.tiles.SlowTile;
+import com.bestdaemon.returntosirandora.world.tiles.SolidTile;
+import com.bestdaemon.returntosirandora.world.tiles.TileBlock;
 import com.bestdaemon.utils.UPath;
 
 

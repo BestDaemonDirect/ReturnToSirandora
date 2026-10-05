@@ -1,4 +1,4 @@
-package com.bestdaemon.returntosirandora.tiles;
+package com.bestdaemon.returntosirandora.world.tiles;
 
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
 

@@ -11,13 +11,14 @@ import com.bestdaemon.utils.DistanceUtils;
 import com.bestdaemon.utils.UPath;
 
 public class MatchAudio {
-    private static final float CHASE_DISTANCE = 1550f;
+    private static final float CHASE_DISTANCE = 2500f;
 
     private float chaseVolume = 0f;
     private float worldVolume = 0f;
 
     private Music WORLD_THEME;
     private Music CHASE_THEME;
+    private Music LPS_THEME;
 
     // For chase theme
     private final Character player;

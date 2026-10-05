@@ -13,7 +13,7 @@ import com.bestdaemon.returntosirandora.charactersLogic.effects.BaseEffect;
 import com.bestdaemon.returntosirandora.charactersLogic.effects.StunEffect;
 import com.bestdaemon.returntosirandora.charactersLogic.utils.CharacterListener;
 import com.bestdaemon.returntosirandora.charactersLogic.utils.PerceptStats;
-import com.bestdaemon.returntosirandora.tiles.TileBlock;
+import com.bestdaemon.returntosirandora.world.tiles.TileBlock;
 import com.bestdaemon.returntosirandora.world.World;
 
 

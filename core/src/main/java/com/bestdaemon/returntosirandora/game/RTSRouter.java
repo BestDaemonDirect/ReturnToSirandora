@@ -4,53 +4,43 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.bestdaemon.returntosirandora.Bootloader;
-import com.bestdaemon.returntosirandora.GameApplication;
-import com.bestdaemon.returntosirandora.scenes.BaseScene;
+
+import com.bestdaemon.returntosirandora.scenes.Menu;
+import com.bestdaemon.returntosirandora.scenes.GamePlay;
+import com.bestdaemon.returntosirandora.scenes.LoadGame;
+import com.bestdaemon.returntosirandora.scenes.LoadMenu;
+import com.bestdaemon.returntosirandora.scenes.SceneInterface;
 
 public class RTSRouter {
 
     // Scene
-    private final ObjectMap<String, Supplier<BaseScene>> sceneDict = new ObjectMap<>();
+    private final ObjectMap<String, Supplier<SceneInterface>> sceneDict = new ObjectMap<>();
     private final HashMap<String, String> sceneData = new HashMap<>();
-    private BaseScene currentScene;
+    private SceneInterface currentScene;
 
-    // Main Game
-    private final GameApplication game;
+    // Scenes
+    public final String MATCH = "match";
+    public final String MENU = "menu";
+    public final String LOAD_GAME = "load-game";
+    public final String LOAD_MENU = "load-menu";
+
 
     // Caches
     private String currentName;
     private String lastName;
 
-    private void registerScene(String key, String className) {
-        try {
-            Class<? extends BaseScene> sceneClass = Class.forName(className).asSubclass(BaseScene.class);
-            sceneDict.put(key, () -> {
-                try {
-                    return sceneClass.getDeclaredConstructor().newInstance().initScene(game);
-                } catch (Exception e) {
-                    throw new RuntimeException("Failed " + className, e);
-                } 
-            });
 
+    public RTSRouter() {
 
-        } catch (ClassNotFoundException e) {
-            System.out.println("Class not found");
-        }
-    }
+        Bootloader.init();
 
-    public RTSRouter(GameApplication game) {
-        this.game = game;
-
-        HashMap<String, String> scenes = Bootloader.SCENES;
-
-        for (HashMap.Entry<String, String> entry : scenes.entrySet()) {
-            String key = entry.getKey();
-            String value = entry.getValue();
-
-            registerScene(key, value);
-        }
+        sceneDict.put(MENU, () -> new Menu().initScene());
+        sceneDict.put(MATCH, () -> new GamePlay().initScene());
+        sceneDict.put(LOAD_GAME, () -> new LoadGame().initScene());
+        sceneDict.put(LOAD_MENU, () -> new LoadMenu().initScene());
 
     }
 
@@ -65,11 +55,11 @@ public class RTSRouter {
 
     }
 
-    public void redirectingTo(String sceneName) {
-        redirectingTo(sceneName, Map.of());
+    public void setScene(String sceneName) {
+        setScene(sceneName, Map.of());
     }
 
-    public void redirectingTo(String sceneName, Map<String, String> dictInfo) {
+    public void setScene(String sceneName, Map<String, String> dictInfo) {
         currentName = sceneName;
         sceneData.clear();
         sceneData.putAll(dictInfo);
@@ -78,7 +68,6 @@ public class RTSRouter {
     public String getName() {
         return currentName;
     }
-
 
     public Map<String, String> getSceneData() {
         return sceneData;
@@ -93,7 +82,7 @@ public class RTSRouter {
             currentScene = sceneDict.get(lastName).get();
 
             currentScene.create(currentName);
-            currentScene.resize(game.getWidth(), game.getHeight());
+            currentScene.resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
         }
 
@@ -106,6 +95,10 @@ public class RTSRouter {
 
     public void render(float deltaTime) {
         currentScene.render(deltaTime);
+    }
+
+    public void dispose(){
+        Bootloader.dispose();
     }
 
 

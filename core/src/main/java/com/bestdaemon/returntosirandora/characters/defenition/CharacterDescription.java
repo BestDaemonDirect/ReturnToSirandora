@@ -4,13 +4,12 @@ package com.bestdaemon.returntosirandora.characters.defenition;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.JsonValue;
-import com.badlogic.gdx.utils.ObjectMap;
 
+import com.bestdaemon.returntosirandora.characters.CharacterAnimationDescription;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterClass;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterRarity;
 import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
-import com.bestdaemon.returntosirandora.content.titles.Title;
 import com.bestdaemon.returntosirandora.game.RTSDescription;
 import com.bestdaemon.utils.JsonUtils;
 
@@ -23,14 +22,12 @@ public class CharacterDescription extends RTSDescription{
     private final Array<CharacterSkinDescription> chrSkins = new Array<>();
 
     // Custom animation
-    private final Array<ObjectMap<String, Object>> chrAnimations = new Array<>();
+    private final Array<CharacterAnimationDescription> chrAnimations = new Array<>();
 
     // Ability
     private final CharacterAbilityDescription NULL_ABILITY = new CharacterAbilityDescription(
-            "Null",
-            "...",
-            ContentPaths.STRING_DEFAULT_ABILITY_ICON_ID,
-            999);
+            "Null", "...", ContentPaths.STRING_DEFAULT_ABILITY_ICON_ID,
+            999, true);
 
     private CharacterAbilityDescription chrAbility1;
     private CharacterAbilityDescription chrAbility2;
@@ -139,6 +136,9 @@ public class CharacterDescription extends RTSDescription{
         }
 
         for (JsonValue skins : value){
+            if (!skins.isObject())
+                continue;
+
             String name = skins.getString("name", "Unnamed #0");
             String atlasPath = skins.getString("atlasPath", ContentPaths.STRING_DEFAULT_ATLAS);
             int cost = skins.getInt("cost", 0);
@@ -177,14 +177,10 @@ public class CharacterDescription extends RTSDescription{
         }
 
         for (JsonValue animation : value) {
-            ObjectMap<String, Object> map = new ObjectMap<>();
+            if (!animation.isObject())
+                continue;
 
-            map.put("name", animation.getString("name", "null"));
-            map.put("atlasName", animation.getString("atlasName", "null"));
-            map.put("dur", animation.getFloat("dur", 0.1f));
-            map.put("loop", animation.getBoolean("loop", true));
-
-            chrAnimations.add(map);
+            chrAnimations.add(new CharacterAnimationDescription(animation));
         }
 
     }
@@ -203,7 +199,7 @@ public class CharacterDescription extends RTSDescription{
 
     public String getName() {return chrName;}
 
-    public String getDescription() {return chrDescription;}
+    public String getDesc() {return chrDescription;}
 
 
     // Render
@@ -238,7 +234,7 @@ public class CharacterDescription extends RTSDescription{
 
     public String getChaseThemePath() {return chrChaseThemePath;}
 
-    public Array<ObjectMap<String, Object>> getAnimations(){ return chrAnimations;}
+    public Array<CharacterAnimationDescription> getAnimations(){ return chrAnimations;}
 
     // Skins
     public Array<CharacterSkinDescription> getSkins() {return chrSkins;}

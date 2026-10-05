@@ -1,6 +1,6 @@
 package com.bestdaemon.returntosirandora.game.match;
 
-import com.bestdaemon.returntosirandora.camera.GameCamera;
+import com.bestdaemon.returntosirandora.game.GameCamera;
 import com.bestdaemon.returntosirandora.graphics.renderers.MatchRenderer;
 
 import com.bestdaemon.returntosirandora.characters.Characters;
@@ -35,6 +35,7 @@ public class Match {
 
         // World
         world = new World(worldDescription);
+
 
         // Players
         players = new MatchPlayers(characterDescription, world);

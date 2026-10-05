@@ -1,6 +1,4 @@
-package com.bestdaemon.returntosirandora.tiles;
-
-import com.bestdaemon.returntosirandora.charactersLogic.Character;
+package com.bestdaemon.returntosirandora.world.tiles;
 
 public class BushTile extends TileBlock{
     public BushTile(float x, float y, float w, float h){

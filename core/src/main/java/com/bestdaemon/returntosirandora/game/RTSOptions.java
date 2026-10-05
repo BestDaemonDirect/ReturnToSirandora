@@ -15,6 +15,8 @@ public class RTSOptions {
     public float musicVolume = 0.7f;
     public float sfxVolume = 1.0f;
 
+    public boolean debugEnabled = false;
+
     private RTSOptions() {
     }
 

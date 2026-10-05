@@ -1,10 +1,7 @@
 package com.bestdaemon.returntosirandora;
 
-import java.util.HashMap;
-
 
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
-
 
 import com.bestdaemon.returntosirandora.characters.Characters;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
@@ -16,16 +13,6 @@ import com.bestdaemon.utils.UPath;
 public class Bootloader {
 
     public static final String START_SCENE = "match";
-    public static final HashMap<String, String> SCENES = new HashMap<>();
-
-    static {
-        SCENES.put("load-menu", "com.bestdaemon.returntosirandora.scenes.LoadMenu");
-        SCENES.put("load-game", "com.bestdaemon.returntosirandora.scenes.LoadGame");
-        SCENES.put("menu", "com.bestdaemon.returntosirandora.scenes.Menu");
-        SCENES.put("match", "com.bestdaemon.returntosirandora.scenes.GamePlay");
-    }
-
-
 
     public static void init() {
         Characters.init();

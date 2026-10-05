@@ -1,4 +1,4 @@
-package com.bestdaemon.returntosirandora.camera;
+package com.bestdaemon.returntosirandora.game;
 
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.MathUtils;
