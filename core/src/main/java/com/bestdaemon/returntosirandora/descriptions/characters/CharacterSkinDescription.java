@@ -1,4 +1,4 @@
-package com.bestdaemon.returntosirandora.characters.defenition;
+package com.bestdaemon.returntosirandora.descriptions.characters;
 
 
 import com.bestdaemon.returntosirandora.game.RTSDescription;

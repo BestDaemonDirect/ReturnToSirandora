@@ -1,8 +1,8 @@
-package com.bestdaemon.returntosirandora.content.titles;
+package com.bestdaemon.returntosirandora.descriptions;
 
 import com.bestdaemon.returntosirandora.game.RTSDescription;
 
-public class Title extends RTSDescription {
+public class TitleDescription extends RTSDescription {
     public enum TitleType {
         CHARACTER,
         RARE
@@ -11,14 +11,14 @@ public class Title extends RTSDescription {
     private String titleId;
     private String chrId;
 
-    private String titleName = "Null Title";
+    private String titleName = "Null TitleDescription";
     private TitleType titleType = TitleType.RARE;
 
-    public Title(){
+    public TitleDescription(){
         super(true);
     }
 
-    public Title(String titleId, String titleName, TitleType titleType) {
+    public TitleDescription(String titleId, String titleName, TitleType titleType) {
         super(false);
 
         this.titleId = titleId;
@@ -27,7 +27,7 @@ public class Title extends RTSDescription {
         this.titleType = titleType;
     }
 
-    public Title(String titleName, String chrId) {
+    public TitleDescription(String titleName, String chrId) {
         super(false);
 
         this.titleId = chrId;

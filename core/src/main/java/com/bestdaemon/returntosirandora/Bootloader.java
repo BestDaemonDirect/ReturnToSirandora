@@ -3,16 +3,18 @@ package com.bestdaemon.returntosirandora;
 
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 
-import com.bestdaemon.returntosirandora.characters.Characters;
+import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
-import com.bestdaemon.returntosirandora.content.world.Worlds;
-import com.bestdaemon.returntosirandora.content.titles.Titles;
+import com.bestdaemon.returntosirandora.content.Worlds;
+import com.bestdaemon.returntosirandora.content.Titles;
+import com.bestdaemon.returntosirandora.ui.FontManager;
 import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.utils.UPath;
 
 public class Bootloader {
 
-    public static final String START_SCENE = "match";
+    public static final String START_SCENE = "menu";
+    public static final boolean IS_PRODUCTION = false;
 
     public static void init() {
         Characters.init();
@@ -34,6 +36,7 @@ public class Bootloader {
 
     public static void dispose() {
         UAssets.dispose();
+        FontManager.instance.dispose();
     }
 
 }

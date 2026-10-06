@@ -1,4 +1,4 @@
-package com.bestdaemon.returntosirandora.characters;
+package com.bestdaemon.returntosirandora.descriptions.characters;
 
 import com.badlogic.gdx.utils.JsonValue;
 

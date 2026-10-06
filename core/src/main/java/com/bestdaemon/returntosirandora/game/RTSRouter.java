@@ -46,7 +46,7 @@ public class RTSRouter {
 
     public void afterInit() {
 
-        currentName = Bootloader.START_SCENE;
+        currentName = Bootloader.IS_PRODUCTION ? LOAD_MENU : Bootloader.START_SCENE;
         lastName = currentName;
 
         currentScene = sceneDict.get(currentName).get();

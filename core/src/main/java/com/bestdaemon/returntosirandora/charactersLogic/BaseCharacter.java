@@ -6,11 +6,10 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
 
-import com.badlogic.gdx.utils.ObjectMap;
 import com.bestdaemon.returntosirandora.abilityLogic.AbilityManager;
-import com.bestdaemon.returntosirandora.characters.CharacterAnimationDescription;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
-import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
+import com.bestdaemon.returntosirandora.descriptions.characters.CharacterAnimationDescription;
+import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 import com.bestdaemon.returntosirandora.graphics.animations.AnimationController;
 import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.utils.UPath;

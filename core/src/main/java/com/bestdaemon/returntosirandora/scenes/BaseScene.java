@@ -1,13 +1,13 @@
 package com.bestdaemon.returntosirandora.scenes;
 
-import com.bestdaemon.returntosirandora.GameApplication;
-import com.bestdaemon.returntosirandora.game.RTSRouter;
-
-
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.utils.viewport.FillViewport;
+import com.badlogic.gdx.utils.viewport.ScreenViewport;
+
+import com.bestdaemon.returntosirandora.GameApplication;
+import com.bestdaemon.returntosirandora.game.RTSRouter;
+
 
 public class BaseScene implements SceneInterface{
 
@@ -25,7 +25,7 @@ public class BaseScene implements SceneInterface{
 
         router = GameApplication.instance.router;
 
-        mainStage = new Stage(new FillViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight()));
+        mainStage = new Stage(new ScreenViewport());
 
         return this;
 

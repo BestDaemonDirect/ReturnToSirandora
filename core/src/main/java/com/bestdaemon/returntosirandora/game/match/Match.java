@@ -3,11 +3,11 @@ package com.bestdaemon.returntosirandora.game.match;
 import com.bestdaemon.returntosirandora.game.GameCamera;
 import com.bestdaemon.returntosirandora.graphics.renderers.MatchRenderer;
 
-import com.bestdaemon.returntosirandora.characters.Characters;
-import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
+import com.bestdaemon.returntosirandora.content.Characters;
+import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 
-import com.bestdaemon.returntosirandora.content.world.WorldDescription;
-import com.bestdaemon.returntosirandora.content.world.Worlds;
+import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
+import com.bestdaemon.returntosirandora.content.Worlds;
 
 import com.bestdaemon.returntosirandora.game.gamemode.GameMode;
 import com.bestdaemon.returntosirandora.game.gamemode.GameModeTimeDealer;

@@ -1,7 +1,8 @@
-package com.bestdaemon.returntosirandora.content.world;
+package com.bestdaemon.returntosirandora.content;
 
 import java.util.HashMap;
 
+import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
 import com.bestdaemon.utils.ULogs;
 import com.bestdaemon.utils.UPath;
 

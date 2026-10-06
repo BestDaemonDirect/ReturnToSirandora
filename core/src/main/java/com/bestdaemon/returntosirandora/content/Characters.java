@@ -1,12 +1,9 @@
-package com.bestdaemon.returntosirandora.characters;
+package com.bestdaemon.returntosirandora.content;
 
 import java.util.HashMap;
 
 import com.badlogic.gdx.utils.Array;
-import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
-import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
-import com.bestdaemon.returntosirandora.characters.enums.CharacterClass;
-import com.bestdaemon.returntosirandora.characters.enums.CharacterRarity;
+import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 import com.bestdaemon.utils.ULogs;
 import com.bestdaemon.utils.UPath;
 
@@ -70,6 +67,7 @@ public class Characters {
                 SUMMON = register(new CharacterDescription(UPath.meta("characters/summon.json")));
 
                 HANK = register(new CharacterDescription(UPath.meta("characters/hank.json")));
+
                 
 
         }
@@ -100,12 +98,12 @@ public class Characters {
                 return new Array<>(CHARACTERS.values().toArray(new CharacterDescription[0]));
         }
 
-        // Get by type
-        public static Array<CharacterDescription> byType(CharacterType chrType) {
+        // Get by role
+        public static Array<CharacterDescription> byRole(CharacterDescription.CharacterRole chrRole) {
                 Array<CharacterDescription> filtered = new Array<>();
 
                 for (CharacterDescription chr : CHARACTERS.values()) {
-                        if (chr.getTypeCharacter() == chrType) {
+                        if (chr.getRole() == chrRole) {
                         filtered.add(chr);
                         }
                 }
@@ -113,11 +111,11 @@ public class Characters {
                 return filtered;
         }
 
-        public static Array<CharacterDescription> byClass(CharacterClass chrClass) {
+        public static Array<CharacterDescription> byClass(CharacterDescription.CharacterClass chrClass) {
                 Array<CharacterDescription> filtered = new Array<>();
 
                 for (CharacterDescription chr : CHARACTERS.values()) {
-                        if (chr.getClassCharacter() == chrClass) {
+                        if (chr.getCharacterClass() == chrClass) {
                         filtered.add(chr);
                         }
                 }
@@ -125,7 +123,7 @@ public class Characters {
                 return filtered;
         }
 
-        public static Array<CharacterDescription> byRarity(CharacterRarity chrRarity) {
+        public static Array<CharacterDescription> byRarity(CharacterDescription.CharacterRarity chrRarity) {
                 Array<CharacterDescription> filtered = new Array<>();
 
                 for (CharacterDescription chr : CHARACTERS.values()) {

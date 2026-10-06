@@ -37,5 +37,5 @@ Character anim notation
         }
     },
 
-    "title": "Some title"
+    "titleDescription": "Some titleDescription"
 }

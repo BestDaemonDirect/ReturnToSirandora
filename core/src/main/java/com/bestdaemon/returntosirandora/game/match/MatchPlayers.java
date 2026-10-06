@@ -4,9 +4,8 @@ package com.bestdaemon.returntosirandora.game.match;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
-import com.bestdaemon.returntosirandora.characters.Characters;
-import com.bestdaemon.returntosirandora.characters.defenition.CharacterDescription;
-import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
+import com.bestdaemon.returntosirandora.content.Characters;
+import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
 import com.bestdaemon.returntosirandora.world.World;
 
@@ -63,21 +62,21 @@ public class MatchPlayers {
     private void createSelection() {
         if (player.isKiller()){
             spawn(player, availableKillerSP);
-            addRandomPlayers(CharacterType.SURVIVAL, 4, availableSurvivalSP);
-            addRandomPlayers(CharacterType.PROTECTOR, 1, availableProtectorSP);
+            addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 4, availableSurvivalSP);
+            addRandomPlayers(CharacterDescription.CharacterRole.PROTECTOR, 1, availableProtectorSP);
         }
 
         else if (player.isSurvival()){
             spawn(player, availableSurvivalSP);
-            addRandomPlayers(CharacterType.SURVIVAL, 3, availableSurvivalSP);
-            addRandomPlayers(CharacterType.KILLER, 1, availableKillerSP);
-            addRandomPlayers(CharacterType.PROTECTOR, 1, availableProtectorSP);
+            addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 3, availableSurvivalSP);
+            addRandomPlayers(CharacterDescription.CharacterRole.KILLER, 1, availableKillerSP);
+            addRandomPlayers(CharacterDescription.CharacterRole.PROTECTOR, 1, availableProtectorSP);
         } 
 
         else if (player.isProtector()){        
             spawn(player, availableProtectorSP);
-            addRandomPlayers(CharacterType.SURVIVAL, 4, availableSurvivalSP);
-            addRandomPlayers(CharacterType.KILLER, 1, availableKillerSP);
+            addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 4, availableSurvivalSP);
+            addRandomPlayers(CharacterDescription.CharacterRole.KILLER, 1, availableKillerSP);
     
         } else {
             spawn(player, availableSurvivalSP);
@@ -89,10 +88,10 @@ public class MatchPlayers {
 
     }
 
-    private void addRandomPlayers(CharacterType type, int amount, Array<Vector2> playerSp) {
+    private void addRandomPlayers(CharacterDescription.CharacterRole role, int amount, Array<Vector2> playerSp) {
 
         // Random candidates
-        Array<CharacterDescription> candidates = Characters.byType(type);
+        Array<CharacterDescription> candidates = Characters.byRole(role);
         candidates.shuffle();
 
         int actualAmount = Math.min(amount, candidates.size);
@@ -107,7 +106,7 @@ public class MatchPlayers {
             characters.add(character); // To 2 characters
 
             // To Array
-            switch (type){
+            switch (role){
                 case SURVIVAL -> survivals.add(character);
                 case KILLER ->  killers.add(character);
                 case PROTECTOR -> protectors.add(character);

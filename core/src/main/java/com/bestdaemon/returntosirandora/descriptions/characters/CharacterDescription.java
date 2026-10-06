@@ -1,21 +1,17 @@
-package com.bestdaemon.returntosirandora.characters.defenition;
+package com.bestdaemon.returntosirandora.descriptions.characters;
 
 
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.JsonValue;
 
-import com.bestdaemon.returntosirandora.characters.CharacterAnimationDescription;
-import com.bestdaemon.returntosirandora.characters.enums.CharacterClass;
-import com.bestdaemon.returntosirandora.characters.enums.CharacterRarity;
-import com.bestdaemon.returntosirandora.characters.enums.CharacterType;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.game.RTSDescription;
 import com.bestdaemon.utils.JsonUtils;
 
 public class CharacterDescription extends RTSDescription{
 
-    // Title
+    // TitleDescription
     private String chrTitle;
 
     // Skins
@@ -35,7 +31,7 @@ public class CharacterDescription extends RTSDescription{
     // Info
     private String chrId;
     private String chrName = "Bro its Null...";
-    private String chrDescription = "...";
+    private String chrDesc = "...";
 
     // Content
     private String chrChaseThemePath = ContentPaths.STRING_NULL_MUSIC;
@@ -57,8 +53,8 @@ public class CharacterDescription extends RTSDescription{
     private int chrStaminaRegen = 15;
 
     // Types
-    private CharacterClass chrClass = CharacterClass.UNDEFINED;
-    private CharacterType chrType = CharacterType.NOT_ANYBODY;
+    private CharacterClass chrClass = CharacterClass.NONE;
+    private CharacterRole chrRole = CharacterRole.NONE;
     private CharacterRarity chrRarity = CharacterRarity.COMMON;
 
     public CharacterDescription() {
@@ -70,7 +66,7 @@ public class CharacterDescription extends RTSDescription{
         super(false);
 
         this.chrId = stubId;
-        this.chrName = this.chrDescription = stubId.toUpperCase();
+        this.chrName = this.chrDesc = stubId.toUpperCase();
 
     }
 
@@ -89,11 +85,11 @@ public class CharacterDescription extends RTSDescription{
 
         // Names
         chrName = jsonMeta.getStr("name", "Base Character");
-        chrDescription = jsonMeta.getStr("desc", "...");
+        chrDesc = jsonMeta.getStr("desc", "...");
 
         // Types
-        chrType = jsonMeta.getEnum("type", CharacterType.class, CharacterType.NOT_ANYBODY);
-        chrClass = jsonMeta.getEnum("class", CharacterClass.class, CharacterClass.UNDEFINED);
+        chrRole = jsonMeta.getEnum("type", CharacterRole.class, CharacterRole.NONE);
+        chrClass = jsonMeta.getEnum("class", CharacterClass.class, CharacterClass.NONE);
         chrRarity = jsonMeta.getEnum("rarity", CharacterRarity.class, CharacterRarity.COMMON);
 
         // Assets
@@ -101,7 +97,7 @@ public class CharacterDescription extends RTSDescription{
         chrPortraitPath = jsonMeta.getStr("path.portrait", ContentPaths.STRING_DEFAULT_PORTRAIT_ID);
         chrChaseThemePath = jsonMeta.getStr("path.chaseTheme", ContentPaths.STRING_NULL_MUSIC);
 
-        // Title
+        // TitleDescription
         chrTitle = jsonMeta.getStr("title");
 
         // Animation
@@ -119,7 +115,7 @@ public class CharacterDescription extends RTSDescription{
         chrInversedFlipX = jsonMeta.getBool("render.flipX", false);
 
         // Attribute
-        chrHealth = jsonMeta.getInt("attribute.health", chrType == CharacterType.KILLER ? 9999 : 1000);
+        chrHealth = jsonMeta.getInt("attribute.health", chrRole == CharacterRole.KILLER ? 9999 : 1000);
 
         chrSpeed = jsonMeta.getInt("attribute.speed", 100);
         chrStamina = jsonMeta.getInt("attribute.stamina", 100);
@@ -139,7 +135,7 @@ public class CharacterDescription extends RTSDescription{
             if (!skins.isObject())
                 continue;
 
-            String name = skins.getString("name", "Unnamed #0");
+            String name = skins.getString("name", "Unnamed");
             String atlasPath = skins.getString("atlasPath", ContentPaths.STRING_DEFAULT_ATLAS);
             int cost = skins.getInt("cost", 0);
 
@@ -189,9 +185,9 @@ public class CharacterDescription extends RTSDescription{
 
 
     // Roles
-    public boolean isKiller() {return chrType == CharacterType.KILLER;}
-    public boolean isSurvival() {return chrType == CharacterType.SURVIVAL;}
-    public boolean isProtector() {return chrType == CharacterType.PROTECTOR;}
+    public boolean isKiller() {return chrRole == CharacterRole.KILLER;}
+    public boolean isSurvival() {return chrRole == CharacterRole.SURVIVAL;}
+    public boolean isProtector() {return chrRole == CharacterRole.PROTECTOR;}
 
 
     // Meta
@@ -199,7 +195,7 @@ public class CharacterDescription extends RTSDescription{
 
     public String getName() {return chrName;}
 
-    public String getDesc() {return chrDescription;}
+    public String getDesc() {return chrDesc;}
 
 
     // Render
@@ -221,9 +217,9 @@ public class CharacterDescription extends RTSDescription{
     public int getStaminaRegen(){return chrStaminaRegen;}
 
     // Properties
-    public CharacterClass getClassCharacter() {return chrClass;}
+    public CharacterClass getCharacterClass() {return chrClass;}
 
-    public CharacterType getTypeCharacter() {return chrType;}
+    public CharacterRole getRole() {return chrRole;}
 
     public CharacterRarity getRarity() {return chrRarity;}
 
@@ -240,7 +236,7 @@ public class CharacterDescription extends RTSDescription{
     public Array<CharacterSkinDescription> getSkins() {return chrSkins;}
 
 
-    // Title
+    // TitleDescription
     public String getTitle() {return chrTitle;}
 
 
@@ -254,6 +250,33 @@ public class CharacterDescription extends RTSDescription{
     @Override
     public String toString() {
         return "<" + chrName + " - " + chrId + ">";
+    }
+
+    public enum CharacterClass {
+        NONE,
+        AMBUSHER,
+        ASSASSIN,
+
+        MARKSMAN,
+        CONTROLLER,
+        TRICKSTER,
+        SUPPORT,
+        TANK
+
+    }
+
+    public enum CharacterRarity{
+        COMMON,
+        RARE,
+        EPIC,
+        LEGENDARY
+    }
+
+    public enum CharacterRole{
+        NONE,
+        SURVIVAL,
+        KILLER,
+        PROTECTOR
     }
 
 }

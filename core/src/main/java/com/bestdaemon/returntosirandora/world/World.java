@@ -4,7 +4,7 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.maps.tiled.*;
 import com.badlogic.gdx.utils.Array;
-import com.bestdaemon.returntosirandora.content.world.WorldDescription;
+import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
 import com.bestdaemon.returntosirandora.world.tiles.BushTile;
 import com.bestdaemon.returntosirandora.world.tiles.FastTile;
 import com.bestdaemon.returntosirandora.world.tiles.SlowTile;

@@ -35,10 +35,10 @@ public class GameApplication extends Game {
     public void render() {
         float deltaTime = Math.min(Gdx.graphics.getDeltaTime(), 1/60f);
 
-        router.update(deltaTime);
-
         Gdx.gl20.glClearColor(0.7f, 0.7f, 0.7f, 1f);
         Gdx.gl20.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        router.update(deltaTime);
 
         router.render(deltaTime);
 

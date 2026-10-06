@@ -1,7 +1,7 @@
 package com.bestdaemon.returntosirandora.abilityLogic;
 
 import com.bestdaemon.returntosirandora.abilityLogic.abilities.TestAbility;
-import com.bestdaemon.returntosirandora.characters.defenition.CharacterAbilityDescription;
+import com.bestdaemon.returntosirandora.descriptions.characters.CharacterAbilityDescription;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
 
 

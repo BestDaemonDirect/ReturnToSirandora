@@ -16,7 +16,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 
 
-import com.bestdaemon.returntosirandora.ui.TrueTypeFont;
+import com.bestdaemon.returntosirandora.ui.FontManager;
 import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
@@ -51,7 +51,7 @@ public class MatchGui {
 
 
         Label.LabelStyle labelStyle = new Label.LabelStyle();
-        labelStyle.font = TrueTypeFont.getFont(32);
+        labelStyle.font = FontManager.instance.getFont(FontManager.SIZE32);
 
         labelStamina = new Label("Stamina: -", labelStyle);
         labelSpeed = new Label("Speed: -", labelStyle);
