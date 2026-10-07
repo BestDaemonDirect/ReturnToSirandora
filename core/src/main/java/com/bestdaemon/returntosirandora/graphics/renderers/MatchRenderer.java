@@ -24,6 +24,9 @@ public class MatchRenderer {
     // Character renderer
     private final CharacterRenderer characterRenderer;
 
+    // Fear renderer
+    private final FearRenderer fearRenderer;
+
     // It can be Null or not
     private OrthogonalTiledMapRenderer worldRenderer;
 
@@ -41,6 +44,8 @@ public class MatchRenderer {
 
         characterRenderer = new CharacterRenderer();
 
+        fearRenderer = new FearRenderer(players.getPlayer(), players.getKiller());
+
         characters = players.getAll();
 
 
@@ -48,7 +53,7 @@ public class MatchRenderer {
 
 
     public void render(float deltaTime) {
-        
+        fearRenderer.begin();
 
         if (worldRenderer != null){
             worldRenderer.setView(camera.getOrtho());
@@ -63,14 +68,21 @@ public class MatchRenderer {
             characterRenderer.render(character, batch, deltaTime);
         }
 
-
         batch.end();
+
+        fearRenderer.end();
+
+        // Render frame
+
+        fearRenderer.render(deltaTime);
+
+
     }
 
     public void renderDebug(float deltaTime){
         shapeRenderer.setProjectionMatrix(camera.getCombined());
 
-        shapeRenderer.begin();
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
 
         for (Character character : characters){
             Rectangle characterRect = character.getHitbox();
@@ -83,6 +95,7 @@ public class MatchRenderer {
     public void dispose() {
         batch.dispose();
         shapeRenderer.dispose();
+        fearRenderer.dispose();
         if (worldRenderer != null) worldRenderer.dispose();
         
     }

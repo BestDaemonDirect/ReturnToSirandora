@@ -26,16 +26,26 @@ Character anim notation
             "name": "No Math",
             "desc": "...",
             "path.icon": "abilityDreadMatrix0",
-            "attribute.coolDown": 15
+            "attribute.coolDown": 15,
+
+            "class": [
+                {"name": "com.bestdaemon.returntosirandora.abilityLogic.abilities.SpeedBoost"},
+                {"name": "com.bestdaemon.returntosirandora.abilityLogic.abilities.InfiniteStamina"}
+            ]
         },
         "ability-2": {
             "name": "NULL",
             "desc": "...",
             "path.icon": "",
             "attribute.coolDown": 999
+
+            "class": []
             
         }
     },
 
     "titleDescription": "Some titleDescription"
 }
+
+Персонаж также должен иметь свои способности из Button Combat 
+И также основную атаку исключенно для выживших. 

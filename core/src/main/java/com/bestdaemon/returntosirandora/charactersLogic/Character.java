@@ -31,6 +31,8 @@ public class Character extends BaseCharacter {
     public static final float SPEED_LOW_HP = 0.55f;
     public static final float SPEED_NEAR_DEATH = 0.15f;
 
+    public static final float CHASE_DISTANCE = 1500f;
+
 
     // Speed and stamina
     public final PerceptStats speedPercept = new PerceptStats();
@@ -62,6 +64,7 @@ public class Character extends BaseCharacter {
     public boolean isExhausted;
     public boolean isInfiniteStamina;
     public boolean isStunned;
+    public boolean isNotZero;
     public boolean isGhost;
 
     // Main player
@@ -233,13 +236,12 @@ public class Character extends BaseCharacter {
     // ** WASD - Moving **
     protected void controlWASD(float deltaTime) {
         // If character dead do nothing
-        if (currentState == CharacterState.DEAD){
+        if (currentState == CharacterState.DEAD) {
             velocity.setZero();
             return;
         }
 
 
-    
         // Can character run?
         boolean isInjured = currentState == CharacterState.ALMOST_DEAD || currentState == CharacterState.LOW_HEALTH;
 
@@ -258,29 +260,46 @@ public class Character extends BaseCharacter {
 
         targetSpeed *= healthMultiplier * speedPercept.getPercent();
         currentSpeed = MathUtils.lerp(currentSpeed, targetSpeed, SPEED_GAIN_RATE * deltaTime);
-        currentSpeed = MathUtils.clamp(currentSpeed, -SPEED_LIMIT, SPEED_LIMIT);
+        currentSpeed = MathUtils.clamp(currentSpeed, 100, SPEED_LIMIT);
 
         // X direction
-        if (Gdx.input.isKeyPressed(Input.Keys.D) && !isStunned) {
+        boolean isLeft = Gdx.input.isKeyPressed(Input.Keys.A);
+        boolean isRight = Gdx.input.isKeyPressed(Input.Keys.D);
+
+        if ((isLeft && isRight) && !isStunned && !isNotZero){
+            velocity.x = 0;
+
+        } else if (isRight && !isStunned) {
             velocity.x = currentSpeed;
             flipX = !inversedFlipX;
 
-        } else if (Gdx.input.isKeyPressed(Input.Keys.A) && !isStunned) {
+        } else if (isLeft && !isStunned) {
             velocity.x = -currentSpeed;
             flipX = inversedFlipX;
 
         } else {
-            velocity.x = 0;
+            if (!isNotZero){
+                velocity.x = 0;
+            }
+
         }
 
         // Y direction
-        if (Gdx.input.isKeyPressed(Input.Keys.W) && !isStunned) {
+        boolean isUp = Gdx.input.isKeyPressed(Input.Keys.W);
+        boolean isDown = Gdx.input.isKeyPressed(Input.Keys.S);
+
+        if ((isUp && isDown) && !isStunned && !isNotZero){
+            velocity.y = 0;
+
+        } else if (isUp && !isStunned) {
             velocity.y = currentSpeed;
 
-        } else if (Gdx.input.isKeyPressed(Input.Keys.S) && !isStunned) {
+        } else if (isDown && !isStunned) {
             velocity.y = -currentSpeed;
         } else {
-            velocity.y = 0;
+            if (!isNotZero) {
+                velocity.y = 0;
+            }
         }
 
 

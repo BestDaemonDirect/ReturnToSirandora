@@ -10,7 +10,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 
 
-public class AnimationController {
+public class AnimationController2D {
     private final ObjectMap<String, Animation<TextureRegion>> animations = new ObjectMap<>();
     private final TextureAtlas animAtlas;
     private float animTimer;
@@ -18,7 +18,7 @@ public class AnimationController {
     private String curState;
     private String lastState;
 
-    public AnimationController(TextureAtlas animAtlas, String animState){
+    public AnimationController2D(TextureAtlas animAtlas, String animState){
         this.animAtlas = animAtlas;
         this.curState = animState;
         this.lastState = curState;

@@ -1,7 +1,6 @@
 package com.bestdaemon.returntosirandora.abilityLogic.abilities;
 
 import com.bestdaemon.returntosirandora.abilityLogic.AbilityManager;
-import com.bestdaemon.returntosirandora.abilityLogic.BaseAbility;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
 
 public class TestAbility implements BaseAbility {

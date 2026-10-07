@@ -13,7 +13,7 @@ import com.bestdaemon.utils.UPath;
 
 public class Bootloader {
 
-    public static final String START_SCENE = "menu";
+    public static final String START_SCENE = "match";
     public static final boolean IS_PRODUCTION = false;
 
     public static void init() {

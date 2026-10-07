@@ -19,6 +19,10 @@ public class ContentPaths{
     public static final FileHandle PIXEL_FONT = UPath.font("PixelFont.ttf");
 
 
+    public static final FileHandle BASIC_FEAR_VERT = UPath.shader("basic_fear.vert");
+    public static final FileHandle BASIC_FEAR_FRAG = UPath.shader("basic_fear.frag");
+
+
     public static final FileHandle MENU_THEME = UPath.music("menu.ogg");
 
     public static final FileHandle UI_ATLAS = UPath.images("ui/ui.atlas");

@@ -4,11 +4,11 @@ public class PerceptStats {
     private float percent = 1f;
 
     public void increase(float value) {
-        percent += value;
+        percent += Math.abs(value);
     }
 
     public void decrease(float value) {
-        percent -= value;
+        percent -= Math.abs(value);
     }
 
     public void reset(){

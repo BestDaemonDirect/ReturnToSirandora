@@ -1,5 +1,6 @@
 package com.bestdaemon.returntosirandora.abilityLogic;
 
+import com.bestdaemon.returntosirandora.abilityLogic.abilities.BaseAbility;
 import com.bestdaemon.returntosirandora.abilityLogic.abilities.TestAbility;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterAbilityDescription;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
@@ -7,7 +8,7 @@ import com.bestdaemon.returntosirandora.charactersLogic.Character;
 
 
 public class AbilityManager {
-    public static enum AbilityType{
+    public enum AbilityType{
         BUTTON,
         COMBAT
     }

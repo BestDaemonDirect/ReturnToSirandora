@@ -10,7 +10,7 @@ import com.bestdaemon.returntosirandora.abilityLogic.AbilityManager;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterAnimationDescription;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
-import com.bestdaemon.returntosirandora.graphics.animations.AnimationController;
+import com.bestdaemon.returntosirandora.graphics.animations.AnimationController2D;
 import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.utils.UPath;
 
@@ -67,7 +67,7 @@ public class BaseCharacter {
     public final AbilityManager ability2;
 
     // Animation
-    private final AnimationController animController;
+    private final AnimationController2D animController;
 
     // Can animation work with his basic animation condition?
     protected boolean isBasicCondition = true;
@@ -123,7 +123,7 @@ public class BaseCharacter {
         }
 
 
-        animController = new AnimationController(mainAtlas, IDLE_ANIM);
+        animController = new AnimationController2D(mainAtlas, IDLE_ANIM);
 
 
         // Custom animations
@@ -184,7 +184,7 @@ public class BaseCharacter {
 
 
     // Game logic
-    public boolean isPlayerLost(){return currentState == CharacterState.DEAD;}
+    public boolean isPlayerLost(){return currentState == CharacterState.DEAD || currentState == CharacterState.GHOST;}
     public CharacterState getCurrentState(){ return currentState;}
 
 

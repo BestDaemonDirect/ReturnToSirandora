@@ -149,7 +149,7 @@ public class MatchGui {
         Character player = match.players.getPlayer();
 
         // Test
-        labelStamina.setText("Near to Death: " + (int) player.getHealthTimer());
+        labelStamina.setText(String.format("%f", player.speedPercept.getPercent()));
         labelSpeed.setText((int)player.getSpeed());
 
 

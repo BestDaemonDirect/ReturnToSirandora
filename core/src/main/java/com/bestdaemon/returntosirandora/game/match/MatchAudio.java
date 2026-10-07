@@ -11,8 +11,6 @@ import com.bestdaemon.utils.DistanceUtils;
 import com.bestdaemon.utils.UPath;
 
 public class MatchAudio {
-    private static final float CHASE_DISTANCE = 2500f;
-
     private float chaseVolume = 0f;
     private float worldVolume = 0f;
 
@@ -63,7 +61,7 @@ public class MatchAudio {
     
         float distance = DistanceUtils.between(player.getPosition(), killer.getPosition());
 
-        float targetVolume = DistanceUtils.proximity(distance, CHASE_DISTANCE);
+        float targetVolume = DistanceUtils.proximity(distance, Character.CHASE_DISTANCE);
         
 
         chaseVolume = MathUtils.lerp(chaseVolume, targetVolume, 5f * deltaTime);
