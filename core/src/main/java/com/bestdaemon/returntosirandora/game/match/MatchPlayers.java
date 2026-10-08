@@ -32,9 +32,9 @@ public class MatchPlayers {
 
         this.player = new Character(playerDescription, world, true);
 
-        availableKillerSP.addAll(world.description.getKillerSP());
-        availableSurvivalSP.addAll(world.description.getSurvivalSP());
-        availableProtectorSP.addAll(world.description.getProtectorSP());
+        availableKillerSP.addAll(world.getKillerSpawns());
+        availableSurvivalSP.addAll(world.getSurvivalSpawns());
+        availableProtectorSP.addAll(world.getProtectorSpawns());
 
         createSelection();
         createKiller();

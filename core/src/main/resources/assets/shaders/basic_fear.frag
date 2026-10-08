@@ -41,7 +41,7 @@ void main() {
     // Возводим dist в квадрат (dist * dist).
     // Это гарантирует, что в центре экрана (где dist близко к 0) искажения вообще не будет!
     // Игрок будет четко видеть окружение перед собой.
-    float distortStrength = (dist * dist) * 0.025 * effect;
+    float distortStrength = (dist * dist) * 0.05 * effect;
 
     vec2 distortedCoords = v_texCoords + vec2(fireNoise - 0.5, fireNoise - 0.5) * distortStrength;
 
@@ -53,7 +53,7 @@ void main() {
     float pulse = sin(u_time * 3.0) * 0.05 + 0.95;
 
     // Снижаем интенсивность красного прилива (0.15 вместо 0.75), чтобы он не выжигал глаза
-    color.r += effect * 0.15 * fireNoise * pulse;
+    color.r += effect * 0.05 * fireNoise * pulse;
     // Меньше душим зеленый и синий каналы, сохраняя читаемость игровых текстур
     color.g *= 1.0 - (effect * 0.15);
     color.b *= 1.0 - (effect * 0.25);
