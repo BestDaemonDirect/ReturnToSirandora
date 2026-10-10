@@ -1,0 +1,10 @@
+tiles.png
+size: 128, 128
+filter: Nearest, Nearest
+repeat: none
+wallTile0
+    xy: 15, 38
+    size: 38, 51
+wallTile1
+    xy: 77, 38
+    size: 38, 51

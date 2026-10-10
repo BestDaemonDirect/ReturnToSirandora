@@ -25,6 +25,8 @@ public class ContentPaths{
 
     public static final FileHandle MENU_THEME = UPath.music("menu.ogg");
 
+    public static final FileHandle TILE_SHEET_ATLAS = UPath.images("tilesheet/tiles.atlas");
+
     public static final FileHandle UI_ATLAS = UPath.images("ui/ui.atlas");
     public static final FileHandle CHARACTER_CLASS_ATLAS = UPath.images("classification/classification.atlas");
 

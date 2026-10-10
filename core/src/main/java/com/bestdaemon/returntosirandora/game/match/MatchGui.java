@@ -149,7 +149,7 @@ public class MatchGui {
         Character player = match.players.getPlayer();
 
         // Test
-        labelStamina.setText(String.format("%f", player.speedPercept.getPercent()));
+        labelStamina.setText(player.getPosition().toString());
         labelSpeed.setText((int)player.getSpeed());
 
 

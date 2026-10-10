@@ -13,6 +13,7 @@ import com.bestdaemon.utils.UPath;
 public class MatchAudio {
     private float chaseVolume = 0f;
     private float worldVolume = 0f;
+    private float lpsVolume = 0f;
 
     private Music WORLD_THEME;
     private Music CHASE_THEME;
@@ -49,6 +50,8 @@ public class MatchAudio {
     
 
     public void update(float deltaTime) {
+        // We must write condition if one player standing play this
+
         if (player.isKiller()) {
             setVolume(1f, CHASE_THEME);
             

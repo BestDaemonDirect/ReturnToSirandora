@@ -35,40 +35,48 @@ void main() {
     float dist = length(direction);
 
     // --- 1. ЛЕГКОЕ ИСКАЖЕНИЕ (ТОЛЬКО НА ОКРАИНАХ) ---
-    vec2 noiseCoords = v_texCoords * 3.0 + vec2(0.0, -u_time * 1.5);
+    vec2 noiseCoords = v_texCoords * 6.0 + vec2(0.0, -u_time * effect);
     float fireNoise = noise(noiseCoords);
 
     // Возводим dist в квадрат (dist * dist).
     // Это гарантирует, что в центре экрана (где dist близко к 0) искажения вообще не будет!
     // Игрок будет четко видеть окружение перед собой.
-    float distortStrength = (dist * dist) * 0.05 * effect;
+    float distortStrength = (dist * dist) * 0.1 * effect;
 
     vec2 distortedCoords = v_texCoords + vec2(fireNoise - 0.5, fireNoise - 0.5) * distortStrength;
 
     // --- 2. СЕМПЛИРОВАНИЕ ТЕКСТУРЫ ---
     vec4 color = texture2D(u_texture, distortedCoords) * v_color;
 
-    // --- 3. МЯГКАЯ ПУЛЬСАЦИЯ И СБАЛАНСИРОВАННЫЙ ЦВЕТ ---
-    // Замедляем пульсацию, делая её похожей на тяжелое дыхание, а не на эпилептический сбой
-    float pulse = sin(u_time * 3.0) * 0.05 + 0.95;
+    // --- 3. МЯГКИЙ КРАСНЫЙ ОТТЕНОК ---
+    color.r += effect * 0.04 * fireNoise;
+    color.g *= 1.0 - effect * 0.10;
+    color.b *= 1.0 - effect * 0.18;
 
-    // Снижаем интенсивность красного прилива (0.15 вместо 0.75), чтобы он не выжигал глаза
-    color.r += effect * 0.05 * fireNoise * pulse;
-    // Меньше душим зеленый и синий каналы, сохраняя читаемость игровых текстур
-    color.g *= 1.0 - (effect * 0.15);
-    color.b *= 1.0 - (effect * 0.25);
+    float baseStart = 0.80;
+    float baseEnd = 0.35;
 
-    // --- 4. КОМФОРТНАЯ ВИНЬЕТКА ТЕМНОТЫ (НЕ СЛЕПИТ КРАСНЫМ) ---
-    // Делаем границы виньетки шире, чтобы переход был очень мягким
-    float vignetteStart = mix(0.85, 0.55, effect);
-    float vignetteEnd = mix(0.4, 0.25, effect);
+    // Дополнительная пульсация при приближении
+    float pulse = sin(u_time * 8.0) * 0.5 + 0.5;
+    float pulseStrength = effect * 0.08;
+
+    float vignetteStart = mix(baseStart, 0.55, effect);
+    float vignetteEnd = mix(baseEnd, 0.20, effect);
+
+    vignetteStart += (pulse - 0.5) * pulseStrength;
+    vignetteEnd += (pulse - 0.5) * pulseStrength * 0.4;
+
+    // Маска: 1.0 — видно изображение, 0.0 — чёрный цвет
     float vignette = smoothstep(vignetteStart, vignetteEnd, dist);
 
-    // Вместо ядовито-красного (1.0, 0.0, 0.0) уводим края в глубокий хоррор-дымный цвет
-    // Темно-серый с едва заметным багровым отливом
-    vec3 vignetteColor = vec3(0.08, 0.01, 0.01) * effect;
+    // Постоянное затемнение + дополнительное при приближении
+    float vignetteAlpha = 0.85;
 
-    color.rgb = mix(vignetteColor, color.rgb, vignette);
+    color.rgb = mix(
+            vec3(0.0),
+            color.rgb,
+            mix(1.0, vignette, vignetteAlpha)
+    );
 
     gl_FragColor = color;
 }

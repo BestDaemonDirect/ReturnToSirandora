@@ -11,11 +11,12 @@ import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterAnimationDescription;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 import com.bestdaemon.returntosirandora.graphics.animations.AnimationController2D;
+import com.bestdaemon.returntosirandora.world.objects.BaseObject;
 import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.utils.UPath;
 
 
-public class BaseCharacter {
+public class BaseCharacter extends BaseObject {
     public enum CharacterState {
         NORMAL,
         LOW_HEALTH,
@@ -51,15 +52,10 @@ public class BaseCharacter {
     protected float staminaMax;
 
     // Sprite attr
-    protected float alpha = 1f;
     protected boolean inversedFlipX;
-    protected boolean flipX;
 
-    protected float renderWidth;
-    protected float renderHeight;
 
     // Position
-    protected Rectangle hitbox;
     protected Vector2 velocity;
 
     // Abilities
@@ -170,11 +166,6 @@ public class BaseCharacter {
         return animController.getFrame(deltaTime);
     }
 
-    public float getRenderWidth(){return renderWidth;}
-    public float getRenderHeight(){return renderHeight;}
-
-    public boolean isFlipX(){return flipX;}
-    public float getAlpha(){return alpha;}
 
 
     // Roles
@@ -184,13 +175,17 @@ public class BaseCharacter {
 
 
     // Game logic
-    public boolean isPlayerLost(){return currentState == CharacterState.DEAD || currentState == CharacterState.GHOST;}
-    public CharacterState getCurrentState(){ return currentState;}
+    public boolean isPlayerLost(){
+        return currentState == CharacterState.DEAD || currentState == CharacterState.GHOST;
+    }
+
+    public CharacterState getCurrentState(){
+        return currentState;
+    }
 
 
     // Attributes
     public float getHealthTimer(){return nearDeathTimer;}
-
     public float getHealthMax(){return healthMax;}
     public float getHealth() {return health;}
 
@@ -203,15 +198,6 @@ public class BaseCharacter {
 
 
     // Physic
-    public void setPosition(Vector2 pos){hitbox.setPosition(pos.x, pos.y);}
-    public Vector2 getPosition() {return new Vector2(hitbox.x, hitbox.y);}
-
-    public Rectangle getHitbox() {return hitbox;}
     public Vector2 getVelocity() {return velocity;}
 
-
-    @Override
-    public String toString(){
-        return "<Character: " + description + ">";
-    }
 }

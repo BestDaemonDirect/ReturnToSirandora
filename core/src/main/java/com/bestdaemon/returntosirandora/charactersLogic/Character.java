@@ -10,7 +10,6 @@ import com.badlogic.gdx.utils.ObjectSet;
 
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 import com.bestdaemon.returntosirandora.charactersLogic.effects.BaseEffect;
-import com.bestdaemon.returntosirandora.charactersLogic.effects.StunEffect;
 import com.bestdaemon.returntosirandora.charactersLogic.utils.CharacterListener;
 import com.bestdaemon.returntosirandora.charactersLogic.utils.PerceptStats;
 import com.bestdaemon.returntosirandora.world.tiles.TileBlock;
@@ -92,6 +91,7 @@ public class Character extends BaseCharacter {
     public boolean isMain(){return isMain;}
     public boolean isMoving(){return velocity.len2() > 0.01f;}
     public boolean isRunning(){return isRunning;}
+
 
     // Collisions count
     public int plusTileType(String tileType){
@@ -234,7 +234,7 @@ public class Character extends BaseCharacter {
 
 
     // ** WASD - Moving **
-    protected void controlWASD(float deltaTime) {
+    protected void controlMoving(float deltaTime) {
         // If character dead do nothing
         if (currentState == CharacterState.DEAD) {
             velocity.setZero();
@@ -271,11 +271,11 @@ public class Character extends BaseCharacter {
 
         } else if (isRight && !isStunned) {
             velocity.x = currentSpeed;
-            flipX = !inversedFlipX;
+            isFlipX = !inversedFlipX;
 
         } else if (isLeft && !isStunned) {
             velocity.x = -currentSpeed;
-            flipX = inversedFlipX;
+            isFlipX = inversedFlipX;
 
         } else {
             if (!isNotZero){
@@ -384,29 +384,21 @@ public class Character extends BaseCharacter {
 
     }
 
-    // ** Test case **
-    protected void controlTest(float deltaTime){
-        if (Gdx.input.isKeyJustPressed(Input.Keys.Y)){
-            addEffect(new StunEffect(5));
-        }
-    }
 
 
     // ** Main **
     public void update(float deltaTime) {
-        // delete this soon
-        controlTest(deltaTime);
 
         controlAbilities(deltaTime);
         controlEffects(deltaTime);
 
         controlHealth(deltaTime);
-        controlWASD(deltaTime);
+        controlMoving(deltaTime);
         controlStamina(deltaTime);
 
-        controlAnimation();
-
         controlXY(deltaTime);
+
+        controlAnimation();
 
     }
 

@@ -22,6 +22,7 @@ public class Bootloader {
         Worlds.init();
 
 
+        UAssets.load(ContentPaths.TILE_SHEET_ATLAS, TextureAtlas.class);
         UAssets.load(UPath.images(ContentPaths.STRING_DEFAULT_ATLAS), TextureAtlas.class);
 
         UAssets.load(ContentPaths.UI_ATLAS, TextureAtlas.class);

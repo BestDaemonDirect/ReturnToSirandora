@@ -1,18 +1,10 @@
 package com.bestdaemon.returntosirandora.graphics.renderers;
 
-import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
 
-public class CharacterRenderer {
-    private final Sprite sprite;
-
-
-    public CharacterRenderer(){
-        sprite = new Sprite();
-
-    }
+public class CharacterRenderer extends SpriteObjectRenderer{
 
     public void render(Character player, SpriteBatch batch, float deltaTime){
 
@@ -22,14 +14,14 @@ public class CharacterRenderer {
         float width = player.getRenderWidth();
         float height = player.getRenderHeight();
 
-        float x = player.getPosition().x - width / 4;
+        float x = player.getX() - width / 4;
 
         sprite.setRegion(frame);
 
         sprite.setSize(width, height);
-        sprite.setPosition(x, player.getPosition().y);
+        sprite.setPosition(x, player.getY());
 
-        sprite.setFlip(player.isFlipX(), false);
+        sprite.setFlip(player.isFlipX(), player.isFlipY());
         sprite.setAlpha(player.getAlpha());
 
         sprite.draw(batch);
