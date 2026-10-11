@@ -18,9 +18,11 @@ public class Characters {
         public static CharacterDescription NULLEAN;
         public static CharacterDescription ULTH;
         public static CharacterDescription REDIS;
-        public static CharacterDescription ALGOL;
+        public static CharacterDescription LORD_ALGOL;
         public static CharacterDescription DREADMATRIX;
         public static CharacterDescription LEX_ULTRAMAN;
+        public static CharacterDescription MORIAL;
+        public static CharacterDescription LORD_FRAG;
         public static CharacterDescription PERLIN;
 
         // Survivals

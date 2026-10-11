@@ -12,7 +12,7 @@ import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescrip
 import com.bestdaemon.returntosirandora.charactersLogic.effects.BaseEffect;
 import com.bestdaemon.returntosirandora.charactersLogic.utils.CharacterListener;
 import com.bestdaemon.returntosirandora.charactersLogic.utils.PerceptStats;
-import com.bestdaemon.returntosirandora.world.tiles.TileBlock;
+import com.bestdaemon.returntosirandora.world.entities.tiles.TileBlock;
 import com.bestdaemon.returntosirandora.world.World;
 
 
@@ -40,6 +40,10 @@ public class Character extends BaseCharacter {
 
     // World
     protected final World world;
+
+    private final Array<TileBlock> nearbyStatics = new Array<>();
+    protected int currentHash;
+    protected int lastHash;
 
     // Effects
     protected final Array<BaseEffect> effects = new Array<>();
@@ -81,10 +85,18 @@ public class Character extends BaseCharacter {
         this.nearDeathTimer = SAVE_ME_TIME;
 
         this.world = world;
+
+        this.currentHash = world.getStaticHashId(hitbox.x, hitbox.y);
+        this.lastHash = currentHash;
+
     }
 
     // World
     public World getWorld(){return world;}
+
+    public Array<TileBlock> getNearbyStatics(){
+        return nearbyStatics;
+    }
 
 
     // Public getter
@@ -306,6 +318,23 @@ public class Character extends BaseCharacter {
     }
 
 
+    // Hash
+    private void updateHash(){
+        float x = hitbox.x;
+        float y = hitbox.y;
+
+        currentHash = world.getStaticHashId(x, y);
+
+        if (currentHash != lastHash){
+            lastHash = currentHash;
+
+            nearbyStatics.clear();
+            nearbyStatics.addAll(world.getNearbyStatic(x, y));
+        }
+
+    }
+
+
 
 
     // ** Moving by X & Y axis ** 
@@ -319,7 +348,7 @@ public class Character extends BaseCharacter {
         hitbox.x += velocity.x * deltaTime;
         hitbox.x = MathUtils.clamp(hitbox.x, 0, 6400 - hitbox.width);
 
-        for (TileBlock tile : world.getTiles()){
+        for (TileBlock tile : nearbyStatics){
             if (tile.collisionWithX(this)){
                 touchingTiles.add(tile);
             }
@@ -328,7 +357,7 @@ public class Character extends BaseCharacter {
         hitbox.y += velocity.y * deltaTime;
         hitbox.y = MathUtils.clamp(hitbox.y, 0, 6400 - hitbox.height);
 
-        for (TileBlock tile : world.getTiles()){
+        for (TileBlock tile : nearbyStatics){
             if (tile.collisionWithY(this)){
                 touchingTiles.add(tile);
             }
@@ -385,9 +414,10 @@ public class Character extends BaseCharacter {
     }
 
 
-
     // ** Main **
     public void update(float deltaTime) {
+
+        updateHash();
 
         controlAbilities(deltaTime);
         controlEffects(deltaTime);

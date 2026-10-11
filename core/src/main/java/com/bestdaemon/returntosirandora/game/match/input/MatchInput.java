@@ -52,13 +52,9 @@ public class MatchInput extends InputAdapter{
     // Camera zoom
     @Override 
     public boolean scrolled(float amountX, float amountY){
-        if (player.getCurrentState() == BaseCharacter.CharacterState.GHOST) {
-            camera.changeZoom(amountY * 0.1f);
-            return true;
-        }
+        camera.changeZoom(amountY * 0.1f);
 
-        return false;
-
+        return true;
     }
 
     @Override

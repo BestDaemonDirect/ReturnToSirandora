@@ -41,6 +41,8 @@ public class CharacterDescription extends RTSDescription{
 
 
     // Render
+    private int chrOffsetX = 0;
+    private int chrOffsetY = 0;
     private int chrRenderWidth = 128;
     private int chrRenderHeight = 128;
     private boolean chrInversedFlipX;
@@ -112,6 +114,9 @@ public class CharacterDescription extends RTSDescription{
         // Render
         chrRenderWidth = jsonMeta.getInt("render.width", 128);
         chrRenderHeight = jsonMeta.getInt("render.height", 128);
+        chrOffsetX = jsonMeta.getInt("render.offsetX", 0);
+        chrOffsetY = jsonMeta.getInt("render.offsetY", 0);
+
         chrInversedFlipX = jsonMeta.getBool("render.flipX", false);
 
         // Attribute
@@ -199,6 +204,9 @@ public class CharacterDescription extends RTSDescription{
 
 
     // Render
+    public int getOffsetX(){return chrOffsetX;}
+    public int getOffsetY(){return chrOffsetY;}
+
     public int getRenderWidth(){return chrRenderWidth;}
     public int getRenderHeight(){return chrRenderHeight;}
     public boolean isInversedFlipX(){return chrInversedFlipX;}

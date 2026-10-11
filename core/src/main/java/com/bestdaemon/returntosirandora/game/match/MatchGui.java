@@ -1,5 +1,6 @@
 package com.bestdaemon.returntosirandora.game.match;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -149,8 +150,8 @@ public class MatchGui {
         Character player = match.players.getPlayer();
 
         // Test
-        labelStamina.setText(player.getPosition().toString());
-        labelSpeed.setText((int)player.getSpeed());
+        labelStamina.setText(player.getNearbyStatics().size);
+        labelSpeed.setText(Gdx.graphics.getFramesPerSecond());
 
 
         // Ability

@@ -1,9 +1,10 @@
-package com.bestdaemon.returntosirandora.world.objects;
+package com.bestdaemon.returntosirandora.world.entities;
 
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
-public class BaseObject {
+public class Entity {
     protected Rectangle hitbox;
 
     protected boolean isFlipX;
@@ -13,6 +14,13 @@ public class BaseObject {
 
     protected float renderWidth = 128f;
     protected float renderHeight = 128f;
+
+    protected float renderOffsetX;
+    protected float renderOffsetY;
+
+    public TextureRegion getRegion(float deltaTime){
+        return null;
+    }
 
 
     public float getAlpha(){
@@ -45,6 +53,14 @@ public class BaseObject {
 
     public Vector2 getPosition(){
         return new Vector2(hitbox.x, hitbox.y);
+    }
+
+    public float getOffsetX(){
+        return renderOffsetX;
+    }
+
+    public float getOffsetY(){
+        return renderOffsetY;
     }
 
     public float getX(){

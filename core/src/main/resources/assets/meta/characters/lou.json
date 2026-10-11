@@ -8,6 +8,9 @@
     "class": "TRICKSTER",
     "rarity": "COMMON",
 
+    "render.offsetX": 32,
+    "render.offsetY": 2,
+
     "render.width": 128,
     "render.height": 128,
     "render.flipX": true,

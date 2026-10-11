@@ -7,27 +7,26 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Array;
 
 import com.bestdaemon.returntosirandora.game.GameCamera;
-import com.bestdaemon.returntosirandora.charactersLogic.Character;
 import com.bestdaemon.returntosirandora.game.match.MatchPlayers;
 import com.bestdaemon.returntosirandora.world.World;
-import com.bestdaemon.returntosirandora.world.objects.BaseObject;
-import com.bestdaemon.returntosirandora.world.tiles.TileBlock;
+import com.bestdaemon.returntosirandora.world.entities.Entity;
 
 import java.util.Comparator;
 
 
 public class MatchRenderer {
     private final GameCamera camera;
+    private final MatchPlayers players;
 
     private final SpriteBatch batch;
     private final ShapeRenderer shapeRenderer;
 
     // Render Objects
-    private final Array<BaseObject> renderObjects = new Array<>();
+    private final Array<Entity> renderObjects = new Array<>();
 
-    // Character and WorldObject renderer
-    private final CharacterRenderer characterRenderer;
-    private final SpriteObjectRenderer worldObjectRenderer;
+    // Object renderer
+    private final ObjectRenderer objectRenderer;
+
 
     // Fear renderer
     private final FearRenderer fearRenderer;
@@ -36,9 +35,9 @@ public class MatchRenderer {
     private OrthogonalTiledMapRenderer worldRenderer;
 
     // Y-sort
-    private final Comparator<BaseObject> Y_SORT = new Comparator<>() {
+    private final Comparator<Entity> Y_SORT = new Comparator<>() {
         @Override
-        public int compare(BaseObject baseObject1, BaseObject baseObject2) {
+        public int compare(Entity baseObject1, Entity baseObject2) {
             return Float.compare(baseObject2.getY(), baseObject1.getY());
         }
     };
@@ -46,6 +45,7 @@ public class MatchRenderer {
 
     public MatchRenderer(World world, MatchPlayers players, GameCamera camera) {
         this.camera = camera;
+        this.players = players;
 
         batch = new SpriteBatch();
         shapeRenderer = new ShapeRenderer();
@@ -55,15 +55,10 @@ public class MatchRenderer {
         }
 
         // Renderer
-        characterRenderer = new CharacterRenderer();
-        worldObjectRenderer = new SpriteObjectRenderer();
+        objectRenderer = new ObjectRenderer();
 
         // Post filter
         fearRenderer = new FearRenderer(players.getPlayer(), players.getKiller());
-
-        renderObjects.addAll(players.getAll());
-        renderObjects.addAll(world.getTiles());
-
 
     }
 
@@ -76,6 +71,11 @@ public class MatchRenderer {
             worldRenderer.render();
         }
 
+        // Update entities
+        renderObjects.clear();
+        renderObjects.addAll(players.getAll());
+        renderObjects.addAll(players.getPlayer().getNearbyStatics());
+
 
         batch.setProjectionMatrix(camera.getCombined());
         batch.begin();
@@ -83,12 +83,8 @@ public class MatchRenderer {
         // Y-sort
         renderObjects.sort(Y_SORT);
 
-        for (BaseObject object : renderObjects) {
-            if (object instanceof Character character) {
-                characterRenderer.render(character, batch, deltaTime);
-            } else if (object instanceof TileBlock tileObject) {
-                worldObjectRenderer.render(tileObject, batch);
-            }
+        for (Entity object : renderObjects) {
+            objectRenderer.render(object, batch, deltaTime);
         }
 
         batch.end();
@@ -106,7 +102,7 @@ public class MatchRenderer {
 
         shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
 
-        for (BaseObject object : renderObjects) {
+        for (Entity object : renderObjects) {
             Rectangle hitbox = object.getHitbox();
 
             shapeRenderer.rect(hitbox.x, hitbox.y, hitbox.width, hitbox.height);

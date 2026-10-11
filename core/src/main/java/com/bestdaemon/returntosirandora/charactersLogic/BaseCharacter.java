@@ -11,12 +11,12 @@ import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterAnimationDescription;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 import com.bestdaemon.returntosirandora.graphics.animations.AnimationController2D;
-import com.bestdaemon.returntosirandora.world.objects.BaseObject;
+import com.bestdaemon.returntosirandora.world.entities.Entity;
 import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.utils.UPath;
 
 
-public class BaseCharacter extends BaseObject {
+public class BaseCharacter extends Entity {
     public enum CharacterState {
         NORMAL,
         LOW_HEALTH,
@@ -99,6 +99,9 @@ public class BaseCharacter extends BaseObject {
         this.healthMax = description.getHealth();
         this.health = healthMax;
 
+        this.renderOffsetX = description.getOffsetX();
+        this.renderOffsetY = description.getOffsetY();
+
         this.renderWidth = description.getRenderWidth();
         this.renderHeight = description.getRenderHeight();
         this.inversedFlipX = description.isInversedFlipX();
@@ -162,7 +165,8 @@ public class BaseCharacter extends BaseObject {
     }
 
     // For render
-    public TextureRegion getFrame(float deltaTime){
+    @Override
+    public TextureRegion getRegion(float deltaTime){
         return animController.getFrame(deltaTime);
     }
 

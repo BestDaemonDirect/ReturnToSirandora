@@ -9,7 +9,6 @@ import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapObjects;
 import com.badlogic.gdx.maps.MapProperties;
 import com.badlogic.gdx.maps.objects.PointMapObject;
-import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.TiledMapTile;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
@@ -21,11 +20,11 @@ import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
 
-import com.bestdaemon.returntosirandora.world.tiles.BushTile;
-import com.bestdaemon.returntosirandora.world.tiles.FastTile;
-import com.bestdaemon.returntosirandora.world.tiles.SlowTile;
-import com.bestdaemon.returntosirandora.world.tiles.SolidTile;
-import com.bestdaemon.returntosirandora.world.tiles.TileBlock;
+import com.bestdaemon.returntosirandora.world.entities.tiles.BushTile;
+import com.bestdaemon.returntosirandora.world.entities.tiles.FastTile;
+import com.bestdaemon.returntosirandora.world.entities.tiles.SlowTile;
+import com.bestdaemon.returntosirandora.world.entities.tiles.SolidTile;
+import com.bestdaemon.returntosirandora.world.entities.tiles.TileBlock;
 import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.utils.ULogs;
 import com.bestdaemon.utils.UPath;
@@ -35,12 +34,10 @@ import com.bestdaemon.utils.UPath;
 public class World {
     public static final float TILE_SIZE = 64f;
 
-    // Atlas
+    // Map and atlas
     private TextureAtlas tileAtlas;
 
     private TiledMap map;
-    private final Array<TileBlock> tiles = new Array<>();
-
 
 
     // Spawn points
@@ -49,7 +46,7 @@ public class World {
     private final Array<Vector2> killerSpawns = new Array<>();
 
     // Spatial hash
-    private final SpatialHash spatialHash = new SpatialHash();
+    private final SpatialHash<TileBlock> staticHash = new SpatialHash<>();
 
 
 
@@ -100,6 +97,9 @@ public class World {
                 float width = properties.get("rectWidth", TILE_SIZE, Float.class);
                 float height = properties.get("rectHeight", TILE_SIZE, Float.class);
 
+                float offsetX = properties.get("offsetX", 0f, Float.class);
+                float offsetY = properties.get("offsetY", 0f, Float.class);
+
                 float renderWidth = properties.get("renderWidth", TILE_SIZE, Float.class);
                 float renderHeight = properties.get("renderHeight", TILE_SIZE, Float.class);
 
@@ -110,6 +110,7 @@ public class World {
             
                 TileBlock tileBlock = switch (blockType) {
                     case "none" -> new TileBlock(x * TILE_SIZE, y * TILE_SIZE, width, height);
+
                     case "solid" -> new SolidTile(x * TILE_SIZE, y * TILE_SIZE, width, height);
                     case "fast" -> new FastTile(x * TILE_SIZE, y * TILE_SIZE, width, height);
                     case "slow" -> new SlowTile(x * TILE_SIZE, y * TILE_SIZE, width, height);
@@ -119,18 +120,19 @@ public class World {
                 };
 
                 if (tileBlock != null){
-                    tileBlock.setContent(region, renderWidth, renderHeight);
-                    tiles.add(tileBlock);
+                    tileBlock.setContent(region, renderWidth, renderHeight, offsetX, offsetY);
+
+                    staticHash.putEntity(tileBlock);
                 }
             }
         }
-
     }
 
 
     // Get points
     public void createSpawns(){
         MapLayer layer = map.getLayers().get("spawn-points");
+
         if (layer == null){
             return;
         }
@@ -151,11 +153,11 @@ public class World {
                     );
                 }
             }
-
         }
     }
 
 
+    // Spawn points
     public Array<Vector2> getSurvivalSpawns(){
         return survivalSpawns;
     }
@@ -169,15 +171,25 @@ public class World {
     }
 
 
-    public Array<TileBlock> getTiles() {
-        return tiles;
+
+
+    // World objects
+    public int getStaticHashId(float x, float y){
+        return staticHash.getId(x, y);
     }
 
 
+    public Array<TileBlock> getNearbyStatic(float x, float y) {
+        return staticHash.getEntities(x, y);
+    }
+
+
+    // This is map
     public TiledMap getMap() {
         return map;
     }
 
+    // Disposing
     public void dispose() {
         if (map != null) map.dispose();
     }

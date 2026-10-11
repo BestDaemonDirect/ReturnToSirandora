@@ -1,25 +1,29 @@
-package com.bestdaemon.returntosirandora.world.tiles;
+package com.bestdaemon.returntosirandora.world.entities.tiles;
 
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
-import com.bestdaemon.returntosirandora.world.objects.BaseObject;
+import com.bestdaemon.returntosirandora.world.entities.Entity;
 
-public class TileBlock extends BaseObject {
+public class TileBlock extends Entity {
     private TextureRegion region;
    
     public TileBlock(float x, float y, float w, float h){
         hitbox = new Rectangle(x, y, w, h);
     }
 
-    public void setContent(TextureRegion region, float renderWidth, float renderHeight){
+    public void setContent(TextureRegion region, float renderWidth, float renderHeight, float offsetX, float offsetY){
         this.renderWidth = renderWidth;
         this.renderHeight = renderHeight;
+
+        this.renderOffsetX = offsetX;
+        this.renderOffsetY = offsetY;
 
         this.region = region;
     }
 
-    public TextureRegion getRegion(){
+    @Override
+    public TextureRegion getRegion(float deltaTime){
         return region;
     }
 
