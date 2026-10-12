@@ -4,7 +4,7 @@ package com.bestdaemon.returntosirandora.descriptions.characters;
 import com.bestdaemon.returntosirandora.game.RTSDescription;
 
 public class CharacterSkinDescription extends RTSDescription {
-    public enum SkinCategory {
+    public enum SkinRarity {
         NONE,
         COMMON,
         RARE,
@@ -12,16 +12,18 @@ public class CharacterSkinDescription extends RTSDescription {
     }
     
 
-    private final String skinName;
-    private final String skinAtlasPath;
-    private final int skinCost;
+    private String skinName;
+    private String skinAtlasPath;
+    private int skinCost;
 
 
-    private final SkinCategory skinCategory = SkinCategory.NONE;
+    private SkinRarity skinRarity;
 
 
-    public CharacterSkinDescription(String name, String atlasPath, int cost){
+    public CharacterSkinDescription(String name, String atlasPath, int cost, SkinRarity rarity){
         super(false);
+
+        this.skinRarity = rarity;
 
         this.skinName = name;
         this.skinAtlasPath = atlasPath;
@@ -29,16 +31,16 @@ public class CharacterSkinDescription extends RTSDescription {
     }
 
 
-    public String getSkinName() {
+    public String getName() {
         return skinName;
     }
 
-    public int getSkinCost() {
+    public int getCost() {
         return skinCost;
     }
 
-    public SkinCategory getCategory() {
-        return skinCategory;
+    public SkinRarity getRarity() {
+        return skinRarity;
     }
 
     public String getAtlasPath() {

@@ -5,6 +5,7 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.JsonValue;
 
+import com.bestdaemon.returntosirandora.descriptions.characters.CharacterSkinDescription.SkinRarity;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.game.RTSDescription;
 import com.bestdaemon.utils.JsonUtils;
@@ -62,6 +63,9 @@ public class CharacterDescription extends RTSDescription{
     public CharacterDescription() {
         super(true);
 
+        chrAbility1 = NULL_ABILITY;
+        chrAbility2 = NULL_ABILITY;
+
     }
 
     public CharacterDescription(String stubId) {
@@ -89,10 +93,10 @@ public class CharacterDescription extends RTSDescription{
         chrName = jsonMeta.getStr("name", "Base Character");
         chrDesc = jsonMeta.getStr("desc", "...");
 
-        // Types
-        chrRole = jsonMeta.getEnum("type", CharacterRole.class, CharacterRole.NONE);
-        chrClass = jsonMeta.getEnum("class", CharacterClass.class, CharacterClass.NONE);
-        chrRarity = jsonMeta.getEnum("rarity", CharacterRarity.class, CharacterRarity.COMMON);
+        // Role - Class - Rarity
+        chrRole = getEnum(jsonMeta.getStr("type"), CharacterRole.class, CharacterRole.NONE);
+        chrClass = getEnum(jsonMeta.getStr("class"), CharacterClass.class, CharacterClass.NONE);
+        chrRarity = getEnum(jsonMeta.getStr("rarity"), CharacterRarity.class, CharacterRarity.COMMON);
 
         // Assets
         chrAtlasPath = jsonMeta.getStr("path.atlas", ContentPaths.STRING_DEFAULT_ATLAS);
@@ -130,6 +134,20 @@ public class CharacterDescription extends RTSDescription{
     }
 
 
+    // Enum util
+    private <T extends Enum<T>> T getEnum(String name, Class<T> enumClass, T defaultValue){
+        if (name == null){
+            return defaultValue;
+        }
+
+        try {
+            return Enum.valueOf(enumClass, name);
+        } catch (IllegalArgumentException exc){
+            return defaultValue;
+        }
+    }
+
+
     // Skins
     private void readSkinsListDict(JsonValue value){
         if (value == null || !value.isArray()){
@@ -144,7 +162,9 @@ public class CharacterDescription extends RTSDescription{
             String atlasPath = skins.getString("atlasPath", ContentPaths.STRING_DEFAULT_ATLAS);
             int cost = skins.getInt("cost", 0);
 
-            chrSkins.add(new CharacterSkinDescription(name, atlasPath, cost));
+            SkinRarity rarity = getEnum(skins.getString("rarity", "NONE"), SkinRarity.class, SkinRarity.NONE);
+
+            chrSkins.add(new CharacterSkinDescription(name, atlasPath, cost, rarity));
         }
     }
 
