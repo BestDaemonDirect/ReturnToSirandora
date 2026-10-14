@@ -13,7 +13,7 @@ public class SpatialHash<T extends Entity> {
 
     private final IntMap<Array<T>> hashGrid = new IntMap<>();
 
-    private final Array<T> tempObjects = new Array<>();
+    private final Array<T> tempList = new Array<>();
 
 
     public SpatialHash(){
@@ -55,7 +55,7 @@ public class SpatialHash<T extends Entity> {
 
 
     public Array<T> getEntities(float x, float y){
-        tempObjects.clear();
+        tempList.clear();
 
 
         int cellX = MathUtils.floor(x / cellSize);
@@ -69,8 +69,8 @@ public class SpatialHash<T extends Entity> {
 
                 if (oList != null) {
                     for (T object : oList) {
-                        if (!tempObjects.contains(object, true)) {
-                            tempObjects.add(object);
+                        if (!tempList.contains(object, true)) {
+                            tempList.add(object);
                         }
                     }
                 }
@@ -78,7 +78,7 @@ public class SpatialHash<T extends Entity> {
         }
 
 
-        return tempObjects;
+        return tempList;
     }
 
 

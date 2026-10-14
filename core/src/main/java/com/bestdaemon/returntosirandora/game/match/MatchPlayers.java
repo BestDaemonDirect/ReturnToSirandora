@@ -30,7 +30,7 @@ public class MatchPlayers {
     public MatchPlayers(CharacterDescription playerDescription, World world) {
         this.world = world;
 
-        this.player = new Character(playerDescription, world, true);
+        this.player = new Character(playerDescription, world);
 
         availableKillerSP.addAll(world.getKillerSpawns());
         availableSurvivalSP.addAll(world.getSurvivalSpawns());
@@ -39,23 +39,26 @@ public class MatchPlayers {
         createSelection();
         createKiller();
 
-        if (killer == null){
-            killer = new Character(Characters.NULL_CHARACTER, world);
-        }
     }
 
     private void createKiller(){
+        // Find in player
         if (player.isKiller()){
             killer = player;
             return;
         }
 
+        // Find in characters
         for (Character character : characters){
             if (character.isKiller()){
                 killer = character;
                 break;
             }
+        }
 
+        // If null
+        if (killer == null){
+            killer = new Character(Characters.NULL_CHARACTER, world);
         }
     }
 

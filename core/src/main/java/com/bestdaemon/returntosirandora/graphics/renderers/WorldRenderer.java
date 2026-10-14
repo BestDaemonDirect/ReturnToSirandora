@@ -14,9 +14,10 @@ import com.bestdaemon.returntosirandora.world.entities.Entity;
 import java.util.Comparator;
 
 
-public class MatchRenderer {
+public class WorldRenderer {
     private final GameCamera camera;
     private final MatchPlayers players;
+
 
     private final SpriteBatch batch;
     private final ShapeRenderer shapeRenderer;
@@ -34,16 +35,22 @@ public class MatchRenderer {
     // It can be Null or not
     private OrthogonalTiledMapRenderer worldRenderer;
 
-    // Y-sort
-    private final Comparator<Entity> Y_SORT = new Comparator<>() {
+    // Sort
+    private final Comparator<Entity> RENDER_SORT = new Comparator<>() {
         @Override
-        public int compare(Entity baseObject1, Entity baseObject2) {
-            return Float.compare(baseObject2.getY(), baseObject1.getY());
+        public int compare(Entity a, Entity b) {
+            int zCompare = Integer.compare(a.zIndex, b.zIndex);
+
+            if (zCompare != 0) {
+                return zCompare;
+            }
+
+            return Float.compare(b.getY(), a.getY());
         }
     };
 
 
-    public MatchRenderer(World world, MatchPlayers players, GameCamera camera) {
+    public WorldRenderer(World world, MatchPlayers players, GameCamera camera) {
         this.camera = camera;
         this.players = players;
 
@@ -63,25 +70,28 @@ public class MatchRenderer {
     }
 
 
+    public void resize(int width, int height){
+        fearRenderer.resize(width, height);
+    }
+
+
     public void render(float deltaTime) {
-        fearRenderer.begin();
-
-        if (worldRenderer != null){
-            worldRenderer.setView(camera.getOrtho());
-            worldRenderer.render();
-        }
-
         // Update entities
         renderObjects.clear();
         renderObjects.addAll(players.getAll());
         renderObjects.addAll(players.getPlayer().getNearbyStatics());
 
 
+        // Begin
+        //fearRenderer.begin();
+
+
+        // Rendering
         batch.setProjectionMatrix(camera.getCombined());
         batch.begin();
 
         // Y-sort
-        renderObjects.sort(Y_SORT);
+        renderObjects.sort(RENDER_SORT);
 
         for (Entity object : renderObjects) {
             objectRenderer.render(object, batch, deltaTime);
@@ -89,10 +99,10 @@ public class MatchRenderer {
 
         batch.end();
 
-        fearRenderer.end();
+        //fearRenderer.end();
 
         // Render frame
-        fearRenderer.render(deltaTime);
+        //fearRenderer.render(deltaTime);
 
 
     }

@@ -1,7 +1,8 @@
 package com.bestdaemon.returntosirandora.game.match;
 
+import com.bestdaemon.returntosirandora.charactersLogic.Character;
 import com.bestdaemon.returntosirandora.game.GameCamera;
-import com.bestdaemon.returntosirandora.graphics.renderers.MatchRenderer;
+import com.bestdaemon.returntosirandora.graphics.renderers.WorldRenderer;
 
 import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
@@ -23,7 +24,7 @@ public class Match {
     // Only this is private
     private final GameMode gameMode;
     private final MatchAudio audio;
-    private final MatchRenderer renderer;
+    private final WorldRenderer renderer;
 
     // Redirect
     private boolean goToMenu;
@@ -47,7 +48,7 @@ public class Match {
         gameCamera = new GameCamera();
 
         // Renderer
-        renderer = new MatchRenderer(world, players, gameCamera);
+        renderer = new WorldRenderer(world, players, gameCamera);
 
         // GameMode
         gameMode = new GameModeTimeDealer();
@@ -58,7 +59,9 @@ public class Match {
 
 
     public void update(float deltaTime) {
-        players.getPlayer().update(deltaTime);
+        for (Character character : players.getAll()){
+            character.update(deltaTime);
+        }
 
         gameCamera.update(deltaTime, players.getPlayer().getPosition());
         
@@ -75,6 +78,7 @@ public class Match {
 
     public void resize(int width, int height) {
         gameCamera.resize(width, height);
+        renderer.resize(width, height);
     }
 
     public void render(float deltaTime) {

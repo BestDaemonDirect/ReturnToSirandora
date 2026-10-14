@@ -35,6 +35,8 @@ public class CharacterDescription extends RTSDescription{
     private String chrDesc = "...";
 
     // Content
+    private String chrSaveThemePath = ContentPaths.STRING_NULL_MUSIC;
+    private String chrLastThemePath = ContentPaths.STRING_NULL_MUSIC;
     private String chrChaseThemePath = ContentPaths.STRING_NULL_MUSIC;
     private String chrPortraitPath = ContentPaths.STRING_DEFAULT_PORTRAIT_ID;
     private String chrAtlasPath = ContentPaths.STRING_DEFAULT_ATLAS;
@@ -101,7 +103,10 @@ public class CharacterDescription extends RTSDescription{
         // Assets
         chrAtlasPath = jsonMeta.getStr("path.atlas", ContentPaths.STRING_DEFAULT_ATLAS);
         chrPortraitPath = jsonMeta.getStr("path.portrait", ContentPaths.STRING_DEFAULT_PORTRAIT_ID);
+
         chrChaseThemePath = jsonMeta.getStr("path.chaseTheme", ContentPaths.STRING_NULL_MUSIC);
+        chrLastThemePath = jsonMeta.getStr("path.lpsTheme", ContentPaths.STRING_NULL_MUSIC);
+        chrSaveThemePath = jsonMeta.getStr("path.saveTheme", ContentPaths.STRING_NULL_MUSIC);
 
         // TitleDescription
         chrTitle = jsonMeta.getStr("title");
@@ -257,6 +262,8 @@ public class CharacterDescription extends RTSDescription{
     public String getAtlasPath() {return chrAtlasPath;}
 
     public String getChaseThemePath() {return chrChaseThemePath;}
+    public String getSaveThemePath(){return chrSaveThemePath;}
+    public String getLastThemePath(){return chrLastThemePath;}
 
     public Array<CharacterAnimationDescription> getAnimations(){ return chrAnimations;}
 

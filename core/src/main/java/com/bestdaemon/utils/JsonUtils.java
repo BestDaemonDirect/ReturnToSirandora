@@ -80,20 +80,4 @@ public class JsonUtils {
         return value == null ? defaultValue : value.asBoolean();
     }
 
-    public <T extends Enum<T>> T getEnum(String name, Class<T> enumType) {
-        return getEnum(name, enumType, null);
-    }
-
-    public <T extends Enum<T>> T getEnum(String name, Class<T> enumType, T defaultValue) {
-        JsonValue value = getValue(name);
-        if (value == null || value.isNull()) {
-            return defaultValue;
-        }
-        
-        try {
-            return getJson().readValue(enumType, value);
-        } catch (Exception e) {
-            return defaultValue; 
-        }
-    }
 }

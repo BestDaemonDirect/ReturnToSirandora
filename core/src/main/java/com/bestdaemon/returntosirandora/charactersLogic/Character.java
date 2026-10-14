@@ -67,20 +67,12 @@ public class Character extends BaseCharacter {
     public boolean isExhausted;
     public boolean isInfiniteStamina;
     public boolean isStunned;
-    public boolean isNotZero;
     public boolean isGhost;
 
-    // Main player
-    protected boolean isMain;
 
-    public Character(CharacterDescription character, World world){
-        this(character, world, false);
-    }
-
-    public Character(CharacterDescription character, World world, boolean isMain) {
+    public Character(CharacterDescription character, World world) {
         super(character);
 
-        this.isMain = isMain;
 
         this.nearDeathTimer = SAVE_ME_TIME;
 
@@ -88,6 +80,8 @@ public class Character extends BaseCharacter {
 
         this.currentHash = world.getStaticHashId(hitbox.x, hitbox.y);
         this.lastHash = currentHash;
+
+
 
     }
 
@@ -100,8 +94,7 @@ public class Character extends BaseCharacter {
 
 
     // Public getter
-    public boolean isMain(){return isMain;}
-    public boolean isMoving(){return velocity.len2() > 0.01f;}
+    public boolean isMoving(){return velocity.len2() >= 0.05f;}
     public boolean isRunning(){return isRunning;}
 
 
@@ -278,7 +271,7 @@ public class Character extends BaseCharacter {
         boolean isLeft = Gdx.input.isKeyPressed(Input.Keys.A);
         boolean isRight = Gdx.input.isKeyPressed(Input.Keys.D);
 
-        if ((isLeft && isRight) && !isStunned && !isNotZero){
+        if ((isLeft && isRight) && !isStunned){
             velocity.x = 0;
 
         } else if (isRight && !isStunned) {
@@ -290,9 +283,8 @@ public class Character extends BaseCharacter {
             isFlipX = inversedFlipX;
 
         } else {
-            if (!isNotZero){
-                velocity.x = 0;
-            }
+            velocity.x = 0;
+
 
         }
 
@@ -300,7 +292,7 @@ public class Character extends BaseCharacter {
         boolean isUp = Gdx.input.isKeyPressed(Input.Keys.W);
         boolean isDown = Gdx.input.isKeyPressed(Input.Keys.S);
 
-        if ((isUp && isDown) && !isStunned && !isNotZero){
+        if ((isUp && isDown) && !isStunned){
             velocity.y = 0;
 
         } else if (isUp && !isStunned) {
@@ -309,9 +301,8 @@ public class Character extends BaseCharacter {
         } else if (isDown && !isStunned) {
             velocity.y = -currentSpeed;
         } else {
-            if (!isNotZero) {
-                velocity.y = 0;
-            }
+            velocity.y = 0;
+
         }
 
 

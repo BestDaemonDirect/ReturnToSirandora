@@ -10,7 +10,13 @@ public class Entity {
     protected boolean isFlipX;
     protected boolean isFlipY;
 
-    protected float alpha = 1f;
+    public float r = 1f;
+    public float g = 1f;
+    public float b = 1f;
+
+    public float a = 1f;
+
+    public int zIndex = 0;
 
     protected float renderWidth = 128f;
     protected float renderHeight = 128f;
@@ -22,10 +28,6 @@ public class Entity {
         return null;
     }
 
-
-    public float getAlpha(){
-        return alpha;
-    }
 
 
     public boolean isFlipX(){return isFlipX;}
@@ -39,7 +41,9 @@ public class Entity {
         return renderHeight;
     }
 
-    public Rectangle getHitbox(){return hitbox;}
+    public Rectangle getHitbox(){
+        return hitbox;
+    }
 
     public void setPosition(float x, float y){
         hitbox.x = x;

@@ -2,9 +2,15 @@ tiles.png
 size: 128, 128
 filter: Nearest, Nearest
 repeat: none
-wallTile0
-    xy: 64, 64
-    size: 64, 64
-wallTile1
-    xy: 144, 48
-    size: 64, 80
+tile0
+    xy: 48, 80
+    size: 32, 32
+tile1
+    xy: 112, 80
+    size: 32, 32
+tile2
+    xy: 176, 80
+    size: 32, 32
+tile3
+    xy: 112, 128
+    size: 32, 32

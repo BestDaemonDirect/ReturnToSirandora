@@ -10,10 +10,12 @@ public class GhostEffect extends BaseEffect{
     @Override
     public void onApply(Character player) {
         player.isGhost = true;
+        player.zIndex = 1;
     }
 
     @Override
     public void onRemove(Character player) {
         player.isGhost = false;
+        player.zIndex = 0;
     }
 }

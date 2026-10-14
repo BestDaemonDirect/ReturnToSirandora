@@ -1,11 +1,11 @@
 package com.bestdaemon.returntosirandora.graphics.renderers;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.FrameBuffer;
-import com.badlogic.gdx.graphics.glutils.GLFrameBuffer.FrameBufferBuilder;
 import com.badlogic.gdx.graphics.glutils.ShaderProgram;
 import com.badlogic.gdx.utils.Disposable;
 import com.bestdaemon.returntosirandora.charactersLogic.Character;
@@ -13,30 +13,30 @@ import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.utils.DistanceUtils;
 
 public class FearRenderer implements Disposable {
+
     private FrameBuffer frameBuffer;
-    private ShaderProgram shaderProgram;
+    private TextureRegion fboRegion;
 
-    private SpriteBatch batch;
+    private final ShaderProgram shaderProgram;
+    private final SpriteBatch batch;
 
+    private int width;
+    private int height;
 
-    private final int width;
-    private final int height;
-
-    private Character player;
-    private Character killer;
+    private final Character player;
+    private final Character killer;
 
     private float time;
     private float proximity = 0;
 
     public FearRenderer(Character player, Character killer){
+        // Condition for shader
+        this.player = player;
+        this.killer = killer;
 
         // Resolution
         width = Gdx.graphics.getWidth();
         height = Gdx.graphics.getHeight();
-
-
-        this.player = player;
-        this.killer = killer;
 
 
         // Shader
@@ -45,21 +45,39 @@ public class FearRenderer implements Disposable {
         batch = new SpriteBatch();
         batch.setShader(shaderProgram);
 
-        FrameBufferBuilder fboBuilder = new FrameBufferBuilder((int)(width * 1.8), (int)(height * 1.8));
-        fboBuilder.addBasicColorTextureAttachment(Pixmap.Format.RGBA8888);
+        frameBuffer = new FrameBuffer(Pixmap.Format.RGB888, width, height, false);
 
-        frameBuffer = fboBuilder.build();
+        fboRegion = new TextureRegion(frameBuffer.getColorBufferTexture());
+        fboRegion.flip(false, true);
 
+    }
+
+    public void resize(int width, int height) {
+        this.width = width;
+        this.height = height;
+
+        frameBuffer.dispose();
+
+        frameBuffer = new FrameBuffer(Pixmap.Format.RGBA8888, width, height, false);
+
+        fboRegion = new TextureRegion(frameBuffer.getColorBufferTexture());
+        fboRegion.flip(false, true);
 
     }
 
     public void begin(){
         frameBuffer.begin();
+
+        Gdx.gl20.glClearColor(0.7f, 0.7f, 0.7f, 1.0f);
+        Gdx.gl20.glClear(GL20.GL_COLOR_BUFFER_BIT);
     }
 
     public void end(){
         frameBuffer.end();
+
+
     }
+
 
 
     public void render(float deltaTime){
@@ -76,8 +94,6 @@ public class FearRenderer implements Disposable {
         shaderProgram.setUniformf("u_time", time);
         shaderProgram.setUniformf("u_proximity", proximity);
 
-        TextureRegion fboRegion = new TextureRegion(frameBuffer.getColorBufferTexture());
-        fboRegion.flip(false, true);
 
         batch.draw(fboRegion, 0, 0, width, height);
 

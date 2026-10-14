@@ -21,7 +21,8 @@ public class ObjectRenderer {
         sprite.setPosition(object.getX() - object.getOffsetX(), object.getY() - object.getOffsetY());
 
         sprite.setFlip(object.isFlipX(), object.isFlipY());
-        sprite.setAlpha(object.getAlpha());
+
+        sprite.setColor(object.r, object.g, object.b, object.a);
 
         sprite.draw(batch);
 
