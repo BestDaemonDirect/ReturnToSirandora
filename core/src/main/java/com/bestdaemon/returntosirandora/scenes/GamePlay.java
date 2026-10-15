@@ -14,7 +14,7 @@ public class GamePlay extends BaseScene {
     @Override
     public void create(String sceneName) {
 
-        match = new Match(router.getSceneData().get("chrId"), router.getSceneData().get("mapId"));
+        match = new Match();
         matchGui = new MatchGui(match, mainStage);
         matchInput = new MatchInput(match);
         

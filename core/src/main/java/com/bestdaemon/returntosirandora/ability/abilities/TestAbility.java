@@ -1,7 +1,7 @@
-package com.bestdaemon.returntosirandora.abilityLogic.abilities;
+package com.bestdaemon.returntosirandora.ability.abilities;
 
-import com.bestdaemon.returntosirandora.abilityLogic.AbilityManager;
-import com.bestdaemon.returntosirandora.charactersLogic.Character;
+import com.bestdaemon.returntosirandora.ability.AbilityManager;
+import com.bestdaemon.returntosirandora.character.Character;
 
 public class TestAbility implements BaseAbility {
     private final AbilityManager manager;

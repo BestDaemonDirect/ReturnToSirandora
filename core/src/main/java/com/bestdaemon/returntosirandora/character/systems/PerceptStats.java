@@ -1,4 +1,4 @@
-package com.bestdaemon.returntosirandora.charactersLogic.utils;
+package com.bestdaemon.returntosirandora.character.systems;
 
 public class PerceptStats {
     private float percent = 1f;

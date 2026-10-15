@@ -1,4 +1,4 @@
-package com.bestdaemon.returntosirandora.charactersLogic;
+package com.bestdaemon.returntosirandora.character;
 
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -6,7 +6,11 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
 
-import com.bestdaemon.returntosirandora.abilityLogic.AbilityManager;
+import com.bestdaemon.returntosirandora.ability.AbilityManager;
+
+import com.bestdaemon.returntosirandora.character.systems.HealthSystem;
+import com.bestdaemon.returntosirandora.character.systems.StaminaSystem;
+
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterAnimationDescription;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
@@ -17,39 +21,24 @@ import com.bestdaemon.utils.UPath;
 
 
 public class BaseCharacter extends Entity {
-    public enum CharacterState {
-        NORMAL,
-        LOW_HEALTH,
-        ALMOST_DEAD,
-        DEAD,
-        GHOST
-    }
-
-
     // Meta
     public final CharacterDescription description;
 
-    // Character state
-    protected CharacterState currentState = CharacterState.NORMAL;
-
     // Health
-    protected float nearDeathTimer;
-
-    protected float health;
-    protected float healthMax;
+    protected final HealthSystem health;
 
     // Speed
     protected float speed;
     protected float currentSpeed;
+    protected boolean isRunning;
 
     // Stamina
-    protected float staminaTimer;
+    protected final StaminaSystem stamina;
 
-    protected float staminaRegen;
-    protected float staminaDrain;
+    // Ghost and stun
+    protected boolean isStunned;
+    protected boolean isGhost;
 
-    protected float stamina;
-    protected float staminaMax;
 
     // Sprite attr
     protected boolean inversedFlipX;
@@ -65,7 +54,6 @@ public class BaseCharacter extends Entity {
     // Animation
     private final AnimationController2D animController;
 
-    // Can animation work with his basic animation condition?
     protected boolean isBasicCondition = true;
 
     public final String DEAD_ANIM = "dead";
@@ -90,14 +78,14 @@ public class BaseCharacter extends Entity {
 
         this.speed = description.getSpeed();
 
-        this.staminaDrain = description.getStaminaDrain();
-        this.staminaRegen = description.getStaminaRegen();
+        // Component Stamina
+        this.stamina = new StaminaSystem(
+                description.getStamina(),
+                description.getStaminaDrain(),
+                description.getStaminaRegen());
 
-        this.staminaMax = description.getStamina();
-        this.stamina = staminaMax;
-
-        this.healthMax = description.getHealth();
-        this.health = healthMax;
+        // Component Health
+        this.health = new HealthSystem(description.getHealth());
 
         this.renderOffsetX = description.getOffsetX();
         this.renderOffsetY = description.getOffsetY();
@@ -180,23 +168,60 @@ public class BaseCharacter extends Entity {
 
     // Game logic
     public boolean isPlayerLost(){
-        return currentState == CharacterState.DEAD || currentState == CharacterState.GHOST;
+        return health.isLost();
     }
 
-    public CharacterState getCurrentState(){
-        return currentState;
+    public HealthSystem.State getState(){
+        return health.getState();
+    }
+
+    // Component
+    public HealthSystem getHealthSystem(){
+        return health;
+    }
+
+    public StaminaSystem getStaminaSystem(){
+        return stamina;
     }
 
 
     // Attributes
-    public float getHealthTimer(){return nearDeathTimer;}
-    public float getHealthMax(){return healthMax;}
-    public float getHealth() {return health;}
+    public void setStun(boolean isStunned){
+        this.isStunned = isStunned;
+    }
+
+    public boolean isStunned(){
+        return isStunned;
+    }
+
+    public void setGhost(boolean isGhost){
+        this.isGhost = isGhost;
+    }
+
+    public boolean isGhost(){
+        return isGhost;
+    }
+
+    public boolean isMoving(){
+        return velocity.len2() >= 0.05f;
+    }
+
+    public boolean canMoving(){
+        return !health.isDead() && !isStunned;
+    }
+
+    public boolean isRunning(){
+        return isRunning;
+    }
+
+    public float getHealthTimer(){return health.getTimer();}
+    public float getHealthMax(){return health.getHealthMax();}
+    public float getHealth() {return health.getHealth();}
 
 
-    public float getStamina() {return stamina;}
-    public float getMaxStamina(){return staminaMax;}
-    public float getStaminaTimer(){return staminaTimer;}
+    public float getStamina() {return stamina.getStamina();}
+    public float getMaxStamina(){return stamina.getStaminaMax();}
+    public float getStaminaTimer(){return stamina.getStaminaTimer();}
 
     public float getSpeed(){return currentSpeed;}
 

@@ -8,7 +8,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.FrameBuffer;
 import com.badlogic.gdx.graphics.glutils.ShaderProgram;
 import com.badlogic.gdx.utils.Disposable;
-import com.bestdaemon.returntosirandora.charactersLogic.Character;
+import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.utils.DistanceUtils;
 

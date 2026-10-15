@@ -6,12 +6,10 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 
 import com.bestdaemon.returntosirandora.GameApplication;
-import com.bestdaemon.returntosirandora.game.RTSRouter;
 
 
 public class BaseScene implements SceneInterface{
 
-    public RTSRouter router;
     public Stage mainStage;
 
     private boolean isStageDebug;
@@ -23,7 +21,6 @@ public class BaseScene implements SceneInterface{
     @Override
     public BaseScene initScene() {
 
-        router = GameApplication.instance.router;
 
         mainStage = new Stage(new ScreenViewport());
 

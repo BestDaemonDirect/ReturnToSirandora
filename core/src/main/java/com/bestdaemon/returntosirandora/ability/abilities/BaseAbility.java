@@ -1,6 +1,6 @@
-package com.bestdaemon.returntosirandora.abilityLogic.abilities;
+package com.bestdaemon.returntosirandora.ability.abilities;
 
-import com.bestdaemon.returntosirandora.charactersLogic.Character;
+import com.bestdaemon.returntosirandora.character.Character;
 
 public interface BaseAbility {
     void onApply(Character player);

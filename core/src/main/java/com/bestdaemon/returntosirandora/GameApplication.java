@@ -1,7 +1,6 @@
 package com.bestdaemon.returntosirandora;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Graphics.DisplayMode;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.GL20;
 import com.bestdaemon.returntosirandora.game.RTSRouter;
@@ -12,7 +11,11 @@ public class GameApplication extends Game {
 
     public static GameApplication instance;
 
-    public RTSRouter router;
+    private RTSRouter router;
+
+    public void setScene(String sceneName){
+        router.setScene(sceneName);
+    }
 
 
     @Override
@@ -53,23 +56,7 @@ public class GameApplication extends Game {
     }
 
 
-    // Delete this soon
-    public void setFps(int fps) {
-        Gdx.graphics.setForegroundFPS(fps);
-    }
 
-    public void setVsync(boolean vsync) {
-        Gdx.graphics.setVSync(vsync);
-    }
-
-    public void setFullscreen(boolean fullscreen) {
-        DisplayMode defaultMode = Gdx.graphics.getDisplayMode();
-        if (fullscreen) {
-            Gdx.graphics.setFullscreenMode(defaultMode);
-        } else {
-            Gdx.graphics.setWindowedMode((int) (defaultMode.width * 0.8), (int) (defaultMode.height * 0.8));
-        }
-    }
 
 
 }

@@ -1,6 +1,5 @@
 package com.bestdaemon.returntosirandora.game.match;
 
-import com.bestdaemon.returntosirandora.charactersLogic.Character;
 import com.bestdaemon.returntosirandora.game.GameCamera;
 import com.bestdaemon.returntosirandora.graphics.renderers.WorldRenderer;
 
@@ -26,13 +25,12 @@ public class Match {
     private final MatchAudio audio;
     private final WorldRenderer renderer;
 
-    // Redirect
-    private boolean goToMenu;
-   
 
-    public Match(String chrId, String mapId) {
-        WorldDescription worldDescription = Worlds.get(mapId != null ? mapId : "castle");
-        CharacterDescription characterDescription = Characters.get(chrId != null ? chrId : "lou");
+
+    public Match() {
+        WorldDescription worldDescription = Worlds.get("castle");
+        CharacterDescription characterDescription = Characters.get("lou");
+
 
         // World
         world = new World(worldDescription);
@@ -55,24 +53,16 @@ public class Match {
 
     }
 
-    public boolean isGoToMenu(){return goToMenu;}
 
 
     public void update(float deltaTime) {
-        for (Character character : players.getAll()){
-            character.update(deltaTime);
-        }
+        players.getPlayer().update(deltaTime);
 
         gameCamera.update(deltaTime, players.getPlayer().getPosition());
         
         audio.update(deltaTime);
 
         gameMode.update(deltaTime);
-
-        if (gameMode.getState() == GameMode.GameModeState.END){
-            goToMenu = true;
-        }
-
 
     }
 

@@ -6,7 +6,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
-import com.bestdaemon.returntosirandora.charactersLogic.Character;
+import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.world.World;
 
 public class MatchPlayers {

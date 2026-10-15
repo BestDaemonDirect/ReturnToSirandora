@@ -1,7 +1,5 @@
 package com.bestdaemon.returntosirandora.game;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.function.Supplier;
 
 import com.badlogic.gdx.Gdx;
@@ -18,7 +16,6 @@ public class RTSRouter {
 
     // Scene
     private final ObjectMap<String, Supplier<SceneInterface>> sceneDict = new ObjectMap<>();
-    private final HashMap<String, String> sceneData = new HashMap<>();
     private SceneInterface currentScene;
 
     // Scenes
@@ -56,22 +53,9 @@ public class RTSRouter {
     }
 
     public void setScene(String sceneName) {
-        setScene(sceneName, Map.of());
-    }
-
-    public void setScene(String sceneName, Map<String, String> dictInfo) {
         currentName = sceneName;
-        sceneData.clear();
-        sceneData.putAll(dictInfo);
     }
 
-    public String getName() {
-        return currentName;
-    }
-
-    public Map<String, String> getSceneData() {
-        return sceneData;
-    }
 
     public void update(float deltaTime) {
 

@@ -4,7 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.math.MathUtils;
-import com.bestdaemon.returntosirandora.charactersLogic.Character;
+import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
 import com.bestdaemon.returntosirandora.game.RTSOptions;
 import com.bestdaemon.utils.DistanceUtils;

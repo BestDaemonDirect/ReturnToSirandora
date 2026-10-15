@@ -3,12 +3,11 @@ package com.bestdaemon.returntosirandora.game.match.input;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.math.Vector2;
-import com.bestdaemon.returntosirandora.abilityLogic.AbilityManager.AbilityType;
-import com.bestdaemon.returntosirandora.charactersLogic.BaseCharacter;
+import com.bestdaemon.returntosirandora.ability.AbilityManager.AbilityType;
 import com.bestdaemon.returntosirandora.game.GameCamera;
 import com.bestdaemon.returntosirandora.game.match.Match;
 
-import com.bestdaemon.returntosirandora.charactersLogic.Character;
+import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.utils.ULogs;
 
 public class MatchInput extends InputAdapter{

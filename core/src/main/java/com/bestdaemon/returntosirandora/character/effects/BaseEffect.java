@@ -1,6 +1,6 @@
-package com.bestdaemon.returntosirandora.charactersLogic.effects;
+package com.bestdaemon.returntosirandora.character.effects;
 
-import com.bestdaemon.returntosirandora.charactersLogic.Character;
+import com.bestdaemon.returntosirandora.character.Character;
 
 public class BaseEffect {
     protected float timer;

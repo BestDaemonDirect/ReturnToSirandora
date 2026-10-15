@@ -29,8 +29,8 @@ Character anim notation
             "attribute.coolDown": 15,
 
             "class": [
-                {"name": "com.bestdaemon.returntosirandora.abilityLogic.abilities.SpeedBoost"},
-                {"name": "com.bestdaemon.returntosirandora.abilityLogic.abilities.InfiniteStamina"}
+                {"name": "com.bestdaemon.returntosirandora.ability.abilities.SpeedBoost"},
+                {"name": "com.bestdaemon.returntosirandora.ability.abilities.InfiniteStamina"}
             ]
         },
         "ability-2": {

@@ -1,6 +1,6 @@
-package com.bestdaemon.returntosirandora.charactersLogic.effects;
+package com.bestdaemon.returntosirandora.character.effects;
 
-import com.bestdaemon.returntosirandora.charactersLogic.Character;
+import com.bestdaemon.returntosirandora.character.Character;
 
 public class InfiniteStaminaEffect extends BaseEffect{
     public InfiniteStaminaEffect(float duration){
@@ -9,19 +9,18 @@ public class InfiniteStaminaEffect extends BaseEffect{
 
     @Override
     public void onUpdate(Character player, float deltaTime) {
-        player.regenStamina(deltaTime);
-        
+        player.getStaminaSystem().regenStamina(deltaTime);
     }
 
     @Override
     public void onApply(Character player) {
-        player.isInfiniteStamina = true;
-        player.isExhausted = false;
+        player.getStaminaSystem().setInfinity(true);
+        player.getStaminaSystem().setExhausted(false);
     }
 
     @Override
     public void onRemove(Character player) {
-        player.isInfiniteStamina = false;
+        player.getStaminaSystem().setInfinity(false);
         
     }
 }

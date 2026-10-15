@@ -1,9 +1,9 @@
-package com.bestdaemon.returntosirandora.abilityLogic;
+package com.bestdaemon.returntosirandora.ability;
 
-import com.bestdaemon.returntosirandora.abilityLogic.abilities.BaseAbility;
-import com.bestdaemon.returntosirandora.abilityLogic.abilities.TestAbility;
+import com.bestdaemon.returntosirandora.ability.abilities.BaseAbility;
+import com.bestdaemon.returntosirandora.ability.abilities.TestAbility;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterAbilityDescription;
-import com.bestdaemon.returntosirandora.charactersLogic.Character;
+import com.bestdaemon.returntosirandora.character.Character;
 
 
 

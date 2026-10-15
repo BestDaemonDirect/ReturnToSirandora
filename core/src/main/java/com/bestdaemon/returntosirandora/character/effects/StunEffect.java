@@ -1,6 +1,6 @@
-package com.bestdaemon.returntosirandora.charactersLogic.effects;
+package com.bestdaemon.returntosirandora.character.effects;
 
-import com.bestdaemon.returntosirandora.charactersLogic.Character;
+import com.bestdaemon.returntosirandora.character.Character;
 
 public class StunEffect extends BaseEffect{
     public StunEffect(float duration) {
@@ -10,12 +10,12 @@ public class StunEffect extends BaseEffect{
 
     @Override
     public void onApply(Character player) {
-        player.isStunned = true;
+        player.setStun(true);
     }
 
     @Override
     public void onRemove(Character player) {
-        player.isStunned = false;
+        player.setStun(false);
 
     }
 }

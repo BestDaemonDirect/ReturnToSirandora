@@ -32,8 +32,6 @@ public class WorldRenderer {
     // Fear renderer
     private final FearRenderer fearRenderer;
 
-    // It can be Null or not
-    private OrthogonalTiledMapRenderer worldRenderer;
 
     // Sort
     private final Comparator<Entity> RENDER_SORT = new Comparator<>() {
@@ -57,9 +55,6 @@ public class WorldRenderer {
         batch = new SpriteBatch();
         shapeRenderer = new ShapeRenderer();
 
-        if (world.getMap() != null){
-            worldRenderer = new OrthogonalTiledMapRenderer(world.getMap());
-        }
 
         // Renderer
         objectRenderer = new ObjectRenderer();
@@ -84,7 +79,6 @@ public class WorldRenderer {
 
         // Begin
         //fearRenderer.begin();
-
 
         // Rendering
         batch.setProjectionMatrix(camera.getCombined());
@@ -125,7 +119,6 @@ public class WorldRenderer {
         batch.dispose();
         shapeRenderer.dispose();
         fearRenderer.dispose();
-        if (worldRenderer != null) worldRenderer.dispose();
         
     }
 }

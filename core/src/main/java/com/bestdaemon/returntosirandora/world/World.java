@@ -94,6 +94,8 @@ public class World {
                 // Make Tile
                 MapProperties properties = tile.getProperties();
 
+                int zIndex = properties.get("zIndex", 0 ,Integer.class);
+
                 float width = properties.get("rectWidth", TILE_SIZE, Float.class);
                 float height = properties.get("rectHeight", TILE_SIZE, Float.class);
 
@@ -120,7 +122,7 @@ public class World {
                 };
 
                 if (tileBlock != null){
-                    tileBlock.setContent(region, renderWidth, renderHeight, offsetX, offsetY);
+                    tileBlock.setContent(region, renderWidth, renderHeight, offsetX, offsetY, zIndex);
 
                     staticHash.putEntity(tileBlock);
                 }

@@ -1,19 +1,19 @@
 package com.bestdaemon.returntosirandora.world.entities.tiles;
 
 import com.badlogic.gdx.math.Rectangle;
-import com.bestdaemon.returntosirandora.charactersLogic.Character;
+import com.bestdaemon.returntosirandora.character.Character;
 
 public class SolidTile extends TileBlock{
 
 
     public SolidTile(float x, float y, float w, float h){
-        super(x, y, w, h);
+        super(x, y, w, h, "solid");
     }
 
 
     @Override 
     public boolean collisionWithX(Character player) {
-        if (player.isGhost) return false;
+        if (player.isGhost()) return false;
 
         Rectangle playerHitbox = player.getHitbox();
         float dx = player.getVelocity().x;
@@ -39,7 +39,7 @@ public class SolidTile extends TileBlock{
 
     @Override 
     public boolean collisionWithY(Character player) {
-        if (player.isGhost) return false;
+        if (player.isGhost()) return false;
 
         Rectangle playerHitbox = player.getHitbox();
         float dy = player.getVelocity().y;

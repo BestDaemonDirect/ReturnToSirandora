@@ -1,6 +1,6 @@
-package com.bestdaemon.returntosirandora.charactersLogic.effects;
+package com.bestdaemon.returntosirandora.character.effects;
 
-import com.bestdaemon.returntosirandora.charactersLogic.Character;
+import com.bestdaemon.returntosirandora.character.Character;
 
 public class GhostEffect extends BaseEffect{
     public GhostEffect(float duration){
@@ -9,13 +9,13 @@ public class GhostEffect extends BaseEffect{
 
     @Override
     public void onApply(Character player) {
-        player.isGhost = true;
+        player.setGhost(true);
         player.zIndex = 1;
     }
 
     @Override
     public void onRemove(Character player) {
-        player.isGhost = false;
+        player.setGhost(false);
         player.zIndex = 0;
     }
 }
