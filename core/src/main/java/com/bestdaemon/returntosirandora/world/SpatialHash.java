@@ -54,15 +54,15 @@ public class SpatialHash<T extends Entity> {
     }
 
 
-    public Array<T> getEntities(float x, float y){
+    public Array<T> getEntities(float x, float y, int radius){
         tempList.clear();
 
 
         int cellX = MathUtils.floor(x / cellSize);
         int cellY = MathUtils.floor(y / cellSize);
 
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dy = -1; dy <= 1; dy++) {
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dy = -radius; dy <= radius; dy++) {
                 int gridId = 31 * (cellX + dx) + (cellY + dy);
 
                 Array<T> oList = hashGrid.get(gridId);

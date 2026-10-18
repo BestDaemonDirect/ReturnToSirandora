@@ -18,6 +18,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 
 
 import com.bestdaemon.returntosirandora.ui.FontManager;
+import com.bestdaemon.returntosirandora.ui.Joystick;
 import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
@@ -142,6 +143,8 @@ public class MatchGui {
         stage.addActor(statsTable);
         stage.addActor(abilitiesTable);
 
+        stage.addActor(new Joystick());
+
 
     }
 
@@ -150,8 +153,8 @@ public class MatchGui {
         Character player = match.players.getPlayer();
 
         // Test
-        labelStamina.setText(String.format("%f", player.getSpeed()));
-        labelSpeed.setText(String.format("%f", player.getHealth()));
+        labelStamina.setText(player.getNearbyStatics().size);
+        labelSpeed.setText(Gdx.graphics.getFramesPerSecond());
 
 
         // Ability

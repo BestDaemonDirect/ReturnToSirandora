@@ -6,8 +6,8 @@ import com.bestdaemon.returntosirandora.character.Character;
 public class SolidTile extends TileBlock{
 
 
-    public SolidTile(float x, float y, float w, float h){
-        super(x, y, w, h, "solid");
+    public SolidTile(Rectangle rectangle){
+        super(rectangle);
     }
 
 
@@ -18,22 +18,19 @@ public class SolidTile extends TileBlock{
         Rectangle playerHitbox = player.getHitbox();
         float dx = player.getVelocity().x;
 
-        
-        if (hitbox.overlaps(playerHitbox)) {
-            if (dx > 0) {
-                playerHitbox.x = hitbox.x - playerHitbox.width;
-            }
+        if (!hitbox.overlaps(playerHitbox)) return false;
 
-            else if (dx < 0) {
-                playerHitbox.x = hitbox.x + hitbox.width;
-            }
 
-            player.getVelocity().x = 0;
-
-            return true;
+        if (dx > 0) {
+            playerHitbox.x = hitbox.x - playerHitbox.width;
+        }
+        else if (dx < 0) {
+            playerHitbox.x = hitbox.x + hitbox.width;
         }
 
-        return false;
+        player.getVelocity().x = 0;
+
+        return true;
 
     }
 
@@ -44,20 +41,17 @@ public class SolidTile extends TileBlock{
         Rectangle playerHitbox = player.getHitbox();
         float dy = player.getVelocity().y;
 
-        if (hitbox.overlaps(playerHitbox)) {
+        if (!hitbox.overlaps(playerHitbox)) return false;
 
-            if (dy > 0) {
-                playerHitbox.y = hitbox.y - playerHitbox.height;
-            }
-
-            else if (dy < 0) {
-                playerHitbox.y = hitbox.y + hitbox.height;
-            }
-
-            player.getVelocity().y = 0;
-            return true;
+        if (dy > 0) {
+            playerHitbox.y = hitbox.y - playerHitbox.height;
+        }
+        else if (dy < 0) {
+            playerHitbox.y = hitbox.y + hitbox.height;
         }
 
-        return false;
+        player.getVelocity().y = 0;
+        return true;
+
     }
 }

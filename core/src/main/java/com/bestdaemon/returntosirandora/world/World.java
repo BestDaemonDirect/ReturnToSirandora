@@ -9,6 +9,7 @@ import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapObjects;
 import com.badlogic.gdx.maps.MapProperties;
 import com.badlogic.gdx.maps.objects.PointMapObject;
+import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.TiledMapTile;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
@@ -17,10 +18,11 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
 
+import com.badlogic.gdx.utils.ObjectMap;
+import com.badlogic.gdx.utils.ObjectSet;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
 
-import com.bestdaemon.returntosirandora.world.entities.tiles.BushTile;
 import com.bestdaemon.returntosirandora.world.entities.tiles.FastTile;
 import com.bestdaemon.returntosirandora.world.entities.tiles.SlowTile;
 import com.bestdaemon.returntosirandora.world.entities.tiles.SolidTile;
@@ -45,7 +47,11 @@ public class World {
     private final Array<Vector2> survivalSpawns = new Array<>();
     private final Array<Vector2> killerSpawns = new Array<>();
 
-    // Spatial hash
+    // Objects
+    private final Array<SolidTile> collisions = new Array<>();
+
+    private final ObjectMap<String, TileBlock> tileDict = new ObjectMap<>();
+
     private final SpatialHash<TileBlock> staticHash = new SpatialHash<>();
 
 
@@ -66,6 +72,45 @@ public class World {
             map = new TmxMapLoader().load(mapPath.path(), params);
             createTiles();
             createSpawns();
+            creatCollisions();
+        }
+
+    }
+
+    // Get points
+    public void createSpawns(){
+        MapLayer layer = map.getLayers().get("spawn-points");
+
+        if (layer == null) return;
+
+        for (MapObject object : layer.getObjects()){
+            if (object instanceof PointMapObject pointObject) {
+                int role = object.getProperties().get("role", -1, Integer.class);;
+
+                // Defined role spawn
+                switch (role){
+                    case 0 -> survivalSpawns.add(pointObject.getPoint());
+                    case 1 -> killerSpawns.add(pointObject.getPoint());
+                    case 2 -> protectorSpawns.add(pointObject.getPoint());
+                    default -> ULogs.warning(
+                            pointObject.getProperties().get("id", Integer.class) + " Role is empty"
+                    );
+                }
+            }
+        }
+    }
+
+    // Get collisions
+    private void creatCollisions(){
+        MapLayer layer = map.getLayers().get("collisions");
+        if (layer == null) return;
+
+        for (MapObject object : layer.getObjects()){
+            if (object instanceof RectangleMapObject rectangleObject){
+                collisions.add(
+                        new SolidTile(rectangleObject.getRectangle())
+                );
+            }
         }
 
     }
@@ -75,9 +120,7 @@ public class World {
 
         TiledMapTileLayer layer = (TiledMapTileLayer) map.getLayers().get("tiles");
 
-        if (layer == null){
-            return;
-        }
+        if (layer == null) return;
 
         for (int x = 0; x < layer.getWidth(); x++) {
             for (int y = 0; y < layer.getHeight(); y++) {
@@ -112,51 +155,24 @@ public class World {
             
                 TileBlock tileBlock = switch (blockType) {
                     case "none" -> new TileBlock(x * TILE_SIZE, y * TILE_SIZE, width, height);
-
-                    case "solid" -> new SolidTile(x * TILE_SIZE, y * TILE_SIZE, width, height);
                     case "fast" -> new FastTile(x * TILE_SIZE, y * TILE_SIZE, width, height);
                     case "slow" -> new SlowTile(x * TILE_SIZE, y * TILE_SIZE, width, height);
-                    case "bush" -> new BushTile(x * TILE_SIZE, y * TILE_SIZE, width, height);
 
                     default -> null;
                 };
 
-                if (tileBlock != null){
+                if (tileBlock != null) {
                     tileBlock.setContent(region, renderWidth, renderHeight, offsetX, offsetY, zIndex);
-
                     staticHash.putEntity(tileBlock);
+                    tileDict.put(tileBlock.getGroup(), tileBlock);
+
                 }
+
             }
         }
     }
 
 
-    // Get points
-    public void createSpawns(){
-        MapLayer layer = map.getLayers().get("spawn-points");
-
-        if (layer == null){
-            return;
-        }
-
-        MapObjects objects = layer.getObjects();
-
-        for (MapObject object : objects){
-            if (object instanceof PointMapObject pointObject) {
-                int role = object.getProperties().get("role", -1, Integer.class);;
-
-                // Defined role spawn
-                switch (role){
-                    case 0 -> survivalSpawns.add(pointObject.getPoint());
-                    case 1 -> killerSpawns.add(pointObject.getPoint());
-                    case 2 -> protectorSpawns.add(pointObject.getPoint());
-                    default -> ULogs.warning(
-                            pointObject.getProperties().get("id", Integer.class) + " Role is empty"
-                    );
-                }
-            }
-        }
-    }
 
 
     // Spawn points
@@ -173,16 +189,22 @@ public class World {
     }
 
 
-
-
     // World objects
+    public ObjectMap<String, TileBlock> getTileDict(){
+        return tileDict;
+    }
+
+    public Array<SolidTile> getCollisions(){
+        return collisions;
+    }
+
     public int getStaticHashId(float x, float y){
         return staticHash.getId(x, y);
     }
 
 
-    public Array<TileBlock> getNearbyStatic(float x, float y) {
-        return staticHash.getEntities(x, y);
+    public Array<TileBlock> getNearbyStatic(float x, float y, int radius) {
+        return staticHash.getEntities(x, y, radius);
     }
 
 

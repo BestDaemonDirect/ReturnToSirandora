@@ -5,10 +5,11 @@ import com.bestdaemon.returntosirandora.character.Character;
 public class FastTile extends TileBlock{
     public FastTile(float x, float y, float w, float h){
         super(x, y, w, h, "fast");
+
     }
 
 
-    @Override 
+    @Override
     public void enter(Character player){
         player.speedPercept.increase(0.5f);
 
@@ -19,5 +20,6 @@ public class FastTile extends TileBlock{
         player.speedPercept.decrease(0.5f);
 
     }
-   
+
+
 }

@@ -7,16 +7,27 @@ import com.bestdaemon.returntosirandora.world.entities.Entity;
 
 public class TileBlock extends Entity {
     private TextureRegion region;
-    public final String name;
+    private final String group;
+
+    public TileBlock(Rectangle rectangle){
+        this(rectangle, "none");
+
+    }
+
+    public TileBlock(Rectangle rectangle, String group){
+        hitbox = rectangle;
+
+        this.group = group;
+    }
 
     public TileBlock(float x, float y, float w, float h){
         this(x, y, w, h, "none");
     }
    
-    public TileBlock(float x, float y, float w, float h, String name){
+    public TileBlock(float x, float y, float w, float h, String group){
         hitbox = new Rectangle(x, y, w, h);
 
-        this.name = name;
+        this.group = group;
     }
 
 
@@ -37,6 +48,9 @@ public class TileBlock extends Entity {
         return region;
     }
 
+    public String getGroup(){
+        return group;
+    }
 
 
     public void enter(Character player){}

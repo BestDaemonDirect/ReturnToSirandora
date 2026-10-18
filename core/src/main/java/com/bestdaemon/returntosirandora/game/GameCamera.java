@@ -9,7 +9,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 
 public class GameCamera {
     private static final float MIN_ZOOM = 1f;
-    private static final float MAX_ZOOM = 1.5f;
+    private static final float MAX_ZOOM = 4.5f;
 
     private static final float MIN_B = 0f;
     private static final float MAX_B = 6400f;

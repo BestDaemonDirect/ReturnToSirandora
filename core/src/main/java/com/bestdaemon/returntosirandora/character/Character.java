@@ -4,9 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
-import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectSet;
-
 
 import com.bestdaemon.returntosirandora.character.systems.PerceptStats;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
@@ -40,7 +38,6 @@ public class Character extends BaseCharacter {
     protected final ObjectSet<String> touchingTiles = new ObjectSet<>();
     protected final ObjectSet<String> preTouchingTiles = new ObjectSet<>();
 
-    private final ObjectMap<String, TileBlock> nearbyTiles = new ObjectMap<>();
     private final Array<TileBlock> nearbyStatics = new Array<>();
 
     protected int currentHash;
@@ -48,8 +45,6 @@ public class Character extends BaseCharacter {
 
     // Effects
     protected final Array<BaseEffect> effects = new Array<>();
-
-
 
     // Listeners
     protected final Array<CharacterListener> characterListeners = new Array<>();
@@ -66,6 +61,8 @@ public class Character extends BaseCharacter {
 
 
 
+
+
     }
 
     // World
@@ -78,6 +75,10 @@ public class Character extends BaseCharacter {
     // Listeners
     public void addListener(CharacterListener listener){
         characterListeners.add(listener);
+    }
+
+    public void removeListener(CharacterListener listener){
+        characterListeners.removeValue(listener, true);
     }
 
 
@@ -178,13 +179,8 @@ public class Character extends BaseCharacter {
             lastHash = currentHash;
 
             nearbyStatics.clear();
-            nearbyStatics.addAll(world.getNearbyStatic(x, y));
+            nearbyStatics.addAll(world.getNearbyStatic(x, y, 1));
 
-            nearbyTiles.clear();
-
-            for (TileBlock tile : nearbyStatics) {
-                nearbyTiles.put(tile.name, tile);
-            }
         }
 
     }
@@ -203,26 +199,35 @@ public class Character extends BaseCharacter {
         hitbox.x += velocity.x * deltaTime;
         hitbox.x = MathUtils.clamp(hitbox.x, 0, 6400 - hitbox.width);
 
+        for (TileBlock tile : world.getCollisions()){
+            tile.collisionWithX(this);
+        }
+
         for (TileBlock tile : nearbyStatics){
             if (tile.collisionWithX(this)){
-                touchingTiles.add(tile.name);
+                touchingTiles.add(tile.getGroup());
             }
         }
     
         hitbox.y += velocity.y * deltaTime;
         hitbox.y = MathUtils.clamp(hitbox.y, 0, 6400 - hitbox.height);
 
+        for (TileBlock tile : world.getCollisions()){
+            tile.collisionWithY(this);
+        }
+
         for (TileBlock tile : nearbyStatics){
             if (tile.collisionWithY(this)){
-                touchingTiles.add(tile.name);
+                touchingTiles.add(tile.getGroup());
             }
         }
 
 
-        // Enter and Exit
+
+        // Enter
         for (String tileName : touchingTiles) {
             if (!preTouchingTiles.contains(tileName)) {
-                TileBlock tile = nearbyTiles.get(tileName);
+                TileBlock tile = world.getTileDict().get(tileName);
 
                 if (tile != null) {
                     tile.enter(this);
@@ -230,9 +235,10 @@ public class Character extends BaseCharacter {
             }
         }
 
+        // Exit
         for (String tileName : preTouchingTiles) {
             if (!touchingTiles.contains(tileName)) {
-                TileBlock tile = nearbyTiles.get(tileName);
+                TileBlock tile = world.getTileDict().get(tileName);
 
                 if (tile != null) {
                     tile.exit(this);
