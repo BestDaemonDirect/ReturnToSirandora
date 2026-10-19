@@ -86,7 +86,7 @@ public class FearRenderer implements Disposable {
         if (!player.isKiller()) {
             time += deltaTime;
             float distance = DistanceUtils.between(player.getPosition(), killer.getPosition());
-            proximity = DistanceUtils.proximity(distance, Character.CHASE_DISTANCE);
+            proximity = DistanceUtils.proximity(distance, killer.description.getChaseDistance());
         }
 
         batch.begin();

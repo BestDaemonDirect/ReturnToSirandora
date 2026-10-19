@@ -11,6 +11,7 @@ public class SlowTile extends TileBlock{
     @Override
     public void enter(Character player){
         player.speedPercept.decrease(0.5f);
+        player.zIndex = 1;
 
 
     }
@@ -18,6 +19,7 @@ public class SlowTile extends TileBlock{
     @Override
     public void exit(Character player){
         player.speedPercept.increase(0.5f);
+        player.zIndex = 0;
 
     }
 

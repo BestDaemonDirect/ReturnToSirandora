@@ -57,6 +57,8 @@ public class CharacterDescription extends RTSDescription{
     private int chrStaminaDrain = 25;
     private int chrStaminaRegen = 15;
 
+    private int chrChaseDistance = 1500;
+
     // Types
     private CharacterClass chrClass = CharacterClass.NONE;
     private CharacterRole chrRole = CharacterRole.NONE;
@@ -129,6 +131,7 @@ public class CharacterDescription extends RTSDescription{
         chrInversedFlipX = jsonMeta.getBool("render.flipX", false);
 
         // Attribute
+        chrChaseDistance = jsonMeta.getInt("attribute.chaseDistance", 1500);
         chrHealth = jsonMeta.getInt("attribute.health", chrRole == CharacterRole.KILLER ? 9999 : 1000);
 
         chrSpeed = jsonMeta.getInt("attribute.speed", 100);
@@ -239,6 +242,8 @@ public class CharacterDescription extends RTSDescription{
 
 
     // Attribute
+    public int getChaseDistance(){ return chrChaseDistance;}
+
     public int getHealth() {return chrHealth;}
 
     public int getSpeed() {return chrSpeed;}

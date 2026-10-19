@@ -64,7 +64,7 @@ public class MatchAudio {
     
         float distance = DistanceUtils.between(player.getPosition(), killer.getPosition());
 
-        float targetVolume = DistanceUtils.proximity(distance, Character.CHASE_DISTANCE);
+        float targetVolume = DistanceUtils.proximity(distance, killer.description.getChaseDistance());
         
 
         chaseVolume = MathUtils.lerp(chaseVolume, targetVolume, 5f * deltaTime);

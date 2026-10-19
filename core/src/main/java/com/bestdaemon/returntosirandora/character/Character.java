@@ -26,8 +26,6 @@ public class Character extends BaseCharacter {
 
     public static final float SPEED_SPRINT = 1.4f;
 
-    public static final float CHASE_DISTANCE = 1500f;
-
 
     // Speed
     public final PerceptStats speedPercept = new PerceptStats();
