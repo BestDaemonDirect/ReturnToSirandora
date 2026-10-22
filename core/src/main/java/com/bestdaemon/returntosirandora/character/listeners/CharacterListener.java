@@ -1,9 +1,11 @@
 package com.bestdaemon.returntosirandora.character.listeners;
 
-import com.bestdaemon.returntosirandora.character.effects.BaseEffect;
+import com.bestdaemon.returntosirandora.character.effects.Effect;
 
-public interface CharacterListener {
-    void onEffectAdded(BaseEffect effect);
-    void onEffectRemoved(BaseEffect effect);
+public class CharacterListener {
+    public void onEffectAdded(Effect effect){}
+    public void onEffectRemoved(Effect effect){}
+
+
 
 }

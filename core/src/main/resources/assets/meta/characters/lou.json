@@ -20,6 +20,8 @@
         {"name":  "testWalk", "atlasName":  "chrWalkND"}
     ],
 
+    "path.lpsTheme": "lps/good-luck.ogg",
+
     "content.abilities": {
         "ability1": {
             "name": "Turbo mode",

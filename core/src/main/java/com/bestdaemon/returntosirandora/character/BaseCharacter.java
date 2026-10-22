@@ -30,7 +30,7 @@ public class BaseCharacter extends Entity {
     // Speed
     protected float speed;
     protected float currentSpeed;
-    protected boolean isRunning;
+    protected boolean isSprint;
 
     // Stamina
     protected final StaminaSystem stamina;
@@ -38,6 +38,9 @@ public class BaseCharacter extends Entity {
     // Ghost and stun
     protected boolean isStunned;
     protected boolean isGhost;
+
+    // Its me?
+    protected boolean isMe;
 
 
     // Sprite attr
@@ -65,11 +68,9 @@ public class BaseCharacter extends Entity {
 
     public final String IDLE_LH_ANIM = "idleLH";
     public final String WALK_LH_ANIM = "walkLH";
-    public final String STUN_LH_ANIM = "stunLH";
 
     public final String IDLE_ND_ANIM = "idleND";
     public final String WALK_ND_ANIM = "walkND";
-    public final String STUN_ND_ANIM = "stunND";
     
     
 
@@ -122,15 +123,14 @@ public class BaseCharacter extends Entity {
         animController.register(IDLE_ANIM, "chrIdle");
         animController.register(WALK_ANIM, "chrWalk");
         animController.register(RUN_ANIM, "chrRun");
+
         animController.register(STUN_ANIM, "chrStun");
 
         animController.register(IDLE_LH_ANIM, "chrIdleLH");
         animController.register(WALK_LH_ANIM, "chrWalkLH");
-        animController.register(STUN_LH_ANIM, "chrStunLH");
 
         animController.register(IDLE_ND_ANIM, "chrIdleND");
         animController.register(WALK_ND_ANIM, "chrWalkND");
-        animController.register(STUN_ND_ANIM, "chrStunND");
 
         animController.register(DEAD_ANIM, "chrDead", 0.25f, false);
 
@@ -156,6 +156,10 @@ public class BaseCharacter extends Entity {
     @Override
     public TextureRegion getRegion(float deltaTime){
         return animController.getFrame(deltaTime);
+    }
+
+    public boolean isAnimationFinished(){
+        return animController.isFinished();
     }
 
 
@@ -186,6 +190,14 @@ public class BaseCharacter extends Entity {
 
 
     // Attributes
+    public void setMain(boolean isMe){
+        this.isMe = isMe;
+    }
+
+    public boolean isMain(){
+        return isMe;
+    }
+
     public void setStun(boolean isStunned){
         this.isStunned = isStunned;
     }
@@ -199,34 +211,28 @@ public class BaseCharacter extends Entity {
     }
 
     public boolean isGhost(){
-        return isGhost;
+        return isGhost || health.isGhost();
     }
 
     public boolean isMoving(){
         return velocity.len2() >= 0.05f;
     }
 
+    public boolean isReallyRunning(){
+        return velocity.len2() >= 160000f && isSprint;
+    }
+
     public boolean canMoving(){
         return !health.isDead() && !isStunned;
     }
 
-    public boolean isRunning(){
-        return isRunning;
+    public boolean isSprint(){
+        return isSprint;
     }
 
-    public float getHealthTimer(){return health.getTimer();}
-    public float getHealthMax(){return health.getHealthMax();}
-    public float getHealth() {return health.getHealth();}
-
-
-    public float getStamina() {return stamina.getStamina();}
-    public float getMaxStamina(){return stamina.getStaminaMax();}
-    public float getStaminaTimer(){return stamina.getStaminaTimer();}
 
     public float getSpeed(){return currentSpeed;}
 
-
-    // Physic
     public Vector2 getVelocity() {return velocity;}
 
 }

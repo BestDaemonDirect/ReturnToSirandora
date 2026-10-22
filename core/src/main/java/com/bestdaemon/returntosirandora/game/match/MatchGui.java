@@ -42,7 +42,7 @@ public class MatchGui {
     public MatchGui(Match match, Stage stage){
         this.match = match;
 
-        Character player = match.players.getPlayer();
+        Character player = match.getPlayers().getPlayer();
 
         TextureAtlas abilityIcons = UAssets.get(ContentPaths.CHARACTER_ABILITY_ATLAS, TextureAtlas.class);
       
@@ -107,7 +107,7 @@ public class MatchGui {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
                     if (!abilityButton1.isDisabled())
-                        match.players.getPlayer().ability1.apply(match.players.getPlayer());
+                        player.ability1.apply(player);
                 }
             });
 
@@ -115,7 +115,7 @@ public class MatchGui {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
                     if (!abilityButton2.isDisabled())
-                        match.players.getPlayer().ability2.apply(match.players.getPlayer());
+                        player.ability2.apply(player);
                 }
             });
 
@@ -150,11 +150,11 @@ public class MatchGui {
 
 
     public void update(float deltaTime){
-        Character player = match.players.getPlayer();
+        Character player = match.getPlayers().getPlayer();
 
         // Test
-        labelStamina.setText(player.getNearbyStatics().size);
-        labelSpeed.setText(Gdx.graphics.getFramesPerSecond());
+        labelStamina.setText((int)player.getSpeed());
+        labelSpeed.setText(match.getGameMode().getFormattedTime());
 
 
         // Ability

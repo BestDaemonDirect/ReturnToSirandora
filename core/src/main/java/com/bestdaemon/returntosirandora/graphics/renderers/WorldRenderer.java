@@ -60,7 +60,7 @@ public class WorldRenderer {
         objectRenderer = new ObjectRenderer();
 
         // Post filter
-        fearRenderer = new FearRenderer(players.getPlayer(), players.getKiller());
+        fearRenderer = new FearRenderer(players.getPlayer(), players.getKillers().first());
 
     }
 

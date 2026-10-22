@@ -2,7 +2,7 @@ package com.bestdaemon.returntosirandora.character.effects;
 
 import com.bestdaemon.returntosirandora.character.Character;
 
-public class StunEffect extends BaseEffect{
+public class StunEffect extends Effect {
     public StunEffect(float duration) {
         super(duration, "modStun");
     }

@@ -14,19 +14,20 @@ import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.TiledMapTile;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
-
-
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectSet;
+
+
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
 
 import com.bestdaemon.returntosirandora.world.entities.tiles.FastTile;
 import com.bestdaemon.returntosirandora.world.entities.tiles.SlowTile;
-import com.bestdaemon.returntosirandora.world.entities.tiles.SolidTile;
 import com.bestdaemon.returntosirandora.world.entities.tiles.TileBlock;
+
 import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.utils.ULogs;
 import com.bestdaemon.utils.UPath;
@@ -48,7 +49,7 @@ public class World {
     private final Array<Vector2> killerSpawns = new Array<>();
 
     // Objects
-    private final Array<SolidTile> collisions = new Array<>();
+    private final Array<Rectangle> rects = new Array<>();
 
     private final ObjectMap<String, TileBlock> tileDict = new ObjectMap<>();
 
@@ -73,6 +74,8 @@ public class World {
             createTiles();
             createSpawns();
             creatCollisions();
+        } else {
+            ULogs.error("World", mapPath + " does not exists");
         }
 
     }
@@ -107,12 +110,10 @@ public class World {
 
         for (MapObject object : layer.getObjects()){
             if (object instanceof RectangleMapObject rectangleObject){
-                collisions.add(
-                        new SolidTile(rectangleObject.getRectangle())
-                );
+
+                rects.add(rectangleObject.getRectangle());
             }
         }
-
     }
 
     // Get Tiles
@@ -194,10 +195,12 @@ public class World {
         return tileDict;
     }
 
-    public Array<SolidTile> getCollisions(){
-        return collisions;
+
+    public Array<Rectangle> getRects(){
+        return rects;
     }
 
+    // Spatial
     public int getStaticHashId(float x, float y){
         return staticHash.getId(x, y);
     }

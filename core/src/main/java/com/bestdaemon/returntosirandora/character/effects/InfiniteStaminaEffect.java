@@ -2,7 +2,7 @@ package com.bestdaemon.returntosirandora.character.effects;
 
 import com.bestdaemon.returntosirandora.character.Character;
 
-public class InfiniteStaminaEffect extends BaseEffect{
+public class InfiniteStaminaEffect extends Effect {
     public InfiniteStaminaEffect(float duration){
         super(duration, "modStaminaUp");
     }

@@ -6,6 +6,7 @@ import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import com.bestdaemon.returntosirandora.world.entities.Entity;
 
 public class GameCamera {
     private static final float MIN_ZOOM = 1f;
@@ -20,6 +21,8 @@ public class GameCamera {
     private final float minBorder;
     private final float maxBorder;
 
+    private Entity target = new Entity();
+
     public GameCamera(){
         this(MIN_B, MAX_B);
     }
@@ -33,20 +36,22 @@ public class GameCamera {
         this.maxBorder = maxBorder;
     }
 
-   
+    public void setTarget(Entity target){
+        this.target = target;
+    }
 
     public void changeZoom(float amount) {
         camera.zoom = MathUtils.clamp(camera.zoom + amount, MIN_ZOOM, MAX_ZOOM);
     }
 
-    public void update(float deltaTime, Vector2 targetPosition) {
+    public void update(float deltaTime) {
 
         float halfWidth = camera.viewportWidth * camera.zoom / 2f;
         float halfHeight = camera.viewportHeight * camera.zoom / 2f;
 
-        camera.position.x = MathUtils.clamp(targetPosition.x, halfWidth + minBorder, maxBorder - halfWidth);
+        camera.position.x = MathUtils.clamp(target.getX(), halfWidth + minBorder, maxBorder - halfWidth);
 
-        camera.position.y = MathUtils.clamp(targetPosition.y, halfHeight + minBorder, maxBorder - halfHeight);
+        camera.position.y = MathUtils.clamp(target.getY(), halfHeight + minBorder, maxBorder - halfHeight);
 
         camera.update();
     }

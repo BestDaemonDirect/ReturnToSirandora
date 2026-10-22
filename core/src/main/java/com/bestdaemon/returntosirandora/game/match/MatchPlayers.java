@@ -4,23 +4,25 @@ package com.bestdaemon.returntosirandora.game.match;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
+import com.bestdaemon.returntosirandora.character.NpsCharacter;
 import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.world.World;
 
 public class MatchPlayers {
-  
-    private Character killer;
+    // Main
     private final Character player;
 
+    // Arrays
     private final Array<Character> characters = new Array<>();
     private final Array<Character> all = new Array<>();
 
     private final Array<Character> survivals = new Array<>();
     private final Array<Character> protectors = new Array<>();
     private final Array<Character> killers = new Array<>();
-    
+
+
     private final World world;
 
     private final Array<Vector2> availableKillerSP = new Array<>();
@@ -30,53 +32,37 @@ public class MatchPlayers {
     public MatchPlayers(CharacterDescription playerDescription, World world) {
         this.world = world;
 
-        this.player = new Character(playerDescription, world);
+        player = new Character(playerDescription, world);
+        player.setMain(true);
 
         availableKillerSP.addAll(world.getKillerSpawns());
         availableSurvivalSP.addAll(world.getSurvivalSpawns());
         availableProtectorSP.addAll(world.getProtectorSpawns());
 
         createSelection();
-        createKiller();
 
     }
 
-    private void createKiller(){
-        // Find in player
-        if (player.isKiller()){
-            killer = player;
-            return;
-        }
 
-        // Find in characters
-        for (Character character : characters){
-            if (character.isKiller()){
-                killer = character;
-                break;
-            }
-        }
-
-        // If null
-        if (killer == null){
-            killer = new Character(Characters.NULL_CHARACTER, world);
-        }
-    }
 
     private void createSelection() {
         if (player.isKiller()){
+            killers.add(player);
             spawn(player, availableKillerSP);
             addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 4, availableSurvivalSP);
             addRandomPlayers(CharacterDescription.CharacterRole.PROTECTOR, 1, availableProtectorSP);
         }
 
         else if (player.isSurvival()){
+            survivals.add(player);
             spawn(player, availableSurvivalSP);
             addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 3, availableSurvivalSP);
             addRandomPlayers(CharacterDescription.CharacterRole.KILLER, 1, availableKillerSP);
             addRandomPlayers(CharacterDescription.CharacterRole.PROTECTOR, 1, availableProtectorSP);
         } 
 
-        else if (player.isProtector()){        
+        else if (player.isProtector()){
+            protectors.add(player);
             spawn(player, availableProtectorSP);
             addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 4, availableSurvivalSP);
             addRandomPlayers(CharacterDescription.CharacterRole.KILLER, 1, availableKillerSP);
@@ -102,7 +88,7 @@ public class MatchPlayers {
         for (int i = 0; i < actualAmount; i++) {
             CharacterDescription description = candidates.get(i);
 
-            Character character = new Character(description, world);
+            Character character = new NpsCharacter(description, world);
 
             spawn(character, playerSp); // Spawn position
 
@@ -131,15 +117,20 @@ public class MatchPlayers {
     }
 
 
+    public void update(float deltaTime){
+        player.update(deltaTime);
+
+        for (Character character : characters){
+            character.update(deltaTime);
+        }
+    }
+
+
 
     
 
     public Character getPlayer() {
         return player;
-    }
-
-    public Character getKiller(){
-        return killer;
     }
 
     public Array<Character> getAll(){

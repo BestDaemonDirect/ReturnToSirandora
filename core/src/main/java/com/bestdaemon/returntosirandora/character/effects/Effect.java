@@ -2,13 +2,12 @@ package com.bestdaemon.returntosirandora.character.effects;
 
 import com.bestdaemon.returntosirandora.character.Character;
 
-public class BaseEffect {
+public class Effect {
     protected float timer;
     protected String name;
 
-    public static final String UNDEFINED = "modUndefined";
 
-    public BaseEffect(float duration, String name){
+    public Effect(float duration, String name){
         this.timer = duration;
         this.name = name;
     }

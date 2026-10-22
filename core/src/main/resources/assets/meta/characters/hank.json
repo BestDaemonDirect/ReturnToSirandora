@@ -8,6 +8,8 @@
     "class": "TANK",
     "rarity": "COMMON",
 
+    "path.safeTheme": "menu.ogg",
+
     "content.abilities": {
         "ability1": {
             "name": "Come on!!!",

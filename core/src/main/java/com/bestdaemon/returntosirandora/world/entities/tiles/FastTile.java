@@ -3,8 +3,11 @@ package com.bestdaemon.returntosirandora.world.entities.tiles;
 import com.bestdaemon.returntosirandora.character.Character;
 
 public class FastTile extends TileBlock{
+
+
     public FastTile(float x, float y, float w, float h){
         super(x, y, w, h, "fast");
+
 
     }
 

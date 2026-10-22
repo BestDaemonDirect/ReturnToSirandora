@@ -8,6 +8,10 @@
     "class": "TRICKSTER",
     "rarity": "RARE",
 
+    "render.flipX": true,
+
+    "path.lpsTheme": "lps/flower-girl.ogg",
+
     "content.abilities": {
         "ability1": {
             "name": "Catch me!",
@@ -28,7 +32,6 @@
    
 
     "attribute.health": 900,
-    "attribute.speed": 200,
-    "attribute.speedUp": 350,
+    "attribute.speed": 700,
     "attribute.stamina": 180
 }

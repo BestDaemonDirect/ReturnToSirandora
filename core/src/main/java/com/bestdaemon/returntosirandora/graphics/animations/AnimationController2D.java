@@ -15,6 +15,8 @@ public class AnimationController2D {
     private final TextureAtlas animAtlas;
     private float animTimer;
 
+    private Animation<TextureRegion> currentAnim;
+
     private String curState;
     private String lastState;
 
@@ -53,6 +55,10 @@ public class AnimationController2D {
         curState = animState;
     }
 
+    public boolean isFinished(){
+        return currentAnim.isAnimationFinished(animTimer);
+    }
+
 
     public TextureRegion getFrame(float deltaTime){
         if (!lastState.equals(curState)){
@@ -60,15 +66,15 @@ public class AnimationController2D {
             lastState = curState;
         }
 
-        Animation<TextureRegion> animation = animations.get(curState);
+        currentAnim = animations.get(curState);
 
-        if (animation == null || animation.getKeyFrames().length == 0) {
+        if (currentAnim == null || currentAnim.getKeyFrames().length == 0) {
             return null;
         }
 
         animTimer += deltaTime;
 
-        return animation.getKeyFrame(animTimer);
+        return currentAnim.getKeyFrame(animTimer);
 
 
     }

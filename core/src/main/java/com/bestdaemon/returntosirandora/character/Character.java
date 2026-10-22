@@ -3,13 +3,14 @@ package com.bestdaemon.returntosirandora.character;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectSet;
 
 import com.bestdaemon.returntosirandora.character.systems.PerceptStats;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 
-import com.bestdaemon.returntosirandora.character.effects.BaseEffect;
+import com.bestdaemon.returntosirandora.character.effects.Effect;
 import com.bestdaemon.returntosirandora.character.listeners.CharacterListener;
 
 
@@ -19,7 +20,6 @@ import com.bestdaemon.returntosirandora.world.World;
 
 public class Character extends BaseCharacter {
     // statics
-    public static final float SPEED_FOR_RUN = 160000f;
     public static final float SPEED_MAX_LIMIT = 1250f;
     public static final float SPEED_MIN_LIMIT = 100f;
     public static final float SPEED_GAIN_RATE = 5f;
@@ -38,30 +38,23 @@ public class Character extends BaseCharacter {
 
     private final Array<TileBlock> nearbyStatics = new Array<>();
 
-    protected int currentHash;
-    protected int lastHash;
+    protected int currentHash = 1;
+    protected int lastHash = 0;
 
     // Effects
-    protected final Array<BaseEffect> effects = new Array<>();
+    protected final Array<Effect> effects = new Array<>();
 
     // Listeners
     protected final Array<CharacterListener> characterListeners = new Array<>();
-
 
 
     public Character(CharacterDescription character, World world) {
         super(character);
 
         this.world = world;
-
-        this.currentHash = world.getStaticHashId(hitbox.x, hitbox.y);
-        this.lastHash = currentHash;
-
-
-
-
-
     }
+
+
 
     // World
     public Array<TileBlock> getNearbyStatics(){
@@ -82,7 +75,7 @@ public class Character extends BaseCharacter {
 
 
     // Effect
-    public void addEffect(BaseEffect effect) {
+    public void addEffect(Effect effect) {
         effects.add(effect);
         effect.onApply(this);
 
@@ -96,13 +89,14 @@ public class Character extends BaseCharacter {
 
         for (int i = effects.size - 1; i >= 0; i--) {
 
-            BaseEffect effect = effects.get(i);
+            Effect effect = effects.get(i);
 
             effect.update(this, deltaTime);
 
             if (effect.isFinished()) {
                 effect.onRemove(this);
                 effects.removeIndex(i);
+
                 for (CharacterListener listener : characterListeners){
                     listener.onEffectRemoved(effect);
                 }
@@ -126,10 +120,10 @@ public class Character extends BaseCharacter {
         // Can character run?
         boolean isShift = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT) && !health.isInjured();
 
-        isRunning = isShift && !stamina.isExhausted() && isMoving();
+        isSprint = isShift && !stamina.isExhausted() && isMoving();
 
         // How fast can character run?
-        float targetSpeed = isRunning ? (speed * SPEED_SPRINT) : speed;
+        float targetSpeed = isSprint ? (speed * SPEED_SPRINT) : speed;
 
 
         targetSpeed *= health.getSpeedPercept() * speedPercept.getPercent();
@@ -162,7 +156,6 @@ public class Character extends BaseCharacter {
             velocity.y = 0;
 
         }
-
     }
 
 
@@ -188,49 +181,74 @@ public class Character extends BaseCharacter {
 
     // ** Moving by X & Y axis ** 
     protected void controlXY(float deltaTime){
+        // State collision
         preTouchingTiles.clear();
         preTouchingTiles.addAll(touchingTiles);
 
         touchingTiles.clear();
 
-        // Move character and collide with his tiles
+
+        // Move character and collide with his rects and tiles
         hitbox.x += velocity.x * deltaTime;
         hitbox.x = MathUtils.clamp(hitbox.x, 0, 6400 - hitbox.width);
 
-        for (TileBlock tile : world.getCollisions()){
-            tile.collisionWithX(this);
+        for (Rectangle rect : world.getRects()){
+            if (isGhost) break;
+
+            if (rect.overlaps(hitbox)) {
+                if (velocity.x > 0) {
+                    hitbox.x = rect.x - hitbox.width;
+                } else if (velocity.x < 0) {
+                    hitbox.x = rect.x + rect.width;
+                }
+
+                velocity.x = 0;
+            }
         }
 
         for (TileBlock tile : nearbyStatics){
-            if (tile.collisionWithX(this)){
+            if (tile.collideWithX(this)){
                 touchingTiles.add(tile.getGroup());
             }
         }
-    
+
         hitbox.y += velocity.y * deltaTime;
         hitbox.y = MathUtils.clamp(hitbox.y, 0, 6400 - hitbox.height);
 
-        for (TileBlock tile : world.getCollisions()){
-            tile.collisionWithY(this);
+        for (Rectangle rect : world.getRects()){
+            if (isGhost) break;
+
+            if (rect.overlaps(hitbox)) {
+                if (velocity.y > 0) {
+                    hitbox.y = rect.y - hitbox.height;
+                } else if (velocity.y < 0) {
+                    hitbox.y = rect.y + rect.height;
+                }
+                velocity.y = 0;
+            }
         }
 
         for (TileBlock tile : nearbyStatics){
-            if (tile.collisionWithY(this)){
+            if (tile.collideWithY(this)){
                 touchingTiles.add(tile.getGroup());
             }
         }
 
 
 
-        // Enter
-        for (String tileName : touchingTiles) {
-            if (!preTouchingTiles.contains(tileName)) {
-                TileBlock tile = world.getTileDict().get(tileName);
 
-                if (tile != null) {
-                    tile.enter(this);
-                }
+        // Enter - Collide
+        for (String tileName : touchingTiles) {
+            TileBlock tile = world.getTileDict().get(tileName);
+
+            if (tile == null) continue;
+
+            tile.collideWithMe(this, deltaTime);
+
+            if (!preTouchingTiles.contains(tileName)) {
+                tile.enter(this);
             }
+
         }
 
         // Exit
@@ -258,6 +276,12 @@ public class Character extends BaseCharacter {
             return;
         }
 
+        // Stun
+        if (isStunned){
+            setAnim("stun");
+            return;
+        }
+
         // Define prefix
         String prefix = switch (getState()) {
             case LOW_HEALTH -> "LH";
@@ -265,39 +289,24 @@ public class Character extends BaseCharacter {
             default -> "";
         };
 
+
         // Conditions
-        if (isStunned) {
-            setAnim("stun" + prefix);
-        }
-        else if (isMoving()) {
-            if (velocity.len2() > SPEED_FOR_RUN && isRunning) {
+        if (isMoving()) {
+
+            if (isReallyRunning()) {
                 setAnim("run" + prefix);
             } else {
                 setAnim("walk" + prefix);
             }
-        }
-        else {
+        } else {
             setAnim("idle" + prefix);
         }
 
     }
 
 
-    protected void test(){
-        if (Gdx.input.isKeyJustPressed(Input.Keys.R)){
-            health.damage(health.getHealthMax());
-        } else if (Gdx.input.isKeyJustPressed(Input.Keys.T)){
-            health.heal(35f);
-        } else if (Gdx.input.isKeyJustPressed(Input.Keys.Y)){
-            health.heal(health.getHealthMax());
-        }
-    }
-
-
     // ** Main **
     public void update(float deltaTime) {
-        test();
-
         updateHash();
 
         controlAbilities(deltaTime);
@@ -305,7 +314,7 @@ public class Character extends BaseCharacter {
 
         health.control(deltaTime);
         controlMoving(deltaTime);
-        stamina.control(deltaTime, isRunning);
+        stamina.control(deltaTime, isSprint);
 
         controlXY(deltaTime);
 

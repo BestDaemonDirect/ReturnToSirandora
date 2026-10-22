@@ -7,18 +7,8 @@ import com.bestdaemon.returntosirandora.world.entities.Entity;
 
 public class TileBlock extends Entity {
     private TextureRegion region;
+
     private final String group;
-
-    public TileBlock(Rectangle rectangle){
-        this(rectangle, "none");
-
-    }
-
-    public TileBlock(Rectangle rectangle, String group){
-        hitbox = rectangle;
-
-        this.group = group;
-    }
 
     public TileBlock(float x, float y, float w, float h){
         this(x, y, w, h, "none");
@@ -52,10 +42,17 @@ public class TileBlock extends Entity {
         return group;
     }
 
+    public boolean overlaps(Rectangle otherHitbox){
+        return hitbox.overlaps(otherHitbox);
+    }
+
 
     public void enter(Character player){}
     public void exit(Character player){}
 
-    public boolean collisionWithX(Character player){return hitbox.overlaps(player.getHitbox());}
-    public boolean collisionWithY(Character player){return hitbox.overlaps(player.getHitbox());}
+
+    public void collideWithMe(Character player, float deltaTime){}
+
+    public boolean collideWithX(Character player){return hitbox.overlaps(player.getHitbox());}
+    public boolean collideWithY(Character player){return hitbox.overlaps(player.getHitbox());}
 }
