@@ -69,9 +69,6 @@ public class BaseCharacter extends Entity {
     public final String IDLE_LH_ANIM = "idleLH";
     public final String WALK_LH_ANIM = "walkLH";
 
-    public final String IDLE_ND_ANIM = "idleND";
-    public final String WALK_ND_ANIM = "walkND";
-    
     
 
     public BaseCharacter(CharacterDescription description) {
@@ -93,7 +90,9 @@ public class BaseCharacter extends Entity {
 
         this.renderWidth = description.getRenderWidth();
         this.renderHeight = description.getRenderHeight();
-        this.inversedFlipX = description.isInversedFlipX();
+
+        this.inversedFlipX = description.getInversedFlipX();
+        this.isFlipY = description.getInversedFlipY();
 
         // Ability
         this.ability1 = new AbilityManager(description.getAbility1());
@@ -128,9 +127,6 @@ public class BaseCharacter extends Entity {
 
         animController.register(IDLE_LH_ANIM, "chrIdleLH");
         animController.register(WALK_LH_ANIM, "chrWalkLH");
-
-        animController.register(IDLE_ND_ANIM, "chrIdleND");
-        animController.register(WALK_ND_ANIM, "chrWalkND");
 
         animController.register(DEAD_ANIM, "chrDead", 0.25f, false);
 

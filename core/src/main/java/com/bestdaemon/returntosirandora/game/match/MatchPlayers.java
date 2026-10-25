@@ -8,26 +8,42 @@ import com.bestdaemon.returntosirandora.character.NpsCharacter;
 import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 import com.bestdaemon.returntosirandora.character.Character;
+import com.bestdaemon.returntosirandora.game.match.listeners.MatchMakingListener;
 import com.bestdaemon.returntosirandora.world.World;
 
 public class MatchPlayers {
     // Main
     private final Character player;
+    private Character killer;
 
     // Arrays
     private final Array<Character> characters = new Array<>();
     private final Array<Character> all = new Array<>();
 
-    private final Array<Character> survivals = new Array<>();
-    private final Array<Character> protectors = new Array<>();
-    private final Array<Character> killers = new Array<>();
-
+    private final Array<Character> tempSurvivals = new Array<>();
+    private final Array<Character> tempProtectors = new Array<>();
 
     private final World world;
 
     private final Array<Vector2> availableKillerSP = new Array<>();
     private final Array<Vector2> availableSurvivalSP = new Array<>();
     private final Array<Vector2> availableProtectorSP = new Array<>();
+
+    // Listeners
+    private final Array<MatchMakingListener> listeners = new Array<>();
+
+    private boolean isCreated = false;
+    private boolean isLastStanding = false;
+    private boolean isTwoStanding = false;
+
+    public void addListener(MatchMakingListener listener){
+        listeners.add(listener);
+    }
+
+    public void removeListener(MatchMakingListener listener){
+        listeners.removeValue(listener, true);
+    }
+
 
     public MatchPlayers(CharacterDescription playerDescription, World world) {
         this.world = world;
@@ -47,14 +63,13 @@ public class MatchPlayers {
 
     private void createSelection() {
         if (player.isKiller()){
-            killers.add(player);
+            killer = player;
             spawn(player, availableKillerSP);
             addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 4, availableSurvivalSP);
             addRandomPlayers(CharacterDescription.CharacterRole.PROTECTOR, 1, availableProtectorSP);
         }
 
         else if (player.isSurvival()){
-            survivals.add(player);
             spawn(player, availableSurvivalSP);
             addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 3, availableSurvivalSP);
             addRandomPlayers(CharacterDescription.CharacterRole.KILLER, 1, availableKillerSP);
@@ -62,7 +77,6 @@ public class MatchPlayers {
         } 
 
         else if (player.isProtector()){
-            protectors.add(player);
             spawn(player, availableProtectorSP);
             addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 4, availableSurvivalSP);
             addRandomPlayers(CharacterDescription.CharacterRole.KILLER, 1, availableKillerSP);
@@ -90,17 +104,12 @@ public class MatchPlayers {
 
             Character character = new NpsCharacter(description, world);
 
+
+            if (character.isKiller()) killer = character; // tell that its killer
+
             spawn(character, playerSp); // Spawn position
 
             characters.add(character); // To 2 characters
-
-            // To Array
-            switch (role){
-                case SURVIVAL -> survivals.add(character);
-                case KILLER ->  killers.add(character);
-                case PROTECTOR -> protectors.add(character);
-            }
-
         }
     }
 
@@ -118,19 +127,70 @@ public class MatchPlayers {
 
 
     public void update(float deltaTime){
-        player.update(deltaTime);
+        if (!isCreated){
+            isCreated = true;
+            for (MatchMakingListener listener : listeners){
+                listener.onCreated(player, characters);
+            }
+        }
 
-        for (Character character : characters){
+
+        // Match works
+        tempSurvivals.clear();
+        tempProtectors.clear();
+
+        for (Character character : all){
             character.update(deltaTime);
+
+            if (character.isSurvival() && !character.getHealthSystem().isLost()){
+                tempSurvivals.add(character);
+
+            } else if (character.isProtector() && !character.getHealthSystem().isLost()){
+                tempProtectors.add(character);
+            }
+        }
+
+        if (tempSurvivals.size == 1 && tempProtectors.size == 1){
+            if (!isTwoStanding){
+                isTwoStanding = true;
+
+                Character survival = tempSurvivals.first();
+                Character protector = tempProtectors.first();
+
+                for (MatchMakingListener listener : listeners){
+                    listener.onTwoPlayerStanding(survival, protector, killer);
+                }
+            }
+
+        }
+        else if (tempSurvivals.size == 1 || tempProtectors.size == 1){
+            if (!isLastStanding){
+                isLastStanding = true;
+
+                Character lastPlayer;
+
+                if (tempSurvivals.size == 1) {
+                    lastPlayer = tempSurvivals.first();
+                } else {
+                    lastPlayer = tempProtectors.first();
+                }
+
+                for (MatchMakingListener listener : listeners){
+                    listener.onLastPlayerStanding(lastPlayer, killer);
+                }
+            }
+
         }
     }
 
 
 
-    
-
     public Character getPlayer() {
         return player;
+    }
+
+    public Character getKiller(){
+        return killer;
     }
 
     public Array<Character> getAll(){
@@ -141,18 +201,6 @@ public class MatchPlayers {
         return characters;
     }
 
-    public Array<Character> getKillers(){
-        return killers;
-    }
-
-    public Array<Character> getSurvivals(){
-        return survivals;
-    }
-
-    public Array<Character> getProtectors(){
-        return protectors;
-    }
-    
 
 
     

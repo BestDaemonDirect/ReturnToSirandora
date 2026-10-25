@@ -21,6 +21,29 @@ public class Bootloader {
         Titles.init();
         Worlds.init();
 
+        GameAssets.init();
+
+        // World
+        GameAssets.instance.registerMusic("fallen-garden", UPath.music("world/fallen-garden.ogg"));
+        GameAssets.instance.registerMusic("final-castle", UPath.music("world/castle.ogg"));
+
+        // Chase
+        GameAssets.instance.registerMusic("dreadmatrix:chase", UPath.music("chase/dreadmatrix.ogg"));
+        GameAssets.instance.registerMusic("fred:chase", UPath.music("chase/fred.ogg"));
+
+        // Protector save him\her
+        GameAssets.instance.registerMusic("hank:save", UPath.music("psh/hank.ogg"));
+
+        // Lms
+        GameAssets.instance.registerMusic("hank:dreadmatrix", UPath.music("chase/catch-player.ogg"));
+        GameAssets.instance.registerMusic("lou:fred", UPath.music("lps/false-persception.ogg"));
+
+        GameAssets.instance.registerMusic("0:lms", UPath.music("lps/good-luck.ogg"));
+        GameAssets.instance.registerMusic("1:lms", UPath.music("lps/flower-girl.ogg"));
+
+
+
+        GameAssets.instance.finishAllWork();
 
         UAssets.load(ContentPaths.TILE_SHEET_ATLAS, TextureAtlas.class);
         UAssets.load(UPath.images(ContentPaths.STRING_DEFAULT_ATLAS), TextureAtlas.class);
@@ -36,6 +59,7 @@ public class Bootloader {
     }
 
     public static void dispose() {
+        GameAssets.dispose();
         UAssets.dispose();
         FontManager.instance.dispose();
     }

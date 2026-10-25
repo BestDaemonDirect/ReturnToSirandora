@@ -8,7 +8,14 @@
     "class": "AMBUSHER",
     "rarity": "LEGENDARY",
 
-    "path.chaseTheme": "chase/dreadmatrix.ogg",
+    "path.soundtracks": {
+        "chaseTheme": "dreadmatrix:chase",
+        "lmsThemes": {
+            "default": "dreadmatrix-:chase",
+            "hank:dreadmatrix": "hank:dreadmatrix"
+        }
+    },
+
     "path.portrait": "chrDreadMatrix",
 
     "content.skins": [
@@ -45,7 +52,7 @@
 
     "title": "The Fallen Angel",
    
-
+    "attribute.chaseDistance": 3000,
     "attribute.health": 3500, 
     "attribute.speed": 300,
     "attribute.speedUp": 450,

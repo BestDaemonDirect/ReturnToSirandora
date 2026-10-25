@@ -2,7 +2,6 @@ package com.bestdaemon.returntosirandora.graphics.renderers;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Array;
 
@@ -29,8 +28,6 @@ public class WorldRenderer {
     private final ObjectRenderer objectRenderer;
 
 
-    // Fear renderer
-    private final FearRenderer fearRenderer;
 
 
     // Sort
@@ -59,14 +56,12 @@ public class WorldRenderer {
         // Renderer
         objectRenderer = new ObjectRenderer();
 
-        // Post filter
-        fearRenderer = new FearRenderer(players.getPlayer(), players.getKillers().first());
 
     }
 
 
     public void resize(int width, int height){
-        fearRenderer.resize(width, height);
+
     }
 
 
@@ -118,7 +113,7 @@ public class WorldRenderer {
     public void dispose() {
         batch.dispose();
         shapeRenderer.dispose();
-        fearRenderer.dispose();
+
         
     }
 }

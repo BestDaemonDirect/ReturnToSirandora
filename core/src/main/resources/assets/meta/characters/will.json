@@ -10,6 +10,12 @@
 
     "path.portrait": "chrRayan",
 
+    "path.soundtracks": {
+        "lmsThemes": {
+            "default": "0:lms"
+        }
+    },
+
     "content.abilities": {
         "ability1": {
             "name": "Go on!",

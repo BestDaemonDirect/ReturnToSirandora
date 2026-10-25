@@ -1,19 +1,58 @@
 
 
-Character anim notation
 
-Нотация анимации BaseCharacter
 
-"name" - Имя словаря
-"atlasName" - Имя региона атласа
-"loop" - default is true
-"dur" - default is 0.1
+LmsMusicResolver(player, killer){
 
+    if (!player.isKiller)
+        String themePath = player.getLmsThemes().get(player.toString() + ":" + killer.toString()); 
+        if (themePath == null)
+            return Music(player.getDefautlLmsThemePath())
+        else 
+            return Music(themePath)
+
+    else
+        
+
+
+}
 
 
 {
     "anim": [
         {"name": "attack-0", "atlasName": "chrAttack0", "dur": 0.1, "loop": true}
+    ],
+
+    "render": {
+        "flipx": true, 
+        "flipy": false,
+        
+        "width": 128,
+        "height": 128,
+        
+        "offsetX": 0,
+        "offsetY": 0
+    }
+
+    "attribute": {
+        "hp": 100,
+        "speed": 520,
+        "stamina": 120,
+        "staminaDrain": 15,
+        "staminaRegen": 45,
+        "chaseDistance": 3000
+    },
+
+    "path.spritesheet": "dreadmatrix.atlas",
+    "path.icon": "dreadmatrix-icon",
+
+    "path.soundtracks": [
+        "chaseTheme": "dreadmatrix.ogg",
+        "saveTheme": "not-for-killer.ogg",
+        "lmsThemes": {
+            "default": "exponent-strategy.ogg",
+            "hank-dreadmatrix": "calm-and-dread.ogg"
+        }
     ],
 
 

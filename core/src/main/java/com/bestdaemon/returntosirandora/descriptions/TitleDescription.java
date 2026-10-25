@@ -1,8 +1,6 @@
 package com.bestdaemon.returntosirandora.descriptions;
 
-import com.bestdaemon.returntosirandora.game.RTSDescription;
-
-public class TitleDescription extends RTSDescription {
+public class TitleDescription extends Description {
     public enum TitleType {
         CHARACTER,
         RARE

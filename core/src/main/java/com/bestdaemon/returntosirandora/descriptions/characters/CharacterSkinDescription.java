@@ -1,9 +1,9 @@
 package com.bestdaemon.returntosirandora.descriptions.characters;
 
 
-import com.bestdaemon.returntosirandora.game.RTSDescription;
+import com.bestdaemon.returntosirandora.descriptions.Description;
 
-public class CharacterSkinDescription extends RTSDescription {
+public class CharacterSkinDescription extends Description {
     public enum SkinRarity {
         NONE,
         COMMON,

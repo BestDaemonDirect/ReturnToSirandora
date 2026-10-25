@@ -13,7 +13,7 @@ public class TestAbility implements BaseAbility {
 
     @Override
     public void onApply(Character player){
-        player.speedPercept.increase(0.2f);
+        player.getSpeedPercept().increase(0.2f);
 
     }
 
@@ -32,7 +32,7 @@ public class TestAbility implements BaseAbility {
 
     @Override
     public void onFinished(Character player){
-        player.speedPercept.decrease(0.2f);
+        player.getSpeedPercept().decrease(0.2f);
 
 
 

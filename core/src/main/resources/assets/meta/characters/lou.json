@@ -13,14 +13,21 @@
 
     "render.width": 128,
     "render.height": 128,
+
     "render.flipX": true,
+    "render.flipy": false,
 
     "path.anim": [
         {"name":  "testIdle", "atlasName":  "chrIdleND"},
         {"name":  "testWalk", "atlasName":  "chrWalkND"}
     ],
 
-    "path.lpsTheme": "lps/good-luck.ogg",
+    "path.soundtracks": {
+        "lmsThemes": {
+            "default": "0:lms",
+            "lou:fred": "lou:fred"
+        }
+    },
 
     "content.abilities": {
         "ability1": {

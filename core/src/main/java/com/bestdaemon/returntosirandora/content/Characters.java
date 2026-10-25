@@ -14,14 +14,15 @@ public class Characters {
         public static CharacterDescription TREVOR;
         public static CharacterDescription PROJECTILE;
         public static CharacterDescription GILBERT;
-        public static CharacterDescription RAYAN;
+        public static CharacterDescription MASKY;
+        public static CharacterDescription FRAUGSTER;
         public static CharacterDescription NULLEAN;
-        public static CharacterDescription ULTH;
+        public static CharacterDescription ULT_H;
         public static CharacterDescription REDIS;
         public static CharacterDescription LORD_ALGOL;
         public static CharacterDescription DREADMATRIX;
-        public static CharacterDescription LEX_ULTRAMAN;
-        public static CharacterDescription MORIAL;
+        public static CharacterDescription LEX_ULTRA_MAN;
+        public static CharacterDescription MARTHA;
         public static CharacterDescription LORD_FRAG;
         public static CharacterDescription PERLIN;
 
@@ -52,7 +53,6 @@ public class Characters {
         public static CharacterDescription GOODWIN;
         public static CharacterDescription DESERTER;
         public static CharacterDescription MAGICMAG;
-        public static CharacterDescription VERILOG;
 
         // Main
         public static final CharacterDescription NULL_CHARACTER = new CharacterDescription();

@@ -1,8 +1,8 @@
 package com.bestdaemon.returntosirandora.descriptions.characters;
 
-import com.bestdaemon.returntosirandora.game.RTSDescription;
+import com.bestdaemon.returntosirandora.descriptions.Description;
 
-public class CharacterAbilityDescription extends RTSDescription{
+public class CharacterAbilityDescription extends Description {
 
     private final String iconKey;
 

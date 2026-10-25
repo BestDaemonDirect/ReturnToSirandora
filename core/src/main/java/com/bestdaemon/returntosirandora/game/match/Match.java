@@ -1,8 +1,10 @@
 package com.bestdaemon.returntosirandora.game.match;
 
 
-import com.bestdaemon.returntosirandora.character.Character;
 
+import com.badlogic.gdx.utils.Array;
+import com.bestdaemon.returntosirandora.character.Character;
+import com.bestdaemon.returntosirandora.game.match.listeners.MatchMakingListener;
 import com.bestdaemon.returntosirandora.graphics.renderers.WorldRenderer;
 
 import com.bestdaemon.returntosirandora.content.Characters;
@@ -12,10 +14,11 @@ import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
 import com.bestdaemon.returntosirandora.content.Worlds;
 
 import com.bestdaemon.returntosirandora.game.GameCamera;
-import com.bestdaemon.returntosirandora.game.match.audio.Audio;
+import com.bestdaemon.returntosirandora.game.match.audio.MusicTheme;
 import com.bestdaemon.returntosirandora.game.match.gamemode.GameMode;
 
 import com.bestdaemon.returntosirandora.world.World;
+
 
 public class Match {
 
@@ -26,20 +29,36 @@ public class Match {
 
 
     private final GameMode gameMode;
-    private final Audio audio;
+    private final MusicTheme audio;
     private final WorldRenderer renderer;
 
 
 
     public Match() {
         WorldDescription worldDescription = Worlds.CASTLE;
-        CharacterDescription characterDescription = Characters.DREADMATRIX;
+        CharacterDescription characterDescription = Characters.HANK;
 
         world = new World(worldDescription);
 
         players = new MatchPlayers(characterDescription, world);
+        players.addListener(new MatchMakingListener(){
 
-        audio = new Audio(worldDescription, players.getPlayer(), players.getKillers().first());
+            @Override
+            public void onLastPlayerStanding(Character lastPlayer, Character killer) {
+                audio.setTheme(MusicTheme.MusicThemes.LMS);
+                audio.setLmsMusic(lastPlayer.description.getId() + ":" + killer.description.getId());
+            }
+
+            @Override
+            public void onTwoPlayerStanding(Character survival, Character protector, Character killer) {
+                audio.setTheme(MusicTheme.MusicThemes.PSH);
+            }
+        });
+
+
+
+
+        audio = new MusicTheme(worldDescription, players.getPlayer(), players.getKiller());
 
         gameCamera = new GameCamera();
         gameCamera.setTarget(players.getPlayer());
@@ -76,31 +95,9 @@ public class Match {
         // Update
         players.update(deltaTime);
         gameCamera.update(deltaTime);
+
         audio.update(deltaTime);
         gameMode.update(deltaTime);
-
-
-        // Match works
-        int survivalCount = 0;
-        int protectorCount = 0;
-
-        for (Character player : players.getAll()){
-            if (player.isSurvival() && !player.getHealthSystem().isLost()){
-                survivalCount++;
-            } else if (player.isProtector() && !player.getHealthSystem().isLost()){
-                protectorCount++;
-            }
-        }
-
-        int alive = survivalCount + protectorCount;
-
-        if (survivalCount == 1 && protectorCount == 1){
-            audio.getSaveThemEffect().setTurn(true);
-        }
-         else if (alive == 1){
-            audio.getLastEffect().setTurn(true);
-        }
-
 
     }
 

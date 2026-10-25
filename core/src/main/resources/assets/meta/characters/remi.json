@@ -10,7 +10,11 @@
 
     "render.flipX": true,
 
-    "path.lpsTheme": "lps/flower-girl.ogg",
+    "path.soundtracks": {
+        "lmsThemes": {
+            "default": "1:lms"
+        }
+    },
 
     "content.abilities": {
         "ability1": {

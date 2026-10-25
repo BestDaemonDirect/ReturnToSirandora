@@ -8,7 +8,15 @@
     "class": "TANK",
     "rarity": "COMMON",
 
-    "path.safeTheme": "menu.ogg",
+    "path.soundtracks": {
+        "saveTheme": "hank:save",
+        "lmsThemes": {
+            "default": "0:lms",
+            "hank:dreadmatrix": "hank:dreadmatrix"
+        }
+    },
+
+
 
     "content.abilities": {
         "ability1": {
@@ -29,7 +37,6 @@
     "title": "Big Friend",
 
     "attribute.health": 3200,
-    "attribute.speed": 150,
-    "attribute.speedUp": 350,
+    "attribute.speed": 450,
     "attribute.stamina": 500
 }

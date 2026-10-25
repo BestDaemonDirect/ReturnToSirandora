@@ -10,6 +10,12 @@
 
     "path.portrait": "chrSummon",
 
+    "path.soundtracks": {
+        "lmsThemes": {
+            "default": "0:lms"
+        }
+    },
+
     "content.abilities": {
         "ability1":{
             "name": "My eyes everywhere",

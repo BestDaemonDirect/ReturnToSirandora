@@ -1,15 +1,15 @@
-package com.bestdaemon.returntosirandora.game;
+package com.bestdaemon.returntosirandora.descriptions;
 
 
 
-public abstract class RTSDescription{
+public abstract class Description {
     protected boolean isNull = false;
 
-    public RTSDescription(){
+    public Description(){
         isNull = true;
     }
 
-    public RTSDescription(boolean isNull){
+    public Description(boolean isNull){
         this.isNull = isNull;
     }
 

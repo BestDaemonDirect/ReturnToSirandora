@@ -8,7 +8,14 @@
     "class": "ASSASIN",
     "rarity": "COMMON",
 
-    "path.chaseTheme": "chase/fred.ogg",
+    "path.soundtracks": {
+        "chaseTheme": "fred:chase",
+        "lmsThemes": {
+            "default": "fred:chase",
+            "lou:fred": "lou:fred"
+        }
+    },
+
     "path.portrait": "chrFred",
 
     "content.skins": [

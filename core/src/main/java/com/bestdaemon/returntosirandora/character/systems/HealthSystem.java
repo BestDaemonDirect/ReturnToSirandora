@@ -9,20 +9,15 @@ public class HealthSystem {
     public enum State{
         NORMAL,
         LOW_HEALTH,
-        NEAR_DEATH,
         DEAD,
         GHOST
     }
 
-    public static final float SAVE_ME_TIME = 5f;
     public static final float LOW_HP_SPEED = 0.55f;
-    public static final float NEAR_DEATH_SPEED = 0.14f;
 
     private float health;
 
     private final float healthMax;
-
-    private float nearDeathTimer = SAVE_ME_TIME;
 
     private State currentState = State.NORMAL;
 
@@ -52,17 +47,13 @@ public class HealthSystem {
 
         //
         if (health <= 0){
-            currentState = State.NEAR_DEATH;
 
-            nearDeathTimer -= deltaTime;
+            currentState = State.DEAD;
 
-            if (nearDeathTimer <= 0 ){
-                currentState = State.DEAD;
-
-                for (HealthListener listener : listeners){
-                    listener.onPlayerDead();
-                }
+            for (HealthListener listener : listeners){
+                listener.onPlayerDead();
             }
+
 
         } else if (health <= healthMax * 0.35f){
             currentState = State.LOW_HEALTH;
@@ -70,12 +61,9 @@ public class HealthSystem {
         } else {
             currentState = State.NORMAL;
         }
-
-        // Clear timer
-        if (currentState != State.NEAR_DEATH){
-            nearDeathTimer = SAVE_ME_TIME;
-        }
     }
+
+
 
     public void setHealth(float amount){
         health = MathUtils.clamp(amount, 0, healthMax);
@@ -107,8 +95,6 @@ public class HealthSystem {
 
         if (currentState == State.LOW_HEALTH){
             speed *= LOW_HP_SPEED;
-        } else if (currentState == State.NEAR_DEATH){
-            speed *= NEAR_DEATH_SPEED;
         }
 
         return speed;
@@ -123,12 +109,9 @@ public class HealthSystem {
         return healthMax;
     }
 
-    public float getTimer(){
-        return nearDeathTimer;
-    }
 
     public boolean isInjured(){
-        return currentState == State.NEAR_DEATH || currentState == State.LOW_HEALTH;
+        return currentState == State.LOW_HEALTH;
     }
 
     public boolean isLost(){
@@ -139,20 +122,8 @@ public class HealthSystem {
         return currentState == State.DEAD;
     }
 
-    public boolean isNormal(){
-        return currentState == State.NORMAL;
-    }
-
     public boolean isGhost(){
         return currentState == State.GHOST;
-    }
-
-    public boolean isLowHealth(){
-        return currentState == State.LOW_HEALTH;
-    }
-
-    public boolean isNearDeath(){
-        return currentState == State.NEAR_DEATH;
     }
 
     public State getState(){

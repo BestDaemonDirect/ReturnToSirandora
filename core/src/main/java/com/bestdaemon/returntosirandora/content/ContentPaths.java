@@ -5,6 +5,8 @@ import com.bestdaemon.utils.UPath;
 
 
 public class ContentPaths{
+    public static final String NOT_BETTER_ID = "none";
+
     public static final String STRING_NULL_MUSIC = "not-even-exists.ogg";
     public static final String STRING_NULL_TMX = "not-even-exists.tmx";
 

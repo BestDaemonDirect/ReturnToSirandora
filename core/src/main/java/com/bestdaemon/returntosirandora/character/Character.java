@@ -28,7 +28,7 @@ public class Character extends BaseCharacter {
 
 
     // Speed
-    public final PerceptStats speedPercept = new PerceptStats();
+    protected final PerceptStats speedPercept = new PerceptStats();
 
     // World
     protected final World world;
@@ -54,6 +54,11 @@ public class Character extends BaseCharacter {
         this.world = world;
     }
 
+
+    // Speed
+    public PerceptStats getSpeedPercept(){
+        return speedPercept;
+    }
 
 
     // World
@@ -283,11 +288,7 @@ public class Character extends BaseCharacter {
         }
 
         // Define prefix
-        String prefix = switch (getState()) {
-            case LOW_HEALTH -> "LH";
-            case NEAR_DEATH -> "ND";
-            default -> "";
-        };
+        String prefix = health.isInjured() ? "LH" : "";
 
 
         // Conditions
