@@ -3,16 +3,17 @@ package com.bestdaemon.returntosirandora;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.utils.ObjectMap;
 
 public class GameAssets {
     public static GameAssets instance;
 
-    private AssetManager assetManager;
+    private final AssetManager assetManager;
 
-    private ObjectMap<String, String> musicSnapshot;
-    private ObjectMap<String, String> soundSnapshot;
-    private ObjectMap<String, String> atlasSnapshot;
+    private final ObjectMap<String, String> musicSnapshot;
+    private final ObjectMap<String, String> soundSnapshot;
+    private final ObjectMap<String, String> atlasSnapshot;
 
     public static void init(){
         instance = new GameAssets();
@@ -53,6 +54,22 @@ public class GameAssets {
         if (path == null) return null;
 
         return assetManager.get(path, Music.class);
+    }
+
+
+    public void registerAtlas(String key, FileHandle path){
+        if (!atlasSnapshot.containsKey(key)){
+            atlasSnapshot.put(key, path.path());
+            assetManager.load(path.path(), TextureAtlas.class);
+        }
+
+    }
+
+    public TextureAtlas getAtlas(String key){
+        String path = atlasSnapshot.get(key);
+        if (path == null) return null;
+
+        return assetManager.get(path, TextureAtlas.class);
     }
 
 }

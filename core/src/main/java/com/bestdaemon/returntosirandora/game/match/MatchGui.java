@@ -153,7 +153,7 @@ public class MatchGui {
         Character player = match.getPlayers().getPlayer();
 
         // Test
-        labelStamina.setText((int)player.getSpeed());
+        labelStamina.setText((int)player.getSpeedSystem().getCurrentSpeed());
         labelSpeed.setText(match.getGameMode().getFormattedTime());
 
 

@@ -7,29 +7,16 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectSet;
 
-import com.bestdaemon.returntosirandora.character.systems.PerceptStats;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 
 import com.bestdaemon.returntosirandora.character.effects.Effect;
 import com.bestdaemon.returntosirandora.character.listeners.CharacterListener;
-
 
 import com.bestdaemon.returntosirandora.world.entities.tiles.TileBlock;
 import com.bestdaemon.returntosirandora.world.World;
 
 
 public class Character extends BaseCharacter {
-    // statics
-    public static final float SPEED_MAX_LIMIT = 1250f;
-    public static final float SPEED_MIN_LIMIT = 100f;
-    public static final float SPEED_GAIN_RATE = 5f;
-
-    public static final float SPEED_SPRINT = 1.4f;
-
-
-    // Speed
-    protected final PerceptStats speedPercept = new PerceptStats();
-
     // World
     protected final World world;
 
@@ -52,12 +39,6 @@ public class Character extends BaseCharacter {
         super(character);
 
         this.world = world;
-    }
-
-
-    // Speed
-    public PerceptStats getSpeedPercept(){
-        return speedPercept;
     }
 
 
@@ -122,21 +103,14 @@ public class Character extends BaseCharacter {
     // ** WASD - Moving **
     protected void controlMoving(float deltaTime) {
 
-        // Can character run?
-        boolean isShift = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT) && !health.isInjured();
-
-        isSprint = isShift && !stamina.isExhausted() && isMoving();
-
-        // How fast can character run?
-        float targetSpeed = isSprint ? (speed * SPEED_SPRINT) : speed;
+        boolean isShift = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT);
 
 
-        targetSpeed *= health.getSpeedPercept() * speedPercept.getPercent();
-        currentSpeed = MathUtils.lerp(currentSpeed, targetSpeed, SPEED_GAIN_RATE * deltaTime);
-        currentSpeed = MathUtils.clamp(currentSpeed, SPEED_MIN_LIMIT, SPEED_MAX_LIMIT);
+        isSprint = isShift && !stamina.isExhausted() && !health.isInjured() && isMoving();
+
+        float currentSpeed = speed.control(deltaTime, isSprint, health.getSpeedPercept());
 
 
-        // X direction
        if (Gdx.input.isKeyPressed(Input.Keys.D) && canMoving()) {
             velocity.x = currentSpeed;
             isFlipX = !inversedFlipX;
@@ -150,7 +124,7 @@ public class Character extends BaseCharacter {
 
         }
 
-        // Y direction
+
         if (Gdx.input.isKeyPressed(Input.Keys.W) && canMoving()) {
             velocity.y = currentSpeed;
 

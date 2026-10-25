@@ -41,7 +41,7 @@ public class Bootloader {
         GameAssets.instance.registerMusic("0:lms", UPath.music("lps/good-luck.ogg"));
         GameAssets.instance.registerMusic("1:lms", UPath.music("lps/flower-girl.ogg"));
 
-
+        //
 
         GameAssets.instance.finishAllWork();
 

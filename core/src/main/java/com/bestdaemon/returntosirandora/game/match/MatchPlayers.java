@@ -150,6 +150,8 @@ public class MatchPlayers {
             }
         }
 
+        int alive = tempProtectors.size + tempSurvivals.size;
+
         if (tempSurvivals.size == 1 && tempProtectors.size == 1){
             if (!isTwoStanding){
                 isTwoStanding = true;
@@ -163,7 +165,7 @@ public class MatchPlayers {
             }
 
         }
-        else if (tempSurvivals.size == 1 || tempProtectors.size == 1){
+        else if (alive == 1){
             if (!isLastStanding){
                 isLastStanding = true;
 

@@ -15,16 +15,16 @@ public class SpeedModifier extends Effect{
     @Override
     public void onApply(com.bestdaemon.returntosirandora.character.Character player) {
         if (isPositive)
-            player.getSpeedPercept().increase(speed);
+            player.getSpeedSystem().getSpeedMod().increase(speed);
         else
-            player.getSpeedPercept().decrease(speed);
+            player.getSpeedSystem().getSpeedMod().decrease(speed);
     }
 
     @Override
     public void onRemove(Character player) {
         if (isPositive)
-            player.getSpeedPercept().decrease(speed);
+            player.getSpeedSystem().getSpeedMod().decrease(speed);
         else
-            player.getSpeedPercept().increase(speed);
+            player.getSpeedSystem().getSpeedMod().increase(speed);
     }
 }

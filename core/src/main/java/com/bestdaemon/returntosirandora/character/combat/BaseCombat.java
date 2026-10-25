@@ -1,4 +1,4 @@
-package com.bestdaemon.returntosirandora.combat;
+package com.bestdaemon.returntosirandora.character.combat;
 
 import com.badlogic.gdx.math.Vector2;
 

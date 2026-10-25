@@ -6,12 +6,12 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 
 
-import com.bestdaemon.returntosirandora.ability.AbilityManager;
+import com.bestdaemon.returntosirandora.character.ability.Ability;
 
 import com.bestdaemon.returntosirandora.character.systems.HealthSystem;
+import com.bestdaemon.returntosirandora.character.systems.SpeedSystem;
 import com.bestdaemon.returntosirandora.character.systems.StaminaSystem;
 
-import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterAnimationDescription;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 import com.bestdaemon.returntosirandora.graphics.animations.AnimationController2D;
@@ -28,8 +28,7 @@ public class BaseCharacter extends Entity {
     protected final HealthSystem health;
 
     // Speed
-    protected float speed;
-    protected float currentSpeed;
+    protected final SpeedSystem speed;
     protected boolean isSprint;
 
     // Stamina
@@ -42,39 +41,36 @@ public class BaseCharacter extends Entity {
     // Its me?
     protected boolean isMe;
 
-
     // Sprite attr
     protected boolean inversedFlipX;
-
 
     // Position
     protected Vector2 velocity;
 
     // Abilities
-    public final AbilityManager ability1;
-    public final AbilityManager ability2;
+    public final Ability ability1;
+    public final Ability ability2;
 
     // Animation
-    private final AnimationController2D animController;
+    protected final AnimationController2D animController;
 
     protected boolean isBasicCondition = true;
 
-    public final String DEAD_ANIM = "dead";
-
-    public final String IDLE_ANIM = "idle";
-    public final String WALK_ANIM = "walk";
-    public final String RUN_ANIM = "run";
-    public final String STUN_ANIM = "stun";
-
-    public final String IDLE_LH_ANIM = "idleLH";
-    public final String WALK_LH_ANIM = "walkLH";
+    public static final String DEAD_ANIM = "dead";
+    public static final String IDLE_ANIM = "idle";
+    public static final String WALK_ANIM = "walk";
+    public static final String RUN_ANIM = "run";
+    public static final String STUN_ANIM = "stun";
+    public static final String IDLE_LH_ANIM = "idleLH";
+    public static final String WALK_LH_ANIM = "walkLH";
 
     
 
     public BaseCharacter(CharacterDescription description) {
         this.description = description;
 
-        this.speed = description.getSpeed();
+        // Component Speed
+        this.speed = new SpeedSystem(description.getSpeed());
 
         // Component Stamina
         this.stamina = new StaminaSystem(
@@ -85,6 +81,8 @@ public class BaseCharacter extends Entity {
         // Component Health
         this.health = new HealthSystem(description.getHealth());
 
+
+        // Render
         this.renderOffsetX = description.getOffsetX();
         this.renderOffsetY = description.getOffsetY();
 
@@ -95,20 +93,13 @@ public class BaseCharacter extends Entity {
         this.isFlipY = description.getInversedFlipY();
 
         // Ability
-        this.ability1 = new AbilityManager(description.getAbility1());
-        this.ability2 = new AbilityManager(description.getAbility2());
+        this.ability1 = new Ability(description.getAbility1());
+        this.ability2 = new Ability(description.getAbility2());
 
 
        
         // Animations
-        TextureAtlas mainAtlas;
-
-        if (UPath.images(description.getAtlasPath()).exists()){
-            mainAtlas = UAssets.get(UPath.images(description.getAtlasPath()), TextureAtlas.class);
-        } else {
-            mainAtlas = UAssets.get(UPath.images(ContentPaths.STRING_DEFAULT_ATLAS), TextureAtlas.class);
-        }
-
+        TextureAtlas mainAtlas = UAssets.get(UPath.images(description.getAtlasPath()), TextureAtlas.class);
 
         animController = new AnimationController2D(mainAtlas, IDLE_ANIM);
 
@@ -161,9 +152,18 @@ public class BaseCharacter extends Entity {
 
 
     // Roles
-    public boolean isKiller() {return description.isKiller();}
-    public boolean isSurvival() {return description.isSurvival();}
-    public boolean isProtector() {return description.isProtector();}
+    public boolean isKiller() {
+        return description.isKiller();
+    }
+
+    public boolean isSurvival() {
+        return description.isSurvival();
+    }
+
+    public boolean isProtector() {
+        return description.isProtector();
+    }
+
 
 
     // Game logic
@@ -171,13 +171,14 @@ public class BaseCharacter extends Entity {
         return health.isLost();
     }
 
-    public HealthSystem.State getState(){
-        return health.getState();
-    }
 
     // Component
     public HealthSystem getHealthSystem(){
         return health;
+    }
+
+    public SpeedSystem getSpeedSystem(){
+        return speed;
     }
 
     public StaminaSystem getStaminaSystem(){
@@ -207,7 +208,7 @@ public class BaseCharacter extends Entity {
     }
 
     public boolean isGhost(){
-        return isGhost || health.isGhost();
+        return isGhost;
     }
 
     public boolean isMoving(){
@@ -227,8 +228,8 @@ public class BaseCharacter extends Entity {
     }
 
 
-    public float getSpeed(){return currentSpeed;}
-
-    public Vector2 getVelocity() {return velocity;}
+    public Vector2 getVelocity() {
+        return velocity;
+    }
 
 }

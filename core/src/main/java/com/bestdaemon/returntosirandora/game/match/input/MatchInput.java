@@ -2,7 +2,7 @@ package com.bestdaemon.returntosirandora.game.match.input;
 
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
-import com.bestdaemon.returntosirandora.ability.AbilityManager.AbilityType;
+import com.bestdaemon.returntosirandora.character.ability.Ability.AbilityType;
 import com.bestdaemon.returntosirandora.game.match.Match;
 
 import com.bestdaemon.returntosirandora.character.Character;

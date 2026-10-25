@@ -14,14 +14,14 @@ public class FastTile extends TileBlock{
 
     @Override
     public void enter(Character player){
-        player.getSpeedPercept().increase(0.5f);
+        player.getSpeedSystem().getSpeedMod().increase(0.5f);
         player.zIndex = 1;
 
     }
 
     @Override
     public void exit(Character player){
-        player.getSpeedPercept().decrease(0.5f);
+        player.getSpeedSystem().getSpeedMod().decrease(0.5f);
         player.zIndex = 0;
 
     }

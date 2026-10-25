@@ -1,13 +1,11 @@
-package com.bestdaemon.returntosirandora.ability;
+package com.bestdaemon.returntosirandora.character.ability;
 
-import com.bestdaemon.returntosirandora.ability.abilities.BaseAbility;
-import com.bestdaemon.returntosirandora.ability.abilities.TestAbility;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterAbilityDescription;
 import com.bestdaemon.returntosirandora.character.Character;
 
 
 
-public class AbilityManager {
+public class Ability {
     public enum AbilityType{
         BUTTON,
         COMBAT
@@ -24,18 +22,14 @@ public class AbilityManager {
 
     protected AbilityType ablType;
 
-    // For test
-    protected BaseAbility test;
 
-    public AbilityManager(CharacterAbilityDescription description){
+    public Ability(CharacterAbilityDescription description){
         this.description = description;
   
         this.coolDown = description.getCoolDown();
 
         this.ablType = AbilityType.BUTTON;
 
-
-        this.test = new TestAbility(this);
 
     }
 
@@ -49,14 +43,26 @@ public class AbilityManager {
 
         isWorking = true;
 
-        test.onApply(player);
-    } 
+        activate(player);
+    }
+
+    public void activate(Character player){
+
+    }
+
+    public void control(Character player, float deltaTime){
+
+    }
+
+    public void remove(Character player){
+
+    }
 
 
     public void update(Character player, float deltaTime){
         // Working
         if (isWorking){
-            test.onUpdate(player, deltaTime);
+            control(player, deltaTime);
 
         // Else counting coolDown
         } else {
