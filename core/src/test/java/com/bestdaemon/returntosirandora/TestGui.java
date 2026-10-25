@@ -14,8 +14,7 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.*;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
-import com.bestdaemon.utils.ULogs;
-import com.bestdaemon.utils.UPath;
+import com.bestdaemon.utils.Path;
 
 
 public class TestGui extends ApplicationAdapter {
@@ -31,9 +30,9 @@ public class TestGui extends ApplicationAdapter {
         root.setFillParent(true);
         stage.addActor(root);
 
-        Skin skin = new Skin(UPath.root("ui/test.json"));
+        Skin skin = new Skin(Path.root("ui/test.json"));
 
-        Texture texture = new Texture(UPath.root("icon256.png"));
+        Texture texture = new Texture(Path.root("icon256.png"));
         TextureRegion textureRegion = new TextureRegion(texture);
 
         Sprite sprite = new Sprite(texture);

@@ -17,7 +17,7 @@ import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescrip
 import com.bestdaemon.returntosirandora.graphics.animations.AnimationController2D;
 import com.bestdaemon.returntosirandora.world.entities.Entity;
 import com.bestdaemon.utils.UAssets;
-import com.bestdaemon.utils.UPath;
+import com.bestdaemon.utils.Path;
 
 
 public class BaseCharacter extends Entity {
@@ -99,7 +99,7 @@ public class BaseCharacter extends Entity {
 
        
         // Animations
-        TextureAtlas mainAtlas = UAssets.get(UPath.images(description.getAtlasPath()), TextureAtlas.class);
+        TextureAtlas mainAtlas = UAssets.get(Path.images(description.getAtlasPath()), TextureAtlas.class);
 
         animController = new AnimationController2D(mainAtlas, IDLE_ANIM);
 

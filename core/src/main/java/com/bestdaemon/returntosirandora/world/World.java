@@ -6,7 +6,6 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
-import com.badlogic.gdx.maps.MapObjects;
 import com.badlogic.gdx.maps.MapProperties;
 import com.badlogic.gdx.maps.objects.PointMapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
@@ -18,7 +17,6 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
-import com.badlogic.gdx.utils.ObjectSet;
 
 
 import com.bestdaemon.returntosirandora.content.ContentPaths;
@@ -29,8 +27,8 @@ import com.bestdaemon.returntosirandora.world.entities.tiles.SlowTile;
 import com.bestdaemon.returntosirandora.world.entities.tiles.TileBlock;
 
 import com.bestdaemon.utils.UAssets;
-import com.bestdaemon.utils.ULogs;
-import com.bestdaemon.utils.UPath;
+import com.bestdaemon.utils.Logs;
+import com.bestdaemon.utils.Path;
 
 
 
@@ -67,7 +65,7 @@ public class World {
         params.textureMinFilter = Texture.TextureFilter.Nearest;
         params.textureMagFilter = Texture.TextureFilter.Nearest;
 
-        FileHandle mapPath = UPath.maps(description.getTmxPath());
+        FileHandle mapPath = Path.maps(description.getTmxPath());
 
         if (mapPath.exists()){
             map = new TmxMapLoader().load(mapPath.path(), params);
@@ -75,7 +73,7 @@ public class World {
             createSpawns();
             creatCollisions();
         } else {
-            ULogs.error("World", mapPath + " does not exists");
+            Logs.error("World", mapPath + " does not exists");
         }
 
     }
@@ -95,7 +93,7 @@ public class World {
                     case 0 -> survivalSpawns.add(pointObject.getPoint());
                     case 1 -> killerSpawns.add(pointObject.getPoint());
                     case 2 -> protectorSpawns.add(pointObject.getPoint());
-                    default -> ULogs.warning(
+                    default -> Logs.warning(
                             pointObject.getProperties().get("id", Integer.class) + " Role is empty"
                     );
                 }

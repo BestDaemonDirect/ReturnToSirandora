@@ -3,10 +3,10 @@ package com.bestdaemon.utils;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 
-public class UPath {
+public class Path {
     private static final FileHandle ASSETS = Gdx.files.internal("assets");
 
-    private UPath() {
+    private Path() {
 
     }
 

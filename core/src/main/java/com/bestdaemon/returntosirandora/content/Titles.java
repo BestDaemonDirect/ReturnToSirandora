@@ -6,7 +6,7 @@ import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 import com.bestdaemon.returntosirandora.descriptions.TitleDescription;
 import com.bestdaemon.returntosirandora.descriptions.TitleDescription.TitleType;
-import com.bestdaemon.utils.ULogs;
+import com.bestdaemon.utils.Logs;
 
 public class Titles {
 
@@ -33,7 +33,7 @@ public class Titles {
             String titleName = character.getTitle();
 
             if (titleName == null || titleName.isBlank()) {
-                ULogs.warning(character + " title is null! Check meta.");
+                Logs.warning(character + " title is null! Check meta.");
                 continue;
             }
 
@@ -43,7 +43,7 @@ public class Titles {
 
     private static TitleDescription register(TitleDescription titleDescription) {
         if (TITLES.containsKey(titleDescription.getTitleId())){
-            ULogs.warning(titleDescription + " already exists");
+            Logs.warning(titleDescription + " already exists");
             return titleDescription;
         }
 

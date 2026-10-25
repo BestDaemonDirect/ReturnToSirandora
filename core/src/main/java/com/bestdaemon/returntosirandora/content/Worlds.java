@@ -3,8 +3,8 @@ package com.bestdaemon.returntosirandora.content;
 import java.util.HashMap;
 
 import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
-import com.bestdaemon.utils.ULogs;
-import com.bestdaemon.utils.UPath;
+import com.bestdaemon.utils.Logs;
+import com.bestdaemon.utils.Path;
 
 public class Worlds {
     public static WorldDescription FALLEN_GARDEN;
@@ -15,18 +15,18 @@ public class Worlds {
     private static final WorldDescription NULL_WORLD = new WorldDescription();
 
     public static void init() {
-        FALLEN_GARDEN = register(new WorldDescription(UPath.meta("maps/fallen-garden.json")));
-        CASTLE = register(new WorldDescription(UPath.meta("maps/castle.json")));
+        FALLEN_GARDEN = register(new WorldDescription(Path.meta("maps/fallen-garden.json")));
+        CASTLE = register(new WorldDescription(Path.meta("maps/castle.json")));
     }
 
     private static WorldDescription register(WorldDescription world) {
         if (world.isNull()){
-            ULogs.warning(world + " is null! Check meta.");
+            Logs.warning(world + " is null! Check meta.");
             return world;
         }
 
         if (WORLDS.containsKey(world.getId())){
-            ULogs.warning(world + " already exists.");
+            Logs.warning(world + " already exists.");
             return world;
         }
 

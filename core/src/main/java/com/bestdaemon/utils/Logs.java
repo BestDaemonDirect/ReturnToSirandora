@@ -2,14 +2,14 @@ package com.bestdaemon.utils;
 
 import com.badlogic.gdx.Gdx;
 
-public class ULogs {
+public class Logs {
     private static final String RESET = "\u001B[0m";
     private static final String RED = "\u001B[31m";
     private static final String GREEN = "\u001B[32m";
     private static final String YELLOW = "\u001B[33m";
     private static final String BLUE = "\u001B[34m";
 
-    private ULogs() {
+    private Logs() {
     }
 
     public static void info(String message) {

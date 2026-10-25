@@ -4,8 +4,8 @@ import java.util.HashMap;
 
 import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
-import com.bestdaemon.utils.ULogs;
-import com.bestdaemon.utils.UPath;
+import com.bestdaemon.utils.Logs;
+import com.bestdaemon.utils.Path;
 
 public class Characters {
         // Killers
@@ -60,15 +60,15 @@ public class Characters {
 
         public static void init() {
 
-                FRED = register(new CharacterDescription(UPath.meta("characters/fred.json")));
-                DREADMATRIX = register(new CharacterDescription(UPath.meta("characters/dreadmatrix.json")));
+                FRED = register(new CharacterDescription(Path.meta("characters/fred.json")));
+                DREADMATRIX = register(new CharacterDescription(Path.meta("characters/dreadmatrix.json")));
 
-                LOU = register(new CharacterDescription(UPath.meta("characters/lou.json")));
-                WILL = register(new CharacterDescription(UPath.meta("characters/will.json")));
-                REMI = register(new CharacterDescription(UPath.meta("characters/remi.json")));
-                SUMMON = register(new CharacterDescription(UPath.meta("characters/summon.json")));
+                LOU = register(new CharacterDescription(Path.meta("characters/lou.json")));
+                WILL = register(new CharacterDescription(Path.meta("characters/will.json")));
+                REMI = register(new CharacterDescription(Path.meta("characters/remi.json")));
+                SUMMON = register(new CharacterDescription(Path.meta("characters/summon.json")));
 
-                HANK = register(new CharacterDescription(UPath.meta("characters/hank.json")));
+                HANK = register(new CharacterDescription(Path.meta("characters/hank.json")));
 
                 
 
@@ -76,12 +76,12 @@ public class Characters {
 
         private static CharacterDescription register(CharacterDescription character) {
                 if (character.isNull()) {
-                        ULogs.warning(character.getName() + " is NULL, check metadata.");
+                        Logs.warning(character.getName() + " is NULL, check metadata.");
                         return character;
                 }
 
                 if (CHARACTERS.containsKey(character.getId())) {
-                        ULogs.warning(character.getId() + " already exists");
+                        Logs.warning(character.getId() + " already exists");
                         return character;
                 }
 
