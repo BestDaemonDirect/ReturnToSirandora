@@ -241,42 +241,42 @@
 </data>
  </layer>
  <objectgroup id="5" name="spawn-points">
-  <object id="37" x="800" y="5592">
+  <object id="37" x="2736" y="4584">
    <properties>
     <property name="role" type="int" value="0"/>
     <property name="team" value="survival"/>
    </properties>
    <point/>
   </object>
-  <object id="38" x="2912" y="4328">
+  <object id="38" x="2752" y="4272">
    <properties>
     <property name="role" type="int" value="0"/>
     <property name="team" value="survival"/>
    </properties>
    <point/>
   </object>
-  <object id="39" x="4392" y="1008">
+  <object id="39" x="3008" y="4552">
    <properties>
     <property name="role" type="int" value="0"/>
     <property name="team" value="survival"/>
    </properties>
    <point/>
   </object>
-  <object id="40" type="SpawnPoint" x="400" y="3000">
+  <object id="40" type="SpawnPoint" x="2760" y="4896">
    <properties>
     <property name="role" type="int" value="0"/>
     <property name="team" value="survival"/>
    </properties>
    <point/>
   </object>
-  <object id="41" x="5864" y="6120">
+  <object id="41" x="1736" y="4928">
    <properties>
     <property name="role" type="int" value="1"/>
     <property name="team" value="killer"/>
    </properties>
    <point/>
   </object>
-  <object id="42" x="2712" y="3696">
+  <object id="42" x="1736" y="4272">
    <properties>
     <property name="role" type="int" value="2"/>
     <property name="team" value="protector"/>

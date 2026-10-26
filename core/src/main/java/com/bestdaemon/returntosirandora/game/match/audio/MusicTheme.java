@@ -55,6 +55,8 @@ public class MusicTheme {
         play(WORLD_THEME);
         play(CHASE_THEME);
 
+        LMS_THEME = GameAssets.instance.getMusic(player.description.getDefaultThemeId());
+
 
         if (player.isProtector()){
             PSH_THEME = GameAssets.instance.getMusic(player.description.getSaveThemeId());
@@ -104,44 +106,56 @@ public class MusicTheme {
     }
 
 
+    private void stopIfDifferent(Music music, Music except) {
+        if (music != null && music != except) {
+            stop(music);
+        }
+    }
+
 
     
     // Main logic
     public void update(float deltaTime) {
         if (currentTheme == MusicThemes.PSH && player.isProtector()){
             play(PSH_THEME);
-            stop(LMS_THEME);
+            stopIfDifferent(LMS_THEME, PSH_THEME);
+            stopIfDifferent(CHASE_THEME, PSH_THEME);
             stop(WORLD_THEME);
-            stop(CHASE_THEME);
 
 
         } else if (currentTheme == MusicThemes.LMS){
             play(LMS_THEME);
-            stop(PSH_THEME);
+            stopIfDifferent(PSH_THEME, LMS_THEME);
+            stopIfDifferent(CHASE_THEME, LMS_THEME);
             stop(WORLD_THEME);
-            stop(CHASE_THEME);
 
 
-        } else if (player.isKiller()){
-            play(CHASE_THEME);
-            stop(WORLD_THEME);
-            stop(PSH_THEME);
-            stop(LMS_THEME);
-            setVolume(1f, CHASE_THEME);
-            
         } else {
-            float distance = DistanceUtils.between(player.getPosition(), killer.getPosition());
+            play(CHASE_THEME);
+            play(WORLD_THEME);
+            stopIfDifferent(PSH_THEME, CHASE_THEME);
+            stopIfDifferent(LMS_THEME, CHASE_THEME);
 
-            float targetVolume = DistanceUtils.proximity(distance, killer.description.getChaseDistance());
+            if (player.isKiller()){
+                setVolume(1f, CHASE_THEME);
+                setVolume(0f, WORLD_THEME);
 
-            float alpha =  MathUtils.clamp(deltaTime * ALPHA, 0f, 1f);
+            } else {
+                float distance = DistanceUtils.between(player.getPosition(), killer.getPosition());
 
-            chaseVolume = MathUtils.lerp(chaseVolume, targetVolume, alpha);
-            worldVolume = MathUtils.lerp(worldVolume, 1f - targetVolume, alpha);
+                float targetVolume = DistanceUtils.proximity(distance, killer.description.getChaseDistance());
 
-            setVolume(worldVolume, WORLD_THEME);
-            setVolume(chaseVolume, CHASE_THEME);
+                float alpha =  MathUtils.clamp(deltaTime * ALPHA, 0f, 1f);
+
+                chaseVolume = MathUtils.lerp(chaseVolume, targetVolume, alpha);
+                worldVolume = MathUtils.lerp(worldVolume, 1f - targetVolume, alpha);
+
+                setVolume(worldVolume, WORLD_THEME);
+                setVolume(chaseVolume, CHASE_THEME);
+            }
         }
+
+
     }
 
 

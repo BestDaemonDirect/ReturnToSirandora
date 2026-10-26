@@ -18,8 +18,8 @@ public class StaminaSystem {
     private boolean isInfinity;
     private boolean isExhausted;
 
-    private final PerceptStats staminaRegenMod = new PerceptStats();
-    private final PerceptStats staminaDrainMod = new PerceptStats();
+    private final PercentSystem staminaRegenMod = new PercentSystem();
+    private final PercentSystem staminaDrainMod = new PercentSystem();
 
 
     public StaminaSystem(float staminaMax, float staminaDrain, float staminaRegen){
@@ -77,11 +77,11 @@ public class StaminaSystem {
 
     }
 
-    public PerceptStats getStaminaRegenMod(){
+    public PercentSystem getStaminaRegenMod(){
         return staminaRegenMod;
     }
 
-    public PerceptStats getStaminaDrainMod(){
+    public PercentSystem getStaminaDrainMod(){
         return staminaDrainMod;
     }
 

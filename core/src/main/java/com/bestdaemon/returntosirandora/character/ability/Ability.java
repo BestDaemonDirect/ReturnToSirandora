@@ -11,93 +11,112 @@ public class Ability {
         COMBAT
     }
 
+    public enum AbilityState{
+        NONE,
+        COOLDOWN,
+        BEGIN,
+        UPDATE,
+        END
+    }
+
 
     // Meta
     public final CharacterAbilityDescription description;
 
-    protected boolean isWorking;
-
     protected float coolDown;
     protected float ablTimer;
 
-    protected AbilityType ablType;
+    protected AbilityType ablType = AbilityType.BUTTON;
+    protected AbilityState ablState = AbilityState.NONE;
 
 
     public Ability(CharacterAbilityDescription description){
         this.description = description;
   
-        this.coolDown = description.getCoolDown();
-
-        this.ablType = AbilityType.BUTTON;
-
+        coolDown = description.getCoolDown();
 
     }
 
 
     public void apply(Character player){
-        if (player.isPlayerLost()) return;
+        // When player is dead he can not use ability
+        if (player.isPlayerLost())
+            return;
 
-        if (isWorking || ablTimer > 0) return;
+        // Protect twice
+        if (ablState != AbilityState.NONE)
+            return;
 
+
+        ablState = AbilityState.BEGIN;
         ablTimer = coolDown;
 
-        isWorking = true;
-
-        activate(player);
+        onBegin(player);
     }
 
-    public void activate(Character player){
 
-    }
-
-    public void control(Character player, float deltaTime){
+    // public methods
+    public void onBegin(Character player){
 
     }
 
-    public void remove(Character player){
+    public void onUpdate(Character player, float deltaTime){
+    }
 
+    public void onRemove(Character player){
     }
 
 
     public void update(Character player, float deltaTime){
-        // Working
-        if (isWorking){
-            control(player, deltaTime);
+        if (ablState == AbilityState.BEGIN){
+            ablState = AbilityState.UPDATE;
 
-        // Else counting coolDown
-        } else {
+        } else if (ablState == AbilityState.UPDATE){
+            onUpdate(player, deltaTime);
+
+            if (ablType == AbilityType.COMBAT){
+                ablState = AbilityState.END;
+            }
+
+        } else if (ablState == AbilityState.END){
+            onRemove(player);
+            ablState = AbilityState.COOLDOWN;
+
+        } else if (ablState == AbilityState.COOLDOWN){
             ablTimer -= deltaTime;
-
-
             if (ablTimer <= 0){
                 ablTimer = 0;
-
+                ablState = AbilityState.NONE;
             }
         }
     }
 
 
+    public void end(){
+        if (ablState == AbilityState.UPDATE){
+            ablState = AbilityState.END;
+        }
+    }
 
-    // Attribute
+
+
+
     public AbilityType getType(){
         return ablType;
     }
 
+
+    public boolean isWorking(){
+        return ablState == AbilityState.UPDATE;
+    }
 
 
     public float getTimer(){
         return ablTimer;
     }
 
-    public boolean isWorking(){
-        return isWorking;
-    }
-
     public float getCoolDown(){
         return coolDown;
     }
 
-    public void setWorking(boolean isWorking){
-        this.isWorking = isWorking;
-    }
 }

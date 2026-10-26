@@ -14,8 +14,17 @@ public class Utils {
     }
 
 
-    // Soon!
-    public static void loadClassFromString(){
+    /*
+    public static <T> T getObjectFromString(String className, Class<T> tClass){
+        try {
+            Class<?> clazz = Class.forName(className);
 
-    }
+            return clazz.getDeclaredConstructor().newInstance();
+
+        } catch (ClassNotFoundException | NoSuchMethodException | IllegalAccessException exc) {
+            return null;
+        }
+    }*/
+
+
 }

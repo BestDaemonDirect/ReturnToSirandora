@@ -4,7 +4,7 @@ package com.bestdaemon.returntosirandora.game.match;
 
 import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.game.match.listeners.MatchMakingListener;
-import com.bestdaemon.returntosirandora.graphics.renderers.WorldRenderer;
+import com.bestdaemon.returntosirandora.graphics.renderers.GlRenderer;
 
 import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
@@ -29,13 +29,13 @@ public class Match {
 
     private final GameMode gameMode;
     private final MusicTheme audio;
-    private final WorldRenderer renderer;
+    private final GlRenderer renderer;
 
 
 
     public Match() {
         WorldDescription worldDescription = Worlds.CASTLE;
-        CharacterDescription characterDescription = Characters.HANK;
+        CharacterDescription characterDescription = Characters.FRED;
 
         world = new World(worldDescription);
 
@@ -62,7 +62,7 @@ public class Match {
         gameCamera = new GameCamera();
         gameCamera.setTarget(players.getPlayer());
 
-        renderer = new WorldRenderer(world, players, gameCamera);
+        renderer = new GlRenderer(world, players, gameCamera);
 
         gameMode = new GameMode(300);
 
@@ -84,7 +84,7 @@ public class Match {
         return gameMode;
     }
 
-    public WorldRenderer getRenderer(){
+    public GlRenderer getRenderer(){
         return renderer;
     }
 
@@ -97,6 +97,7 @@ public class Match {
 
         audio.update(deltaTime);
         gameMode.update(deltaTime);
+
 
     }
 

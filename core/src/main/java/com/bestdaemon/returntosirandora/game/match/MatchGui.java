@@ -29,6 +29,8 @@ public class MatchGui {
 
     Label labelStamina;
     Label labelSpeed;
+    Label labelTimer;
+
     Label labelAbility1Timer;
     Label labelAbility2Timer;
 
@@ -51,12 +53,13 @@ public class MatchGui {
         
         
 
-
         Label.LabelStyle labelStyle = new Label.LabelStyle();
         labelStyle.font = FontManager.instance.getFont(FontManager.SIZE32);
 
-        labelStamina = new Label("Stamina: -", labelStyle);
-        labelSpeed = new Label("Speed: -", labelStyle);
+
+        labelTimer = new Label("", labelStyle);
+        labelStamina = new Label("", labelStyle);
+        labelSpeed = new Label("", labelStyle);
       
 
         Table statsTable = new Table();
@@ -64,12 +67,9 @@ public class MatchGui {
         statsTable.top().left();
         statsTable.pad(25);
 
+        statsTable.add(labelTimer).left().row();
         statsTable.add(labelStamina).left().row();
-        statsTable.add(labelSpeed)
-                .left()
-                .padTop(10)
-                .row();
-
+        statsTable.add(labelSpeed).left().padTop(10).row();
 
         
         // Content
@@ -85,23 +85,15 @@ public class MatchGui {
         sprite2.setColor(0.4f, 0.4f, 0.4f, 1f);
 
         SpriteDrawable ability1Disabled = new SpriteDrawable(sprite1);
-
         SpriteDrawable ability2Disabled = new SpriteDrawable(sprite2);
-
 
         abilityStyle.up = ability1Drawable;
         abilityStyle.down = ability1Drawable;
         abilityStyle.disabled = ability1Disabled;
 
         abilityButton1 = new Button(abilityStyle);
-
-        abilityStyle = new Button.ButtonStyle();
-
-        abilityStyle.up = ability2Drawable;
-        abilityStyle.down = ability2Drawable;
-        abilityStyle.disabled = ability2Disabled;
-
         abilityButton2 = new Button(abilityStyle);
+
 
         abilityButton1.addListener(new ClickListener() {
                 @Override
@@ -153,8 +145,9 @@ public class MatchGui {
         Character player = match.getPlayers().getPlayer();
 
         // Test
-        labelStamina.setText((int)player.getSpeedSystem().getCurrentSpeed());
-        labelSpeed.setText(match.getGameMode().getFormattedTime());
+        labelStamina.setText(String.format("Stamina: %.1f", player.getStaminaSystem().getStamina()));
+        labelSpeed.setText(String.format("Speed: %.1f", player.getSpeedSystem().getCurrentSpeed()));
+        labelTimer.setText(match.getGameMode().getFormattedTime());
 
 
         // Ability

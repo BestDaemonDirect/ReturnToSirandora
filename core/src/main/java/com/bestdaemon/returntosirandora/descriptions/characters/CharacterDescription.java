@@ -6,7 +6,6 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.JsonValue;
 import com.badlogic.gdx.utils.ObjectMap;
 
-import com.bestdaemon.returntosirandora.descriptions.characters.CharacterSkinDescription.SkinRarity;
 import com.bestdaemon.returntosirandora.descriptions.Description;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.utils.JsonUtils;
@@ -15,27 +14,13 @@ import com.bestdaemon.utils.Utils;
 
 public class CharacterDescription extends Description {
 
+    public static final CharacterAbilityDescription NULL_ABILITY = new CharacterAbilityDescription(
+      "Null", "...", ContentPaths.STRING_DEFAULT_ABILITY_ICON_ID, 999, true
+    );
+
+
     // TitleDescription
     private String chrTitle;
-
-    // Skins
-    private final Array<CharacterSkinDescription> chrSkins = new Array<>();
-
-    // Custom animation
-    private final Array<CharacterAnimationDescription> chrAnimations = new Array<>();
-
-    // Ability
-    private final CharacterAbilityDescription NULL_ABILITY = new CharacterAbilityDescription(
-            "Null", "...", ContentPaths.STRING_DEFAULT_ABILITY_ICON_ID,
-            999, true);
-
-    private CharacterAbilityDescription chrAbility1;
-    private CharacterAbilityDescription chrAbility2;
-
-    // Info
-    private String chrId;
-    private String chrName = "Null Character";
-    private String chrDesc;
 
     // Content
     private String chrSaveThemeId = ContentPaths.NOT_BETTER_ID;
@@ -44,29 +29,42 @@ public class CharacterDescription extends Description {
     private String chrLmsThemeId = ContentPaths.NOT_BETTER_ID;
     private final ObjectMap<String, String> chrLmsThemes = new ObjectMap<>();
 
-
     private String chrPortraitId = ContentPaths.STRING_DEFAULT_PORTRAIT_ID;
     private String chrAtlasPath = ContentPaths.STRING_DEFAULT_ATLAS;
 
+    // Skins
+    private final Array<CharacterSkinDescription> chrSkins = new Array<>();
+
+    // Custom animation
+    private final Array<CharacterAnimationDescription> chrAnimations = new Array<>();
+
+    // Ability
+    private CharacterAbilityDescription chrAbility1 = NULL_ABILITY;
+    private CharacterAbilityDescription chrAbility2 = NULL_ABILITY;
+
+    // Info
+    private String chrId;
+    private String chrName;
+    private String chrDesc;
 
 
     // Render
     private int chrOffsetX;
     private int chrOffsetY;
 
-    private int chrRenderWidth = 128;
-    private int chrRenderHeight = 128;
+    private int chrRenderWidth;
+    private int chrRenderHeight;
 
     private boolean chrFlipX;
     private boolean chrFlipY;
 
     // Attribute
-    private int chrHealth = 100;
-    private int chrSpeed = 100;
-    private int chrStamina = 100;
-    private int chrStaminaDrain = 25;
-    private int chrStaminaRegen = 15;
-    private int chrChaseDistance = 1500;
+    private int chrHealth;
+    private int chrSpeed;
+    private int chrStamina;
+    private int chrStaminaDrain;
+    private int chrStaminaRegen;
+    private int chrChaseDistance;
 
     // Types
     private CharacterClass chrClass = CharacterClass.NONE;
@@ -76,16 +74,25 @@ public class CharacterDescription extends Description {
     public CharacterDescription() {
         super(true);
 
-        chrAbility1 = NULL_ABILITY;
-        chrAbility2 = NULL_ABILITY;
+        chrName = "Null Character";
+        chrDesc = "...";
+
+        chrRenderHeight = 64;
+        chrRenderWidth = 64;
+
+        chrHealth = 100;
+        chrSpeed = 100;
+        chrStamina = 100;
+        chrStaminaDrain = 25;
+        chrStaminaRegen = 15;
 
     }
 
     public CharacterDescription(String stubId) {
         super(false);
 
-        this.chrId = stubId;
-        this.chrName = this.chrDesc = stubId.toUpperCase();
+        chrId = stubId;
+        chrName = chrDesc = stubId.toUpperCase();
 
     }
 
@@ -128,11 +135,11 @@ public class CharacterDescription extends Description {
         // Render
         chrRenderWidth = jsonMeta.getInt("render.width", 128);
         chrRenderHeight = jsonMeta.getInt("render.height", 128);
-        chrOffsetX = jsonMeta.getInt("render.offsetX", 0);
-        chrOffsetY = jsonMeta.getInt("render.offsetY", 0);
+        chrOffsetX = jsonMeta.getInt("render.offsetX");
+        chrOffsetY = jsonMeta.getInt("render.offsetY");
 
-        chrFlipX = jsonMeta.getBool("render.flipX", false);
-        chrFlipY = jsonMeta.getBool("render.flipy", false);
+        chrFlipX = jsonMeta.getBool("render.flipX");
+        chrFlipY = jsonMeta.getBool("render.flipy");
 
         // Attribute
         chrChaseDistance = jsonMeta.getInt("attribute.chaseDistance", 1500);
@@ -183,9 +190,7 @@ public class CharacterDescription extends Description {
             String atlasPath = skins.getString("atlasPath", ContentPaths.STRING_DEFAULT_ATLAS);
             int cost = skins.getInt("cost", 0);
 
-            SkinRarity rarity = Utils.getEnum(skins.getString("rarity", "NONE"), SkinRarity.class, SkinRarity.NONE);
-
-            chrSkins.add(new CharacterSkinDescription(name, atlasPath, cost, rarity));
+            chrSkins.add(new CharacterSkinDescription(name, atlasPath, cost));
         }
     }
 

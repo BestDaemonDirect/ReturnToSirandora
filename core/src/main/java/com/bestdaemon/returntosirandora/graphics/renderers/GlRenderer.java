@@ -13,7 +13,7 @@ import com.bestdaemon.returntosirandora.world.entities.Entity;
 import java.util.Comparator;
 
 
-public class WorldRenderer {
+public class GlRenderer {
     private final GameCamera camera;
     private final MatchPlayers players;
 
@@ -45,7 +45,7 @@ public class WorldRenderer {
     };
 
 
-    public WorldRenderer(World world, MatchPlayers players, GameCamera camera) {
+    public GlRenderer(World world, MatchPlayers players, GameCamera camera) {
         this.camera = camera;
         this.players = players;
 

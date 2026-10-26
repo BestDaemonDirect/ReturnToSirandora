@@ -10,7 +10,7 @@ public class SpeedSystem {
 
     private static final float SPRINT_MULTIPLIER = 1.5f;
 
-    private final PerceptStats speedMod = new PerceptStats();
+    private final PercentSystem speedMod = new PercentSystem();
 
     private final float speed;
     private float currentSpeed;
@@ -20,12 +20,12 @@ public class SpeedSystem {
     }
 
 
-    public float control(float deltaTime, boolean isSprint, float healthSpeedPercept){
+    public float control(float deltaTime, boolean isSprint, float healthSpeedPercent){
 
         float targetSpeed = isSprint ? (speed * SPRINT_MULTIPLIER) : speed;
 
         targetSpeed *= speedMod.getPercent();
-        targetSpeed *= healthSpeedPercept;
+        targetSpeed *= healthSpeedPercent;
 
         currentSpeed = MathUtils.lerp(currentSpeed, targetSpeed, GAIN_RATE * deltaTime);
         currentSpeed = MathUtils.clamp(currentSpeed, MIN_SPEED_LIMIT, MAX_SPEED_LIMIT);
@@ -33,7 +33,7 @@ public class SpeedSystem {
         return currentSpeed;
     }
 
-    public PerceptStats getSpeedMod(){
+    public PercentSystem getSpeedMod(){
         return speedMod;
     }
 

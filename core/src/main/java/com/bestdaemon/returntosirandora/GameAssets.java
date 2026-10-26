@@ -5,6 +5,7 @@ import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.utils.ObjectMap;
+import com.bestdaemon.utils.Logs;
 
 public class GameAssets {
     public static GameAssets instance;
@@ -51,7 +52,10 @@ public class GameAssets {
 
     public Music getMusic(String key){
         String path = musicSnapshot.get(key);
-        if (path == null) return null;
+        if (path == null){
+            Logs.warning(String.format("Music its null: %s", key));
+            return null;
+        }
 
         return assetManager.get(path, Music.class);
     }

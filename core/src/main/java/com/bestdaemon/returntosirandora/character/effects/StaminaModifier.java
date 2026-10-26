@@ -14,8 +14,8 @@ public class StaminaModifier extends Effect{
 
     @Override
     public void onApply(Character player) {
-        player.getStaminaSystem().getStaminaDrainMod().decrease(drain);
-        player.getStaminaSystem().getStaminaRegenMod().increase(regen);
+        player.getStaminaSystem().getStaminaDrainMod().multiply(drain);
+        player.getStaminaSystem().getStaminaRegenMod().multiply(regen);
     }
 
     @Override

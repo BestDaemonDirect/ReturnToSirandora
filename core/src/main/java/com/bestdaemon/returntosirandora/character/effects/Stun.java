@@ -2,20 +2,20 @@ package com.bestdaemon.returntosirandora.character.effects;
 
 import com.bestdaemon.returntosirandora.character.Character;
 
-public class GhostEffect extends Effect {
-    public GhostEffect(float duration){
-        super(duration, "modGhost");
+public class Stun extends Effect {
+    public Stun(float duration) {
+        super(duration, "modStun");
     }
+
 
     @Override
     public void onApply(Character player) {
-        player.setGhost(true);
-        player.zIndex = 1;
+        player.setStun(true);
     }
 
     @Override
     public void onRemove(Character player) {
-        player.setGhost(false);
-        player.zIndex = 0;
+        player.setStun(false);
+
     }
 }

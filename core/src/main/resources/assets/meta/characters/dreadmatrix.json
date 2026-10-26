@@ -11,7 +11,7 @@
     "path.soundtracks": {
         "chaseTheme": "dreadmatrix:chase",
         "lmsThemes": {
-            "default": "dreadmatrix-:chase",
+            "default": "dreadmatrix:chase",
             "hank:dreadmatrix": "hank:dreadmatrix"
         }
     },

@@ -13,7 +13,7 @@ public class SpeedModifier extends Effect{
     }
 
     @Override
-    public void onApply(com.bestdaemon.returntosirandora.character.Character player) {
+    public void onApply(Character player) {
         if (isPositive)
             player.getSpeedSystem().getSpeedMod().increase(speed);
         else

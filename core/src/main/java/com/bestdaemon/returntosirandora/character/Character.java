@@ -2,14 +2,13 @@ package com.bestdaemon.returntosirandora.character;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectSet;
 
+import com.bestdaemon.returntosirandora.character.effects.*;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 
-import com.bestdaemon.returntosirandora.character.effects.Effect;
 import com.bestdaemon.returntosirandora.character.listeners.CharacterListener;
 
 import com.bestdaemon.returntosirandora.world.entities.tiles.TileBlock;
@@ -169,7 +168,7 @@ public class Character extends BaseCharacter {
 
         // Move character and collide with his rects and tiles
         hitbox.x += velocity.x * deltaTime;
-        hitbox.x = MathUtils.clamp(hitbox.x, 0, 6400 - hitbox.width);
+        hitbox.x = Math.clamp(hitbox.x, 0, 6400 - hitbox.width);
 
         for (Rectangle rect : world.getRects()){
             if (isGhost) break;
@@ -192,7 +191,7 @@ public class Character extends BaseCharacter {
         }
 
         hitbox.y += velocity.y * deltaTime;
-        hitbox.y = MathUtils.clamp(hitbox.y, 0, 6400 - hitbox.height);
+        hitbox.y = Math.clamp(hitbox.y, 0, 6400 - hitbox.height);
 
         for (Rectangle rect : world.getRects()){
             if (isGhost) break;

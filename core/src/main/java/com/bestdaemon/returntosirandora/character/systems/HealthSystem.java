@@ -64,10 +64,20 @@ public class HealthSystem {
     }
 
 
-
     public void setHealth(float amount){
         health = MathUtils.clamp(amount, 0, healthMax);
     }
+
+    public void returnToLive(float health){
+        currentState = State.NORMAL;
+
+        this.health = health;
+
+        for (HealthListener listener : listeners){
+            listener.onReturn();
+        }
+    }
+
 
     public void damage(float amount){
         if (isLost()) return;
