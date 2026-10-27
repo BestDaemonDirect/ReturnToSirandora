@@ -4,7 +4,6 @@ import com.bestdaemon.returntosirandora.descriptions.characters.CharacterAbility
 import com.bestdaemon.returntosirandora.character.Character;
 
 
-
 public class Ability {
     public enum AbilityType{
         BUTTON,
@@ -74,9 +73,7 @@ public class Ability {
         } else if (ablState == AbilityState.UPDATE){
             onUpdate(player, deltaTime);
 
-            if (ablType == AbilityType.COMBAT){
-                ablState = AbilityState.END;
-            }
+
 
         } else if (ablState == AbilityState.END){
             onRemove(player);

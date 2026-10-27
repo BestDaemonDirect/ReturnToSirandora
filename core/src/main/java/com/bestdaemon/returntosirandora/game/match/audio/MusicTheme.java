@@ -6,6 +6,8 @@ import com.badlogic.gdx.math.MathUtils;
 import com.bestdaemon.returntosirandora.GameAssets;
 import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
+import com.bestdaemon.returntosirandora.game.Options;
+
 import com.bestdaemon.utils.DistanceUtils;
 
 
@@ -57,7 +59,6 @@ public class MusicTheme {
 
         LMS_THEME = GameAssets.instance.getMusic(player.description.getDefaultThemeId());
 
-
         if (player.isProtector()){
             PSH_THEME = GameAssets.instance.getMusic(player.description.getSaveThemeId());
         }
@@ -98,7 +99,7 @@ public class MusicTheme {
     public void setVolume(float volume, Music music){
         if (music == null) return;
 
-        volume = MathUtils.clamp(volume, 0f, 1f);
+        volume = MathUtils.clamp(volume * Options.instance.musicVolume, 0f, 1f);
 
         if (!MathUtils.isEqual(music.getVolume(), volume)) {
             music.setVolume(volume);
@@ -118,6 +119,7 @@ public class MusicTheme {
     public void update(float deltaTime) {
         if (currentTheme == MusicThemes.PSH && player.isProtector()){
             play(PSH_THEME);
+            setVolume(1f, PSH_THEME);
             stopIfDifferent(LMS_THEME, PSH_THEME);
             stopIfDifferent(CHASE_THEME, PSH_THEME);
             stop(WORLD_THEME);
@@ -125,6 +127,7 @@ public class MusicTheme {
 
         } else if (currentTheme == MusicThemes.LMS){
             play(LMS_THEME);
+            setVolume(1f, LMS_THEME);
             stopIfDifferent(PSH_THEME, LMS_THEME);
             stopIfDifferent(CHASE_THEME, LMS_THEME);
             stop(WORLD_THEME);

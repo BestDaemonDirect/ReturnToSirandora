@@ -2,6 +2,7 @@ package com.bestdaemon.returntosirandora.character;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectSet;
@@ -34,8 +35,8 @@ public class Character extends BaseCharacter {
     protected final Array<CharacterListener> characterListeners = new Array<>();
 
 
-    public Character(CharacterDescription character, World world) {
-        super(character);
+    public Character(CharacterDescription character, World world, TextureAtlas spriteSheet) {
+        super(character, spriteSheet);
 
         this.world = world;
     }
@@ -168,7 +169,7 @@ public class Character extends BaseCharacter {
 
         // Move character and collide with his rects and tiles
         hitbox.x += velocity.x * deltaTime;
-        hitbox.x = Math.clamp(hitbox.x, 0, 6400 - hitbox.width);
+        hitbox.x = Math.clamp(hitbox.x, 0, world.mapWidth - hitbox.width);
 
         for (Rectangle rect : world.getRects()){
             if (isGhost) break;
@@ -191,7 +192,7 @@ public class Character extends BaseCharacter {
         }
 
         hitbox.y += velocity.y * deltaTime;
-        hitbox.y = Math.clamp(hitbox.y, 0, 6400 - hitbox.height);
+        hitbox.y = Math.clamp(hitbox.y, 0, world.mapHeight - hitbox.height);
 
         for (Rectangle rect : world.getRects()){
             if (isGhost) break;
@@ -246,7 +247,7 @@ public class Character extends BaseCharacter {
 
     // ** Animation controller **
     protected void controlAnimation() {
-        if (!isBasicCondition) return;
+        if (ignoreAnim) return;
 
         // If dead play this
         if (health.isDead()) {

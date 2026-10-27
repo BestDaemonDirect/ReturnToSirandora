@@ -30,7 +30,7 @@ public class CharacterDescription extends Description {
     private final ObjectMap<String, String> chrLmsThemes = new ObjectMap<>();
 
     private String chrPortraitId = ContentPaths.STRING_DEFAULT_PORTRAIT_ID;
-    private String chrAtlasPath = ContentPaths.STRING_DEFAULT_ATLAS;
+    private String chrSpritesId = ContentPaths.NOT_BETTER_ID;
 
     // Skins
     private final Array<CharacterSkinDescription> chrSkins = new Array<>();
@@ -122,7 +122,7 @@ public class CharacterDescription extends Description {
         chrRarity = Utils.getEnum(jsonMeta.getStr("rarity"), CharacterRarity.class, CharacterRarity.COMMON);
 
         // Assets
-        chrAtlasPath = jsonMeta.getStr("path.atlas", ContentPaths.STRING_DEFAULT_ATLAS);
+        chrSpritesId = jsonMeta.getStr("path.atlas", ContentPaths.NOT_BETTER_ID);
         chrPortraitId = jsonMeta.getStr("path.portrait", ContentPaths.STRING_DEFAULT_PORTRAIT_ID);
 
         // Dict and List
@@ -274,7 +274,7 @@ public class CharacterDescription extends Description {
     // Assets
     public String getPortraitId() {return chrPortraitId;}
 
-    public String getAtlasPath() {return chrAtlasPath;}
+    public String getSpritesId() {return chrSpritesId;}
 
     public String getChaseThemeId() {return chrChaseThemeId;}
     public String getSaveThemeId(){return chrSaveThemeId;}

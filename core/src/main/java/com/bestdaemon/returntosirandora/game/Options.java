@@ -3,9 +3,9 @@ package com.bestdaemon.returntosirandora.game;
 import com.badlogic.gdx.files.FileHandle;
 import com.bestdaemon.utils.JsonUtils;
 
-public class RTSOptions {
+public class Options {
     private static final String OPTION_JSON = "config/settings.json";
-    public static RTSOptions instance = new RTSOptions();
+    public static Options instance = new Options();
 
     public boolean vsyncEnabled = true;
     public boolean fullscreen = false;
@@ -17,7 +17,7 @@ public class RTSOptions {
 
     public boolean debugEnabled = false;
 
-    private RTSOptions() {
+    private Options() {
     }
 
     public static void loadOptions() {
@@ -28,17 +28,17 @@ public class RTSOptions {
             return;
         }
 
-        instance = JsonUtils.fromJson(RTSOptions.class, file);
+        instance = JsonUtils.fromJson(Options.class, file);
 
     }
 
     public static void saveOptions() {
-        if (RTSOptions.instance == null) {
+        if (Options.instance == null) {
             return;
         }
 
         FileHandle file = new FileHandle(OPTION_JSON);
-        JsonUtils.toJson(instance, RTSOptions.class, file);
+        JsonUtils.toJson(instance, Options.class, file);
 
     }
 

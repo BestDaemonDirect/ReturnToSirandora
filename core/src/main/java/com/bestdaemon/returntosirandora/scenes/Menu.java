@@ -7,7 +7,7 @@ import com.badlogic.gdx.audio.Music;
 
 import com.bestdaemon.returntosirandora.GameApplication;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
-import com.bestdaemon.returntosirandora.game.RTSOptions;
+import com.bestdaemon.returntosirandora.game.Options;
 import com.bestdaemon.returntosirandora.screens.LobbyScreen;
 
 
@@ -21,7 +21,7 @@ public class Menu extends BaseScene {
         GameApplication.instance.setScreen(new LobbyScreen());
 
         MUSIC_MENU = Gdx.audio.newMusic(ContentPaths.MENU_THEME);
-        MUSIC_MENU.setVolume(RTSOptions.instance.musicVolume);
+        MUSIC_MENU.setVolume(Options.instance.musicVolume);
         MUSIC_MENU.setLooping(true);
         MUSIC_MENU.play();
 

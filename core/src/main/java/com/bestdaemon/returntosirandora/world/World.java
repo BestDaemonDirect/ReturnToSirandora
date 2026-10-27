@@ -19,6 +19,8 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 
 
+import com.bestdaemon.returntosirandora.GameAssets;
+import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
 
@@ -26,7 +28,6 @@ import com.bestdaemon.returntosirandora.world.entities.tiles.FastTile;
 import com.bestdaemon.returntosirandora.world.entities.tiles.SlowTile;
 import com.bestdaemon.returntosirandora.world.entities.tiles.TileBlock;
 
-import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.utils.Logs;
 import com.bestdaemon.utils.Path;
 
@@ -46,6 +47,9 @@ public class World {
     private final Array<Vector2> survivalSpawns = new Array<>();
     private final Array<Vector2> killerSpawns = new Array<>();
 
+    // Characters
+    private final Array<Character> characters = new Array<>();
+
     // Objects
     private final Array<Rectangle> rects = new Array<>();
 
@@ -53,11 +57,14 @@ public class World {
 
     private final SpatialHash<TileBlock> staticHash = new SpatialHash<>();
 
+    // Size
+    public int mapWidth = 1000;
+    public int mapHeight = 1000;
 
 
     public World(WorldDescription description) {
 
-        this.tileAtlas = UAssets.get(ContentPaths.TILE_SHEET_ATLAS, TextureAtlas.class);
+        tileAtlas = GameAssets.instance.getAtlas("tile-sheet");
 
         // Create TileMap
         TmxMapLoader.Parameters params = new TmxMapLoader.Parameters();
@@ -69,6 +76,11 @@ public class World {
 
         if (mapPath.exists()){
             map = new TmxMapLoader().load(mapPath.path(), params);
+            MapProperties mapProper = map.getProperties();
+
+            mapWidth = mapProper.get("width", Integer.class) * mapProper.get("tilewidth", Integer.class);
+            mapHeight = mapProper.get("height", Integer.class) * mapProper.get("tileheight", Integer.class);
+
             createTiles();
             createSpawns();
             creatCollisions();
@@ -172,6 +184,15 @@ public class World {
     }
 
 
+    // Characters
+    public void setCharacters(Array<Character> characters){
+        this.characters.clear();
+        this.characters.addAll(characters);
+    }
+
+    public Array<Character> getCharacters(){
+        return characters;
+    }
 
 
     // Spawn points

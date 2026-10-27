@@ -71,7 +71,10 @@ public class GameAssets {
 
     public TextureAtlas getAtlas(String key){
         String path = atlasSnapshot.get(key);
-        if (path == null) return null;
+        if (path == null){
+            Logs.warning(String.format("Atlas its null: %s", key));
+            return null;
+        }
 
         return assetManager.get(path, TextureAtlas.class);
     }

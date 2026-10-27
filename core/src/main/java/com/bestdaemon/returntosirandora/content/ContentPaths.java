@@ -26,6 +26,8 @@ public class ContentPaths{
 
     public static final FileHandle MENU_THEME = Path.music("menu.ogg");
 
+    public static final FileHandle DEFAULT_CHARACTER_SPRITES = Path.images("spritesheet/characters/test.atlas");
+
     public static final FileHandle TILE_SHEET_ATLAS = Path.images("tilesheet/tiles.atlas");
 
     public static final FileHandle UI_ATLAS = Path.images("ui/ui.atlas");
@@ -33,7 +35,7 @@ public class ContentPaths{
 
     public static final FileHandle CHARACTER_PORTRAIT_ATLAS = Path.images("portrait/characters-portrait.atlas");
     public static final FileHandle CHARACTER_EFFECT_ATLAS = Path.images("modificators/icons.atlas");
-    public static final FileHandle CHARACTER_ABILITY_ATLAS = Path.images("abilityicons/icons.atlas");
+    public static final FileHandle CHARACTER_ABILITY_ICONS = Path.images("abilityicons/icons.atlas");
 
 
 

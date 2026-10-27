@@ -72,9 +72,6 @@ public class GlRenderer {
         renderObjects.addAll(players.getPlayer().getNearbyStatics());
 
 
-        // Begin
-        //fearRenderer.begin();
-
         // Rendering
         batch.setProjectionMatrix(camera.getCombined());
         batch.begin();
@@ -88,10 +85,6 @@ public class GlRenderer {
 
         batch.end();
 
-        //fearRenderer.end();
-
-        // Render frame
-        //fearRenderer.render(deltaTime);
 
 
     }
@@ -113,7 +106,5 @@ public class GlRenderer {
     public void dispose() {
         batch.dispose();
         shapeRenderer.dispose();
-
-        
     }
 }

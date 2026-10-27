@@ -1,14 +1,12 @@
 package com.bestdaemon.returntosirandora;
 
 
-import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 
 import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.content.Worlds;
 import com.bestdaemon.returntosirandora.content.Titles;
 import com.bestdaemon.returntosirandora.ui.FontManager;
-import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.utils.Path;
 
 public class Bootloader {
@@ -41,26 +39,17 @@ public class Bootloader {
         GameAssets.instance.registerMusic("0:lms", Path.music("lps/good-luck.ogg"));
         GameAssets.instance.registerMusic("1:lms", Path.music("lps/flower-girl.ogg"));
 
-        //
+        // Spritesheet
+        GameAssets.instance.registerAtlas("none", ContentPaths.DEFAULT_CHARACTER_SPRITES);
+        GameAssets.instance.registerAtlas("ability-icons", ContentPaths.CHARACTER_ABILITY_ICONS);
+        GameAssets.instance.registerAtlas("tile-sheet", ContentPaths.TILE_SHEET_ATLAS);
 
         GameAssets.instance.finishAllWork();
-
-        UAssets.load(ContentPaths.TILE_SHEET_ATLAS, TextureAtlas.class);
-        UAssets.load(Path.images(ContentPaths.STRING_DEFAULT_ATLAS), TextureAtlas.class);
-
-        UAssets.load(ContentPaths.UI_ATLAS, TextureAtlas.class);
-        UAssets.load(ContentPaths.CHARACTER_CLASS_ATLAS, TextureAtlas.class);
-        UAssets.load(ContentPaths.CHARACTER_PORTRAIT_ATLAS, TextureAtlas.class);
-        UAssets.load(ContentPaths.CHARACTER_ABILITY_ATLAS, TextureAtlas.class);
-        UAssets.load(ContentPaths.CHARACTER_EFFECT_ATLAS, TextureAtlas.class);
-
-        UAssets.finishLoading();
 
     }
 
     public static void dispose() {
         GameAssets.dispose();
-        UAssets.dispose();
         FontManager.instance.dispose();
     }
 

@@ -1,15 +1,20 @@
 package com.bestdaemon.returntosirandora.game.match;
 
 
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
+
+import com.bestdaemon.returntosirandora.GameAssets;
+import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.character.NpsCharacter;
 import com.bestdaemon.returntosirandora.content.Characters;
+
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
-import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.game.match.listeners.MatchMakingListener;
 import com.bestdaemon.returntosirandora.world.World;
+
 
 public class MatchPlayers {
     // Main
@@ -36,6 +41,9 @@ public class MatchPlayers {
     private boolean isLastStanding = false;
     private boolean isTwoStanding = false;
 
+    // Texture atlas
+    private final TextureAtlas spriteSheet;
+
     public void addListener(MatchMakingListener listener){
         listeners.add(listener);
     }
@@ -48,7 +56,9 @@ public class MatchPlayers {
     public MatchPlayers(CharacterDescription playerDescription, World world) {
         this.world = world;
 
-        player = new Character(playerDescription, world);
+        spriteSheet = GameAssets.instance.getAtlas("none");
+
+        player = new Character(playerDescription, world, spriteSheet);
         player.setMain(true);
 
         availableKillerSP.addAll(world.getKillerSpawns());
@@ -88,6 +98,7 @@ public class MatchPlayers {
         // All character
         all.addAll(characters);
         all.add(player);
+        world.setCharacters(all);
 
     }
 
@@ -102,7 +113,7 @@ public class MatchPlayers {
         for (int i = 0; i < actualAmount; i++) {
             CharacterDescription description = candidates.get(i);
 
-            Character character = new NpsCharacter(description, world);
+            Character character = new NpsCharacter(description, world, spriteSheet);
 
 
             if (character.isKiller()) killer = character; // tell that its killer

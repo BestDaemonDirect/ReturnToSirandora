@@ -1,10 +1,8 @@
 package com.bestdaemon.returntosirandora.game.match;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.Sprite;
-
 
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
@@ -17,11 +15,10 @@ import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 
 
+import com.bestdaemon.returntosirandora.GameAssets;
 import com.bestdaemon.returntosirandora.ui.FontManager;
 import com.bestdaemon.returntosirandora.ui.Joystick;
-import com.bestdaemon.utils.UAssets;
 import com.bestdaemon.returntosirandora.character.Character;
-import com.bestdaemon.returntosirandora.content.ContentPaths;
 
 public class MatchGui {
     private final Match match;
@@ -46,7 +43,7 @@ public class MatchGui {
 
         Character player = match.getPlayers().getPlayer();
 
-        TextureAtlas abilityIcons = UAssets.get(ContentPaths.CHARACTER_ABILITY_ATLAS, TextureAtlas.class);
+        TextureAtlas abilityIcons = GameAssets.instance.getAtlas("ability-icons");
       
         TextureRegion ability1Region = abilityIcons.findRegion(player.ability1.description.getIconKey());
         TextureRegion ability2Region = abilityIcons.findRegion(player.ability2.description.getIconKey());

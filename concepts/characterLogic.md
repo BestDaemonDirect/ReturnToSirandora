@@ -1,21 +1,14 @@
 
 
 
+player.getAudioPlayer().play(player.getAbilityTheme())
 
-LmsMusicResolver(player, killer){
-
-    if (!player.isKiller)
-        String themePath = player.getLmsThemes().get(player.toString() + ":" + killer.toString()); 
-        if (themePath == null)
-            return Music(player.getDefautlLmsThemePath())
-        else 
-            return Music(themePath)
-
-    else
+class CharacterAudio{
+    init(MusicTheme asMusicTheme){
         
-
-
+    }
 }
+
 
 
 {

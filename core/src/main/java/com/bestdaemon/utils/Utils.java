@@ -1,5 +1,8 @@
 package com.bestdaemon.utils;
 
+
+import com.badlogic.gdx.utils.ObjectMap;
+
 public class Utils {
     public static <T extends Enum<T>> T getEnum(String name, Class<T> enumClass, T defaultValue){
         if (name == null){
@@ -14,17 +17,18 @@ public class Utils {
     }
 
 
-    /*
-    public static <T> T getObjectFromString(String className, Class<T> tClass){
+
+    public static Object getObjectFromString(String className, ObjectMap<String, Object> args){
         try {
             Class<?> clazz = Class.forName(className);
 
-            return clazz.getDeclaredConstructor().newInstance();
+            return clazz.getDeclaredConstructor().newInstance(args);
 
-        } catch (ClassNotFoundException | NoSuchMethodException | IllegalAccessException exc) {
+        } catch (ReflectiveOperationException exc) {
+            Logs.warning(className + " does not exists!");
             return null;
         }
-    }*/
+    }
 
 
 }

@@ -12,12 +12,9 @@ import com.bestdaemon.returntosirandora.character.systems.HealthSystem;
 import com.bestdaemon.returntosirandora.character.systems.SpeedSystem;
 import com.bestdaemon.returntosirandora.character.systems.StaminaSystem;
 
-import com.bestdaemon.returntosirandora.descriptions.characters.CharacterAnimationDescription;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
-import com.bestdaemon.returntosirandora.graphics.animations.AnimationController2D;
+import com.bestdaemon.returntosirandora.graphics.animations.CharacterAnimation2D;
 import com.bestdaemon.returntosirandora.world.entities.Entity;
-import com.bestdaemon.utils.UAssets;
-import com.bestdaemon.utils.Path;
 
 
 public class BaseCharacter extends Entity {
@@ -52,21 +49,12 @@ public class BaseCharacter extends Entity {
     public final Ability ability2;
 
     // Animation
-    protected final AnimationController2D animController;
+    protected final CharacterAnimation2D animController;
 
-    protected boolean isBasicCondition = true;
+    protected boolean ignoreAnim = false;
 
-    public static final String DEAD_ANIM = "dead";
-    public static final String IDLE_ANIM = "idle";
-    public static final String WALK_ANIM = "walk";
-    public static final String RUN_ANIM = "run";
-    public static final String STUN_ANIM = "stun";
-    public static final String IDLE_LH_ANIM = "idleLH";
-    public static final String WALK_LH_ANIM = "walkLH";
 
-    
-
-    public BaseCharacter(CharacterDescription description) {
+    public BaseCharacter(CharacterDescription description, TextureAtlas spriteSheet) {
         this.description = description;
 
         // Component Speed
@@ -96,30 +84,8 @@ public class BaseCharacter extends Entity {
         this.ability1 = new Ability(description.getAbility1());
         this.ability2 = new Ability(description.getAbility2());
 
-
-       
         // Animations
-        TextureAtlas mainAtlas = UAssets.get(Path.images(description.getAtlasPath()), TextureAtlas.class);
-
-        animController = new AnimationController2D(mainAtlas, IDLE_ANIM);
-
-
-        // Custom animations
-        for (CharacterAnimationDescription animation : description.getAnimations()){
-            animController.register(animation.name, animation.atlasName, animation.duration, animation.loop);
-        }
-
-        // Basic animations
-        animController.register(IDLE_ANIM, "chrIdle");
-        animController.register(WALK_ANIM, "chrWalk");
-        animController.register(RUN_ANIM, "chrRun");
-
-        animController.register(STUN_ANIM, "chrStun");
-
-        animController.register(IDLE_LH_ANIM, "chrIdleLH");
-        animController.register(WALK_LH_ANIM, "chrWalkLH");
-
-        animController.register(DEAD_ANIM, "chrDead", 0.25f, false);
+        animController = new CharacterAnimation2D(spriteSheet, description);
 
 
         // Physic
@@ -131,11 +97,11 @@ public class BaseCharacter extends Entity {
 
     // Animation
     public void setAnim(String animState){
-        setAnim(animState, true);
+        setAnim(animState, false);
     }
 
-    public void setAnim(String animState, boolean basicCondition){
-        isBasicCondition = basicCondition;
+    public void setAnim(String animState, boolean ignoreAnim){
+        this.ignoreAnim = ignoreAnim;
         animController.setAnimState(animState);
     }
 
