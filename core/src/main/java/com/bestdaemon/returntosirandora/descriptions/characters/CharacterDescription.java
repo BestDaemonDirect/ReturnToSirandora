@@ -9,6 +9,7 @@ import com.badlogic.gdx.utils.ObjectMap;
 import com.bestdaemon.returntosirandora.descriptions.Description;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.utils.JsonUtils;
+import com.bestdaemon.utils.Logs;
 import com.bestdaemon.utils.Utils;
 
 
@@ -59,12 +60,12 @@ public class CharacterDescription extends Description {
     private boolean chrFlipY;
 
     // Attribute
-    private int chrHealth;
-    private int chrSpeed;
-    private int chrStamina;
-    private int chrStaminaDrain;
-    private int chrStaminaRegen;
-    private int chrChaseDistance;
+    private float chrHealth;
+    private float chrSpeed;
+    private float chrStamina;
+    private float chrStaminaDrain;
+    private float chrStaminaRegen;
+    private float chrChaseDistance;
 
     // Types
     private CharacterClass chrClass = CharacterClass.NONE;
@@ -107,6 +108,7 @@ public class CharacterDescription extends Description {
         // If null then null!
         if (chrId == null){
             isNull = true;
+
         }
 
         // TitleDescription
@@ -122,35 +124,51 @@ public class CharacterDescription extends Description {
         chrRarity = Utils.getEnum(jsonMeta.getStr("rarity"), CharacterRarity.class, CharacterRarity.COMMON);
 
         // Assets
-        chrSpritesId = jsonMeta.getStr("path.atlas", ContentPaths.NOT_BETTER_ID);
-        chrPortraitId = jsonMeta.getStr("path.portrait", ContentPaths.STRING_DEFAULT_PORTRAIT_ID);
+        chrSpritesId = jsonMeta.getStr("spriteSheet", ContentPaths.NOT_BETTER_ID);
+        chrPortraitId = jsonMeta.getStr("iconUI", ContentPaths.STRING_DEFAULT_PORTRAIT_ID);
 
-        // Dict and List
-        readSoundtracks(jsonMeta.getValue("path.soundtracks"));
-        readAnimationListDict(jsonMeta.getValue("path.anim"));
-        readSkinsListDict(jsonMeta.getValue("content.skins"));
-        readAbilityOneTwo(jsonMeta.getValue("content.abilities"));
+
+        readSoundtracks(jsonMeta.getValue("soundtracks"));
+
+        readAnimationListDict(jsonMeta.getValue("animations"));
+        readSkinsListDict(jsonMeta.getValue("skins"));
+
+        readAbilities(jsonMeta.getValue("abilities"));
 
   
         // Render
-        chrRenderWidth = jsonMeta.getInt("render.width", 128);
-        chrRenderHeight = jsonMeta.getInt("render.height", 128);
-        chrOffsetX = jsonMeta.getInt("render.offsetX");
-        chrOffsetY = jsonMeta.getInt("render.offsetY");
+        JsonValue renderValue = jsonMeta.getValue("render");
+        if (renderValue == null) {
+            Logs.warning("render is empty: " + chrId);
+            renderValue = new JsonValue(JsonValue.ValueType.object);
+        }
 
-        chrFlipX = jsonMeta.getBool("render.flipX");
-        chrFlipY = jsonMeta.getBool("render.flipy");
+        chrRenderWidth = renderValue.getInt("width", 128);
+        chrRenderHeight = renderValue.getInt("height", 128);
+
+        chrOffsetX = renderValue.getInt("offsetX", 0);
+        chrOffsetY = renderValue.getInt("offsetY", 0);
+
+        chrFlipX = renderValue.getBoolean("flipX", false);
+        chrFlipY = renderValue.getBoolean("flipY", false);
 
         // Attribute
-        chrChaseDistance = jsonMeta.getInt("attribute.chaseDistance", 1500);
-        chrHealth = jsonMeta.getInt("attribute.health", chrRole == CharacterRole.KILLER ? 9999 : 1000);
+        JsonValue attrValue = jsonMeta.getValue("attribute");
+        if (attrValue == null) {
+            Logs.warning("attribute is empty: " + chrId);
+            attrValue = new JsonValue(JsonValue.ValueType.object);
+        }
 
-        chrSpeed = jsonMeta.getInt("attribute.speed", 100);
-        chrStamina = jsonMeta.getInt("attribute.stamina", 100);
-        chrStaminaDrain = jsonMeta.getInt("attribute.staminaDrain", 25);
-        chrStaminaRegen = jsonMeta.getInt("attribute.staminaRegen", 15);
+        chrChaseDistance = attrValue.getInt("chaseDistance", 1500);
+        chrHealth = attrValue.getInt("health", chrRole == CharacterRole.KILLER ? 9999 : 1000);
+
+        chrSpeed = attrValue.getFloat("speed", 100);
+        chrStamina = attrValue.getInt("stamina", 100);
+        chrStaminaDrain = attrValue.getInt("staminaDrain", 25);
+        chrStaminaRegen = attrValue.getInt("staminaRegen", 15);
 
     }
+
 
 
     // Soundtracks
@@ -159,12 +177,11 @@ public class CharacterDescription extends Description {
 
         chrChaseThemeId = value.getString("chaseTheme", ContentPaths.NOT_BETTER_ID);
         chrSaveThemeId = value.getString("saveTheme", ContentPaths.NOT_BETTER_ID);
+        chrLmsThemeId = value.getString("lastTheme", ContentPaths.NOT_BETTER_ID);
 
         JsonValue lmsThemes = value.get("lmsThemes");
 
         if (lmsThemes == null || !lmsThemes.isObject()) return;
-
-        chrLmsThemeId= lmsThemes.getString("default", ContentPaths.NOT_BETTER_ID);
 
         for (JsonValue lmsTheme : lmsThemes){
             String lmsKey = lmsTheme.name;
@@ -195,7 +212,7 @@ public class CharacterDescription extends Description {
     }
 
     // Abilities
-    private void readAbilityOneTwo(JsonValue value) {
+    private void readAbilities(JsonValue value) {
         if (value == null || !value.isObject()) return;
 
 
@@ -210,8 +227,8 @@ public class CharacterDescription extends Description {
 
         String name = ability.getString("name", "Unnamed");
         String desc = ability.getString("desc", "...");
-        String iconKey = ability.getString("path.icon", ContentPaths.STRING_DEFAULT_ABILITY_ICON_ID);
-        int coolDown = ability.getInt("attribute.coolDown", 999);
+        String iconKey = ability.getString("icon", ContentPaths.STRING_DEFAULT_ABILITY_ICON_ID);
+        int coolDown = ability.getInt("coolDown", 999);
 
         return new CharacterAbilityDescription(name, desc, iconKey, coolDown);
     }
@@ -259,12 +276,12 @@ public class CharacterDescription extends Description {
 
 
     // Attribute
-    public int getChaseDistance(){ return chrChaseDistance;}
-    public int getHealth() {return chrHealth;}
-    public int getSpeed() {return chrSpeed;}
-    public int getStamina() {return chrStamina;}
-    public int getStaminaDrain(){return chrStaminaDrain;}
-    public int getStaminaRegen(){return chrStaminaRegen;}
+    public float getChaseDistance(){ return chrChaseDistance;}
+    public float getHealth() {return chrHealth;}
+    public float getSpeed() {return chrSpeed;}
+    public float getStamina() {return chrStamina;}
+    public float getStaminaDrain(){return chrStaminaDrain;}
+    public float getStaminaRegen(){return chrStaminaRegen;}
 
     // Properties
     public CharacterClass getCharacterClass() {return chrClass;}

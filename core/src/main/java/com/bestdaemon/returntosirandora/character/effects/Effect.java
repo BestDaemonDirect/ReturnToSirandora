@@ -6,6 +6,10 @@ public class Effect {
     protected float timer;
     protected String name;
 
+    public Effect(float duration){
+        this.timer = duration;
+        this.name = "modUndefined";
+    }
 
     public Effect(float duration, String name){
         this.timer = duration;

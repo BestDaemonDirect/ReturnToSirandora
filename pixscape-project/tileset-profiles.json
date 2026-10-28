@@ -1,0 +1,20 @@
+{
+"format": "pixscape.tileset-profiles",
+"version": 1,
+"tilesets": [
+	{
+		"tilesetId": 1,
+		"logicalPath": "tiles/castle-tiles",
+		"tileWidth": 64,
+		"tileHeight": 64,
+		"referenceCellWidth": 64,
+		"referenceCellHeight": 64,
+		"projection": "orthogonal",
+		"anchor": "top-center",
+		"offsetX": 0,
+		"offsetY": 0,
+		"renderSize": "native",
+		"tileAssetIds": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 ]
+	}
+]
+}

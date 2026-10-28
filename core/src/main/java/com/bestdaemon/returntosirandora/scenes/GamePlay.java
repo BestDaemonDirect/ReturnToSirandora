@@ -2,7 +2,7 @@ package com.bestdaemon.returntosirandora.scenes;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
-import com.bestdaemon.returntosirandora.game.match.input.MatchInput;
+import com.bestdaemon.returntosirandora.game.input.MatchInput;
 import com.bestdaemon.returntosirandora.game.match.Match;
 import com.bestdaemon.returntosirandora.game.match.MatchGui;
 

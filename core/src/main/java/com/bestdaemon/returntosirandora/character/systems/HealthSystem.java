@@ -111,11 +111,11 @@ public class HealthSystem {
     }
 
 
-    public float getHealth(){
+    public float health(){
         return health;
     }
 
-    public float getHealthMax(){
+    public float healthMax(){
         return healthMax;
     }
 

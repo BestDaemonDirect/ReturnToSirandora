@@ -1,6 +1,7 @@
 {
     "chrId": "dreadmatrix",
 
+    "title": "The Fallen Angel",
     "name": "Dread Matrix",
     "desc": "Mat4x4",
 
@@ -8,17 +9,30 @@
     "class": "AMBUSHER",
     "rarity": "LEGENDARY",
 
-    "path.soundtracks": {
+    "render": {
+        "offsetX": 32,
+        "offsetY": 2,
+
+        "width": 128,
+        "height": 128,
+
+        "flipX": true,
+        "flipY": false
+    },
+
+
+
+    "soundtracks": {
         "chaseTheme": "dreadmatrix:chase",
+        "lastTheme": "dreadmatrix:chase",
         "lmsThemes": {
-            "default": "dreadmatrix:chase",
             "hank:dreadmatrix": "hank:dreadmatrix"
         }
     },
 
-    "path.portrait": "chrDreadMatrix",
+    "iconUI": "chrDreadMatrix",
 
-    "content.skins": [
+    "skins": [
         {
             "name":  "White Noise Matrix",
             "cost": 1500
@@ -34,27 +48,27 @@
         }
     ],
 
-    "content.abilities": {
+    "abilities": {
         "ability1": {
             "name": "Sinful Earth",
             "desc": "...",
-            "path.icon": "abilityDreadMatrix0",
-            "attribute.coolDown": 15
+            "icon": "abilityDreadMatrix0",
+            "coolDown": 15
         },
 
         "ability2": {
             "name": "No Math",
             "desc": "...",
-            "path.icon": "abilityDreadMatrix1",
-            "attribute.coolDown": 30
+            "icon": "abilityDreadMatrix1",
+            "coolDown": 30
         }
     },
 
-    "title": "The Fallen Angel",
-   
-    "attribute.chaseDistance": 3000,
-    "attribute.health": 3500, 
-    "attribute.speed": 300,
-    "attribute.speedUp": 450,
-    "attribute.stamina": 250
+
+    "attribute": {
+        "chaseDistance": 3000,
+        "health": 3500,
+        "speed": 300,
+        "stamina": 250
+    }
 }

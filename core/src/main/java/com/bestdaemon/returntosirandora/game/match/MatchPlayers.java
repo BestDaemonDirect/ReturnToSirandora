@@ -12,7 +12,7 @@ import com.bestdaemon.returntosirandora.character.NpsCharacter;
 import com.bestdaemon.returntosirandora.content.Characters;
 
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
-import com.bestdaemon.returntosirandora.game.match.listeners.MatchMakingListener;
+import com.bestdaemon.returntosirandora.game.listeners.MatchMakingListener;
 import com.bestdaemon.returntosirandora.world.World;
 
 
@@ -197,6 +197,13 @@ public class MatchPlayers {
     }
 
 
+    public boolean isLastStanding(){
+        return isLastStanding;
+    }
+
+    public boolean isTwoStanding(){
+        return isTwoStanding;
+    }
 
     public Character getPlayer() {
         return player;

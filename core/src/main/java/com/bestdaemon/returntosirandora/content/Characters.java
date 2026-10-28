@@ -8,6 +8,9 @@ import com.bestdaemon.utils.Logs;
 import com.bestdaemon.utils.Path;
 
 public class Characters {
+        // Proto
+        public static CharacterDescription A_PROTO;
+
         // Killers
         public static CharacterDescription FRED;
         public static CharacterDescription XOR;
@@ -59,6 +62,7 @@ public class Characters {
         private static final HashMap<String, CharacterDescription> CHARACTERS = new HashMap<>();
 
         public static void init() {
+                A_PROTO = register(new CharacterDescription(Path.meta("characters/Aproto.json")));
 
                 FRED = register(new CharacterDescription(Path.meta("characters/fred.json")));
                 DREADMATRIX = register(new CharacterDescription(Path.meta("characters/dreadmatrix.json")));

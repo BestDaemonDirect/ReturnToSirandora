@@ -1,6 +1,7 @@
 {
     "chrId": "hank",
 
+    "title": "Big Friend",
     "name": "Hank",
     "desc": "hank",
 
@@ -8,35 +9,48 @@
     "class": "TANK",
     "rarity": "COMMON",
 
-    "path.soundtracks": {
+    "render": {
+        "offsetX": 32,
+        "offsetY": 2,
+
+        "width": 128,
+        "height": 128,
+
+        "flipX": true,
+        "flipY": false
+    },
+
+    "soundtracks": {
         "saveTheme": "hank:save",
+        "lastTheme": "0:lms",
         "lmsThemes": {
-            "default": "0:lms",
             "hank:dreadmatrix": "hank:dreadmatrix"
         }
     },
 
 
 
-    "content.abilities": {
+    "abilities": {
         "ability1": {
             "name": "Come on!!!",
             "desc": "...",
-            "path.icon": "abilityHank0",
-            "attribute.coolDown": 15
+            "icon": "abilityHank0",
+            "coolDown": 15
         },
 
         "ability2": {
             "name": "Bodyguard",
             "desc": "...",
-            "path.icon": "abilityHank1",
-            "attribute.coolDown": 25
+            "icon": "abilityHank1",
+            "coolDown": 25
         }
     },
 
-    "title": "Big Friend",
 
-    "attribute.health": 3200,
-    "attribute.speed": 450,
-    "attribute.stamina": 500
+
+    "attribute": {
+        "health": 3200,
+        "speed": 450,
+        "stamina": 500
+    }
 }

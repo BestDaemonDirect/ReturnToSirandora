@@ -85,19 +85,19 @@ public class StaminaSystem {
         return staminaDrainMod;
     }
 
-    public float getStaminaDrain(){
+    public float staminaDrain(){
         return staminaDrain;
     }
 
-    public float getStaminaRegen(){
+    public float staminaRegen(){
         return staminaRegen;
     }
 
-    public float getStamina(){
+    public float stamina(){
         return stamina;
     }
 
-    public float getStaminaMax(){
+    public float staminaMax(){
         return staminaMax;
     }
 

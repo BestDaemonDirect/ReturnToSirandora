@@ -37,11 +37,11 @@ public class SpeedSystem {
         return speedMod;
     }
 
-    public float getSpeed(){
+    public float speed(){
         return speed;
     }
 
-    public float getCurrentSpeed(){
+    public float currentSpeed(){
         return currentSpeed;
     }
 }

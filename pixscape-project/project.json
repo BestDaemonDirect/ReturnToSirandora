@@ -1,0 +1,71 @@
+{
+"projectFileName": "bestdaemongame",
+"version": "1",
+"runtimeRootDir": "C:/Users/User/IdeaProjects/RTS/pixscape-project",
+"scenesDir": "scenes",
+"atlasesDir": "atlases",
+"effectsDir": "effects",
+"animationsDir": "animations",
+"shadersDir": "shaders",
+"audioDir": "audio",
+"gameObjectsDir": "gameobjects",
+"scenes": {
+	"Test": {
+		"sceneSchemaVersion": 3,
+		"name": "Test",
+		"file": "scene2.json",
+		"nextEntityStableId": 35,
+		"runtimeParticleEffectPaths": [],
+		"runtimeGameObjectIds": [],
+		"physicsEnabled": false,
+		"pixelsPerMeter": 100,
+		"gravityX": 0,
+		"gravityY": -9.81,
+		"doSleep": true,
+		"physicsParallaxX": "NaN",
+		"physicsParallaxY": "NaN",
+		"nextPhysicsShapeId": 1,
+		"ambientMulR": 1,
+		"ambientMulG": 1,
+		"ambientMulB": 1,
+		"runtimeAvailability": {
+			"sprites": [],
+			"animations": [],
+			"particles": [],
+			"gameObjects": [],
+			"tiledTiles": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 ],
+			"tiledAnimations": []
+		}
+	},
+	"MainScene": {
+		"sceneSchemaVersion": 3,
+		"name": "MainScene",
+		"file": "scene1.json",
+		"nextEntityStableId": 2,
+		"runtimeParticleEffectPaths": [],
+		"runtimeGameObjectIds": [],
+		"physicsEnabled": false,
+		"pixelsPerMeter": 100,
+		"gravityX": 0,
+		"gravityY": -9.81,
+		"doSleep": true,
+		"physicsParallaxX": "NaN",
+		"physicsParallaxY": "NaN",
+		"nextPhysicsShapeId": 1,
+		"ambientMulR": 1,
+		"ambientMulG": 1,
+		"ambientMulB": 1,
+		"runtimeAvailability": {
+			"sprites": [],
+			"animations": [],
+			"particles": [],
+			"gameObjects": [],
+			"tiledTiles": [],
+			"tiledAnimations": []
+		}
+	}
+},
+"currentSceneName": "Test",
+"glSamples": 0,
+"projectKind": "pixscape-runtime-project"
+}

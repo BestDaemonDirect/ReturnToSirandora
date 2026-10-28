@@ -3,7 +3,9 @@ package com.bestdaemon.returntosirandora.game.match;
 
 
 import com.bestdaemon.returntosirandora.character.Character;
-import com.bestdaemon.returntosirandora.game.match.listeners.MatchMakingListener;
+import com.bestdaemon.returntosirandora.character.listeners.AbilityListener;
+
+import com.bestdaemon.returntosirandora.game.listeners.MatchMakingListener;
 import com.bestdaemon.returntosirandora.graphics.renderers.GlRenderer;
 
 import com.bestdaemon.returntosirandora.content.Characters;
@@ -13,8 +15,8 @@ import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
 import com.bestdaemon.returntosirandora.content.Worlds;
 
 import com.bestdaemon.returntosirandora.game.GameCamera;
-import com.bestdaemon.returntosirandora.game.match.audio.MusicTheme;
-import com.bestdaemon.returntosirandora.game.match.gamemode.GameMode;
+import com.bestdaemon.returntosirandora.game.audio.MusicTheme;
+import com.bestdaemon.returntosirandora.game.gamemode.GameMode;
 
 import com.bestdaemon.returntosirandora.world.World;
 
@@ -35,22 +37,62 @@ public class Match {
 
     public Match() {
         WorldDescription worldDescription = Worlds.CASTLE;
-        CharacterDescription characterDescription = Characters.FRED;
+        CharacterDescription characterDescription = Characters.LOU;
 
         world = new World(worldDescription);
 
         players = new MatchPlayers(characterDescription, world);
+
+        players.getPlayer().ability1().addListener(new AbilityListener(){
+            @Override
+            public void onBegin(Character player) {
+                audio.setTheme(MusicTheme.Themes.CUSTOM);
+                audio.setCustomMusic("0:lms");
+            }
+
+            @Override
+            public void onEnd(Character player) {
+                if (players.isLastStanding()) {
+                    audio.setTheme(MusicTheme.Themes.LMS);
+                } else if (players.isTwoStanding()) {
+                    audio.setTheme(MusicTheme.Themes.PSH);
+                } else {
+                    audio.setTheme(MusicTheme.Themes.NORMAL);
+                }
+            }
+        });
+
+        players.getPlayer().ability2().addListener(new AbilityListener(){
+            @Override
+            public void onBegin(Character player) {
+                audio.setTheme(MusicTheme.Themes.CUSTOM);
+                audio.setCustomMusic("1:lms");
+            }
+
+            @Override
+            public void onEnd(Character player) {
+                if (players.isLastStanding()) {
+                    audio.setTheme(MusicTheme.Themes.LMS);
+                } else if (players.isTwoStanding()) {
+                    audio.setTheme(MusicTheme.Themes.PSH);
+                } else {
+                    audio.setTheme(MusicTheme.Themes.NORMAL);
+                }
+            }
+        });
+
+
         players.addListener(new MatchMakingListener(){
 
             @Override
             public void onLastPlayerStanding(Character lastPlayer, Character killer) {
-                audio.setTheme(MusicTheme.MusicThemes.LMS);
-                audio.setLmsMusic(lastPlayer.description.getId() + ":" + killer.description.getId());
+                audio.setTheme(MusicTheme.Themes.LMS);
+                audio.setLmsMusic(lastPlayer.description().getId() + ":" + killer.description().getId());
             }
 
             @Override
             public void onTwoPlayerStanding(Character survival, Character protector, Character killer) {
-                audio.setTheme(MusicTheme.MusicThemes.PSH);
+                audio.setTheme(MusicTheme.Themes.PSH);
             }
         });
 
@@ -118,7 +160,6 @@ public class Match {
         renderer.dispose();
 
         world.dispose();
-        audio.dispose();
     }
 
 }

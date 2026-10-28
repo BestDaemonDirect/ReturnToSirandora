@@ -1,6 +1,7 @@
 {
     "chrId": "lou",
 
+    "title": "Smart and Fast",
     "name": "Lou",
     "desc": "Lou",
 
@@ -8,48 +9,52 @@
     "class": "TRICKSTER",
     "rarity": "COMMON",
 
-    "render.offsetX": 32,
-    "render.offsetY": 2,
+    "render": {
+        "offsetX": 32,
+        "offsetY": 2,
 
-    "render.width": 128,
-    "render.height": 128,
+        "width": 128,
+        "height": 128,
 
-    "render.flipX": true,
-    "render.flipy": false,
+        "flipX": true,
+        "flipY": false
+    },
 
-    "path.anim": [
+
+    "animations": [
         {"name":  "testIdle", "atlasName":  "chrIdleND"},
         {"name":  "testWalk", "atlasName":  "chrWalkND"}
     ],
 
-    "path.soundtracks": {
+    "soundtracks": {
+        "lastTheme": "0:lms",
         "lmsThemes": {
-            "default": "0:lms",
             "lou:fred": "lou:fred"
         }
     },
 
-    "content.abilities": {
+    "abilities": {
         "ability1": {
             "name": "Turbo mode",
             "desc": "...",
-            "path.icon": "abilityLou0",
-            "attribute.coolDown": 8
+            "icon": "abilityLou0",
+            "coolDown": 8
         },
 
         "ability2": {
             "name": "Ecology",
             "desc": "...",
-            "path.icon": "abilityLou1",
-            "attribute.coolDown": 3
+            "icon": "abilityLou1",
+            "coolDown": 3
         }
     },
 
-    "title": "Smart and Fast",
-    
-    "attribute.health": 700,
-    "attribute.speed": 500,
-    "attribute.speedUp": 700,
-    "attribute.stamina": 100
+
+
+    "attribute": {
+        "health": 700,
+        "speed": 500,
+        "stamina": 100
+    }
 
 }

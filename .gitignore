@@ -4,8 +4,9 @@
 # Ignore Gradle build output directory
 build
 
-venv/
-venv
+# Backup files
+*.bak
+
 
 # Ignore Kotlin plugin data
 .kotlin

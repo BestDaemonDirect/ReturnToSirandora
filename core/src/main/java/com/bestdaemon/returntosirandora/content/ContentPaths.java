@@ -11,9 +11,7 @@ public class ContentPaths{
 
     public static final String STRING_DEFAULT_ATLAS = "spritesheet/characters/test/test.atlas";
     public static final String STRING_DEFAULT_PORTRAIT_ID = "chrUndefined";
-
     public static final String STRING_DEFAULT_ABILITY_ICON_ID = "abilityUndefined";
-    public static final String STRING_DEFAULT_EFFECT_ICON_ID = "modUndefined";
 
 
 

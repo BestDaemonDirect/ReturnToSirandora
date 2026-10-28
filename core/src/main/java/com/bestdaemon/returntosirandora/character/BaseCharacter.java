@@ -19,7 +19,7 @@ import com.bestdaemon.returntosirandora.world.entities.Entity;
 
 public class BaseCharacter extends Entity {
     // Meta
-    public final CharacterDescription description;
+    protected final CharacterDescription description;
 
     // Health
     protected final HealthSystem health;
@@ -45,8 +45,8 @@ public class BaseCharacter extends Entity {
     protected Vector2 velocity;
 
     // Abilities
-    public final Ability ability1;
-    public final Ability ability2;
+    protected final Ability ability1;
+    protected final Ability ability2;
 
     // Animation
     protected final CharacterAnimation2D animController;
@@ -113,6 +113,19 @@ public class BaseCharacter extends Entity {
 
     public boolean isAnimationFinished(){
         return animController.isFinished();
+    }
+
+    // Description
+    public CharacterDescription description(){
+        return description;
+    }
+
+    public Ability ability1(){
+        return ability1;
+    }
+
+    public Ability ability2(){
+        return ability2;
     }
 
 
@@ -194,7 +207,7 @@ public class BaseCharacter extends Entity {
     }
 
 
-    public Vector2 getVelocity() {
+    public Vector2 velocity() {
         return velocity;
     }
 

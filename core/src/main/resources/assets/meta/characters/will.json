@@ -1,41 +1,51 @@
 {
     "chrId": "will",
 
+    "title": "Like a Wind",
     "name": "Will",
-    "desc": "Will is a cheerfully laid-back guy, but his resilience pays off handsomely; combined with the Sparky cloak, he and his partner can put up a decent fight against many enemies.",
+    "desc": "Will",
 
     "type": "SURVIVAL",
     "class": "TRICKSTER",
     "rarity": "RARE",
 
-    "path.portrait": "chrRayan",
+    "render": {
+        "offsetX": 32,
+        "offsetY": 2,
 
-    "path.soundtracks": {
-        "lmsThemes": {
-            "default": "0:lms"
-        }
+        "width": 128,
+        "height": 128,
+
+        "flipX": true,
+        "flipY": false
     },
 
-    "content.abilities": {
+    "iconUI": "chrRayan",
+
+    "soundtracks": {
+        "lastTheme": "0:lms",
+        "lmsThemes": {}
+    },
+
+    "abilities": {
         "ability1": {
             "name": "Go on!",
             "desc": "...",
-            "path.icon": "abilityWill0",
-            "attribute.coolDown": 17
+            "icon": "abilityWill0",
+            "coolDown": 17
         },
         "ability2": {
             "name": "Go sparky!",
             "desc": "...",
-            "path.icon": "abilityWill1",
-            "attribute.coolDown": 15
+            "icon": "abilityWill1",
+            "coolDown": 15
         }
     },
 
-    "title": "Like a Wind",
-   
 
-    "attribute.health": 1200,
-    "attribute.speed": 300,
-    "attribute.speedUp": 450,
-    "attribute.stamina": 200
+    "attribute": {
+        "health": 1200,
+        "speed": 300,
+        "stamina": 200
+    }
 }

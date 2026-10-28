@@ -45,8 +45,8 @@ public class MatchGui {
 
         TextureAtlas abilityIcons = GameAssets.instance.getAtlas("ability-icons");
       
-        TextureRegion ability1Region = abilityIcons.findRegion(player.ability1.description.getIconKey());
-        TextureRegion ability2Region = abilityIcons.findRegion(player.ability2.description.getIconKey());
+        TextureRegion ability1Region = abilityIcons.findRegion(player.ability1().description.getIconKey());
+        TextureRegion ability2Region = abilityIcons.findRegion(player.ability2().description.getIconKey());
         
         
 
@@ -96,7 +96,7 @@ public class MatchGui {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
                     if (!abilityButton1.isDisabled())
-                        player.ability1.apply(player);
+                        player.ability1().apply(player);
                 }
             });
 
@@ -104,7 +104,7 @@ public class MatchGui {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
                     if (!abilityButton2.isDisabled())
-                        player.ability2.apply(player);
+                        player.ability2().apply(player);
                 }
             });
 
@@ -142,14 +142,18 @@ public class MatchGui {
         Character player = match.getPlayers().getPlayer();
 
         // Test
-        labelStamina.setText(String.format("Stamina: %.1f", player.getStaminaSystem().getStamina()));
-        labelSpeed.setText(String.format("Speed: %.1f", player.getSpeedSystem().getCurrentSpeed()));
+        labelStamina.setText(String.format("Stamina: %.1f/%.1f",
+                player.getStaminaSystem().stamina(),
+                player.getStaminaSystem().staminaMax()));
+
+
+        labelSpeed.setText(String.format("Speed: %.1f", player.getSpeedSystem().currentSpeed()));
         labelTimer.setText(match.getGameMode().getFormattedTime());
 
 
         // Ability
-        float ability1Timer = player.ability1.getTimer();
-        float ability2Timer = player.ability2.getTimer();
+        float ability1Timer = player.ability1().getTimer();
+        float ability2Timer = player.ability2().getTimer();
 
         if (ability1Timer > 0) {
             labelAbility1Timer.setText(String.format("%.1f", ability1Timer));
@@ -165,8 +169,11 @@ public class MatchGui {
 
 
         // Disable ability
-        abilityButton1.setDisabled(!player.ability1.isWorking() && (player.ability1.getTimer() > 0 || player.ability2.isWorking()));
-        abilityButton2.setDisabled(!player.ability2.isWorking() && (player.ability2.getTimer() > 0 || player.ability1.isWorking()));
+        abilityButton1.setDisabled(!player.ability1().isWorking() &&
+                (player.ability1().getTimer() > 0 || player.ability2().isWorking()));
+
+        abilityButton2.setDisabled(!player.ability2().isWorking() &&
+                (player.ability2().getTimer() > 0 || player.ability1().isWorking()));
 
 
         

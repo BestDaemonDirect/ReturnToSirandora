@@ -1,6 +1,7 @@
 {
     "chrId": "summon",
-    
+
+    "title": "I am the Leader!",
     "name": "Summon",
     "desc": "Summon",
 
@@ -8,35 +9,45 @@
     "class": "CONTROLLER",
     "rarity": "EPIC",
 
-    "path.portrait": "chrSummon",
+    "render": {
+        "offsetX": 32,
+        "offsetY": 2,
 
-    "path.soundtracks": {
-        "lmsThemes": {
-            "default": "0:lms"
-        }
+        "width": 128,
+        "height": 128,
+
+        "flipX": true,
+        "flipY": false
     },
 
-    "content.abilities": {
+    "iconUI": "chrSummon",
+
+    "soundtracks": {
+        "lastTheme": "0:lms",
+        "lmsThemes": {}
+    },
+
+    "abilities": {
         "ability1":{
             "name": "My eyes everywhere",
             "desc": "...",
-            "path.icon": "abilitySummon0",
-            "attribute.coolDown": 20
+            "icon": "abilitySummon0",
+            "coolDown": 20
         },
         "ability2": {
             "name": "Stun gun",
             "desc": "...",
-            "path.icon": "abilitySummon1",
-            "attribute.coolDown": 10
+            "icon": "abilitySummon1",
+            "coolDown": 10
         }
     },
 
-    "title": "I am the Leader!",
 
- 
-    "attribute.health": "1300",
-    "attribute.speed": 200,
-    "attribute.speedUp": 350,
-    "attribute.stamina": 200
+
+    "attribute": {
+        "health": "1300",
+        "speed": 200,
+        "stamina": 200
+    }
 
 }

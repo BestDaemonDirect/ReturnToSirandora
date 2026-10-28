@@ -1,6 +1,7 @@
 {
     "chrId": "fred",
 
+    "title": "Bloodlust",
     "name": "Fred",
     "desc": "Bloodman",
 
@@ -8,17 +9,28 @@
     "class": "ASSASIN",
     "rarity": "COMMON",
 
-    "path.soundtracks": {
+    "render": {
+        "offsetX": 32,
+        "offsetY": 2,
+
+        "width": 128,
+        "height": 128,
+
+        "flipX": true,
+        "flipY": false
+    },
+
+    "soundtracks": {
         "chaseTheme": "fred:chase",
+        "lastTheme": "fred:chase",
         "lmsThemes": {
-            "default": "fred:chase",
             "lou:fred": "lou:fred"
         }
     },
 
-    "path.portrait": "chrFred",
+    "iconUI": "chrFred",
 
-    "content.skins": [
+    "skins": [
         {
             "name": "Bloodsucker Fred",
             "cost": 1500
@@ -29,27 +41,27 @@
         }
     ],
 
-    "content.abilities": {
+    "abilities": {
         "ability1": {
             "name": "Fear and Trembling",
             "desc": "...",
-            "path.icon": "abilityFred0",
-            "attribute.coolDown": 20
+            "icon": "abilityFred0",
+            "coolDown": 20
         },
 
         "ability2": {
             "name": "Bloodbending style",
             "desc": "...",
-            "path.icon": "abilityFred1",
-            "attribute.coolDown": 25
+            "icon": "abilityFred1",
+            "coolDown": 25
         }
     },
 
-    "title": "Bloodlust",
 
 
-    "attribute.health": 3000,
-    "attribute.speed": 350,
-    "attribute.speedUp": 550,
-    "attribute.stamina": 200
+    "attribute": {
+        "health": 3000,
+        "speed": 350,
+        "stamina": 200
+    }
 }

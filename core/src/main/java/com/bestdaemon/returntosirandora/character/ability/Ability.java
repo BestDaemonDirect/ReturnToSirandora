@@ -1,5 +1,7 @@
 package com.bestdaemon.returntosirandora.character.ability;
 
+import com.badlogic.gdx.utils.Array;
+import com.bestdaemon.returntosirandora.character.listeners.AbilityListener;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterAbilityDescription;
 import com.bestdaemon.returntosirandora.character.Character;
 
@@ -28,12 +30,22 @@ public class Ability {
     protected AbilityType ablType = AbilityType.BUTTON;
     protected AbilityState ablState = AbilityState.NONE;
 
+    protected Array<AbilityListener> listeners = new Array<>();
+
 
     public Ability(CharacterAbilityDescription description){
         this.description = description;
   
         coolDown = description.getCoolDown();
 
+    }
+
+    public void addListener(AbilityListener listener){
+        listeners.add(listener);
+    }
+
+    public void removeListener(AbilityListener listener){
+        listeners.removeValue(listener, true);
     }
 
 
@@ -50,13 +62,16 @@ public class Ability {
         ablState = AbilityState.BEGIN;
         ablTimer = coolDown;
 
+        for (AbilityListener listener : listeners){
+            listener.onBegin(player);
+        }
+
         onBegin(player);
     }
 
 
     // public methods
     public void onBegin(Character player){
-
     }
 
     public void onUpdate(Character player, float deltaTime){
@@ -66,20 +81,42 @@ public class Ability {
     }
 
 
+    float time = 0; // must delete
+
     public void update(Character player, float deltaTime){
         if (ablState == AbilityState.BEGIN){
             ablState = AbilityState.UPDATE;
 
         } else if (ablState == AbilityState.UPDATE){
+            for (AbilityListener listener : listeners){
+                listener.onUpdate(player, deltaTime);
+            }
+
+            // Delete this soon!
+            time += deltaTime;
+
+            if (time >= coolDown){
+                time = 0;
+                end();
+            }
+
             onUpdate(player, deltaTime);
 
 
 
         } else if (ablState == AbilityState.END){
+            for (AbilityListener listener : listeners){
+                listener.onEnd(player);
+            }
+
             onRemove(player);
             ablState = AbilityState.COOLDOWN;
 
         } else if (ablState == AbilityState.COOLDOWN){
+            for (AbilityListener listener : listeners){
+                listener.onCoolDown(player, ablTimer);
+            }
+
             ablTimer -= deltaTime;
             if (ablTimer <= 0){
                 ablTimer = 0;

@@ -24,6 +24,7 @@ public class DesktopLauncher {
         config.setIdleFPS(10);
         config.setForegroundFPS(Options.instance.fpsLimit);
         config.useVsync(Options.instance.vsyncEnabled);
+        config.setOpenGLEmulation(Lwjgl3ApplicationConfiguration.GLEmulation.GL30, 3, 2);
 
         config.setWindowIcon("assets/icon16.png", "assets/icon32.png", "assets/icon64.png", "assets/icon128.png",
                 "assets/icon256.png");
