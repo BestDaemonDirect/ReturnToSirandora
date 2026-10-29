@@ -17,7 +17,11 @@ public class Options {
 
     public boolean debugEnabled = false;
 
-    private Options() {
+    private Options() {}
+
+
+    public float getFpsMin(){
+        return 1f / fpsLimit;
     }
 
     public static void loadOptions() {

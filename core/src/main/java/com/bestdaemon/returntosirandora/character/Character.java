@@ -42,12 +42,6 @@ public class Character extends BaseCharacter {
     }
 
 
-    // World
-    public Array<TileBlock> getNearbyStatics(){
-        return nearbyStatics;
-    }
-
-
 
     // Listeners
     public void addListener(CharacterListener listener){
@@ -160,16 +154,14 @@ public class Character extends BaseCharacter {
 
     // ** Moving by X & Y axis ** 
     protected void controlXY(float deltaTime){
-        // State collision
         preTouchingTiles.clear();
         preTouchingTiles.addAll(touchingTiles);
 
         touchingTiles.clear();
 
 
-        // Move character and collide with his rects and tiles
         hitbox.x += velocity.x * deltaTime;
-        hitbox.x = Math.clamp(hitbox.x, 0, world.mapWidth - hitbox.width);
+        hitbox.x = Math.clamp(hitbox.x, 0, world.mapWidth() - hitbox.width);
 
         for (Rectangle rect : world.getRects()){
             if (isGhost) break;
@@ -192,7 +184,7 @@ public class Character extends BaseCharacter {
         }
 
         hitbox.y += velocity.y * deltaTime;
-        hitbox.y = Math.clamp(hitbox.y, 0, world.mapHeight - hitbox.height);
+        hitbox.y = Math.clamp(hitbox.y, 0, world.mapHeight() - hitbox.height);
 
         for (Rectangle rect : world.getRects()){
             if (isGhost) break;
@@ -215,8 +207,6 @@ public class Character extends BaseCharacter {
 
 
 
-
-        // Enter - Collide
         for (String tileName : touchingTiles) {
             TileBlock tile = world.getTileDict().get(tileName);
 
@@ -230,7 +220,6 @@ public class Character extends BaseCharacter {
 
         }
 
-        // Exit
         for (String tileName : preTouchingTiles) {
             if (!touchingTiles.contains(tileName)) {
                 TileBlock tile = world.getTileDict().get(tileName);

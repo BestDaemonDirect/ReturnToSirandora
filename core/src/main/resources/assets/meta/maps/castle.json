@@ -1,6 +1,6 @@
 {
     "mapId": "castle",
-    "path.tmx": "test.tmx",
-    "path.worldTheme": "final-castle"
+    "tmx": "test.tmx",
+    "worldTheme": "final-castle"
 
 }

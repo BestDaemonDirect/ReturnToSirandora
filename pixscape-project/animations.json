@@ -3,11 +3,11 @@
 	{
 		"assetId": 19,
 		"name": "test",
-		"fps": 12.0,
+		"fps": 15.0,
 		"currentClip": "default",
 		"frameCount": 36,
 		"clips": [
-			{ "name": "default", "start": 0, "end": 35, "flipX": false }
+			{ "name": "default", "start": 0, "end": 12, "flipX": false }
 		]
 	}
 ]

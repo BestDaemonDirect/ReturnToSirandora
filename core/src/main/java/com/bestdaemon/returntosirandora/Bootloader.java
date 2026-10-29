@@ -10,10 +10,6 @@ import com.bestdaemon.returntosirandora.ui.FontManager;
 import com.bestdaemon.utils.Path;
 
 public class Bootloader {
-
-    public static final String START_SCENE = "match";
-    public static final boolean IS_PRODUCTION = false;
-
     public static void init() {
         Characters.init();
         Titles.init();
@@ -42,7 +38,6 @@ public class Bootloader {
         // Spritesheet
         GameAssets.instance.registerAtlas("none", ContentPaths.DEFAULT_CHARACTER_SPRITES);
         GameAssets.instance.registerAtlas("ability-icons", ContentPaths.CHARACTER_ABILITY_ICONS);
-        GameAssets.instance.registerAtlas("tile-sheet", ContentPaths.TILE_SHEET_ATLAS);
 
         GameAssets.instance.finishAllWork();
 

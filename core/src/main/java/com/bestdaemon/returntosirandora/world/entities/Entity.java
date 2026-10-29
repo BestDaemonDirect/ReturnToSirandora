@@ -24,6 +24,16 @@ public class Entity {
     protected float renderOffsetX;
     protected float renderOffsetY;
 
+
+    public void setRectangle(Rectangle hitbox){
+        this.hitbox = hitbox;
+    }
+
+    public Entity setRectangle(float x, float y, float width, float height){
+        setRectangle(new Rectangle(x, y, width, height));
+        return this;
+    }
+
     public TextureRegion getRegion(float deltaTime){
         return null;
     }

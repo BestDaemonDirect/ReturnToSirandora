@@ -1,0 +1,4 @@
+2026-10-29T07:32:01.456490300Z CHILD_BOOT pid=10916 entryPoint=games.pixscape.studio.ui.preview.PreviewDesktopApplication runtime=file:/C:/Users/User/Downloads/pixscape-studio-0.4.0-windows/pixscape-studio/app/pixscape-runtime-0.2.2.jar javaHome=C:\Users\User\Downloads\pixscape-studio-0.4.0-windows\pixscape-studio\runtime javaVersion=25.0.2 javaVendor=Oracle Corporation requestedVsync=false requestedForegroundFps=0
+2026-10-29T07:32:05.452422300Z CADENCE_APPLIED configurationVsync=false requestedForegroundFps=0 continuousRendering=true
+2026-10-29T07:32:05.454898200Z PROTOCOL_LOADING PIXSCAPE_PREVIEW LOADING 4a81ede3-52d5-450d-8214-4f7677650f4e
+2026-10-29T07:32:13.964314600Z PROTOCOL_READY PIXSCAPE_PREVIEW READY 4a81ede3-52d5-450d-8214-4f7677650f4e

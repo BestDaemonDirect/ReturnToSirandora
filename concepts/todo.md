@@ -6,10 +6,9 @@ Combat Ability System API
 
 Ability metadata
 
-HUD
-Entity info UI
+HUD - healthbar staminabar ability button, joystik, timer, players list
+Entity info UI (health, name)
 
-CUSTOM THEMES ability ++
 
 
 

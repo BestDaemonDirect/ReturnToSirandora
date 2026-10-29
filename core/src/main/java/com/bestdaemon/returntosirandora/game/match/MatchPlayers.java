@@ -61,9 +61,9 @@ public class MatchPlayers {
         player = new Character(playerDescription, world, spriteSheet);
         player.setMain(true);
 
-        availableKillerSP.addAll(world.getKillerSpawns());
-        availableSurvivalSP.addAll(world.getSurvivalSpawns());
-        availableProtectorSP.addAll(world.getProtectorSpawns());
+        availableKillerSP.addAll(world.killerSpawns());
+        availableSurvivalSP.addAll(world.survivalSpawns());
+        availableProtectorSP.addAll(world.protectorSpawns());
 
         createSelection();
 

@@ -155,13 +155,13 @@ public class MatchGui {
         float ability1Timer = player.ability1().getTimer();
         float ability2Timer = player.ability2().getTimer();
 
-        if (ability1Timer > 0) {
+        if (ability1Timer > 0 && player.ability1().isCoolDown()) {
             labelAbility1Timer.setText(String.format("%.1f", ability1Timer));
         } else {
             labelAbility1Timer.setText("");
         }
 
-        if (ability2Timer > 0) {
+        if (ability2Timer > 0 && player.ability2().isCoolDown()) {
             labelAbility2Timer.setText(String.format("%.1f", ability2Timer));
         } else {
             labelAbility2Timer.setText("");

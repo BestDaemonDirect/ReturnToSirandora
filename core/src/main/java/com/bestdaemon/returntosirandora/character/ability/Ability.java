@@ -144,6 +144,10 @@ public class Ability {
         return ablState == AbilityState.UPDATE;
     }
 
+    public boolean isCoolDown(){
+        return ablState == AbilityState.COOLDOWN;
+    }
+
 
     public float getTimer(){
         return ablTimer;

@@ -69,6 +69,10 @@ public class MusicTheme {
         currentTheme = theme;
     }
 
+    public boolean isCustomNull(){
+        return CUSTOM_THEME == null;
+    }
+
     public void setCustomMusic(String musicId) {
         CUSTOM_THEME = getMusic(musicId, CUSTOM_THEME);
     }
@@ -85,7 +89,13 @@ public class MusicTheme {
 
 
 
-    // Stop and play
+    // Basic
+    public void pause(Music music){
+        if (music == null || !music.isPlaying()) return;
+
+        music.pause();
+    }
+
     public void stop(Music music){
         if (music == null || !music.isPlaying()) return;
 

@@ -25,8 +25,8 @@ public class WorldDescription extends Description {
             isNull = true;
         }
 
-        this.tmxPath = jsonMeta.getStr("path.tmx", ContentPaths.STRING_NULL_TMX);
-        this.worldThemeId = jsonMeta.getStr("path.worldTheme", ContentPaths.NOT_BETTER_ID);
+        this.tmxPath = jsonMeta.getStr("tmx", ContentPaths.STRING_NULL_TMX);
+        this.worldThemeId = jsonMeta.getStr("worldTheme", ContentPaths.NOT_BETTER_ID);
 
     }
 

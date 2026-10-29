@@ -11,7 +11,7 @@ dependencies {
 
     implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:1.13.5")
 
-    implementation("games.pixscape:pixscape-runtime:0.2.1")
+    implementation("games.pixscape:pixscape-runtime:0.2.2")
 
     runtimeOnly("com.badlogicgames.gdx:gdx-platform:1.13.5:natives-desktop")
 }

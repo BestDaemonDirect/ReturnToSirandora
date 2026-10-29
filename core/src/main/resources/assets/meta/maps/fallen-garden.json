@@ -1,6 +1,6 @@
 {
     "mapId": "fallen-garden",
-    "path.tmx": "test.tmx",
-    "path.worldTheme": "world/fallen-garden"
+    "tmx": "test.tmx",
+    "worldTheme": "world/fallen-garden"
 
 }

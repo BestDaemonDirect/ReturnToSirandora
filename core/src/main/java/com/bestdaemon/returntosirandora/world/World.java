@@ -36,9 +36,7 @@ import com.bestdaemon.utils.Path;
 public class World {
     public static final float TILE_SIZE = 64f;
 
-    // Map and atlas
-    private TextureAtlas tileAtlas;
-
+    // Map
     private TiledMap map;
 
 
@@ -58,13 +56,11 @@ public class World {
     private final SpatialHash<TileBlock> staticHash = new SpatialHash<>();
 
     // Size
-    public int mapWidth = 1000;
-    public int mapHeight = 1000;
+    private int mapWidth = 1000;
+    private int mapHeight = 1000;
 
 
     public World(WorldDescription description) {
-
-        tileAtlas = GameAssets.instance.getAtlas("tile-sheet");
 
         // Create TileMap
         TmxMapLoader.Parameters params = new TmxMapLoader.Parameters();
@@ -162,8 +158,6 @@ public class World {
                 String regionName = properties.get("region", String.class);
                 String blockType = properties.get("blockType", "null", String.class);
 
-                TextureRegion region = tileAtlas.findRegion(regionName);
-            
                 TileBlock tileBlock = switch (blockType) {
                     case "none" -> new TileBlock(x * TILE_SIZE, y * TILE_SIZE, width, height);
                     case "fast" -> new FastTile(x * TILE_SIZE, y * TILE_SIZE, width, height);
@@ -173,7 +167,7 @@ public class World {
                 };
 
                 if (tileBlock != null) {
-                    tileBlock.setContent(region, renderWidth, renderHeight, offsetX, offsetY, zIndex);
+                    tileBlock.setContent(renderWidth, renderHeight, offsetX, offsetY, zIndex);
                     staticHash.putEntity(tileBlock);
                     tileDict.put(tileBlock.getGroup(), tileBlock);
 
@@ -190,21 +184,24 @@ public class World {
         this.characters.addAll(characters);
     }
 
-    public Array<Character> getCharacters(){
+    public Array<Character> characters(){
         return characters;
     }
 
+    public int mapWidth(){return mapWidth;}
+    public int mapHeight(){return mapHeight;}
+
 
     // Spawn points
-    public Array<Vector2> getSurvivalSpawns(){
+    public Array<Vector2> survivalSpawns(){
         return survivalSpawns;
     }
 
-    public Array<Vector2> getProtectorSpawns(){
+    public Array<Vector2> protectorSpawns(){
         return protectorSpawns;
     }
 
-    public Array<Vector2> getKillerSpawns(){
+    public Array<Vector2> killerSpawns(){
         return killerSpawns;
     }
 

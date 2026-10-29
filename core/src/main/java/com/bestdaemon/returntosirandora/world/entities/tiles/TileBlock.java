@@ -6,8 +6,6 @@ import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.world.entities.Entity;
 
 public class TileBlock extends Entity {
-    private TextureRegion region;
-
     private final String group;
 
     public TileBlock(float x, float y, float w, float h){
@@ -21,7 +19,7 @@ public class TileBlock extends Entity {
     }
 
 
-    public void setContent(TextureRegion region, float renderWidth, float renderHeight, float offsetX, float offsetY, int zIndex){
+    public void setContent(float renderWidth, float renderHeight, float offsetX, float offsetY, int zIndex){
         this.renderWidth = renderWidth;
         this.renderHeight = renderHeight;
 
@@ -30,13 +28,9 @@ public class TileBlock extends Entity {
         this.renderOffsetX = offsetX;
         this.renderOffsetY = offsetY;
 
-        this.region = region;
     }
 
-    @Override
-    public TextureRegion getRegion(float deltaTime){
-        return region;
-    }
+
 
     public String getGroup(){
         return group;

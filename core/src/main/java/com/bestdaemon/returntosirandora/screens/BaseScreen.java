@@ -1,19 +1,14 @@
 package com.bestdaemon.returntosirandora.screens;
 
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
 
 public class BaseScreen implements Screen {
 
-    protected final Stage stage;
+    protected Stage stage;
 
     public BaseScreen(){
-
-        this.stage = new Stage(new ScreenViewport());
-
 
     }
 
@@ -37,9 +32,6 @@ public class BaseScreen implements Screen {
 
     }
 
-    public void update(float deltaTime){
-
-    }
 
     @Override
     public void resize(int width, int height){
@@ -49,7 +41,6 @@ public class BaseScreen implements Screen {
 
     @Override
     public void render(float deltaTime){
-        update(deltaTime);
         stage.act(deltaTime);
         stage.draw();
     }

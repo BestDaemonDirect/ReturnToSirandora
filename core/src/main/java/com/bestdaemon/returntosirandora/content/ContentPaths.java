@@ -17,16 +17,8 @@ public class ContentPaths{
 
     public static final FileHandle PIXEL_FONT = Path.font("PixelFont.ttf");
 
-
-    public static final FileHandle BASIC_FEAR_VERT = Path.shader("basic_fear.vert");
-    public static final FileHandle BASIC_FEAR_FRAG = Path.shader("basic_fear.frag");
-
-
-    public static final FileHandle MENU_THEME = Path.music("menu.ogg");
-
     public static final FileHandle DEFAULT_CHARACTER_SPRITES = Path.images("spritesheet/characters/test.atlas");
 
-    public static final FileHandle TILE_SHEET_ATLAS = Path.images("tilesheet/tiles.atlas");
 
     public static final FileHandle UI_ATLAS = Path.images("ui/ui.atlas");
     public static final FileHandle CHARACTER_CLASS_ATLAS = Path.images("classification/classification.atlas");

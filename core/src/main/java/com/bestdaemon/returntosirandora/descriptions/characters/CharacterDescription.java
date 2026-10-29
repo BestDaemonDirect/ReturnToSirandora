@@ -23,13 +23,16 @@ public class CharacterDescription extends Description {
     // TitleDescription
     private String chrTitle;
 
-    // Content
+    // Soundtracks
     private String chrSaveThemeId = ContentPaths.NOT_BETTER_ID;
     private String chrChaseThemeId = ContentPaths.NOT_BETTER_ID;
+    private String chrAbility1ThemeId = ContentPaths.NOT_BETTER_ID;
+    private String chrAbility2ThemeId = ContentPaths.NOT_BETTER_ID;
 
     private String chrLmsThemeId = ContentPaths.NOT_BETTER_ID;
     private final ObjectMap<String, String> chrLmsThemes = new ObjectMap<>();
 
+    // icon, sprites
     private String chrPortraitId = ContentPaths.STRING_DEFAULT_PORTRAIT_ID;
     private String chrSpritesId = ContentPaths.NOT_BETTER_ID;
 
@@ -175,6 +178,8 @@ public class CharacterDescription extends Description {
     private void readSoundtracks(JsonValue value){
         if (value == null || !value.isObject()) return;
 
+        chrAbility1ThemeId = value.getString("ability1Theme", ContentPaths.NOT_BETTER_ID);
+        chrAbility2ThemeId = value.getString("ability2Theme", ContentPaths.NOT_BETTER_ID);
         chrChaseThemeId = value.getString("chaseTheme", ContentPaths.NOT_BETTER_ID);
         chrSaveThemeId = value.getString("saveTheme", ContentPaths.NOT_BETTER_ID);
         chrLmsThemeId = value.getString("lastTheme", ContentPaths.NOT_BETTER_ID);
@@ -257,9 +262,7 @@ public class CharacterDescription extends Description {
 
     // Meta
     public String getId() {return chrId;}
-
     public String getName() {return chrName;}
-
     public String getDesc() {return chrDesc;}
 
 
@@ -290,19 +293,23 @@ public class CharacterDescription extends Description {
 
     // Assets
     public String getPortraitId() {return chrPortraitId;}
-
     public String getSpritesId() {return chrSpritesId;}
 
+
+    // Soundtracks
+    public String getAbility1ThemeId(){return chrAbility1ThemeId;}
+    public String getAbility2ThemeId(){return chrAbility2ThemeId;}
     public String getChaseThemeId() {return chrChaseThemeId;}
     public String getSaveThemeId(){return chrSaveThemeId;}
-
     public String getDefaultThemeId(){ return chrLmsThemeId;}
+
     public ObjectMap<String, String> getLmsThemes(){ return chrLmsThemes;}
 
+    // Animations
     public Array<CharacterAnimationDescription> getAnimations(){ return chrAnimations;}
 
     // Skins
-    public Array<CharacterSkinDescription> getSkins() {return chrSkins;}
+    public Array<CharacterSkinDescription> skins() {return chrSkins;}
 
 
     // TitleDescription
