@@ -28,7 +28,8 @@
         }
     },
 
-    "iconUI": "chrFred",
+    "icon": "FredUI",
+    "portrait": "FredIcon",
 
     "skins": [
         {

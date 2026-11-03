@@ -9,6 +9,9 @@
     "class": "CONTROLLER",
     "rarity": "EPIC",
 
+    "icon": "SummonUI",
+    "portrait": "SummonIcon",
+
     "render": {
         "offsetX": 32,
         "offsetY": 2,

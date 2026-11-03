@@ -30,7 +30,8 @@
         }
     },
 
-    "iconUI": "chrDreadMatrix",
+    "icon": "DreadMatrixUI",
+    "portrait": "DreadMatrixIcon",
 
     "skins": [
         {

@@ -30,7 +30,8 @@ import com.bestdaemon.returntosirandora.world.entities.tiles.TileBlock;
 
 import com.bestdaemon.utils.Logs;
 import com.bestdaemon.utils.Path;
-
+import games.pixscape.runtime.api.EntityRef;
+import games.pixscape.runtime.api.PixscapeAPI;
 
 
 public class World {
@@ -60,7 +61,7 @@ public class World {
     private int mapHeight = 1000;
 
 
-    public World(WorldDescription description) {
+    public World(WorldDescription description, PixscapeAPI api) {
 
         // Create TileMap
         TmxMapLoader.Parameters params = new TmxMapLoader.Parameters();
@@ -78,7 +79,7 @@ public class World {
             mapHeight = mapProper.get("height", Integer.class) * mapProper.get("tileheight", Integer.class);
 
             createTiles();
-            createSpawns();
+            createSpawnpoints(api);
             creatCollisions();
         } else {
             Logs.error("World", mapPath + " does not exists");
@@ -86,30 +87,23 @@ public class World {
 
     }
 
-    // Get points
-    public void createSpawns(){
-        MapLayer layer = map.getLayers().get("spawn-points");
+    /// New spawn points
+    private void createSpawnpoints(PixscapeAPI api){
+        for (EntityRef point : api.entities().findAllByLayerName("spawns")){
+            int role = point.properties().getInt("role", -1);
 
-        if (layer == null) return;
-
-        for (MapObject object : layer.getObjects()){
-            if (object instanceof PointMapObject pointObject) {
-                int role = object.getProperties().get("role", -1, Integer.class);;
-
-                // Defined role spawn
-                switch (role){
-                    case 0 -> survivalSpawns.add(pointObject.getPoint());
-                    case 1 -> killerSpawns.add(pointObject.getPoint());
-                    case 2 -> protectorSpawns.add(pointObject.getPoint());
-                    default -> Logs.warning(
-                            pointObject.getProperties().get("id", Integer.class) + " Role is empty"
-                    );
-                }
+            switch (role){
+                case 0 -> survivalSpawns.add(point.transform().xy());
+                case 1 -> killerSpawns.add(point.transform().xy());
+                case 2 -> protectorSpawns.add(point.transform().xy());
+                default -> Logs.warning("role is not defined: " + point.stableId());
             }
         }
     }
 
-    // Get collisions
+
+
+    /// Get collisions
     private void creatCollisions(){
         MapLayer layer = map.getLayers().get("collisions");
         if (layer == null) return;
@@ -122,7 +116,7 @@ public class World {
         }
     }
 
-    // Get Tiles
+    /// Get Tiles
     private void createTiles() {
 
         TiledMapTileLayer layer = (TiledMapTileLayer) map.getLayers().get("tiles");
@@ -144,8 +138,6 @@ public class World {
                 // Make Tile
                 MapProperties properties = tile.getProperties();
 
-                int zIndex = properties.get("zIndex", 0 ,Integer.class);
-
                 float width = properties.get("rectWidth", TILE_SIZE, Float.class);
                 float height = properties.get("rectHeight", TILE_SIZE, Float.class);
 
@@ -155,7 +147,6 @@ public class World {
                 float renderWidth = properties.get("renderWidth", TILE_SIZE, Float.class);
                 float renderHeight = properties.get("renderHeight", TILE_SIZE, Float.class);
 
-                String regionName = properties.get("region", String.class);
                 String blockType = properties.get("blockType", "null", String.class);
 
                 TileBlock tileBlock = switch (blockType) {
@@ -167,7 +158,7 @@ public class World {
                 };
 
                 if (tileBlock != null) {
-                    tileBlock.setContent(renderWidth, renderHeight, offsetX, offsetY, zIndex);
+                    tileBlock.setContent(renderWidth, renderHeight, offsetX, offsetY);
                     staticHash.putEntity(tileBlock);
                     tileDict.put(tileBlock.getGroup(), tileBlock);
 
@@ -196,11 +187,9 @@ public class World {
     public Array<Vector2> survivalSpawns(){
         return survivalSpawns;
     }
-
     public Array<Vector2> protectorSpawns(){
         return protectorSpawns;
     }
-
     public Array<Vector2> killerSpawns(){
         return killerSpawns;
     }
@@ -210,8 +199,6 @@ public class World {
     public ObjectMap<String, TileBlock> getTileDict(){
         return tileDict;
     }
-
-
     public Array<Rectangle> getRects(){
         return rects;
     }
@@ -224,16 +211,5 @@ public class World {
 
     public Array<TileBlock> getNearbyStatic(float x, float y, int radius) {
         return staticHash.getEntities(x, y, radius);
-    }
-
-
-    // This is map
-    public TiledMap getMap() {
-        return map;
-    }
-
-    // Disposing
-    public void dispose() {
-        if (map != null) map.dispose();
     }
 }

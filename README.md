@@ -1,7 +1,7 @@
 # Return to Sirandora
 
 <p align="center">
-  <img src="return-to-sirandora.png" alt="Return to Sirandora" width="800">
+  <img src="concepts/return-to-sirandora.png" alt="Return to Sirandora" width="800">
 </p>
 
 <p align="center">

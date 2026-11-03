@@ -10,7 +10,9 @@ import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
 import com.bestdaemon.returntosirandora.game.audio.MusicTheme;
 import com.bestdaemon.returntosirandora.game.gamemode.GameMode;
 import com.bestdaemon.returntosirandora.game.listeners.MatchMakingListener;
+import com.bestdaemon.returntosirandora.systems.CameraFollowSystem;
 import com.bestdaemon.returntosirandora.world.World;
+import games.pixscape.runtime.api.PixscapeAPI;
 
 
 public class Match {
@@ -48,16 +50,18 @@ public class Match {
         };
     }
 
-    public Match() {
+    public Match(PixscapeAPI api, CameraFollowSystem camera) {
         WorldDescription worldDescription = Worlds.CASTLE;
-        CharacterDescription characterDescription = Characters.LOU;
+        CharacterDescription characterDescription = Characters.HANK;
 
-        world = new World(worldDescription);
+        world = new World(worldDescription, api);
 
         players = new MatchPlayers(characterDescription, world);
 
-        players.getPlayer().ability1().addListener(createMusicListener(players.getPlayer().description().getAbility1ThemeId()));
-        players.getPlayer().ability2().addListener(createMusicListener(players.getPlayer().description().getAbility2ThemeId()));
+        camera.setTarget(players.getPlayer());
+
+        players.getPlayer().ability1().addListener(createMusicListener(players.getPlayer().description().ability1Theme()));
+        players.getPlayer().ability2().addListener(createMusicListener(players.getPlayer().description().ability2Theme()));
 
 
         players.addListener(new MatchMakingListener(){
@@ -109,7 +113,6 @@ public class Match {
 
 
     public void dispose() {
-        world.dispose();
     }
 
 }

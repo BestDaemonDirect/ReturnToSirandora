@@ -4,7 +4,6 @@ package com.bestdaemon.returntosirandora.descriptions.characters;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.JsonValue;
-import com.badlogic.gdx.utils.ObjectMap;
 
 import com.bestdaemon.returntosirandora.descriptions.Description;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
@@ -15,11 +14,6 @@ import com.bestdaemon.utils.Utils;
 
 public class CharacterDescription extends Description {
 
-    public static final CharacterAbilityDescription NULL_ABILITY = new CharacterAbilityDescription(
-      "Null", "...", ContentPaths.STRING_DEFAULT_ABILITY_ICON_ID, 999, true
-    );
-
-
     // TitleDescription
     private String chrTitle;
 
@@ -28,12 +22,11 @@ public class CharacterDescription extends Description {
     private String chrChaseThemeId = ContentPaths.NOT_BETTER_ID;
     private String chrAbility1ThemeId = ContentPaths.NOT_BETTER_ID;
     private String chrAbility2ThemeId = ContentPaths.NOT_BETTER_ID;
-
     private String chrLmsThemeId = ContentPaths.NOT_BETTER_ID;
-    private final ObjectMap<String, String> chrLmsThemes = new ObjectMap<>();
 
     // icon, sprites
-    private String chrPortraitId = ContentPaths.STRING_DEFAULT_PORTRAIT_ID;
+    private String chrIconId = ContentPaths.STRING_DEFAULT_CHR_ICON_ID;
+    private String chrPortraitId = ContentPaths.STRING_DEFAULT_CHR_PORTRAIT_ID;
     private String chrSpritesId = ContentPaths.NOT_BETTER_ID;
 
     // Skins
@@ -43,8 +36,8 @@ public class CharacterDescription extends Description {
     private final Array<CharacterAnimationDescription> chrAnimations = new Array<>();
 
     // Ability
-    private CharacterAbilityDescription chrAbility1 = NULL_ABILITY;
-    private CharacterAbilityDescription chrAbility2 = NULL_ABILITY;
+    private CharacterAbilityDescription chrAbility1 = CharacterAbilityDescription.NULL_ABILITY;
+    private CharacterAbilityDescription chrAbility2 = CharacterAbilityDescription.NULL_ABILITY;
 
     // Info
     private String chrId;
@@ -128,15 +121,27 @@ public class CharacterDescription extends Description {
 
         // Assets
         chrSpritesId = jsonMeta.getStr("spriteSheet", ContentPaths.NOT_BETTER_ID);
-        chrPortraitId = jsonMeta.getStr("iconUI", ContentPaths.STRING_DEFAULT_PORTRAIT_ID);
+        chrPortraitId = jsonMeta.getStr("portrait", ContentPaths.STRING_DEFAULT_CHR_PORTRAIT_ID);
+        chrIconId = jsonMeta.getStr("icon", ContentPaths.STRING_DEFAULT_CHR_ICON_ID);
 
-
-        readSoundtracks(jsonMeta.getValue("soundtracks"));
 
         readAnimationListDict(jsonMeta.getValue("animations"));
         readSkinsListDict(jsonMeta.getValue("skins"));
-
         readAbilities(jsonMeta.getValue("abilities"));
+
+
+        // Soundtracks
+        JsonValue soundtracksValue = jsonMeta.getValue("soundtracks");
+        if (soundtracksValue == null){
+            Logs.warning("soundtracks is empty: " + chrId);
+            soundtracksValue = new JsonValue(JsonValue.ValueType.object);
+        }
+
+        chrAbility1ThemeId = soundtracksValue.getString("ability1Theme", ContentPaths.NOT_BETTER_ID);
+        chrAbility2ThemeId = soundtracksValue.getString("ability2Theme", ContentPaths.NOT_BETTER_ID);
+        chrChaseThemeId = soundtracksValue.getString("chaseTheme", ContentPaths.NOT_BETTER_ID);
+        chrSaveThemeId = soundtracksValue.getString("saveTheme", ContentPaths.NOT_BETTER_ID);
+        chrLmsThemeId = soundtracksValue.getString("lastTheme", ContentPaths.NOT_BETTER_ID);
 
   
         // Render
@@ -174,31 +179,6 @@ public class CharacterDescription extends Description {
 
 
 
-    // Soundtracks
-    private void readSoundtracks(JsonValue value){
-        if (value == null || !value.isObject()) return;
-
-        chrAbility1ThemeId = value.getString("ability1Theme", ContentPaths.NOT_BETTER_ID);
-        chrAbility2ThemeId = value.getString("ability2Theme", ContentPaths.NOT_BETTER_ID);
-        chrChaseThemeId = value.getString("chaseTheme", ContentPaths.NOT_BETTER_ID);
-        chrSaveThemeId = value.getString("saveTheme", ContentPaths.NOT_BETTER_ID);
-        chrLmsThemeId = value.getString("lastTheme", ContentPaths.NOT_BETTER_ID);
-
-        JsonValue lmsThemes = value.get("lmsThemes");
-
-        if (lmsThemes == null || !lmsThemes.isObject()) return;
-
-        for (JsonValue lmsTheme : lmsThemes){
-            String lmsKey = lmsTheme.name;
-            String lmsPath = lmsTheme.asString();
-
-            chrLmsThemes.put(lmsKey, lmsPath);
-        }
-
-    }
-
-
-
     // Skins
     private void readSkinsListDict(JsonValue value){
         if (value == null || !value.isArray()) return;
@@ -227,15 +207,16 @@ public class CharacterDescription extends Description {
 
     private CharacterAbilityDescription readAbility(JsonValue ability) {
         if (ability == null || !ability.isObject()) {
-            return NULL_ABILITY;
+            return CharacterAbilityDescription.NULL_ABILITY;
         }
 
         String name = ability.getString("name", "Unnamed");
         String desc = ability.getString("desc", "...");
-        String iconKey = ability.getString("icon", ContentPaths.STRING_DEFAULT_ABILITY_ICON_ID);
-        int coolDown = ability.getInt("coolDown", 999);
+        String iconKey = ability.getString("icon", ContentPaths.STRING_DEFAULT_CHR_ABILITY_ICON_ID);
+        float coolDown = ability.getFloat("coolDown", 99);
+        float timeOut = ability.getFloat("timeOut", 1);
 
-        return new CharacterAbilityDescription(name, desc, iconKey, coolDown);
+        return new CharacterAbilityDescription(name, desc, iconKey, coolDown, timeOut);
     }
 
     // Animation
@@ -292,21 +273,20 @@ public class CharacterDescription extends Description {
     public CharacterRarity getRarity() {return chrRarity;}
 
     // Assets
-    public String getPortraitId() {return chrPortraitId;}
-    public String getSpritesId() {return chrSpritesId;}
+    public String iconId(){return chrIconId;}
+    public String portraitId(){return chrPortraitId;}
+    public String spritesheetId(){return chrSpritesId;}
 
 
     // Soundtracks
-    public String getAbility1ThemeId(){return chrAbility1ThemeId;}
-    public String getAbility2ThemeId(){return chrAbility2ThemeId;}
-    public String getChaseThemeId() {return chrChaseThemeId;}
-    public String getSaveThemeId(){return chrSaveThemeId;}
-    public String getDefaultThemeId(){ return chrLmsThemeId;}
-
-    public ObjectMap<String, String> getLmsThemes(){ return chrLmsThemes;}
+    public String ability1Theme(){return chrAbility1ThemeId;}
+    public String ability2Theme(){return chrAbility2ThemeId;}
+    public String chaseTheme() {return chrChaseThemeId;}
+    public String saveTheme(){return chrSaveThemeId;}
+    public String lastTheme(){ return chrLmsThemeId;}
 
     // Animations
-    public Array<CharacterAnimationDescription> getAnimations(){ return chrAnimations;}
+    public Array<CharacterAnimationDescription> animations(){ return chrAnimations;}
 
     // Skins
     public Array<CharacterSkinDescription> skins() {return chrSkins;}
@@ -316,8 +296,8 @@ public class CharacterDescription extends Description {
     public String getTitle() {return chrTitle;}
 
     // Ability
-    public CharacterAbilityDescription getAbility1() {return chrAbility1;}
-    public CharacterAbilityDescription getAbility2() {return chrAbility2;}
+    public CharacterAbilityDescription ability1() {return chrAbility1;}
+    public CharacterAbilityDescription ability2() {return chrAbility2;}
 
 
 

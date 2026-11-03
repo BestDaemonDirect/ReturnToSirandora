@@ -1,6 +1,5 @@
 package com.bestdaemon.returntosirandora.world.entities.tiles;
 
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.world.entities.Entity;
@@ -19,11 +18,9 @@ public class TileBlock extends Entity {
     }
 
 
-    public void setContent(float renderWidth, float renderHeight, float offsetX, float offsetY, int zIndex){
+    public void setContent(float renderWidth, float renderHeight, float offsetX, float offsetY){
         this.renderWidth = renderWidth;
         this.renderHeight = renderHeight;
-
-        this.zIndex = zIndex;
 
         this.renderOffsetX = offsetX;
         this.renderOffsetY = offsetY;

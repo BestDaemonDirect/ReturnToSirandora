@@ -9,7 +9,6 @@
   "class": "AMBUSHER",
   "rarity": "COMMON",
 
-  "iconUI": "chrDreadMatrix",
 
   "render": {
     "width": 256,
@@ -31,17 +30,17 @@
   },
 
   "abilities": {
+    "comment": "icon for UI",
+
     "ability1": {
       "name": "Ability 1",
       "desc": "...",
-      "icon": "abilityDreadMatrix0",
       "coolDown": 5
     },
 
     "ability2": {
       "name": "Ability 2",
       "desc": "...",
-      "icon": "abilityDreadMatrix1",
       "coolDown": 5
     }
   },
@@ -53,7 +52,6 @@
   "soundtracks": {
     "saveTheme": "hank:save",
     "lastTheme": "0:lms",
-    "chaseTheme": "dreadmatrix:chase",
-    "lmsThemes": {}
+    "chaseTheme": "dreadmatrix:chase"
   }
 }

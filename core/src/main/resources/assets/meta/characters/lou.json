@@ -9,6 +9,9 @@
     "class": "TRICKSTER",
     "rarity": "COMMON",
 
+    "icon": "LouUI",
+    "portrait": "LouIcon",
+
     "render": {
         "offsetX": 32,
         "offsetY": 2,

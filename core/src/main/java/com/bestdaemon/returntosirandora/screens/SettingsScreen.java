@@ -1,7 +1,11 @@
 package com.bestdaemon.returntosirandora.screens;
 
-public class SettingsScreen extends BaseScreen{
-    public SettingsScreen(){
+import games.pixscape.runtime.engine.PixscapeEngine;
 
+public class SettingsScreen extends BaseScreen{
+
+
+    public SettingsScreen(PixscapeEngine engine){
+        super(engine);
     }
 }

@@ -10,9 +10,9 @@ public class ContentPaths{
     public static final String STRING_NULL_TMX = "not-even-exists.tmx";
 
     public static final String STRING_DEFAULT_ATLAS = "spritesheet/characters/test/test.atlas";
-    public static final String STRING_DEFAULT_PORTRAIT_ID = "chrUndefined";
-    public static final String STRING_DEFAULT_ABILITY_ICON_ID = "abilityUndefined";
-
+    public static final String STRING_DEFAULT_CHR_ICON_ID = "UnnamedUI";
+    public static final String STRING_DEFAULT_CHR_PORTRAIT_ID = "UnnamedIcon";
+    public static final String STRING_DEFAULT_CHR_ABILITY_ICON_ID = "abilityUndefined";
 
 
     public static final FileHandle PIXEL_FONT = Path.font("PixelFont.ttf");
@@ -20,12 +20,8 @@ public class ContentPaths{
     public static final FileHandle DEFAULT_CHARACTER_SPRITES = Path.images("spritesheet/characters/test.atlas");
 
 
-    public static final FileHandle UI_ATLAS = Path.images("ui/ui.atlas");
-    public static final FileHandle CHARACTER_CLASS_ATLAS = Path.images("classification/classification.atlas");
-
-    public static final FileHandle CHARACTER_PORTRAIT_ATLAS = Path.images("portrait/characters-portrait.atlas");
-    public static final FileHandle CHARACTER_EFFECT_ATLAS = Path.images("modificators/icons.atlas");
-    public static final FileHandle CHARACTER_ABILITY_ICONS = Path.images("abilityicons/icons.atlas");
+    public static final FileHandle UI_ATLAS = Path.images("ui.atlas");
+    public static final FileHandle CHARACTER_ABILITY_ICONS = Path.images("abilities.atlas");
 
 
 

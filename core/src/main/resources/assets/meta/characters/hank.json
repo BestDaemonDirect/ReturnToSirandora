@@ -9,6 +9,9 @@
     "class": "TANK",
     "rarity": "COMMON",
 
+    "icon": "HankUI",
+    "portrait": "HankIcon",
+
     "render": {
         "offsetX": 32,
         "offsetY": 2,

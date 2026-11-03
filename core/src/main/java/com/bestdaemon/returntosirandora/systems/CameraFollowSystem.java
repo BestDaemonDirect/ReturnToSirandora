@@ -6,6 +6,7 @@ import com.badlogic.gdx.math.MathUtils;
 
 
 import com.bestdaemon.returntosirandora.world.entities.Entity;
+import com.bestdaemon.utils.Logs;
 
 public class CameraFollowSystem extends BaseSystem {
     private static final float MIN_ZOOM = 1f;
@@ -30,8 +31,6 @@ public class CameraFollowSystem extends BaseSystem {
         this.camera = camera;
         this.minBorder = minBorder;
         this.maxBorder = maxBorder;
-
-        target = new Entity().setRectangle(0, 0, 60, 60);
     }
 
 
@@ -46,6 +45,10 @@ public class CameraFollowSystem extends BaseSystem {
 
     @Override
     protected void processSystem() {
+        if (target == null){
+            return;
+        }
+
         float halfWidth = camera.viewportWidth * camera.zoom / 2f;
         float halfHeight = camera.viewportHeight * camera.zoom / 2f;
 

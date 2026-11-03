@@ -2,16 +2,17 @@ plugins {
     java
 }
 
+val pixscapeVersion = "0.2.3-SNAPSHOT"
+val libgdxVersion = "1.13.5"
+
 dependencies {
-    implementation("com.google.code.gson:gson:2.13.2")
+    // Libgdx
+    implementation("com.badlogicgames.gdx:gdx:$libgdxVersion")
+    implementation("com.badlogicgames.gdx:gdx-freetype:$libgdxVersion")
+    implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:$libgdxVersion")
+    runtimeOnly("com.badlogicgames.gdx:gdx-platform:$libgdxVersion:natives-desktop")
 
-    implementation("com.badlogicgames.gdx:gdx:1.13.5")
+    // Pixscape
+    implementation("games.pixscape:pixscape-runtime:$pixscapeVersion")
 
-    implementation("com.badlogicgames.gdx:gdx-freetype:1.13.5")
-
-    implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:1.13.5")
-
-    implementation("games.pixscape:pixscape-runtime:0.2.2")
-
-    runtimeOnly("com.badlogicgames.gdx:gdx-platform:1.13.5:natives-desktop")
 }

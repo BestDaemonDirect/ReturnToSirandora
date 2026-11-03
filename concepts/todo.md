@@ -6,8 +6,12 @@ Combat Ability System API
 
 Ability metadata
 
-HUD - healthbar staminabar ability button, joystik, timer, players list
-Entity info UI (health, name)
+* Не исправлено к сожалению
+исправить состояние стамина и здоровья. Добавить их значение cur/max
+добавить профиль игрока в hud
+добавить эффекты
+добавить джостик
+исправить отображение кнопок
 
 
 

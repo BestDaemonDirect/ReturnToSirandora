@@ -6,6 +6,9 @@ build
 
 # Backup files
 *.bak
+*.json.bak
+
+.pixscape/
 
 
 # Ignore Kotlin plugin data

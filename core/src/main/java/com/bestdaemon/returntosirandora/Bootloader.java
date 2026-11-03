@@ -6,7 +6,7 @@ import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.content.Worlds;
 import com.bestdaemon.returntosirandora.content.Titles;
-import com.bestdaemon.returntosirandora.ui.FontManager;
+import com.bestdaemon.returntosirandora.ui.utils.FontManager;
 import com.bestdaemon.utils.Path;
 
 public class Bootloader {
@@ -16,6 +16,15 @@ public class Bootloader {
         Worlds.init();
 
         GameAssets.init();
+
+        // Fonts
+        FontManager.instance.getFont(FontManager.SIZE2);
+        FontManager.instance.getFont(FontManager.SIZE4);
+        FontManager.instance.getFont(FontManager.SIZE8);
+        FontManager.instance.getFont(FontManager.SIZE16);
+        FontManager.instance.getFont(FontManager.SIZE32);
+        FontManager.instance.getFont(FontManager.SIZE64);
+        FontManager.instance.getFont(FontManager.SIZE128);
 
         // World
         GameAssets.instance.registerMusic("fallen-garden", Path.music("world/fallen-garden.ogg"));
@@ -37,6 +46,8 @@ public class Bootloader {
 
         // Spritesheet
         GameAssets.instance.registerAtlas("none", ContentPaths.DEFAULT_CHARACTER_SPRITES);
+
+        GameAssets.instance.registerAtlas("ui", ContentPaths.UI_ATLAS);
         GameAssets.instance.registerAtlas("ability-icons", ContentPaths.CHARACTER_ABILITY_ICONS);
 
         GameAssets.instance.finishAllWork();

@@ -14,6 +14,9 @@ import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 import com.bestdaemon.returntosirandora.game.listeners.MatchMakingListener;
 import com.bestdaemon.returntosirandora.world.World;
+import com.bestdaemon.utils.Logs;
+import games.pixscape.runtime.api.EntityRef;
+import games.pixscape.runtime.api.PixscapeAPI;
 
 
 public class MatchPlayers {
@@ -30,9 +33,10 @@ public class MatchPlayers {
 
     private final World world;
 
-    private final Array<Vector2> availableKillerSP = new Array<>();
-    private final Array<Vector2> availableSurvivalSP = new Array<>();
-    private final Array<Vector2> availableProtectorSP = new Array<>();
+
+    private final Array<Vector2> killerSpawns = new Array<>();
+    private final Array<Vector2> survivalSpawns = new Array<>();
+    private final Array<Vector2> protectorSpawns = new Array<>();
 
     // Listeners
     private final Array<MatchMakingListener> listeners = new Array<>();
@@ -61,38 +65,37 @@ public class MatchPlayers {
         player = new Character(playerDescription, world, spriteSheet);
         player.setMain(true);
 
-        availableKillerSP.addAll(world.killerSpawns());
-        availableSurvivalSP.addAll(world.survivalSpawns());
-        availableProtectorSP.addAll(world.protectorSpawns());
+        killerSpawns.addAll(world.killerSpawns());
+        survivalSpawns.addAll(world.survivalSpawns());
+        protectorSpawns.addAll(world.protectorSpawns());
 
         createSelection();
 
     }
 
 
-
     private void createSelection() {
         if (player.isKiller()){
             killer = player;
-            spawn(player, availableKillerSP);
-            addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 4, availableSurvivalSP);
-            addRandomPlayers(CharacterDescription.CharacterRole.PROTECTOR, 1, availableProtectorSP);
+            spawn(player, killerSpawns);
+            addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 4, survivalSpawns);
+            addRandomPlayers(CharacterDescription.CharacterRole.PROTECTOR, 1, protectorSpawns);
         }
 
         else if (player.isSurvival()){
-            spawn(player, availableSurvivalSP);
-            addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 3, availableSurvivalSP);
-            addRandomPlayers(CharacterDescription.CharacterRole.KILLER, 1, availableKillerSP);
-            addRandomPlayers(CharacterDescription.CharacterRole.PROTECTOR, 1, availableProtectorSP);
+            spawn(player, survivalSpawns);
+            addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 3, survivalSpawns);
+            addRandomPlayers(CharacterDescription.CharacterRole.KILLER, 1, killerSpawns);
+            addRandomPlayers(CharacterDescription.CharacterRole.PROTECTOR, 1, protectorSpawns);
         } 
 
         else if (player.isProtector()){
-            spawn(player, availableProtectorSP);
-            addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 4, availableSurvivalSP);
-            addRandomPlayers(CharacterDescription.CharacterRole.KILLER, 1, availableKillerSP);
+            spawn(player, protectorSpawns);
+            addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 4, survivalSpawns);
+            addRandomPlayers(CharacterDescription.CharacterRole.KILLER, 1, killerSpawns);
     
         } else {
-            spawn(player, availableSurvivalSP);
+            spawn(player, survivalSpawns);
         }
 
         // All character

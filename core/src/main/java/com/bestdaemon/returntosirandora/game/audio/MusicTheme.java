@@ -50,7 +50,7 @@ public class MusicTheme {
         this.killer = killer;
 
         WORLD_THEME = GameAssets.instance.getMusic(world.getWorldThemeId());
-        CHASE_THEME = GameAssets.instance.getMusic(killer.description().getChaseThemeId());
+        CHASE_THEME = GameAssets.instance.getMusic(killer.description().chaseTheme());
 
         // Play this
         setVolume(0, WORLD_THEME);
@@ -59,8 +59,8 @@ public class MusicTheme {
         play(WORLD_THEME);
         play(CHASE_THEME);
 
-        LMS_THEME = GameAssets.instance.getMusic(player.description().getDefaultThemeId());
-        PSH_THEME = GameAssets.instance.getMusic(player.description().getSaveThemeId());
+        LMS_THEME = GameAssets.instance.getMusic(player.description().lastTheme());
+        PSH_THEME = GameAssets.instance.getMusic(player.description().saveTheme());
 
     }
 

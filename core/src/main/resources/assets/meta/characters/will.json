@@ -9,6 +9,9 @@
     "class": "TRICKSTER",
     "rarity": "RARE",
 
+    "icon": "WillUI",
+    "portrait": "WillIcon",
+
     "render": {
         "offsetX": 32,
         "offsetY": 2,

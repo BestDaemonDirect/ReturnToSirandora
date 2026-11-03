@@ -10,12 +10,6 @@ public class Entity {
     protected boolean isFlipX;
     protected boolean isFlipY;
 
-    public float r = 1f;
-    public float g = 1f;
-    public float b = 1f;
-
-    public float a = 1f;
-
     public int zIndex = 0;
 
     protected float renderWidth = 128f;
@@ -39,17 +33,6 @@ public class Entity {
     }
 
 
-
-    public boolean isFlipX(){return isFlipX;}
-    public boolean isFlipY(){return isFlipY;}
-
-    public float getRenderWidth(){
-        return renderWidth;
-    }
-
-    public float getRenderHeight(){
-        return renderHeight;
-    }
 
     public Rectangle getHitbox(){
         return hitbox;

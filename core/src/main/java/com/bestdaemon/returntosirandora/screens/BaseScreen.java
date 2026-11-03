@@ -3,12 +3,13 @@ package com.bestdaemon.returntosirandora.screens;
 
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import games.pixscape.runtime.engine.PixscapeEngine;
 
 public class BaseScreen implements Screen {
 
     protected Stage stage;
 
-    public BaseScreen(){
+    public BaseScreen(PixscapeEngine engine){
 
     }
 
@@ -35,7 +36,7 @@ public class BaseScreen implements Screen {
 
     @Override
     public void resize(int width, int height){
-        stage.getViewport().update(width, height);
+        stage.getViewport().update(width, height, true);
     }
 
 

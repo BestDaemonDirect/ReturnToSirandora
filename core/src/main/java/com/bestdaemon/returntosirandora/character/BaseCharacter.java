@@ -81,8 +81,8 @@ public class BaseCharacter extends Entity {
         this.isFlipY = description.getInversedFlipY();
 
         // Ability
-        this.ability1 = new Ability(description.getAbility1());
-        this.ability2 = new Ability(description.getAbility2());
+        this.ability1 = new Ability(description.ability1());
+        this.ability2 = new Ability(description.ability2());
 
         // Animations
         animController = new CharacterAnimation2D(spriteSheet, description);

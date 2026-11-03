@@ -22,7 +22,7 @@ public class Ability {
 
 
     // Meta
-    public final CharacterAbilityDescription description;
+    protected CharacterAbilityDescription description;
 
     protected float coolDown;
     protected float ablTimer;
@@ -36,7 +36,7 @@ public class Ability {
     public Ability(CharacterAbilityDescription description){
         this.description = description;
   
-        coolDown = description.getCoolDown();
+        coolDown = description.coolDown();
 
     }
 
@@ -148,6 +148,9 @@ public class Ability {
         return ablState == AbilityState.COOLDOWN;
     }
 
+    public CharacterAbilityDescription description(){
+        return description;
+    }
 
     public float getTimer(){
         return ablTimer;

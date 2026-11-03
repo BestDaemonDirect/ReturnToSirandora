@@ -17,7 +17,7 @@ public class CharacterAnimation2D extends AnimationController2D{
     public CharacterAnimation2D(TextureAtlas spriteSheet, CharacterDescription description){
         super(spriteSheet, IDLE_ANIM);
 
-        for (CharacterAnimationDescription animation : description.getAnimations()){
+        for (CharacterAnimationDescription animation : description.animations()){
             register(animation.name, animation.atlasName, animation.duration, animation.loop);
         }
 
