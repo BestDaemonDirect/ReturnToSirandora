@@ -5,11 +5,7 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
-import com.badlogic.gdx.scenes.scene2d.ui.Stack;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.ui.Image;
-import com.badlogic.gdx.scenes.scene2d.ui.Button;
-import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
@@ -37,7 +33,7 @@ public class Abilities extends Table {
     Image ablImage1;
     Image ablImage2;
 
-    public Abilities(Character player, TextureAtlas uiAtlas, TextureAtlas ablAtlas){
+    public Abilities(Character player, TextureAtlas ablAtlas){
         this.player = player;
         this.abl1 = player.ability1();
         this.abl2 = player.ability2();
@@ -48,8 +44,7 @@ public class Abilities extends Table {
 
         TextureRegion ablIcon1 = ablAtlas.findRegion(abl1.description().iconKey());
         TextureRegion ablIcon2 = ablAtlas.findRegion(abl2.description().iconKey());
-        TextureRegion ablBorder1 = uiAtlas.findRegion("AbilityBorder1");
-        TextureRegion ablBorder2 = uiAtlas.findRegion("AbilityBorder2");
+        TextureRegion ablBorder = ablAtlas.findRegion("abilityBorder");
 
         TextureRegionDrawable ablUp1 = new TextureRegionDrawable(ablIcon1);
         TextureRegionDrawable ablUp2 = new TextureRegionDrawable(ablIcon2);
@@ -77,8 +72,8 @@ public class Abilities extends Table {
         ablLabel1 = new Label("", labelStyle);
         ablLabel2 = new Label("", labelStyle);
 
-        ablImage1 = new Image(ablBorder1);
-        ablImage2 = new Image(ablBorder2);
+        ablImage1 = new Image(ablBorder);
+        ablImage2 = new Image(ablBorder);
 
         ablLabel1.setTouchable(Touchable.disabled);
         ablLabel2.setTouchable(Touchable.disabled);
@@ -136,8 +131,8 @@ public class Abilities extends Table {
     public void act(float delta) {
         super.act(delta);
 
-        float ability1Timer = abl1.getTimer();
-        float ability2Timer = abl2.getTimer();
+        float ability1Timer = abl1.coolDownTimer();
+        float ability2Timer = abl2.coolDownTimer();
 
         if (ability1Timer > 0 && abl1.isCoolDown()) {
             ablLabel1.setText(String.format("%.1f", ability1Timer));
@@ -152,8 +147,8 @@ public class Abilities extends Table {
         }
 
 
-        ablButton1.setDisabled(!abl1.isWorking() && (abl1.getTimer() > 0 || abl2.isWorking()));
-        ablButton2.setDisabled(!abl2.isWorking() && (abl2.getTimer() > 0 || abl1.isWorking()));
+        ablButton1.setDisabled(!abl1.isWorking() && (abl1.coolDownTimer() > 0 || abl2.isWorking()));
+        ablButton2.setDisabled(!abl2.isWorking() && (abl2.coolDownTimer() > 0 || abl1.isWorking()));
     }
 
 }

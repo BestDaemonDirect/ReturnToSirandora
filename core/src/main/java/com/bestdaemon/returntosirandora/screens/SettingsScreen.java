@@ -4,8 +4,7 @@ import games.pixscape.runtime.engine.PixscapeEngine;
 
 public class SettingsScreen extends BaseScreen{
 
-
-    public SettingsScreen(PixscapeEngine engine){
-        super(engine);
+    public SettingsScreen(PixscapeEngine engine, ScreenManager screenManager){
+        super(engine, screenManager);
     }
 }

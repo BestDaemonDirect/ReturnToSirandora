@@ -22,13 +22,14 @@ public class GameScreen extends BaseScreen{
     public MatchUI matchGui;
     public MatchInput matchInput;
 
+    Stage stage;
     OrthographicCamera camera;
     CameraFollowSystem cameraFollowSystem;
 
     boolean debug;
 
-    public GameScreen(PixscapeEngine engine){
-        super(engine);
+    public GameScreen(PixscapeEngine engine, ScreenManager screenManager){
+        super(engine, screenManager);
 
         /// Camera
         camera = new OrthographicCamera();
@@ -49,6 +50,7 @@ public class GameScreen extends BaseScreen{
         matchGui = new MatchUI(match, stage, camera);
         matchInput = new MatchInput(match);
 
+
         /// Input
         InputMultiplexer inputMultiplexer = new InputMultiplexer();
 
@@ -62,25 +64,27 @@ public class GameScreen extends BaseScreen{
     @Override
     public void resize(int width, int height) {
 
-        super.resize(width, height);
+        stage.getViewport().update(width, height, true);
     }
 
     @Override
     public void render(float deltaTime) {
         match.update(deltaTime);
+        stage.act(deltaTime);
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.F3)){
             debug = !debug;
             stage.setDebugAll(debug);
         }
 
-        super.render(deltaTime);
+        stage.draw();
+
+
     }
 
     @Override
     public void dispose() {
         match.dispose();
-        super.dispose();
     }
 
 }

@@ -27,48 +27,60 @@ RemiIcon
 SummonIcon
     xy: 192, 64
     size: 64, 64
-AbilityBorder1
-    xy: 0, 128
-    size: 64, 64
-AbilityBorder2
-    xy: 64, 128
-    size: 64, 64
+RemiUI
+    xy: 0, 256
+    size: 48, 48
+WillUI
+    xy: 48, 256
+    size: 48, 48
+LouUI
+    xy: 96, 256
+    size: 48, 48
+SummonUI
+    xy: 144, 256
+    size: 48, 48
+HankUI
+    xy: 0, 304
+    size: 48, 48
+DreadMatrixUI
+    xy: 48, 304
+    size: 48, 48
+FredUI
+    xy: 96, 304
+    size: 48, 48
+UnnamedUI
+    xy: 144, 304
+    size: 48, 48
 CharacterBorder
     xy: 128, 128
     size: 64, 64
 EffectBorder
     xy: 160, 192
     size: 32, 32
+Crossed
+    xy: 0, 128
+    size: 64, 64
+Blocked
+    xy: 64, 128
+    size: 64, 64
 HealthBar
-    xy: 0, 224
-    size: 176, 48
-StaminaBar
-    xy: 0, 288
+    xy: 0, 240
     size: 176, 10
-RemiUI
-    xy: 0, 320
-    size: 48, 48
-WillUI
-    xy: 48, 320
-    size: 48, 48
-LouUI
-    xy: 96, 320
-    size: 48, 48
-SummonUI
-    xy: 144, 320
-    size: 48, 48
-HankUI
-    xy: 0, 368
-    size: 48, 48
-DreadMatrixUI
-    xy: 48, 368
-    size: 48, 48
-FredUI
-    xy: 96, 368
-    size: 48, 48
-UnnamedUI
-    xy: 144, 368
-    size: 48, 48
+StaminaBar
+    xy: 0, 224
+    size: 176, 10
+ModHp
+    xy: 96, 208
+    size: 16, 16
+ModHpLow
+    xy: 112, 208
+    size: 16, 16
+ModStamina
+    xy: 96, 192
+    size: 16, 16
+ModStaminaLow
+    xy: 112, 192
+    size: 16, 16
 ButtonUp
     xy: 288, 0
     size: 96, 32
@@ -123,14 +135,8 @@ JoystickBackground
     xy: 288, 240
     size: 64, 64
 UserBackground
-    xy: 288, 304
-    size: 48, 48
-Crossed
-    xy: 272, 368
-    size: 64, 64
-Blocked
-    xy: 336, 368
-    size: 64, 64
+    xy: 0, 368
+    size: 192, 80
 EffectSpeed
     xy: 192, 128
     size: 32, 32

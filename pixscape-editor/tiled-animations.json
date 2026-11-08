@@ -1,11 +1,4 @@
 {
 "version": "1",
-"animations": [
-	{
-		"name": "just-for-test",
-		"id": 74,
-		"frameAssetIds": [],
-		"frameDurationsMs": []
-	}
-]
+"animations": []
 }

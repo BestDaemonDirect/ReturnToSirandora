@@ -1,0 +1,26 @@
+package com.bestdaemon.returntosirandora.entities.tiles;
+
+import com.bestdaemon.returntosirandora.character.Character;
+
+public class FastTile extends TileBlock{
+
+
+    public FastTile(float x, float y, float w, float h){
+        super(x, y, w, h, "fast");
+
+
+    }
+
+
+    @Override
+    public void enter(Character player){
+        player.getSpeedSystem().getSpeedMod().increase(0.5f);
+    }
+
+    @Override
+    public void exit(Character player){
+        player.getSpeedSystem().getSpeedMod().decrease(0.5f);
+    }
+
+
+}

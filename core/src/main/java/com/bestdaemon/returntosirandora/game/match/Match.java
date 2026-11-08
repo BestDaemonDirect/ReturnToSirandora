@@ -52,12 +52,14 @@ public class Match {
 
     public Match(PixscapeAPI api, CameraFollowSystem camera) {
         WorldDescription worldDescription = Worlds.CASTLE;
-        CharacterDescription characterDescription = Characters.HANK;
+        CharacterDescription characterDescription = Characters.LOU;
 
         world = new World(worldDescription, api);
 
         players = new MatchPlayers(characterDescription, world);
 
+        camera.setBorders(world.minX(), world.maxX(), world.minY(), world.maxY());
+        camera.setZoom(worldDescription.cameraZoom());
         camera.setTarget(players.getPlayer());
 
         players.getPlayer().ability1().addListener(createMusicListener(players.getPlayer().description().ability1Theme()));

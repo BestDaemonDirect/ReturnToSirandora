@@ -4,13 +4,16 @@ package com.bestdaemon.returntosirandora.game.ui;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.GameAssets;
 
-import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.game.match.Match;
 import com.bestdaemon.returntosirandora.ui.ActActor;
+import com.bestdaemon.returntosirandora.ui.Joystick;
 
 public class MatchUI {
 
@@ -34,27 +37,42 @@ public class MatchUI {
         root.setFillParent(true);
         root.bottom().pad(20);
 
-        Abilities abilities = new Abilities(player, uiAtlas, ablAtlas);
+        Joystick.JoystickStyle joystickStyle = new Joystick.JoystickStyle();
+        joystickStyle.background = new TextureRegionDrawable(uiAtlas.findRegion("JoystickBackground"));
+        joystickStyle.backgroundAlpha = 0.5f;
+
+        joystickStyle.knob = new TextureRegionDrawable(uiAtlas.findRegion("Knob2"));
+
+        Joystick joystick = new Joystick(joystickStyle);
+
+        //Image backgroundImage = new Image(uiAtlas.findRegion("UserBackground"));
+        //backgroundImage.setColor(1, 1, 1, 0.7f);
+
+        //Image iconImage = new Image(uiAtlas.findRegion(player.description().iconId()));
+
+        Abilities abilities = new Abilities(player, ablAtlas);
         HealthBar healthBar = new HealthBar(player, uiAtlas, actActor);
         StaminaBar staminaBar = new StaminaBar(player, uiAtlas);
-        PlayerBar playerBar = new PlayerBar(player, uiAtlas);
+
 
         Table barsRoot = new Table();
-        barsRoot.add(playerBar).left();
-        barsRoot.add(healthBar).left().row();
-        barsRoot.add(staminaBar).left().padTop(15);
 
-        root.add(barsRoot).left().bottom();
-        root.add().expandX().uniformX();
-        root.add(abilities).bottom();
-        root.add().expandX().uniformX();
+        barsRoot.add(healthBar).width(176).height(10).left().padBottom(50).row();
+        barsRoot.add(staminaBar).width(176).height(10).left();
+
+        root.add(barsRoot).left().bottom().padRight(150);
+
+        root.add().expandX();
+
+        root.add(abilities).bottom().padLeft(50);
+
+        root.add().expandX();
+        root.add(joystick).size(256);
+
+
 
         stage.addActor(root);
         stage.addActor(actActor);
-
-        //stage.addActor(new Joystick(player, uiAtlas));
-
-
     }
 
 }

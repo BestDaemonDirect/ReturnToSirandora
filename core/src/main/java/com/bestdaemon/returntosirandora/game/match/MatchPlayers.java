@@ -1,12 +1,10 @@
 package com.bestdaemon.returntosirandora.game.match;
 
 
-import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
-import com.bestdaemon.returntosirandora.GameAssets;
 import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.character.NpsCharacter;
 import com.bestdaemon.returntosirandora.content.Characters;
@@ -14,9 +12,6 @@ import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 import com.bestdaemon.returntosirandora.game.listeners.MatchMakingListener;
 import com.bestdaemon.returntosirandora.world.World;
-import com.bestdaemon.utils.Logs;
-import games.pixscape.runtime.api.EntityRef;
-import games.pixscape.runtime.api.PixscapeAPI;
 
 
 public class MatchPlayers {
@@ -33,7 +28,6 @@ public class MatchPlayers {
 
     private final World world;
 
-
     private final Array<Vector2> killerSpawns = new Array<>();
     private final Array<Vector2> survivalSpawns = new Array<>();
     private final Array<Vector2> protectorSpawns = new Array<>();
@@ -45,8 +39,6 @@ public class MatchPlayers {
     private boolean isLastStanding = false;
     private boolean isTwoStanding = false;
 
-    // Texture atlas
-    private final TextureAtlas spriteSheet;
 
     public void addListener(MatchMakingListener listener){
         listeners.add(listener);
@@ -60,9 +52,8 @@ public class MatchPlayers {
     public MatchPlayers(CharacterDescription playerDescription, World world) {
         this.world = world;
 
-        spriteSheet = GameAssets.instance.getAtlas("none");
 
-        player = new Character(playerDescription, world, spriteSheet);
+        player = new Character(playerDescription, world);
         player.setMain(true);
 
         killerSpawns.addAll(world.killerSpawns());
@@ -98,6 +89,10 @@ public class MatchPlayers {
             spawn(player, survivalSpawns);
         }
 
+        if (killer == null){
+            killer = new NpsCharacter(Characters.NULL_CHARACTER, world);
+        }
+
         // All character
         all.addAll(characters);
         all.add(player);
@@ -106,8 +101,6 @@ public class MatchPlayers {
     }
 
     private void addRandomPlayers(CharacterDescription.CharacterRole role, int amount, Array<Vector2> playerSp) {
-
-        // Random candidates
         Array<CharacterDescription> candidates = Characters.byRole(role);
         candidates.shuffle();
 
@@ -116,14 +109,16 @@ public class MatchPlayers {
         for (int i = 0; i < actualAmount; i++) {
             CharacterDescription description = candidates.get(i);
 
-            Character character = new NpsCharacter(description, world, spriteSheet);
+            Character character = new NpsCharacter(description, world);
 
 
-            if (character.isKiller()) killer = character; // tell that its killer
+            if (character.isKiller()) {
+                killer = character;
+            }
 
-            spawn(character, playerSp); // Spawn position
+            spawn(character, playerSp);
 
-            characters.add(character); // To 2 characters
+            characters.add(character);
         }
     }
 

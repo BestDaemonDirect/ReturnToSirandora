@@ -4,7 +4,6 @@
 Combat System API
 Combat Ability System API 
 
-Ability metadata
 
 * Не исправлено к сожалению
 исправить состояние стамина и здоровья. Добавить их значение cur/max

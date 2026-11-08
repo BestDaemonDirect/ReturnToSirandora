@@ -24,20 +24,20 @@ public class CharacterDescription extends Description {
     private String chrAbility2ThemeId = ContentPaths.NOT_BETTER_ID;
     private String chrLmsThemeId = ContentPaths.NOT_BETTER_ID;
 
-    // icon, sprites
+    // icon
     private String chrIconId = ContentPaths.STRING_DEFAULT_CHR_ICON_ID;
     private String chrPortraitId = ContentPaths.STRING_DEFAULT_CHR_PORTRAIT_ID;
-    private String chrSpritesId = ContentPaths.NOT_BETTER_ID;
 
     // Skins
     private final Array<CharacterSkinDescription> chrSkins = new Array<>();
-
-    // Custom animation
     private final Array<CharacterAnimationDescription> chrAnimations = new Array<>();
 
+
     // Ability
-    private CharacterAbilityDescription chrAbility1 = CharacterAbilityDescription.NULL_ABILITY;
-    private CharacterAbilityDescription chrAbility2 = CharacterAbilityDescription.NULL_ABILITY;
+    private AbilityDescription chrAbility1 = AbilityDescription.NULL_ABILITY;
+    private AbilityDescription chrAbility2 = AbilityDescription.NULL_ABILITY;
+    private String chrAbilityClass1;
+    private String chrAbilityClass2;
 
     // Info
     private String chrId;
@@ -46,12 +46,6 @@ public class CharacterDescription extends Description {
 
 
     // Render
-    private int chrOffsetX;
-    private int chrOffsetY;
-
-    private int chrRenderWidth;
-    private int chrRenderHeight;
-
     private boolean chrFlipX;
     private boolean chrFlipY;
 
@@ -74,19 +68,19 @@ public class CharacterDescription extends Description {
         chrName = "Null Character";
         chrDesc = "...";
 
-        chrRenderHeight = 64;
-        chrRenderWidth = 64;
-
         chrHealth = 100;
         chrSpeed = 100;
         chrStamina = 100;
         chrStaminaDrain = 25;
         chrStaminaRegen = 15;
+        chrChaseDistance = 800;
 
     }
 
     public CharacterDescription(String stubId) {
-        super(false);
+        this();
+
+        isNull = false;
 
         chrId = stubId;
         chrName = chrDesc = stubId.toUpperCase();
@@ -120,7 +114,6 @@ public class CharacterDescription extends Description {
         chrRarity = Utils.getEnum(jsonMeta.getStr("rarity"), CharacterRarity.class, CharacterRarity.COMMON);
 
         // Assets
-        chrSpritesId = jsonMeta.getStr("spriteSheet", ContentPaths.NOT_BETTER_ID);
         chrPortraitId = jsonMeta.getStr("portrait", ContentPaths.STRING_DEFAULT_CHR_PORTRAIT_ID);
         chrIconId = jsonMeta.getStr("icon", ContentPaths.STRING_DEFAULT_CHR_ICON_ID);
 
@@ -133,7 +126,7 @@ public class CharacterDescription extends Description {
         // Soundtracks
         JsonValue soundtracksValue = jsonMeta.getValue("soundtracks");
         if (soundtracksValue == null){
-            Logs.warning("soundtracks is empty: " + chrId);
+            Logs.warning("CharacterDescription","soundtracks is empty: " + chrId);
             soundtracksValue = new JsonValue(JsonValue.ValueType.object);
         }
 
@@ -147,15 +140,9 @@ public class CharacterDescription extends Description {
         // Render
         JsonValue renderValue = jsonMeta.getValue("render");
         if (renderValue == null) {
-            Logs.warning("render is empty: " + chrId);
+            Logs.warning("CharacterDescription", "render is empty: " + chrId);
             renderValue = new JsonValue(JsonValue.ValueType.object);
         }
-
-        chrRenderWidth = renderValue.getInt("width", 128);
-        chrRenderHeight = renderValue.getInt("height", 128);
-
-        chrOffsetX = renderValue.getInt("offsetX", 0);
-        chrOffsetY = renderValue.getInt("offsetY", 0);
 
         chrFlipX = renderValue.getBoolean("flipX", false);
         chrFlipY = renderValue.getBoolean("flipY", false);
@@ -163,7 +150,7 @@ public class CharacterDescription extends Description {
         // Attribute
         JsonValue attrValue = jsonMeta.getValue("attribute");
         if (attrValue == null) {
-            Logs.warning("attribute is empty: " + chrId);
+            Logs.warning("CharacterDescription","attribute is empty: " + chrId);
             attrValue = new JsonValue(JsonValue.ValueType.object);
         }
 
@@ -189,10 +176,9 @@ public class CharacterDescription extends Description {
                 continue;
 
             String name = skins.getString("name", "Unnamed");
-            String atlasPath = skins.getString("atlasPath", ContentPaths.STRING_DEFAULT_ATLAS);
             int cost = skins.getInt("cost", 0);
 
-            chrSkins.add(new CharacterSkinDescription(name, atlasPath, cost));
+            chrSkins.add(new CharacterSkinDescription(name, "none", cost));
         }
     }
 
@@ -203,11 +189,13 @@ public class CharacterDescription extends Description {
 
         chrAbility1 = readAbility(value.get("ability1"));
         chrAbility2 = readAbility(value.get("ability2"));
+        chrAbilityClass1 = value.getString("abilityClass1", AbilityDescription.DEFAULT_CLASS);
+        chrAbilityClass2 = value.getString("abilityClass2", AbilityDescription.DEFAULT_CLASS);
     }
 
-    private CharacterAbilityDescription readAbility(JsonValue ability) {
+    private AbilityDescription readAbility(JsonValue ability) {
         if (ability == null || !ability.isObject()) {
-            return CharacterAbilityDescription.NULL_ABILITY;
+            return AbilityDescription.NULL_ABILITY;
         }
 
         String name = ability.getString("name", "Unnamed");
@@ -216,7 +204,7 @@ public class CharacterDescription extends Description {
         float coolDown = ability.getFloat("coolDown", 99);
         float timeOut = ability.getFloat("timeOut", 1);
 
-        return new CharacterAbilityDescription(name, desc, iconKey, coolDown, timeOut);
+        return new AbilityDescription(name, desc, iconKey, coolDown, timeOut);
     }
 
     // Animation
@@ -233,8 +221,6 @@ public class CharacterDescription extends Description {
     }
 
 
-
-
     // Roles
     public boolean isKiller() {return chrRole == CharacterRole.KILLER;}
     public boolean isSurvival() {return chrRole == CharacterRole.SURVIVAL;}
@@ -248,12 +234,6 @@ public class CharacterDescription extends Description {
 
 
     // Render
-    public int getOffsetX(){return chrOffsetX;}
-    public int getOffsetY(){return chrOffsetY;}
-
-    public int getRenderWidth(){return chrRenderWidth;}
-    public int getRenderHeight(){return chrRenderHeight;}
-
     public boolean getInversedFlipX(){return chrFlipX;}
     public boolean getInversedFlipY(){return chrFlipY;}
 
@@ -275,7 +255,6 @@ public class CharacterDescription extends Description {
     // Assets
     public String iconId(){return chrIconId;}
     public String portraitId(){return chrPortraitId;}
-    public String spritesheetId(){return chrSpritesId;}
 
 
     // Soundtracks
@@ -296,9 +275,10 @@ public class CharacterDescription extends Description {
     public String getTitle() {return chrTitle;}
 
     // Ability
-    public CharacterAbilityDescription ability1() {return chrAbility1;}
-    public CharacterAbilityDescription ability2() {return chrAbility2;}
-
+    public String abilityClass1(){return chrAbilityClass1;}
+    public String abilityClass2(){return chrAbilityClass2;}
+    public AbilityDescription ability1() {return chrAbility1;}
+    public AbilityDescription ability2() {return chrAbility2;}
 
 
     @Override

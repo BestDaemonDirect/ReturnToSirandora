@@ -1,13 +1,47 @@
 {
 "animations": [
 	{
-		"assetId": 112,
-		"name": "test",
+		"assetId": 113,
+		"name": "chrIdle",
 		"fps": 12.0,
 		"currentClip": "default",
-		"frameCount": 36,
+		"frameCount": 1,
 		"clips": [
-			{ "name": "default", "start": 0, "end": 35, "flipX": false }
+			{ "name": "default", "start": 0, "end": 0, "flipX": false },
+			{ "name": "flipx", "start": 0, "end": 0, "flipX": true }
+		]
+	},
+	{
+		"assetId": 114,
+		"name": "chrStun",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 1,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 0, "flipX": false },
+			{ "name": "flipx", "start": 0, "end": 0, "flipX": true }
+		]
+	},
+	{
+		"assetId": 119,
+		"name": "chrWalk",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false },
+			{ "name": "flipx", "start": 0, "end": 3, "flipX": true }
+		]
+	},
+	{
+		"assetId": 120,
+		"name": "chrRun",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false },
+			{ "name": "flipx", "start": 0, "end": 3, "flipX": true }
 		]
 	}
 ]

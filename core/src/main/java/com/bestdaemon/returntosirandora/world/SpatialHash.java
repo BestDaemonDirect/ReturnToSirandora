@@ -3,7 +3,7 @@ package com.bestdaemon.returntosirandora.world;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.IntMap;
-import com.bestdaemon.returntosirandora.world.entities.Entity;
+import com.bestdaemon.returntosirandora.entities.Entity;
 
 public class SpatialHash<T extends Entity> {
 

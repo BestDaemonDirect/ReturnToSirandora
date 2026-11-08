@@ -1,66 +1,73 @@
 package com.bestdaemon.returntosirandora.character.ability;
 
 import com.badlogic.gdx.utils.Array;
-import com.bestdaemon.returntosirandora.character.listeners.AbilityListener;
-import com.bestdaemon.returntosirandora.descriptions.characters.CharacterAbilityDescription;
 import com.bestdaemon.returntosirandora.character.Character;
+import com.bestdaemon.returntosirandora.character.listeners.AbilityListener;
+import com.bestdaemon.returntosirandora.descriptions.characters.AbilityDescription;
 
 
 public class Ability {
-    public enum AbilityType{
+    public enum InputType{
         BUTTON,
         COMBAT
     }
 
     public enum AbilityState{
-        NONE,
+        READY,
         COOLDOWN,
-        BEGIN,
-        UPDATE,
+        ACTIVE,
         END
     }
 
 
-    // Meta
-    protected CharacterAbilityDescription description;
+    protected AbilityDescription description;
 
     protected float coolDown;
-    protected float ablTimer;
+    protected float timeOut;
 
-    protected AbilityType ablType = AbilityType.BUTTON;
-    protected AbilityState ablState = AbilityState.NONE;
+    protected float ablTimeOutTimer;
+    protected float ablCoolDownTimer;
+
+    protected InputType ablType = InputType.BUTTON;
+    protected AbilityState ablState = AbilityState.READY;
 
     protected Array<AbilityListener> listeners = new Array<>();
 
+    public static Ability createAbility(AbilityDescription description, String className){
+        try{
+            Class<?> clazz = Class.forName(className);
 
-    public Ability(CharacterAbilityDescription description){
+            return (Ability) clazz.getDeclaredConstructor(AbilityDescription.class).newInstance(description);
+        } catch(Exception exc){
+            throw new RuntimeException("Failed to load Ability: " + className, exc);
+        }
+    }
+
+
+    public Ability(AbilityDescription description){
         this.description = description;
   
         coolDown = description.coolDown();
+        timeOut = description.timeOut();
 
     }
 
     public void addListener(AbilityListener listener){
         listeners.add(listener);
     }
-
     public void removeListener(AbilityListener listener){
         listeners.removeValue(listener, true);
     }
 
 
     public void apply(Character player){
-        // When player is dead he can not use ability
-        if (player.isPlayerLost())
+        if (player.isPlayerLost() || ablState != AbilityState.READY)
             return;
 
-        // Protect twice
-        if (ablState != AbilityState.NONE)
-            return;
+        ablState = AbilityState.ACTIVE;
 
-
-        ablState = AbilityState.BEGIN;
-        ablTimer = coolDown;
+        ablCoolDownTimer = coolDown;
+        ablTimeOutTimer = timeOut;
 
         for (AbilityListener listener : listeners){
             listener.onBegin(player);
@@ -81,27 +88,20 @@ public class Ability {
     }
 
 
-    float time = 0; // must delete
-
     public void update(Character player, float deltaTime){
-        if (ablState == AbilityState.BEGIN){
-            ablState = AbilityState.UPDATE;
-
-        } else if (ablState == AbilityState.UPDATE){
+        if (ablState == AbilityState.ACTIVE){
             for (AbilityListener listener : listeners){
                 listener.onUpdate(player, deltaTime);
             }
 
-            // Delete this soon!
-            time += deltaTime;
+            ablTimeOutTimer -= deltaTime;
 
-            if (time >= coolDown){
-                time = 0;
-                end();
+            if (ablTimeOutTimer <= 0){
+                ablTimeOutTimer = 0;
+                ablState = AbilityState.END;
             }
 
             onUpdate(player, deltaTime);
-
 
 
         } else if (ablState == AbilityState.END){
@@ -114,50 +114,51 @@ public class Ability {
 
         } else if (ablState == AbilityState.COOLDOWN){
             for (AbilityListener listener : listeners){
-                listener.onCoolDown(player, ablTimer);
+                listener.onCoolDown(player, ablCoolDownTimer);
             }
 
-            ablTimer -= deltaTime;
-            if (ablTimer <= 0){
-                ablTimer = 0;
-                ablState = AbilityState.NONE;
+            ablCoolDownTimer -= deltaTime;
+
+            if (ablCoolDownTimer <= 0){
+                ablCoolDownTimer = 0;
+                ablState = AbilityState.READY;
             }
-        }
-    }
-
-
-    public void end(){
-        if (ablState == AbilityState.UPDATE){
-            ablState = AbilityState.END;
         }
     }
 
 
 
 
-    public AbilityType getType(){
+    public InputType inputType(){
         return ablType;
+    }
+
+    public boolean isButton(){
+        return ablType == InputType.BUTTON;
+    }
+
+    public boolean isCombat(){
+        return ablType == InputType.COMBAT;
     }
 
 
     public boolean isWorking(){
-        return ablState == AbilityState.UPDATE;
+        return ablState == AbilityState.ACTIVE;
     }
-
     public boolean isCoolDown(){
         return ablState == AbilityState.COOLDOWN;
     }
 
-    public CharacterAbilityDescription description(){
+    public AbilityDescription description(){
         return description;
     }
 
-    public float getTimer(){
-        return ablTimer;
-    }
+    public float coolDownTimer(){return ablCoolDownTimer;}
+    public float timeOutTimer(){return ablTimeOutTimer;}
 
-    public float getCoolDown(){
+    public float coolDown(){
         return coolDown;
     }
+    public float timeOut(){return timeOut;}
 
 }

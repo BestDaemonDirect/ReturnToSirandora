@@ -3,8 +3,8 @@ package com.bestdaemon.returntosirandora.game.audio;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.math.MathUtils;
 
-import com.bestdaemon.returntosirandora.GameAssets;
 import com.bestdaemon.returntosirandora.character.Character;
+import com.bestdaemon.returntosirandora.GameAssets;
 import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
 import com.bestdaemon.returntosirandora.game.Options;
 
@@ -49,7 +49,7 @@ public class MusicTheme {
         this.player = player;
         this.killer = killer;
 
-        WORLD_THEME = GameAssets.instance.getMusic(world.getWorldThemeId());
+        WORLD_THEME = GameAssets.instance.getMusic(world.worldTheme());
         CHASE_THEME = GameAssets.instance.getMusic(killer.description().chaseTheme());
 
         // Play this

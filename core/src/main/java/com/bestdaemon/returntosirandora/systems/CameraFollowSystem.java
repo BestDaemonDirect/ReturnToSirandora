@@ -5,11 +5,10 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.MathUtils;
 
 
-import com.bestdaemon.returntosirandora.world.entities.Entity;
-import com.bestdaemon.utils.Logs;
+import com.bestdaemon.returntosirandora.entities.Entity;
 
 public class CameraFollowSystem extends BaseSystem {
-    private static final float MIN_ZOOM = 1f;
+    private static final float MIN_ZOOM = 0.3f;
     private static final float MAX_ZOOM = 4.5f;
 
     private static final float MIN_BORDER = 0f;
@@ -17,8 +16,10 @@ public class CameraFollowSystem extends BaseSystem {
 
     private final OrthographicCamera camera;
 
-    private final float minBorder;
-    private final float maxBorder;
+    private float minBorderX;
+    private float maxBorderX;
+    private float minBorderY;
+    private float maxBorderY;
 
     private Entity target;
 
@@ -29,14 +30,30 @@ public class CameraFollowSystem extends BaseSystem {
 
     public CameraFollowSystem(OrthographicCamera camera, float minBorder, float maxBorder){
         this.camera = camera;
-        this.minBorder = minBorder;
-        this.maxBorder = maxBorder;
+
+        minBorderX = minBorderY = minBorder;
+        maxBorderX = maxBorderY = maxBorder;
+
+    }
+
+
+    public void setBorders(float minBorderX, float maxBorderX, float minBorderY, float maxBorderY){
+        this.minBorderX = minBorderX;
+        this.maxBorderX = maxBorderX;
+
+        this.minBorderY = minBorderY;
+        this.maxBorderY = maxBorderY;
     }
 
 
     public void setTarget(Entity target){
         this.target = target;
     }
+
+    public void setZoom(float zoom){
+        camera.zoom = zoom;
+    }
+
 
     public void changeZoom(float amount) {
         camera.zoom = MathUtils.clamp(camera.zoom + amount, MIN_ZOOM, MAX_ZOOM);
@@ -52,9 +69,9 @@ public class CameraFollowSystem extends BaseSystem {
         float halfWidth = camera.viewportWidth * camera.zoom / 2f;
         float halfHeight = camera.viewportHeight * camera.zoom / 2f;
 
-        camera.position.x = MathUtils.clamp(target.getX(), halfWidth + minBorder, maxBorder - halfWidth);
+        camera.position.x = MathUtils.clamp(target.getX(), halfWidth + minBorderX, maxBorderX - halfWidth);
 
-        camera.position.y = MathUtils.clamp(target.getY(), halfHeight + minBorder, maxBorder - halfHeight);
+        camera.position.y = MathUtils.clamp(target.getY(), halfHeight + minBorderY, maxBorderY - halfHeight);
 
         camera.update();
     }

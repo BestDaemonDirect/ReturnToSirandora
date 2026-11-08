@@ -39,14 +39,11 @@ public class Bootloader {
 
         // Lms
         GameAssets.instance.registerMusic("hank:dreadmatrix", Path.music("chase/catch-player.ogg"));
-        GameAssets.instance.registerMusic("lou:fred", Path.music("lps/false-persception.ogg"));
 
         GameAssets.instance.registerMusic("0:lms", Path.music("lps/good-luck.ogg"));
         GameAssets.instance.registerMusic("1:lms", Path.music("lps/flower-girl.ogg"));
 
         // Spritesheet
-        GameAssets.instance.registerAtlas("none", ContentPaths.DEFAULT_CHARACTER_SPRITES);
-
         GameAssets.instance.registerAtlas("ui", ContentPaths.UI_ATLAS);
         GameAssets.instance.registerAtlas("ability-icons", ContentPaths.CHARACTER_ABILITY_ICONS);
 

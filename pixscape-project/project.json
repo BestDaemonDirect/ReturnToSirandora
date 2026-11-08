@@ -26,6 +26,7 @@
 		"physicsParallaxX": "NaN",
 		"physicsParallaxY": "NaN",
 		"nextPhysicsShapeId": 1,
+		"lightingEnabled": true,
 		"ambientMulR": 1,
 		"ambientMulG": 1,
 		"ambientMulB": 1,
@@ -45,17 +46,18 @@
 		"name": "castle",
 		"file": "scene2.json",
 		"defaultHudScreenId": null,
-		"nextEntityStableId": 56,
+		"nextEntityStableId": 122,
 		"runtimeParticleEffectPaths": [],
 		"runtimeGameObjectIds": [],
-		"physicsEnabled": false,
+		"physicsEnabled": true,
 		"pixelsPerMeter": 100,
 		"gravityX": 0,
-		"gravityY": -9.81,
+		"gravityY": 0,
 		"doSleep": true,
 		"physicsParallaxX": "NaN",
 		"physicsParallaxY": "NaN",
-		"nextPhysicsShapeId": 1,
+		"nextPhysicsShapeId": 24,
+		"lightingEnabled": true,
 		"ambientMulR": 1,
 		"ambientMulG": 1,
 		"ambientMulB": 1,
@@ -65,8 +67,10 @@
 			"sprites": [],
 			"animations": [],
 			"particles": [],
-			"gameObjects": [],
-			"tiledTiles": [ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 ],
+			"gameObjects": [
+				"gameobjects/will.gameobject"
+			],
+			"tiledTiles": [],
 			"tiledAnimations": []
 		}
 	}

@@ -1,0 +1,127 @@
+{
+"schemaVersion": 3,
+"rootSourceEntityId": 1,
+"entities": [
+	{
+		"sourceEntityId": 1,
+		"parentSourceEntityId": -1,
+		"transform": {
+			"x": 0,
+			"y": 0,
+			"rotationRad": 0,
+			"scaleX": 1,
+			"scaleY": 1,
+			"originX": 13,
+			"originY": 12.5
+		},
+		"entityIndex": {
+			"zIndex": 0
+		},
+		"meta": {
+			"kind": "GAME_OBJECT"
+		},
+		"identity": {
+			"name": "Game Object"
+		},
+		"tags": null,
+		"customProperties": null,
+		"visibility": null,
+		"boundsFlags": null,
+		"dimensions": null,
+		"quadDeform": null,
+		"renderMaterial": null,
+		"assetRef": null,
+		"tint": null,
+		"animation": null,
+		"shaderParams": null,
+		"repeat": null,
+		"pointLight": null,
+		"surfaceLighting": null,
+		"coneLight": null,
+		"spatialHeight": null,
+		"physicsBody": null,
+		"physicsShapes": [],
+		"gameObject": {}
+	},
+	{
+		"sourceEntityId": 2,
+		"parentSourceEntityId": 1,
+		"transform": {
+			"x": 12.999999,
+			"y": 12.5,
+			"rotationRad": 0,
+			"scaleX": 1,
+			"scaleY": 1,
+			"originX": 13,
+			"originY": 12.5
+		},
+		"entityIndex": {
+			"zIndex": 0
+		},
+		"meta": {
+			"kind": "ANIMATION"
+		},
+		"identity": {
+			"name": "playerAnimation"
+		},
+		"tags": null,
+		"customProperties": null,
+		"visibility": {
+			"visible": true
+		},
+		"boundsFlags": {
+			"hasAabb": true,
+			"hasObb": true
+		},
+		"dimensions": {
+			"width": 26,
+			"height": 25
+		},
+		"quadDeform": null,
+		"renderMaterial": {
+			"shaderIdx": 0,
+			"blendModeId": 1
+		},
+		"assetRef": {
+			"assetId": 119,
+			"atlasTag": "scene2"
+		},
+		"tint": {
+			"rgba": -1
+		},
+		"animation": {
+			"animationAssetIds": {
+				"items": [ 119, 113, 120, 114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ],
+				"size": 4,
+				"ordered": true
+			},
+			"fps": 12,
+			"playing": true,
+			"loop": true,
+			"stateTime": 1879.8345888806507,
+			"frame": 2,
+			"currentClip": "default"
+		},
+		"shaderParams": null,
+		"repeat": null,
+		"pointLight": null,
+		"surfaceLighting": {
+			"receiveLight": true,
+			"shadowCaster": true,
+			"altitude": 0,
+			"anchorU": 0.5,
+			"anchorV": 0,
+			"directionX": 1,
+			"directionY": -1,
+			"alphaThreshold": 0.5,
+			"description": null
+		},
+		"coneLight": null,
+		"spatialHeight": null,
+		"physicsBody": null,
+		"physicsShapes": [],
+		"gameObject": null
+	}
+],
+"joints": []
+}

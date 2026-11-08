@@ -2,15 +2,16 @@ package com.bestdaemon.returntosirandora.screens;
 
 
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.scenes.scene2d.Stage;
 import games.pixscape.runtime.engine.PixscapeEngine;
 
 public class BaseScreen implements Screen {
 
-    protected Stage stage;
+    protected ScreenManager screenManager;
+    protected PixscapeEngine engine;
 
-    public BaseScreen(PixscapeEngine engine){
-
+    public BaseScreen(PixscapeEngine engine, ScreenManager screenManager){
+        this.engine = engine;
+        this.screenManager = screenManager;
     }
 
     @Override
@@ -36,18 +37,17 @@ public class BaseScreen implements Screen {
 
     @Override
     public void resize(int width, int height){
-        stage.getViewport().update(width, height, true);
+
     }
 
 
     @Override
     public void render(float deltaTime){
-        stage.act(deltaTime);
-        stage.draw();
+
     }
 
     @Override
     public void dispose(){
-        stage.dispose();
+
     }
 }

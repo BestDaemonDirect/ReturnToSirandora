@@ -15,7 +15,6 @@ import com.bestdaemon.returntosirandora.ui.utils.FontManager;
 public class HealthBar extends Group {
     protected static final float ANIMATION_DURATION = 0.5f;
     protected static final float SCALE = 3f;
-    protected static final float HEIGHT = 45f;
 
     protected Character player;
 
@@ -49,9 +48,6 @@ public class HealthBar extends Group {
         TextureRegionDrawable knobAfterDrawable = new TextureRegionDrawable(uiAtlas.findRegion("KnobC"));
         TextureRegionDrawable knobBeforeDrawable = new TextureRegionDrawable(uiAtlas.findRegion("KnobA"));
 
-        knobDrawable.setMinHeight(HEIGHT);
-        knobAfterDrawable.setMinHeight(HEIGHT);
-        knobBeforeDrawable.setMinHeight(HEIGHT);
 
         barStyle.background = backDrawable;
 

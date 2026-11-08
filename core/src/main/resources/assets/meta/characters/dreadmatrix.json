@@ -54,22 +54,26 @@
             "name": "Sinful Earth",
             "desc": "...",
             "icon": "abilityDreadMatrix0",
-            "coolDown": 15
+            "coolDown": 15,
+            "timeOut": 2
         },
 
         "ability2": {
             "name": "No Math",
             "desc": "...",
             "icon": "abilityDreadMatrix1",
-            "coolDown": 30
+            "coolDown": 30,
+            "timeOut": 7
         }
     },
 
 
     "attribute": {
-        "chaseDistance": 3000,
+        "chaseDistance": 1000,
         "health": 3500,
-        "speed": 300,
-        "stamina": 250
+        "speed": 350,
+        "stamina": 150,
+        "staminaRegen": 30,
+        "staminaDrain": 25
     }
 }

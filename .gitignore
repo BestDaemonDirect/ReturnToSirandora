@@ -7,8 +7,10 @@ build
 # Backup files
 *.bak
 *.json.bak
+*.log
 
-.pixscape/
+.pixscape/preview-diagnostics
+.pixscape/preview-diagnostics/
 
 
 # Ignore Kotlin plugin data

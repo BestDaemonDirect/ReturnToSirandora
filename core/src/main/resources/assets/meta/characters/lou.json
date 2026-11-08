@@ -13,12 +13,6 @@
     "portrait": "LouIcon",
 
     "render": {
-        "offsetX": 32,
-        "offsetY": 2,
-
-        "width": 128,
-        "height": 128,
-
         "flipX": true,
         "flipY": false
     },
@@ -36,19 +30,25 @@
         }
     },
 
+
+
     "abilities": {
+        "abilityClass1": "com.bestdaemon.returntosirandora.character.ability.lou.LouAbility1",
+
         "ability1": {
             "name": "Turbo mode",
             "desc": "...",
             "icon": "abilityLou0",
-            "coolDown": 8
+            "coolDown": 8,
+            "timeOut": 5
         },
 
         "ability2": {
             "name": "Ecology",
             "desc": "...",
             "icon": "abilityLou1",
-            "coolDown": 3
+            "coolDown": 3,
+            "timeOut": 5
         }
     },
 
@@ -56,7 +56,7 @@
 
     "attribute": {
         "health": 700,
-        "speed": 500,
+        "speed": 150,
         "stamina": 100
     }
 

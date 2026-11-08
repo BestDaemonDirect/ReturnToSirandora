@@ -2,7 +2,7 @@ plugins {
     java
 }
 
-val pixscapeVersion = "0.2.3-SNAPSHOT"
+val pixscapeVersion = "0.2.4"
 val libgdxVersion = "1.13.5"
 
 dependencies {
@@ -10,6 +10,7 @@ dependencies {
     implementation("com.badlogicgames.gdx:gdx:$libgdxVersion")
     implementation("com.badlogicgames.gdx:gdx-freetype:$libgdxVersion")
     implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:$libgdxVersion")
+    implementation("com.badlogicgames.gdx:gdx-box2d:${libgdxVersion}")
     runtimeOnly("com.badlogicgames.gdx:gdx-platform:$libgdxVersion:natives-desktop")
 
     // Pixscape

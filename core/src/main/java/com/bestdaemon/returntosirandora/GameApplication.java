@@ -5,10 +5,8 @@ import com.badlogic.gdx.Game;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.GL30;
 
-
-
-import com.bestdaemon.returntosirandora.screens.BaseScreen;
 import com.bestdaemon.returntosirandora.screens.GameScreen;
+import com.bestdaemon.returntosirandora.screens.ScreenManager;
 
 import games.pixscape.runtime.engine.PixscapeEngine;
 
@@ -17,11 +15,7 @@ public class GameApplication extends Game {
     public static boolean DEBUG = false;
 
     private PixscapeEngine engine;
-    private BaseScreen gameScreen;
-
-
-
-
+    private ScreenManager screenManager;
 
     @Override
     public void create() {
@@ -35,11 +29,8 @@ public class GameApplication extends Game {
 
         engine.loadProject(projectJson.parent().parent());
 
-
-        gameScreen = new GameScreen(engine);
-
-        setScreen(gameScreen);
-
+        screenManager = new ScreenManager(this);
+        screenManager.show(new GameScreen(engine, screenManager));
 
 
         // If ok - print this
