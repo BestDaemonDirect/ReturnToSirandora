@@ -6,7 +6,6 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.JsonValue;
 
 import com.bestdaemon.returntosirandora.descriptions.Description;
-import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.utils.JsonUtils;
 import com.bestdaemon.utils.Logs;
 import com.bestdaemon.utils.Utils;
@@ -18,24 +17,24 @@ public class CharacterDescription extends Description {
     private String chrTitle;
 
     // Soundtracks
-    private String chrSaveThemeId = ContentPaths.NOT_BETTER_ID;
-    private String chrChaseThemeId = ContentPaths.NOT_BETTER_ID;
-    private String chrAbility1ThemeId = ContentPaths.NOT_BETTER_ID;
-    private String chrAbility2ThemeId = ContentPaths.NOT_BETTER_ID;
-    private String chrLmsThemeId = ContentPaths.NOT_BETTER_ID;
+    private String chrSaveThemeId = "saveMusicId";
+    private String chrChaseThemeId = "chaseMusicId";
+    private String chrAbility1ThemeId = "ability1MusicId";
+    private String chrAbility2ThemeId = "ability2MusicId";
+    private String chrLmsThemeId = "lastMusicId";
 
     // icon
-    private String chrIconId = ContentPaths.STRING_DEFAULT_CHR_ICON_ID;
-    private String chrPortraitId = ContentPaths.STRING_DEFAULT_CHR_PORTRAIT_ID;
+    private String chrIconId;
+    private String chrPortraitId;
 
     // Skins
     private final Array<CharacterSkinDescription> chrSkins = new Array<>();
-    private final Array<CharacterAnimationDescription> chrAnimations = new Array<>();
 
 
     // Ability
     private AbilityDescription chrAbility1 = AbilityDescription.NULL_ABILITY;
     private AbilityDescription chrAbility2 = AbilityDescription.NULL_ABILITY;
+
     private String chrAbilityClass1;
     private String chrAbilityClass2;
 
@@ -46,15 +45,13 @@ public class CharacterDescription extends Description {
 
 
     // Render
-    private boolean chrFlipX;
-    private boolean chrFlipY;
+    private boolean chrFlipX, chrFlipY;
 
     // Attribute
     private float chrHealth;
     private float chrSpeed;
     private float chrStamina;
-    private float chrStaminaDrain;
-    private float chrStaminaRegen;
+    private float chrStaminaDrain, chrStaminaRegen;
     private float chrChaseDistance;
 
     // Types
@@ -105,8 +102,8 @@ public class CharacterDescription extends Description {
         chrTitle = jsonMeta.getStr("title");
 
         // Names
-        chrName = jsonMeta.getStr("name", "Base Character");
-        chrDesc = jsonMeta.getStr("desc", "...");
+        chrName = jsonMeta.getStr("name", chrId);
+        chrDesc = jsonMeta.getStr("desc");
 
         // Role - Class - Rarity
         chrRole = Utils.getEnum(jsonMeta.getStr("type"), CharacterRole.class, CharacterRole.NONE);
@@ -114,11 +111,10 @@ public class CharacterDescription extends Description {
         chrRarity = Utils.getEnum(jsonMeta.getStr("rarity"), CharacterRarity.class, CharacterRarity.COMMON);
 
         // Assets
-        chrPortraitId = jsonMeta.getStr("portrait", ContentPaths.STRING_DEFAULT_CHR_PORTRAIT_ID);
-        chrIconId = jsonMeta.getStr("icon", ContentPaths.STRING_DEFAULT_CHR_ICON_ID);
+        chrPortraitId = jsonMeta.getStr("portrait");
+        chrIconId = jsonMeta.getStr("icon");
 
 
-        readAnimationListDict(jsonMeta.getValue("animations"));
         readSkinsListDict(jsonMeta.getValue("skins"));
         readAbilities(jsonMeta.getValue("abilities"));
 
@@ -130,11 +126,11 @@ public class CharacterDescription extends Description {
             soundtracksValue = new JsonValue(JsonValue.ValueType.object);
         }
 
-        chrAbility1ThemeId = soundtracksValue.getString("ability1Theme", ContentPaths.NOT_BETTER_ID);
-        chrAbility2ThemeId = soundtracksValue.getString("ability2Theme", ContentPaths.NOT_BETTER_ID);
-        chrChaseThemeId = soundtracksValue.getString("chaseTheme", ContentPaths.NOT_BETTER_ID);
-        chrSaveThemeId = soundtracksValue.getString("saveTheme", ContentPaths.NOT_BETTER_ID);
-        chrLmsThemeId = soundtracksValue.getString("lastTheme", ContentPaths.NOT_BETTER_ID);
+        chrAbility1ThemeId = soundtracksValue.getString("ability1Theme", "ability1MusicId");
+        chrAbility2ThemeId = soundtracksValue.getString("ability2Theme", "ability2MusicId");
+        chrChaseThemeId = soundtracksValue.getString("chaseTheme", "chaseMusicId");
+        chrSaveThemeId = soundtracksValue.getString("saveTheme", "saveMusicId");
+        chrLmsThemeId = soundtracksValue.getString("lastTheme", "lastMusicId");
 
   
         // Render
@@ -154,9 +150,8 @@ public class CharacterDescription extends Description {
             attrValue = new JsonValue(JsonValue.ValueType.object);
         }
 
-        chrChaseDistance = attrValue.getInt("chaseDistance", 1500);
-        chrHealth = attrValue.getInt("health", chrRole == CharacterRole.KILLER ? 9999 : 1000);
-
+        chrChaseDistance = attrValue.getInt("chaseDistance", 400);
+        chrHealth = attrValue.getInt("health", 1000);
         chrSpeed = attrValue.getFloat("speed", 100);
         chrStamina = attrValue.getInt("stamina", 100);
         chrStaminaDrain = attrValue.getInt("staminaDrain", 25);
@@ -189,6 +184,7 @@ public class CharacterDescription extends Description {
 
         chrAbility1 = readAbility(value.get("ability1"));
         chrAbility2 = readAbility(value.get("ability2"));
+
         chrAbilityClass1 = value.getString("abilityClass1", AbilityDescription.DEFAULT_CLASS);
         chrAbilityClass2 = value.getString("abilityClass2", AbilityDescription.DEFAULT_CLASS);
     }
@@ -199,26 +195,15 @@ public class CharacterDescription extends Description {
         }
 
         String name = ability.getString("name", "Unnamed");
-        String desc = ability.getString("desc", "...");
-        String iconKey = ability.getString("icon", ContentPaths.STRING_DEFAULT_CHR_ABILITY_ICON_ID);
+        String desc = ability.getString("desc", null);
+        String iconKey = ability.getString("icon", null);
         float coolDown = ability.getFloat("coolDown", 99);
         float timeOut = ability.getFloat("timeOut", 1);
 
         return new AbilityDescription(name, desc, iconKey, coolDown, timeOut);
     }
 
-    // Animation
-    private void readAnimationListDict(JsonValue value){
-        if (value == null || !value.isArray()) return;
 
-        for (JsonValue animation : value) {
-            if (!animation.isObject())
-                continue;
-
-            chrAnimations.add(new CharacterAnimationDescription(animation));
-        }
-
-    }
 
 
     // Roles
@@ -263,9 +248,6 @@ public class CharacterDescription extends Description {
     public String chaseTheme() {return chrChaseThemeId;}
     public String saveTheme(){return chrSaveThemeId;}
     public String lastTheme(){ return chrLmsThemeId;}
-
-    // Animations
-    public Array<CharacterAnimationDescription> animations(){ return chrAnimations;}
 
     // Skins
     public Array<CharacterSkinDescription> skins() {return chrSkins;}

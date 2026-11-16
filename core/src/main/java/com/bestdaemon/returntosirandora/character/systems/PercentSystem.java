@@ -1,7 +1,7 @@
 package com.bestdaemon.returntosirandora.character.systems;
 
 public class PercentSystem {
-    private static final float MIN_VALUE = 0.1f;
+    private static final float MIN_VALUE = 0.01f;
     private static final float MAX_VALUE = 3f;
 
     private float percent = 1f;

@@ -2,7 +2,8 @@ package com.bestdaemon.returntosirandora.character.ability.dreadmatrix;
 
 import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.character.ability.Ability;
-import com.bestdaemon.returntosirandora.character.effects.GhostEffect;
+import com.bestdaemon.returntosirandora.character.effects.Effects;
+import com.bestdaemon.returntosirandora.character.effects.imp.GhostEffect;
 import com.bestdaemon.returntosirandora.descriptions.characters.AbilityDescription;
 
 public class DreadMatrixAbility2 extends Ability {
@@ -12,7 +13,7 @@ public class DreadMatrixAbility2 extends Ability {
 
     @Override
     public void onBegin(Character player) {
-        player.addEffect(new GhostEffect(7));
+        player.addEffect(Effects.GHOST_EFFECT.copy());
     }
 
     @Override

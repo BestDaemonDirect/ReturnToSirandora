@@ -1,0 +1,25 @@
+package com.bestdaemon.returntosirandora.character.effects.imp;
+
+import com.bestdaemon.returntosirandora.character.Character;
+import com.bestdaemon.returntosirandora.character.effects.Effect;
+
+public class InvincibleEffect extends Effect {
+    public InvincibleEffect(float duration){
+        super(duration);
+    }
+
+    @Override
+    public Effect copy() {
+        return new InvincibleEffect(duration);
+    }
+
+    @Override
+    public void onApply(Character player) {
+        player.getHealthSystem().setInvincible(true);
+    }
+
+    @Override
+    public void onRemove(Character player) {
+        player.getHealthSystem().setInvincible(false);
+    }
+}

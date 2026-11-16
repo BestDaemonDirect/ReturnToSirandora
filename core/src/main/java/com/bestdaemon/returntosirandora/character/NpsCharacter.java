@@ -10,7 +10,7 @@ public class NpsCharacter extends Character{
     }
 
     @Override
-    protected void controlMoving(float deltaTime) {
+    protected void controlMovement(float deltaTime) {
 
     }
 }

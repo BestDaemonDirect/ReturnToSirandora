@@ -1,0 +1,197 @@
+ui.png
+size: 448, 448
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+RemiUI
+    xy: 0, 256
+    size: 48, 48
+WillUI
+    xy: 48, 256
+    size: 48, 48
+LouUI
+    xy: 96, 256
+    size: 48, 48
+SummonUI
+    xy: 144, 256
+    size: 48, 48
+HankUI
+    xy: 0, 304
+    size: 48, 48
+DreadMatrixUI
+    xy: 48, 304
+    size: 48, 48
+FredUI
+    xy: 96, 304
+    size: 48, 48
+UnnamedUI
+    xy: 144, 304
+    size: 48, 48
+CharacterBorder
+    xy: 128, 128
+    size: 64, 64
+EffectBorder
+    xy: 160, 192
+    size: 32, 32
+EffectTable
+    xy: 288, 320
+    size: 128, 34
+Crossed
+    xy: 0, 128
+    size: 64, 64
+Blocked
+    xy: 64, 128
+    size: 64, 64
+HealthBar
+    xy: 0, 240
+    size: 176, 10
+StaminaBar
+    xy: 0, 224
+    size: 176, 10
+ModHp
+    xy: 96, 208
+    size: 16, 16
+ModHpLow
+    xy: 112, 208
+    size: 16, 16
+ModStamina
+    xy: 96, 192
+    size: 16, 16
+ModStaminaLow
+    xy: 112, 192
+    size: 16, 16
+IconHome
+    xy: 288, 368
+    size: 32, 32
+IconSettings
+    xy: 320, 368
+    size: 32, 32
+IconOther
+    xy: 352, 368
+    size: 32, 32
+IconQuestion
+    xy: 288, 400
+    size: 32, 32
+IconCharacters
+    xy: 320, 400
+    size: 32, 32
+ButtonUp
+    xy: 16, 368
+    size: 96, 32
+ButtonOver
+    xy: 16, 416
+    size: 96, 32
+SmallButtonUp
+    xy: 112, 368
+    size: 32, 48
+SmallButtonOver
+    xy: 112, 416
+    size: 32, 48
+RangeV
+    xy: 362, 192
+    size: 6, 96
+RangeH
+    xy: 176, 368
+    size: 96, 6
+Knob1
+    xy: 224, 384
+    size: 16, 16
+Knob2
+    xy: 189, 381
+    size: 22, 22
+TimerBackground
+    xy: 288, 144
+    size: 96, 32
+CheckBox1
+    xy: 288, 192
+    size: 32, 32
+CheckBox2
+    xy: 320, 192
+    size: 32, 32
+JoystickBackground
+    xy: 288, 240
+    size: 64, 64
+abilityUndefined
+    xy: 128, 0
+    size: 64, 64
+abilityBorder
+    xy: 192, 0
+    size: 64, 64
+abilityDreadMatrix0
+    xy: 0, 0
+    size: 64, 64
+abilityDreadMatrix1
+    xy: 64, 0
+    size: 64, 64
+abilityRemi0
+    xy: 384, 64
+    size: 64, 64
+abilityRemi1
+    xy: 384, 64
+    size: 64, 64
+abilityWill0
+    xy: 256, 64
+    size: 64, 64
+abilityWill1
+    xy: 320, 64
+    size: 64, 64
+abilityHank0
+    xy: 128, 64
+    size: 64, 64
+abilityHank1
+    xy: 192, 64
+    size: 64, 64
+abilityLou0
+    xy: 256, 0
+    size: 64, 64
+abilityLou1
+    xy: 320, 0
+    size: 64, 64
+abilityFred0
+    xy: 0, 64
+    size: 64, 64
+abilityFred1
+    xy: 64, 64
+    size: 64, 64
+abilitySummon0
+    xy: 384, 0
+    size: 64, 64
+abilitySummon1
+    xy: 384, 0
+    size: 64, 64
+EffectSpeed
+    xy: 192, 128
+    size: 32, 32
+EffectStamina
+    xy: 224, 128
+    size: 32, 32
+EffectSpeedDrain
+    xy: 192, 160
+    size: 32, 32
+EffectStaminaDrain
+    xy: 224, 160
+    size: 32, 32
+EffectHealthRegen
+    xy: 192, 192
+    size: 32, 32
+EffectHealthDrain
+    xy: 224, 192
+    size: 32, 32
+EffectGhost
+    xy: 224, 224
+    size: 32, 32
+EffectStun
+    xy: 192, 224
+    size: 32, 32
+EffectInfinityStamina
+    xy: 192, 256
+    size: 32, 32
+EffectUnnamed
+    xy: 224, 256
+    size: 32, 32
+EffectInvincible
+    xy: 192, 288
+    size: 32, 32
+EffectShield
+    xy: 224, 288
+    size: 32, 32

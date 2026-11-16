@@ -135,10 +135,5 @@ public class Joystick extends Table implements Styleable<Joystick.JoystickStyle>
         public float knobAlpha = 1f;
 
         public JoystickStyle(){}
-
-        public JoystickStyle(Drawable background, Drawable knob){
-            this.background = background;
-            this.knob = knob;
-        }
     }
 }

@@ -30,10 +30,11 @@ public class Abilities extends Table {
     Button ablButton1;
     Button ablButton2;
 
-    Image ablImage1;
-    Image ablImage2;
+    Image ablBlocked1;
+    Image ablBlocked2;
 
-    public Abilities(Character player, TextureAtlas ablAtlas){
+
+    public Abilities(Character player, TextureAtlas uiAtlas){
         this.player = player;
         this.abl1 = player.ability1();
         this.abl2 = player.ability2();
@@ -42,9 +43,20 @@ public class Abilities extends Table {
 
         labelStyle.font = FontManager.instance.getFont(FontManager.SIZE32);
 
-        TextureRegion ablIcon1 = ablAtlas.findRegion(abl1.description().iconKey());
-        TextureRegion ablIcon2 = ablAtlas.findRegion(abl2.description().iconKey());
-        TextureRegion ablBorder = ablAtlas.findRegion("abilityBorder");
+        TextureRegion ablIcon1 = uiAtlas.findRegion(abl1.description().iconKey());
+        TextureRegion ablIcon2 = uiAtlas.findRegion(abl2.description().iconKey());
+
+        if (ablIcon1 == null){
+            ablIcon1 = uiAtlas.findRegion("abilityUndefined");
+        }
+
+        if (ablIcon2 == null){
+            ablIcon2 = uiAtlas.findRegion("abilityUndefined");
+        }
+
+
+        TextureRegion ablBorder = uiAtlas.findRegion("abilityBorder");
+        TextureRegion ablBlocked = uiAtlas.findRegion("Blocked");
 
         TextureRegionDrawable ablUp1 = new TextureRegionDrawable(ablIcon1);
         TextureRegionDrawable ablUp2 = new TextureRegionDrawable(ablIcon2);
@@ -72,8 +84,17 @@ public class Abilities extends Table {
         ablLabel1 = new Label("", labelStyle);
         ablLabel2 = new Label("", labelStyle);
 
-        ablImage1 = new Image(ablBorder);
-        ablImage2 = new Image(ablBorder);
+        Image ablImage1 = new Image(ablBorder);
+        Image ablImage2 = new Image(ablBorder);
+
+        ablBlocked1 = new Image(ablBlocked);
+        ablBlocked2 = new Image(ablBlocked);
+
+        ablBlocked1.setTouchable(Touchable.disabled);
+        ablBlocked2.setTouchable(Touchable.disabled);
+
+        ablBlocked1.setVisible(false);
+        ablBlocked2.setVisible(false);
 
         ablLabel1.setTouchable(Touchable.disabled);
         ablLabel2.setTouchable(Touchable.disabled);
@@ -102,9 +123,9 @@ public class Abilities extends Table {
         });
 
         Stack iconStack1 = new Stack();
-
         iconStack1.add(ablButton1);
         iconStack1.add(ablImage1);
+        iconStack1.add(ablBlocked1);
 
         Table abilityRoot1 = new Table();
         abilityRoot1.add(iconStack1).size(128, 128);
@@ -113,9 +134,9 @@ public class Abilities extends Table {
 
 
         Stack iconStack2 = new Stack();
-
         iconStack2.add(ablButton2);
         iconStack2.add(ablImage2);
+        iconStack2.add(ablBlocked2);
 
         Table abilityRoot2 = new Table();
         abilityRoot2.add(iconStack2).size(128, 128);
@@ -146,9 +167,15 @@ public class Abilities extends Table {
             ablLabel2.setText("");
         }
 
+        boolean disabled1 = !abl1.isWorking() && (abl1.coolDownTimer() > 0 || abl2.isWorking());
+        boolean disabled2 = !abl2.isWorking() && (abl2.coolDownTimer() > 0 || abl1.isWorking());
 
-        ablButton1.setDisabled(!abl1.isWorking() && (abl1.coolDownTimer() > 0 || abl2.isWorking()));
-        ablButton2.setDisabled(!abl2.isWorking() && (abl2.coolDownTimer() > 0 || abl1.isWorking()));
+        ablButton1.setDisabled(disabled1);
+        ablButton2.setDisabled(disabled2);
+
+        ablBlocked1.setVisible(disabled1);
+        ablBlocked2.setVisible(disabled2);
+
     }
 
 }

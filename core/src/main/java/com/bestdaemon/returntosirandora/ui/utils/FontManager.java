@@ -7,7 +7,7 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.IntMap;
 
-import com.bestdaemon.returntosirandora.content.ContentPaths;
+import com.bestdaemon.utils.Path;
 
 public class FontManager implements Disposable {
     private final FreeTypeFontGenerator generator;
@@ -21,7 +21,7 @@ public class FontManager implements Disposable {
     public static final int SIZE64 = 64;
     public static final int SIZE128 = 128;
 
-    public static final FontManager instance = new FontManager(ContentPaths.PIXEL_FONT);
+    public static final FontManager instance = new FontManager(Path.font("PixelFont.ttf"));
 
     private FontManager(FileHandle fontPath){
         generator = new FreeTypeFontGenerator(fontPath);

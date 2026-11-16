@@ -3,7 +3,6 @@ package com.bestdaemon.returntosirandora;
 
 
 import com.bestdaemon.returntosirandora.content.Characters;
-import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.returntosirandora.content.Worlds;
 import com.bestdaemon.returntosirandora.content.Titles;
 import com.bestdaemon.returntosirandora.ui.utils.FontManager;
@@ -44,8 +43,7 @@ public class Bootloader {
         GameAssets.instance.registerMusic("1:lms", Path.music("lps/flower-girl.ogg"));
 
         // Spritesheet
-        GameAssets.instance.registerAtlas("ui", ContentPaths.UI_ATLAS);
-        GameAssets.instance.registerAtlas("ability-icons", ContentPaths.CHARACTER_ABILITY_ICONS);
+        GameAssets.instance.registerAtlas("ui", Path.images("ui.atlas"));
 
         GameAssets.instance.finishAllWork();
 

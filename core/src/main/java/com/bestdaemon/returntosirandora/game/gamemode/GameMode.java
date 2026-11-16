@@ -1,30 +1,97 @@
 package com.bestdaemon.returntosirandora.game.gamemode;
 
-public class GameMode {
+import com.badlogic.gdx.utils.Array;
+import com.bestdaemon.returntosirandora.interfaces.Listenable;
+
+public class GameMode implements Listenable<GameMode.GameModeListener> {
+
+    public enum GameModeState {
+        BEGIN,
+        UPDATE,
+        ENDED
+    }
+
+    public static class GameModeListener {
+        public void onBegin(GameMode gameMode){}
+        public void onUpdate(GameMode gameMode, float deltaTime){}
+        public void onEnded(GameMode gameMode){}
+        public void onAddTime(GameMode gameMode, float amount){}
+        public void onSubTime(GameMode gameMode, float amount){}
+    }
+
 
     protected float gmTimer;
     protected float gmMaxTime;
+    protected GameModeState gmState;
+
+    protected Array<GameModeListener> listeners = new Array<>();
+
 
     public GameMode(float gmMaxTime){
         this.gmMaxTime = gmMaxTime;
         this.gmTimer = gmMaxTime;
+
+        gmState = GameModeState.BEGIN;
+    }
+
+    @Override
+    public void addListener(GameModeListener listener) {
+        listeners.add(listener);
+    }
+
+    @Override
+    public void removeListener(GameModeListener listener) {
+        listeners.removeValue(listener, true);
     }
 
     public void update(float deltaTime){
+        if (gmState == GameModeState.BEGIN) {
+            gmState = GameModeState.UPDATE;
 
-        gmTimer -= deltaTime;
-        gmTimer = Math.max(gmTimer, 0);
+            for (GameModeListener listener : listeners){
+                listener.onBegin(this);
+            }
+
+        } else if (gmState == GameModeState.UPDATE){
+            gmTimer -= deltaTime;
+
+            for (GameModeListener listener : listeners){
+                listener.onUpdate(this, deltaTime);
+            }
+
+            if (gmTimer <= 0){
+                finish();
+            }
+        }
+
+        gmTimer = Math.clamp(gmTimer, 0, gmMaxTime);
 
     }
 
+    public void finish(){
+        gmState = GameModeState.ENDED;
+
+        for (GameModeListener listener : listeners){
+            listener.onEnded(this);
+        }
+    }
 
     public void addTime(float amount){
-        gmTimer += amount;
+        gmTimer += Math.abs(amount);
+
+        for (GameModeListener listener : listeners){
+            listener.onAddTime(this, amount);
+        }
     }
 
-    public void subtractTime(float amount){
-        gmTimer -= amount;
+    public void subTime(float amount){
+        gmTimer -= Math.abs(amount);
+
+        for (GameModeListener listener : listeners){
+            listener.onSubTime(this, amount);
+        }
     }
+
 
 
     public String getFormattedTime() {

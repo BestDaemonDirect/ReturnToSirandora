@@ -1,9 +1,12 @@
 package com.bestdaemon.returntosirandora.character.systems;
 
+import com.badlogic.gdx.math.MathUtils;
+
 public class StaminaSystem {
 
-    public static final float EXHAUSTED_PERCEPT = 0.35f;
-    public static final float STAMINA_DELAY = 0.8f;
+    private static final float EXHAUSTED_PERCEPT = 0.35f;
+    private static final float STAMINA_DELAY = 0.8f;
+    private static final float RAMP_SPEED = 2.5f;
 
 
     private float staminaTimer;
@@ -11,8 +14,10 @@ public class StaminaSystem {
     private final float staminaDrain;
     private final float staminaRegen;
 
-    private final float staminaMax;
+    private float currentStaminaDrain;
+    private float currentStaminaRegen;
 
+    private final float staminaMax;
     private float stamina;
 
     private boolean isInfinity;
@@ -33,13 +38,17 @@ public class StaminaSystem {
     }
 
     public void control(float deltaTime, boolean isRunning){
-        if (isInfinity) return;
+        if (isInfinity){
+            return;
+        }
 
 
         if (isRunning) {
+            currentStaminaRegen = 0f;
             drainStamina(deltaTime);
 
         } else {
+            currentStaminaDrain = 0f;
             regenStamina(deltaTime);
         }
 
@@ -52,7 +61,9 @@ public class StaminaSystem {
     public void drainStamina(float deltaTime){
         float targetStaminaDrain = staminaDrain * staminaDrainMod.getPercent();
 
-        stamina -= targetStaminaDrain * deltaTime;
+        currentStaminaDrain = MathUtils.lerp(currentStaminaDrain, targetStaminaDrain, RAMP_SPEED * deltaTime);
+
+        stamina -= currentStaminaDrain * deltaTime;
         stamina = Math.max(stamina, 0f);
 
         staminaTimer = STAMINA_DELAY;
@@ -71,7 +82,9 @@ public class StaminaSystem {
 
         float targetStaminaRegen = staminaRegen * staminaRegenMod.getPercent();
 
-        stamina += targetStaminaRegen * deltaTime;
+        currentStaminaRegen = MathUtils.lerp(currentStaminaRegen, targetStaminaRegen, RAMP_SPEED * deltaTime);
+
+        stamina += currentStaminaRegen * deltaTime;
 
         stamina = Math.min(stamina, staminaMax);
 

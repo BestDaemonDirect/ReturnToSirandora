@@ -18,10 +18,6 @@ public class Path {
         return ASSETS.child("meta").child(path);
     }
 
-    public static FileHandle maps(String path) {
-        return ASSETS.child("maps").child(path);
-    }
-
     public static FileHandle music(String path) {
         return ASSETS.child("music").child(path);
     }

@@ -1,40 +1,37 @@
 package com.bestdaemon.returntosirandora.game.match;
 
-
 import com.bestdaemon.returntosirandora.character.Character;
-import com.bestdaemon.returntosirandora.character.listeners.AbilityListener;
+import com.bestdaemon.returntosirandora.character.ability.Ability;
 import com.bestdaemon.returntosirandora.content.Worlds;
 import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
 import com.bestdaemon.returntosirandora.game.audio.MusicTheme;
 import com.bestdaemon.returntosirandora.game.gamemode.GameMode;
-import com.bestdaemon.returntosirandora.game.listeners.MatchMakingListener;
 import com.bestdaemon.returntosirandora.systems.CameraFollowSystem;
 import com.bestdaemon.returntosirandora.world.World;
+
+
 import games.pixscape.runtime.api.PixscapeAPI;
 
 
 public class Match {
 
 
-    private final World world;
     private final MatchPlayers players;
 
     private final GameMode gameMode;
     private final MusicTheme audio;
 
 
-    private AbilityListener createMusicListener(String musicId) {
-        return new AbilityListener() {
+    private Ability.AbilityListener createMusicListener(String musicId) {
+        return new Ability.AbilityListener() {
             @Override
             public void onBegin(Character player) {
                 audio.setCustomMusic(musicId);
                 if (!audio.isCustomNull()){
                     audio.setTheme(MusicTheme.Themes.CUSTOM);
                 }
-
-
             }
 
             @Override
@@ -54,7 +51,7 @@ public class Match {
         WorldDescription worldDescription = Worlds.CASTLE;
         CharacterDescription characterDescription = Characters.LOU;
 
-        world = new World(worldDescription, api);
+        World world = new World(worldDescription, api);
 
         players = new MatchPlayers(characterDescription, world);
 
@@ -66,8 +63,7 @@ public class Match {
         players.getPlayer().ability2().addListener(createMusicListener(players.getPlayer().description().ability2Theme()));
 
 
-        players.addListener(new MatchMakingListener(){
-
+        players.addListener(new MatchPlayers.MatchMakingListener(){
             @Override
             public void onLastPlayerStanding(Character lastPlayer, Character killer) {
                 audio.setTheme(MusicTheme.Themes.LMS);
@@ -85,14 +81,10 @@ public class Match {
 
         audio = new MusicTheme(worldDescription, players.getPlayer(), players.getKiller());
 
-
         gameMode = new GameMode(300);
 
     }
 
-    public World getWorld(){
-        return world;
-    }
 
     public MatchPlayers getPlayers(){
         return players;

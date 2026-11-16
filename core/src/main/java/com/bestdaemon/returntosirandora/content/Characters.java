@@ -13,36 +13,40 @@ public class Characters {
 
         // Killers
         public static CharacterDescription FRED;
+        public static CharacterDescription DREADMATRIX;
+        public static CharacterDescription DOLL;
+        public static CharacterDescription PERLIN;
         public static CharacterDescription XOR;
         public static CharacterDescription TREVOR;
         public static CharacterDescription PROJECTILE;
         public static CharacterDescription GILBERT;
         public static CharacterDescription MASKY;
+        public static CharacterDescription LORD_GEOMETRICAL;
+        public static CharacterDescription LORD_FRAG;
+        public static CharacterDescription LORD_ALGOL;
         public static CharacterDescription FRAUGSTER;
         public static CharacterDescription NULLEAN;
         public static CharacterDescription ULT_H;
         public static CharacterDescription REDIS;
-        public static CharacterDescription LORD_ALGOL;
-        public static CharacterDescription DREADMATRIX;
         public static CharacterDescription LEX_ULTRA_MAN;
         public static CharacterDescription MARTHA;
-        public static CharacterDescription LORD_FRAG;
-        public static CharacterDescription PERLIN;
+
 
         // Survivals
         public static CharacterDescription LOU;
         public static CharacterDescription WILL;
         public static CharacterDescription REMI;
+        public static CharacterDescription SUMMON;
         public static CharacterDescription LUMI;
         public static CharacterDescription MAVEN;
         public static CharacterDescription GRADLE;
         public static CharacterDescription GROK;
-        public static CharacterDescription SUMMON;
         public static CharacterDescription JULIAN;
         public static CharacterDescription DJIKSTRA;
         public static CharacterDescription OMNIREST;
         public static CharacterDescription AMPLIY;
         public static CharacterDescription BESTSHOT;
+        public static CharacterDescription ALLY;
         public static CharacterDescription STEVE;
       
 

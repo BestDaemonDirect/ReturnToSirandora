@@ -4,7 +4,7 @@ import com.bestdaemon.returntosirandora.descriptions.Description;
 
 public class AbilityDescription extends Description {
 
-    private String iconKey = "abilityUndefined";
+    private String iconKey;
 
 
     private final String abilityName;
@@ -14,6 +14,7 @@ public class AbilityDescription extends Description {
     private final float timeOut;
 
     public static final AbilityDescription NULL_ABILITY = new AbilityDescription();
+
     public static final String DEFAULT_CLASS = "com.bestdaemon.returntosirandora.character.ability.Ability";
 
     public AbilityDescription(){

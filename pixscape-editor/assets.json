@@ -1,6 +1,6 @@
 {
 "version": 3,
-"nextId": 203,
+"nextId": 210,
 "assets": [
 	{
 		"id": 113,
@@ -817,6 +817,55 @@
 		"cellY": 4,
 		"importSourceKey": "cell:8:4",
 		"normalSourceRelPath": null
+	},
+	{
+		"id": 203,
+		"type": "image",
+		"logicalPath": "images/dreadmatrix",
+		"sourceRelPath": "orig/images/dreadmatrix__a203.png",
+		"scope": "USER"
+	},
+	{
+		"id": 204,
+		"type": "image",
+		"logicalPath": "images/fred",
+		"sourceRelPath": "orig/images/fred__a204.png",
+		"scope": "USER"
+	},
+	{
+		"id": 205,
+		"type": "image",
+		"logicalPath": "images/hank",
+		"sourceRelPath": "orig/images/hank__a205.png",
+		"scope": "USER"
+	},
+	{
+		"id": 206,
+		"type": "image",
+		"logicalPath": "images/lou",
+		"sourceRelPath": "orig/images/lou__a206.png",
+		"scope": "USER"
+	},
+	{
+		"id": 207,
+		"type": "image",
+		"logicalPath": "images/remi",
+		"sourceRelPath": "orig/images/remi__a207.png",
+		"scope": "USER"
+	},
+	{
+		"id": 208,
+		"type": "image",
+		"logicalPath": "images/summon",
+		"sourceRelPath": "orig/images/summon__a208.png",
+		"scope": "USER"
+	},
+	{
+		"id": 209,
+		"type": "image",
+		"logicalPath": "images/will",
+		"sourceRelPath": "orig/images/will__a209.png",
+		"scope": "USER"
 	}
 ]
 }

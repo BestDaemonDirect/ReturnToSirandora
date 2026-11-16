@@ -1,14 +1,12 @@
 package com.bestdaemon.returntosirandora.descriptions;
 
 import com.badlogic.gdx.files.FileHandle;
-import com.bestdaemon.returntosirandora.content.ContentPaths;
 import com.bestdaemon.utils.JsonUtils;
 
 public class WorldDescription extends Description {
     private String mapId;
 
-    private String tmxPath = "none";
-    private String worldThemeId = ContentPaths.NOT_BETTER_ID;
+    private String worldThemeId = "worldMusicId";
 
     private float minX, minY;
     private float maxX, maxY;
@@ -47,8 +45,7 @@ public class WorldDescription extends Description {
         minY = jsonMeta.getFloat("minY", 0);
         maxY = jsonMeta.getFloat("maxY", 1000);
 
-        tmxPath = jsonMeta.getStr("tmx", "none");
-        worldThemeId = jsonMeta.getStr("worldTheme", ContentPaths.NOT_BETTER_ID);
+        worldThemeId = jsonMeta.getStr("worldTheme", "worldMusicId");
 
     }
 
@@ -63,10 +60,6 @@ public class WorldDescription extends Description {
 
     public String getId() {
         return mapId;
-    }
-
-    public String tmxPath() {
-        return tmxPath;
     }
 
     public String worldTheme() {

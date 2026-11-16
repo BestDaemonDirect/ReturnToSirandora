@@ -14,21 +14,17 @@ public class Entity {
         return hitbox;
     }
 
-    public void setPosition(Vector2 position){
-        hitbox.x = position.x;
-        hitbox.y = position.y;
-    }
+    public void setPosition(Vector2 position){}
 
     public Vector2 getPosition(){
-        return hitbox.getPosition(new Vector2());
+        return new Vector2();
     }
 
 
     public float getX(){
-        return hitbox.x;
+        return 0;
     }
-
     public float getY(){
-        return hitbox.y;
+        return 0;
     }
 }

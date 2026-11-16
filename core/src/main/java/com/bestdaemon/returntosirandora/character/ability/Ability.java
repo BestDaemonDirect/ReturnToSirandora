@@ -2,11 +2,11 @@ package com.bestdaemon.returntosirandora.character.ability;
 
 import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.character.Character;
-import com.bestdaemon.returntosirandora.character.listeners.AbilityListener;
 import com.bestdaemon.returntosirandora.descriptions.characters.AbilityDescription;
+import com.bestdaemon.returntosirandora.interfaces.Listenable;
 
 
-public class Ability {
+public class Ability implements Listenable<Ability.AbilityListener> {
     public enum InputType{
         BUTTON,
         COMBAT
@@ -17,6 +17,13 @@ public class Ability {
         COOLDOWN,
         ACTIVE,
         END
+    }
+
+    public static class AbilityListener {
+        public void onBegin(Character player){}
+        public void onUpdate(Character player, float deltaTime){}
+        public void onEnd(Character player){}
+        public void onCoolDown(Character player, float timer){}
     }
 
 
@@ -52,16 +59,19 @@ public class Ability {
 
     }
 
+    @Override
     public void addListener(AbilityListener listener){
         listeners.add(listener);
     }
+
+    @Override
     public void removeListener(AbilityListener listener){
         listeners.removeValue(listener, true);
     }
 
 
     public void apply(Character player){
-        if (player.isPlayerLost() || ablState != AbilityState.READY)
+        if (ablState != AbilityState.READY || player.isStunned())
             return;
 
         ablState = AbilityState.ACTIVE;

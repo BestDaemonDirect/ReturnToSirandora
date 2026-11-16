@@ -2,36 +2,46 @@ package com.bestdaemon.returntosirandora.character;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
-import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.*;
 import com.badlogic.gdx.utils.Array;
-import com.badlogic.gdx.utils.ObjectSet;
 
+import com.badlogic.gdx.utils.ObjectSet;
 import com.bestdaemon.returntosirandora.character.ability.Ability;
 import com.bestdaemon.returntosirandora.character.effects.Effect;
-import com.bestdaemon.returntosirandora.character.listeners.CharacterListener;
 import com.bestdaemon.returntosirandora.character.systems.HealthSystem;
 import com.bestdaemon.returntosirandora.character.systems.SpeedSystem;
 import com.bestdaemon.returntosirandora.character.systems.StaminaSystem;
-
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
-import com.bestdaemon.returntosirandora.world.World;
+import com.bestdaemon.returntosirandora.entities.CollisionCategory;
 import com.bestdaemon.returntosirandora.entities.Entity;
-import com.bestdaemon.returntosirandora.entities.tiles.TileBlock;
+import com.bestdaemon.returntosirandora.interfaces.Listenable;
+import com.bestdaemon.returntosirandora.world.World;
+
 
 import games.pixscape.runtime.api.EntityRef;
 import games.pixscape.runtime.api.GameObjectInstance;
 
 
-public class Character extends Entity {
+public class Character extends Entity implements Listenable<Character.CharacterListener> {
+    public static class CharacterListener {
+        public void onEffectAdded(Effect effect){}
+        public void onEffectUpdate(Effect effect, float deltaTime){}
+        public void onEffectRemoved(Effect effect){}
+    }
+
+
     // Meta
     protected final CharacterDescription description;
 
-    // EntityRef
-    protected EntityRef entityRef;
-    protected EntityRef animationRef;
-    protected GameObjectInstance instance;
+    // Animation and physic
+    protected boolean ignoreAnim = false;
+    protected String currentAnim;
 
+    protected EntityRef animationRef;
+    protected Body playerBody;
+
+    protected Vector2 velocity = new Vector2();
 
     // Health
     protected final HealthSystem health;
@@ -42,19 +52,17 @@ public class Character extends Entity {
 
     // Stamina
     protected final StaminaSystem stamina;
+    protected float sprintHold;
 
     // Ghost and stun
     protected boolean isStunned;
     protected boolean isGhost;
 
-    // Its me?
-    protected boolean isMe;
+    // Is main player
+    protected boolean isMain;
 
     // Sprite attr
     protected boolean inversedFlipX;
-
-    // Position
-    protected Vector2 velocity;
 
     // Abilities
     protected final Ability ability1;
@@ -63,60 +71,75 @@ public class Character extends Entity {
     // World
     protected World world;
 
-    // Animation
-    protected boolean ignoreAnim = false;
-    protected String currentAnim;
-
-    // Tiles
-    protected final ObjectSet<String> touchingTiles = new ObjectSet<>();
-    protected final ObjectSet<String> preTouchingTiles = new ObjectSet<>();
-
-    private final Array<TileBlock> nearbyTiles = new Array<>();
-
-    protected int currentHash = 1;
-    protected int lastHash = 0;
-
     // Effects
     protected final Array<Effect> effects = new Array<>();
+    protected final ObjectSet<String> effectFilters = new ObjectSet<>();
 
     // Listeners
     protected final Array<CharacterListener> characterListeners = new Array<>();
 
+    public Character(CharacterDescription description, World world){
+        this(description, world, false);
+    }
 
-    public Character(CharacterDescription description, World world) {
+
+    public Character(CharacterDescription description, World world, boolean isMain) {
+        this.isMain = isMain;
         this.world = world;
         this.description = description;
 
-        instance = world.api.gameObjects().spawn("will", 0, 0);
-        entityRef = instance.root();
-        animationRef = instance.requireMember("playerAnimation");
+        // Physic body
+        GameObjectInstance instance = world.api().gameObjects().spawn("will", 0, 0);
 
-        // Component Speed
+        EntityRef root = instance.root();
+        root.renderOrder().layerIndex(1);
+
+        animationRef = instance.requireMember("playerAnimation");
+        playerBody = world.api().physics().body(root);
+
+
+        // Components
         speed = new SpeedSystem(description.getSpeed());
 
-        // Component Stamina
-        stamina = new StaminaSystem(
-                description.getStamina(),
-                description.getStaminaDrain(),
-                description.getStaminaRegen());
+        stamina = new StaminaSystem(description.getStamina(),
+                description.getStaminaDrain(), description.getStaminaRegen());
 
-        // Component Health
         health = new HealthSystem(description.getHealth());
 
 
         // Render
         inversedFlipX = description.getInversedFlipX();
+        isFlipX = inversedFlipX;
         isFlipY = description.getInversedFlipY();
 
         // Ability
         ability1 = Ability.createAbility(description.ability1(), description.abilityClass1());
         ability2 = Ability.createAbility(description.ability2(), description.abilityClass2());
 
-        // Physic
-        velocity = new Vector2();
-        hitbox = new Rectangle(0, 0, 16, 16);
 
     }
+
+    // Physics (Override)
+    @Override
+    public Vector2 getPosition(){
+        return playerBody.getPosition().cpy().scl(world.ppm());
+    }
+
+    @Override
+    public void setPosition(Vector2 position){
+        playerBody.setTransform(position.x / world.ppm(), position.y / world.ppm(), playerBody.getAngle());
+    }
+
+    @Override
+    public float getX(){
+        return playerBody.getPosition().x * world.ppm();
+    }
+
+    @Override
+    public float getY(){
+        return playerBody.getPosition().y * world.ppm();
+    }
+
 
     // Animation
     public void setAnim(String animName){
@@ -146,7 +169,6 @@ public class Character extends Entity {
     }
 
 
-
     // Roles
     public boolean isKiller() {
         return description.isKiller();
@@ -158,11 +180,6 @@ public class Character extends Entity {
         return description.isProtector();
     }
 
-
-    // Game logic
-    public boolean isPlayerLost(){
-        return health.isLost();
-    }
 
 
     // Component
@@ -178,11 +195,8 @@ public class Character extends Entity {
 
 
     // Attributes
-    public void setMain(boolean isMe){
-        this.isMe = isMe;
-    }
     public boolean isMain(){
-        return isMe;
+        return isMain;
     }
 
     public void setStun(boolean isStunned){
@@ -194,29 +208,31 @@ public class Character extends Entity {
 
     public void setGhost(boolean isGhost){
         this.isGhost = isGhost;
+
+        Fixture fixture = playerBody.getFixtureList().first();
+        Filter filter = fixture.getFilterData();
+
+        if (isGhost){
+            filter.maskBits = CollisionCategory.GHOST;
+        } else {
+            filter.maskBits = CollisionCategory.WALL;
+        }
+
+        fixture.setFilterData(filter);
     }
+
     public boolean isGhost(){
         return isGhost;
     }
 
 
-    public boolean isMoving(){return velocity.len2() >= 0.05f;}
-    public boolean isReallyRunning(){
-        return velocity.len2() >= 160000f && isSprint;
-    }
-    public boolean canMoving(){
-        return !health.isDead() && !isStunned;
-    }
-    public boolean isSprint(){
-        return isSprint;
-    }
-
-
-
     // Listeners
+    @Override
     public void addListener(CharacterListener listener){
         characterListeners.add(listener);
     }
+
+    @Override
     public void removeListener(CharacterListener listener){
         characterListeners.removeValue(listener, true);
     }
@@ -224,35 +240,55 @@ public class Character extends Entity {
 
 
     // Effects
-    public void addEffect(Effect effect) {
-        effects.add(effect);
-        effect.onApply(this);
+    public void addEffect(Effect effectItem){
+        String group = effectItem.group();
+
+        effectFilters.add(group);
+
+        for (int i = effects.size - 1; i >= 0; i--){
+            Effect effect = effects.get(i);
+
+            if (!effect.group().equals(group)) {
+                continue;
+            }
+
+            if (effect.priority() >= effectItem.priority()){
+                return;
+            }
+
+            effects.removeIndex(i);
+
+            for (CharacterListener listener : characterListeners){
+                listener.onEffectRemoved(effect);
+            }
+        }
+
+        effects.add(effectItem);
+
+        effectItem.onApply(this);
 
         for (CharacterListener listener : characterListeners){
-            listener.onEffectAdded(effect);
+            listener.onEffectAdded(effectItem);
         }
     }
 
-    public void removeEffect(Effect effect){
-        effects.removeValue(effect, true);
-        effect.onRemove(this);
 
-        for (CharacterListener listener : characterListeners){
-            listener.onEffectRemoved(effect);
-        }
-
-    }
 
     protected void controlEffects(float deltaTime) {
-
         for (int i = effects.size - 1; i >= 0; i--) {
 
             Effect effect = effects.get(i);
 
             effect.update(this, deltaTime);
 
+            for (CharacterListener listener : characterListeners){
+                listener.onEffectUpdate(effect, deltaTime);
+            }
+
             if (effect.isFinished()) {
                 effect.onRemove(this);
+
+                effectFilters.remove(effect.group());
                 effects.removeIndex(i);
 
                 for (CharacterListener listener : characterListeners){
@@ -262,158 +298,101 @@ public class Character extends Entity {
         }
     }
 
-    protected void controlAbilities(float deltaTime){
-        ability1.update(this, deltaTime);
-        ability2.update(this, deltaTime);
+
+
+    public boolean isMoving() {
+        return velocity.len2() > 0.05f;
+    }
+
+    public boolean canMoving(){
+        return !health.isDead() && !isStunned;
+    }
+
+    public boolean isSprint(){
+        return isSprint;
+    }
+
+    private boolean pushingIntoWall(float dirX, float dirY) {
+        Array<Contact> contacts = playerBody.getWorld().getContactList();
+
+        for (int i = 0; i < contacts.size; i++) {
+            Contact c = contacts.get(i);
+
+            if (!c.isTouching()) continue;
+            if (c.getFixtureA().isSensor() || c.getFixtureB().isSensor()) continue;
+
+            Vector2 n = c.getWorldManifold().getNormal();
+            float nx = n.x, ny = n.y;
+
+            if (c.getFixtureB().getBody() == playerBody) {
+                nx = -nx;
+                ny = -ny;
+            }
+
+            if (dirX * nx + dirY * ny > 0.9f) return true;
+        }
+        return false;
     }
 
 
-    protected void controlMoving(float deltaTime) {
 
-        boolean isShift = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT);
+    protected void controlMovement(float deltaTime) {
+        // Movement
+        velocity.setZero();
+
+        if (canMoving()){
+            if (Gdx.input.isKeyPressed(Input.Keys.A)){
+                velocity.x -= 1;
+                isFlipX = !inversedFlipX;
+            }
+
+            if (Gdx.input.isKeyPressed(Input.Keys.D)){
+                velocity.x += 1;
+                isFlipX = inversedFlipX;
+            }
+
+            if (Gdx.input.isKeyPressed(Input.Keys.W)){
+                velocity.y += 1;
+            }
+
+            if (Gdx.input.isKeyPressed(Input.Keys.S)){
+                velocity.y -= 1;
+            }
+        }
+    }
 
 
-        isSprint = isShift && !stamina.isExhausted() && !health.isInjured() && isMoving();
+    protected void controlPlayer(float deltaTime){
+        boolean hasInput = velocity.len2() > 0;
+
+        velocity.nor();
+
+        boolean wantsSprint = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT)
+                && hasInput
+                && !pushingIntoWall(velocity.x, velocity.y)
+                && !stamina.isExhausted()
+                && !health.isInjured();
+
+        if (wantsSprint) {
+            sprintHold += deltaTime;
+        } else {
+            sprintHold = 0;
+        }
+
+        isSprint = sprintHold >= 0.15f;
 
         float currentSpeed = speed.control(deltaTime, isSprint, health.getSpeedPercept());
 
-
-        if (Gdx.input.isKeyPressed(Input.Keys.D) && canMoving()) {
-            velocity.x = currentSpeed;
-            isFlipX = !inversedFlipX;
-
-        } else if (Gdx.input.isKeyPressed(Input.Keys.A) && canMoving()) {
-            velocity.x = -currentSpeed;
-            isFlipX = inversedFlipX;
-
-        } else {
-            velocity.x = 0;
-
-        }
+        velocity.scl(currentSpeed);
+        playerBody.setLinearVelocity(velocity.x / world.ppm(), velocity.y / world.ppm());
 
 
-        if (Gdx.input.isKeyPressed(Input.Keys.W) && canMoving()) {
-            velocity.y = currentSpeed;
+        // flip
+        float scaleX = Math.abs(animationRef.transform().scaleX());
+        float scaleY = Math.abs(animationRef.transform().scaleY());
 
-        } else if (Gdx.input.isKeyPressed(Input.Keys.S) && canMoving()) {
-            velocity.y = -currentSpeed;
-
-        } else {
-            velocity.y = 0;
-
-        }
-    }
-
-    protected void controlLimitMovement(){
-        if (hitbox.x <= world.minX() && velocity.x < 0)
-            velocity.x = 0;
-
-        if (hitbox.x >= world.maxX() && velocity.x > 0)
-            velocity.x = 0;
-
-        if (hitbox.y <= world.minY() && velocity.y < 0)
-            velocity.y = 0;
-
-        if (hitbox.y >= world.maxY() && velocity.y > 0)
-            velocity.y = 0;
-    }
-
-
-    protected void controlHash(){
-        float x = hitbox.x;
-        float y = hitbox.y;
-
-        currentHash = world.getStaticHashId(x, y);
-
-        if (currentHash != lastHash){
-            lastHash = currentHash;
-
-            nearbyTiles.clear();
-            nearbyTiles.addAll(world.getNearbyStatic(x, y, 1));
-
-        }
-
-    }
-
-
-
-
-    // ** Moving by X & Y axis **
-    protected void controlXY(float deltaTime){
-        preTouchingTiles.clear();
-        preTouchingTiles.addAll(touchingTiles);
-        touchingTiles.clear();
-
-        controlLimitMovement();
-
-        hitbox.x += velocity.x * deltaTime;
-
-        for (Rectangle rect : world.getRects()){
-            if (isGhost) break;
-
-            if (rect.overlaps(hitbox)) {
-                if (velocity.x > 0) {
-                    hitbox.x = rect.x - hitbox.width;
-                } else if (velocity.x < 0) {
-                    hitbox.x = rect.x + rect.width;
-                }
-
-                velocity.x = 0;
-            }
-        }
-
-        for (TileBlock tile : nearbyTiles){
-            if (tile.collideWithX(this)){
-                touchingTiles.add(tile.getGroup());
-            }
-        }
-
-        hitbox.y += velocity.y * deltaTime;
-
-        for (Rectangle rect : world.getRects()){
-            if (isGhost) break;
-
-            if (rect.overlaps(hitbox)) {
-                if (velocity.y > 0) {
-                    hitbox.y = rect.y - hitbox.height;
-                } else if (velocity.y < 0) {
-                    hitbox.y = rect.y + rect.height;
-                }
-                velocity.y = 0;
-            }
-        }
-
-        for (TileBlock tile : nearbyTiles){
-            if (tile.collideWithY(this)){
-                touchingTiles.add(tile.getGroup());
-            }
-        }
-
-
-
-        for (String tileName : touchingTiles) {
-            TileBlock tile = world.getTileDict().get(tileName);
-
-            if (tile == null) continue;
-
-            tile.collideWithMe(this, deltaTime);
-
-            if (!preTouchingTiles.contains(tileName)) {
-                tile.enter(this);
-            }
-
-        }
-
-        for (String tileName : preTouchingTiles) {
-            if (!touchingTiles.contains(tileName)) {
-                TileBlock tile = world.getTileDict().get(tileName);
-
-                if (tile != null) {
-                    tile.exit(this);
-                }
-            }
-        }
-
+        animationRef.transform().setScaleX(isFlipX ? scaleX : -scaleX);
+        animationRef.transform().setScaleY(isFlipY ? -scaleY : scaleY);
     }
 
 
@@ -433,10 +412,10 @@ public class Character extends Entity {
         }
 
         // Define prefix
-        String prefix = health.isInjured() ? "LH" : "";
+        String prefix = health.isInjured() ? ":Low" : "";
 
         if (isMoving()) {
-            if (isReallyRunning()) {
+            if (isSprint) {
                 setAnim("chrRun" + prefix);
             } else {
                 setAnim("chrWalk" + prefix);
@@ -447,33 +426,22 @@ public class Character extends Entity {
 
     }
 
-    protected void controlEntity(){
-        entityRef.transform().setPosition(hitbox.x, hitbox.y);
-
-        float scaleX = Math.abs(animationRef.transform().scaleX());
-        float scaleY = Math.abs(animationRef.transform().scaleY());
-
-        animationRef.transform().setScaleX(isFlipX ? -scaleX : scaleX);
-        animationRef.transform().setScaleY(isFlipY ? -scaleY : scaleY);
-
-    }
 
 
     // ** Main **
     public void update(float deltaTime) {
-        controlHash();
+        ability1.update(this, deltaTime);
+        ability2.update(this, deltaTime);
 
-        controlAbilities(deltaTime);
         controlEffects(deltaTime);
 
+        controlMovement(deltaTime);
+        controlPlayer(deltaTime);
+
         health.control(deltaTime);
-        controlMoving(deltaTime);
         stamina.control(deltaTime, isSprint);
 
-        controlXY(deltaTime);
-
         controlAnimation();
-        controlEntity();
 
     }
 

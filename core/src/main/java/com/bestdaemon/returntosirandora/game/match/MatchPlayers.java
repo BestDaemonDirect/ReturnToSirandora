@@ -10,11 +10,11 @@ import com.bestdaemon.returntosirandora.character.NpsCharacter;
 import com.bestdaemon.returntosirandora.content.Characters;
 
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
-import com.bestdaemon.returntosirandora.game.listeners.MatchMakingListener;
+import com.bestdaemon.returntosirandora.interfaces.Listenable;
 import com.bestdaemon.returntosirandora.world.World;
 
 
-public class MatchPlayers {
+public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener> {
     // Main
     private final Character player;
     private Character killer;
@@ -39,11 +39,28 @@ public class MatchPlayers {
     private boolean isLastStanding = false;
     private boolean isTwoStanding = false;
 
+    public static class MatchMakingListener {
+        public void onCreated(Character player, Array<Character> characters){}
 
+        public void onProcess(Array<Character> players, float deltaTime){}
+
+        public void onPlayerDead(){}
+        public void onProtectorDead(){}
+        public void onSurvivalDead(){}
+        public void onAllPlayersDead(){}
+
+        public void onTwoPlayerStanding(Character survival, Character protector, Character killer){}
+        public void onLastPlayerStanding(Character lastPlayer, Character killer){}
+    }
+
+
+
+    @Override
     public void addListener(MatchMakingListener listener){
         listeners.add(listener);
     }
 
+    @Override
     public void removeListener(MatchMakingListener listener){
         listeners.removeValue(listener, true);
     }
@@ -53,8 +70,7 @@ public class MatchPlayers {
         this.world = world;
 
 
-        player = new Character(playerDescription, world);
-        player.setMain(true);
+        player = new Character(playerDescription, world, true);
 
         killerSpawns.addAll(world.killerSpawns());
         survivalSpawns.addAll(world.survivalSpawns());
@@ -96,6 +112,7 @@ public class MatchPlayers {
         // All character
         all.addAll(characters);
         all.add(player);
+
         world.setCharacters(all);
 
     }
@@ -144,7 +161,12 @@ public class MatchPlayers {
         }
 
 
+
         // Match works
+        for (MatchMakingListener listener : listeners){
+            listener.onProcess(all, deltaTime );
+        }
+
         tempSurvivals.clear();
         tempProtectors.clear();
 

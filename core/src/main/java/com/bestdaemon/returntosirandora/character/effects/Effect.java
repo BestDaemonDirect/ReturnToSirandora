@@ -4,28 +4,44 @@ import com.bestdaemon.returntosirandora.character.Character;
 
 public class Effect {
     protected float timer;
-    protected String name;
+    protected float duration;
+    protected int priority;
+
+    protected String iconKey;
+    protected String fullName;
+    protected String group;
 
     public Effect(float duration){
-        this.timer = duration;
-        this.name = "modUndefined";
+        this(duration, "base-effect", "Base Effect", null, 0);
     }
 
-    public Effect(float duration, String name){
+    public Effect(float duration, String group){
+        this(duration, group, "Unnamed", null, 0);
+    }
+
+    public Effect(float duration, String group, String fullName, String iconKey, int priority){
+        this.duration = duration;
         this.timer = duration;
-        this.name = name;
+        this.group = group;
+
+        this.fullName = fullName;
+        this.iconKey = iconKey;
+        this.priority = priority;
     }
 
     public boolean isFinished() {
         return timer <= 0;
     }
 
-    public float getTimer(){
+    public float timer(){
         return timer;
     }
+    public int priority(){return priority;}
 
-    public String getIconKey(){
-        return name;
+    public String group(){return group;}
+    public String fullName(){return fullName;}
+    public String iconKey(){
+        return iconKey;
     }
 
 
@@ -36,9 +52,9 @@ public class Effect {
     }
 
 
+    public Effect copy(){return null;}
+
     public void onUpdate(Character player, float deltaTime){}
-
     public void onApply(Character player){}
-
     public void onRemove(Character player){}
 }

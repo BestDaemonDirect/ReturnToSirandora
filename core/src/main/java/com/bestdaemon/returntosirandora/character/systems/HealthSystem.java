@@ -3,9 +3,9 @@ package com.bestdaemon.returntosirandora.character.systems;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
-import com.bestdaemon.returntosirandora.character.listeners.HealthListener;
+import com.bestdaemon.returntosirandora.interfaces.Listenable;
 
-public class HealthSystem {
+public class HealthSystem implements Listenable<HealthSystem.HealthListener> {
     public enum State{
         NORMAL,
         LOW_HEALTH,
@@ -13,11 +13,20 @@ public class HealthSystem {
         GHOST
     }
 
+    public static class HealthListener {
+        public void onPlayerDead(){}
+
+        public void onDamageHit(float damage){}
+        public void onHealing(float heal){}
+        public void onReturn(){}
+    }
+
+    // attr
     public static final float LOW_HP_SPEED = 0.55f;
 
     private float health;
-
     private final float healthMax;
+    private boolean isInvincible;
 
     private State currentState = State.NORMAL;
 
@@ -31,10 +40,12 @@ public class HealthSystem {
     }
 
     // Listeners
+    @Override
     public void addListener(HealthListener listener){
         listeners.add(listener);
     }
 
+    @Override
     public void removeListener(HealthListener listener){
         listeners.removeValue(listener, true);
     }
@@ -80,7 +91,7 @@ public class HealthSystem {
 
 
     public void damage(float amount){
-        if (isLost()) return;
+        if (isLost() || isInvincible) return;
 
         health = Math.max(health - amount, 0f);
 
@@ -90,7 +101,7 @@ public class HealthSystem {
     }
 
     public void heal(float amount){
-        if (isLost()) return;
+        if (isLost() || isInvincible) return;
 
         health = Math.min(health + amount, healthMax);
 
@@ -114,9 +125,16 @@ public class HealthSystem {
     public float health(){
         return health;
     }
-
     public float healthMax(){
         return healthMax;
+    }
+
+    public void setInvincible(boolean isInvincible){
+        this.isInvincible = isInvincible;
+    }
+
+    public boolean isInvincible(){
+        return isInvincible;
     }
 
 

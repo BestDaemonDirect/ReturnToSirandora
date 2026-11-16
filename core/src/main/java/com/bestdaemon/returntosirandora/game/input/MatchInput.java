@@ -15,6 +15,8 @@ public class MatchInput extends InputAdapter{
 
     @Override
     public boolean keyDown(int keycode) {
+        if (player.getHealthSystem().isLost())
+            return false;
 
         // Ability 1
         if (keycode == Input.Keys.Q && !player.ability2().isWorking() && player.ability1().isButton()){
