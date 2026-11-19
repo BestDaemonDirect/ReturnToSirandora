@@ -52,7 +52,6 @@ public class CharacterDescription extends Description {
     private float chrSpeed;
     private float chrStamina;
     private float chrStaminaDrain, chrStaminaRegen;
-    private float chrChaseDistance;
 
     // Types
     private CharacterClass chrClass = CharacterClass.NONE;
@@ -70,7 +69,6 @@ public class CharacterDescription extends Description {
         chrStamina = 100;
         chrStaminaDrain = 25;
         chrStaminaRegen = 15;
-        chrChaseDistance = 800;
 
     }
 
@@ -150,7 +148,6 @@ public class CharacterDescription extends Description {
             attrValue = new JsonValue(JsonValue.ValueType.object);
         }
 
-        chrChaseDistance = attrValue.getInt("chaseDistance", 400);
         chrHealth = attrValue.getInt("health", 1000);
         chrSpeed = attrValue.getFloat("speed", 100);
         chrStamina = attrValue.getInt("stamina", 100);
@@ -225,7 +222,6 @@ public class CharacterDescription extends Description {
 
 
     // Attribute
-    public float getChaseDistance(){ return chrChaseDistance;}
     public float getHealth() {return chrHealth;}
     public float getSpeed() {return chrSpeed;}
     public float getStamina() {return chrStamina;}

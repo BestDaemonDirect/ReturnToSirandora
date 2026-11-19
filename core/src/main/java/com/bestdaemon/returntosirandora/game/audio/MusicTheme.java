@@ -174,7 +174,7 @@ public class MusicTheme {
             } else {
                 float distance = DistanceUtils.between(player.getPosition(), killer.getPosition());
 
-                float targetVolume = DistanceUtils.proximity(distance, killer.description().getChaseDistance());
+                float targetVolume = DistanceUtils.proximity(distance, Character.CHASE_DISTANCE);
 
                 float alpha =  MathUtils.clamp(deltaTime * ALPHA, 0f, 1f);
 

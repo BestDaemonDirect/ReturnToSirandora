@@ -2,13 +2,8 @@ package com.bestdaemon.returntosirandora.game.match;
 
 import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.character.ability.Ability;
-import com.bestdaemon.returntosirandora.content.Worlds;
-import com.bestdaemon.returntosirandora.content.Characters;
-import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
-import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
 import com.bestdaemon.returntosirandora.game.audio.MusicTheme;
 import com.bestdaemon.returntosirandora.game.gamemode.GameMode;
-import com.bestdaemon.returntosirandora.systems.CameraFollowSystem;
 import com.bestdaemon.returntosirandora.world.World;
 
 
@@ -16,12 +11,18 @@ import games.pixscape.runtime.api.PixscapeAPI;
 
 
 public class Match {
+    public interface MatchListener{
+        void onFinished();
+    }
 
 
+    private final World world;
     private final MatchPlayers players;
 
     private final GameMode gameMode;
     private final MusicTheme audio;
+
+    private MatchListener listener;
 
 
     private Ability.AbilityListener createMusicListener(String musicId) {
@@ -47,22 +48,16 @@ public class Match {
         };
     }
 
-    public Match(PixscapeAPI api, CameraFollowSystem camera) {
-        WorldDescription worldDescription = Worlds.CASTLE;
-        CharacterDescription characterDescription = Characters.LOU;
+    public Match(PixscapeAPI api, MatchMeta metaData){
+        world = new World(metaData.worldDescription, api);
 
-        World world = new World(worldDescription, api);
+        players = new MatchPlayers(metaData, world);
 
-        players = new MatchPlayers(characterDescription, world);
-
-        camera.setBorders(world.minX(), world.maxX(), world.minY(), world.maxY());
-        camera.setZoom(worldDescription.cameraZoom());
-        camera.setTarget(players.getPlayer());
-
+        // Ability theme
         players.getPlayer().ability1().addListener(createMusicListener(players.getPlayer().description().ability1Theme()));
         players.getPlayer().ability2().addListener(createMusicListener(players.getPlayer().description().ability2Theme()));
 
-
+        // LMS & Protect Player Theme
         players.addListener(new MatchPlayers.MatchMakingListener(){
             @Override
             public void onLastPlayerStanding(Character lastPlayer, Character killer) {
@@ -77,14 +72,29 @@ public class Match {
         });
 
 
+        audio = new MusicTheme(metaData.worldDescription, players.getPlayer(), players.getKiller());
 
-
-        audio = new MusicTheme(worldDescription, players.getPlayer(), players.getKiller());
-
-        gameMode = new GameMode(300);
+        gameMode = new GameMode(metaData.gameTime);
+        gameMode.addListener(new GameMode.GameModeListener(){
+            @Override
+            public void onEnded(GameMode gameMode) {
+                if (listener != null){
+                    listener.onFinished();
+                }
+            }
+        });
 
     }
 
+
+    public void setListener(MatchListener listener){
+        this.listener = listener;
+    }
+
+
+    public World getWorld(){
+        return world;
+    }
 
     public MatchPlayers getPlayers(){
         return players;

@@ -5,8 +5,13 @@ import com.badlogic.gdx.Game;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.GL30;
 
-import com.bestdaemon.returntosirandora.screens.GameScreen;
+import com.bestdaemon.returntosirandora.content.Characters;
+import com.bestdaemon.returntosirandora.content.Titles;
+import com.bestdaemon.returntosirandora.content.Worlds;
 import com.bestdaemon.returntosirandora.screens.ScreenManager;
+
+import com.bestdaemon.returntosirandora.ui.utils.FontManager;
+import com.bestdaemon.utils.Path;
 
 import games.pixscape.runtime.engine.PixscapeEngine;
 
@@ -21,7 +26,7 @@ public class GameApplication extends Game {
     public void create() {
 
         // Init all content
-        Bootloader.init();
+        initAllContent();
 
         engine = new PixscapeEngine();
 
@@ -29,14 +34,58 @@ public class GameApplication extends Game {
 
         engine.loadProject(projectJson.parent().parent());
 
-        screenManager = new ScreenManager(this);
-        screenManager.show(new GameScreen(engine, screenManager));
+        screenManager = new ScreenManager(this, engine);
+        screenManager.showGame();
 
 
         // If ok - print this
         Gdx.app.log("BestDaemonEngine", "Return to Sirandora " + GAME_VERSION);
+    }
+
+
+    private void initAllContent(){
+        Characters.init();
+        Titles.init();
+        Worlds.init();
+
+        GameAssets.init();
+
+        // Fonts
+        FontManager.instance.getFont(FontManager.SIZE2);
+        FontManager.instance.getFont(FontManager.SIZE4);
+        FontManager.instance.getFont(FontManager.SIZE8);
+        FontManager.instance.getFont(FontManager.SIZE16);
+        FontManager.instance.getFont(FontManager.SIZE32);
+        FontManager.instance.getFont(FontManager.SIZE64);
+        FontManager.instance.getFont(FontManager.SIZE128);
+
+        // World
+        GameAssets.instance.registerMusic("fallen-garden", Path.music("world/fallen-garden.ogg"));
+        GameAssets.instance.registerMusic("final-castle", Path.music("world/castle.ogg"));
+
+        // Chase
+        GameAssets.instance.registerMusic("dreadmatrix:chase", Path.music("chase/dreadmatrix.ogg"));
+        GameAssets.instance.registerMusic("fred:chase", Path.music("chase/fred.ogg"));
+
+        // Protector save him\her
+        GameAssets.instance.registerMusic("hank:save", Path.music("psh/hank.ogg"));
+
+        // Lms
+        GameAssets.instance.registerMusic("hank:dreadmatrix", Path.music("chase/catch-player.ogg"));
+
+        GameAssets.instance.registerMusic("0:lms", Path.music("lps/good-luck.ogg"));
+        GameAssets.instance.registerMusic("1:lms", Path.music("lps/flower-girl.ogg"));
+
+        // Spritesheet
+        GameAssets.instance.registerAtlas("ui", Path.images("ui.atlas"));
+
+        GameAssets.instance.finishAllWork();
 
     }
+
+
+
+
 
     @Override
     public void resize(int width, int height) {
@@ -46,9 +95,10 @@ public class GameApplication extends Game {
 
     @Override
     public void render() {
-        float deltaTime = Math.min(Gdx.graphics.getDeltaTime(), 1f/120f);
+        float deltaTime = Math.min(Gdx.graphics.getDeltaTime(), 1f/60f);
 
         engine.update(deltaTime);
+        screenManager.update(deltaTime);
 
         Gdx.gl.glClearColor(0.2f, 0.2f, 0.2f, 1f);
         Gdx.gl.glClear(GL30.GL_COLOR_BUFFER_BIT);
@@ -62,11 +112,13 @@ public class GameApplication extends Game {
     public void dispose() {
         super.dispose();
 
+        GameAssets.dispose();
+        FontManager.instance.dispose();
+
         if (engine != null) {
             engine.dispose();
         }
 
-        Bootloader.dispose();
 
         // Finally quiting
         Gdx.app.log("BestDaemonEngine", "Exit");

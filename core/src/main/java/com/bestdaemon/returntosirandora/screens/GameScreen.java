@@ -10,15 +10,15 @@ import com.badlogic.gdx.utils.viewport.ScreenViewport;
 
 import com.bestdaemon.returntosirandora.game.input.MatchInput;
 import com.bestdaemon.returntosirandora.game.match.Match;
+import com.bestdaemon.returntosirandora.game.match.MatchSession;
 import com.bestdaemon.returntosirandora.game.ui.MatchUI;
 import com.bestdaemon.returntosirandora.systems.CameraFollowSystem;
+import com.bestdaemon.returntosirandora.world.World;
 import com.bestdaemon.utils.PixscapeUtils;
 
-import games.pixscape.runtime.engine.PixscapeEngine;
 
 public class GameScreen extends BaseScreen{
 
-    public Match match;
     public MatchUI matchGui;
     public MatchInput matchInput;
 
@@ -28,8 +28,8 @@ public class GameScreen extends BaseScreen{
 
     boolean debug;
 
-    public GameScreen(PixscapeEngine engine, ScreenManager screenManager){
-        super(engine, screenManager);
+    public GameScreen(ScreenManager screenManager){
+        super(screenManager);
 
         /// Camera
         camera = new OrthographicCamera();
@@ -39,23 +39,37 @@ public class GameScreen extends BaseScreen{
         engine.setWorldCamera(camera);
         engine.setPreRenderSystemCustomizer(builder -> builder.with(cameraFollowSystem));
 
+        MatchSession session = screenManager.getSession();
+
+        session.initSession();
+
         engine.loadScene("castle");
         PixscapeUtils.applyNearestFiltering(engine);
+
+        session.createAndStart();
 
         /// Stage
         stage = new Stage(new ScreenViewport());
 
         /// Game
-        match = new Match(engine.api(), cameraFollowSystem);
-        matchGui = new MatchUI(match, stage, camera);
-        matchInput = new MatchInput(match);
-
-
-        /// Input
         InputMultiplexer inputMultiplexer = new InputMultiplexer();
-
         inputMultiplexer.addProcessor(stage);
-        inputMultiplexer.addProcessor(matchInput);
+
+        Match match = session.getMatch();
+
+        if (match != null){
+            World world = match.getWorld();
+
+            cameraFollowSystem.setZoom(world.cameraZoom());
+            cameraFollowSystem.setBorders(world.minX(), world.maxX(), world.minY(), world.maxY());
+            cameraFollowSystem.setTarget(match.getPlayers().getPlayer());
+
+            matchGui = new MatchUI(match, stage, camera);
+
+            matchInput = new MatchInput(match);
+            inputMultiplexer.addProcessor(matchInput);
+        }
+
         Gdx.input.setInputProcessor(inputMultiplexer);
 
     }
@@ -69,7 +83,6 @@ public class GameScreen extends BaseScreen{
 
     @Override
     public void render(float deltaTime) {
-        match.update(deltaTime);
         stage.act(deltaTime);
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.F3)){
@@ -80,11 +93,6 @@ public class GameScreen extends BaseScreen{
         stage.draw();
 
 
-    }
-
-    @Override
-    public void dispose() {
-        match.dispose();
     }
 
 }

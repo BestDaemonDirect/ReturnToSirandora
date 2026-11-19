@@ -9,8 +9,8 @@ public class BaseScreen implements Screen {
     protected ScreenManager screenManager;
     protected PixscapeEngine engine;
 
-    public BaseScreen(PixscapeEngine engine, ScreenManager screenManager){
-        this.engine = engine;
+    public BaseScreen(ScreenManager screenManager){
+        this.engine = screenManager.getEngine();
         this.screenManager = screenManager;
     }
 

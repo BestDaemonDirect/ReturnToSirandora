@@ -48,6 +48,7 @@ public class World {
     private float minY = 0;
     private float maxY = 1000;
 
+    private float cameraZoom = 0.3f;
     private float tileSize = 0;
 
     // Getter
@@ -57,9 +58,12 @@ public class World {
     public float minY(){return minY;}
     public float maxY(){return maxY;}
 
+    public float cameraZoom(){return cameraZoom;}
+
     public float ppm(){return ppm;}
 
     public PixscapeAPI api(){return api;}
+
     public com.badlogic.gdx.physics.box2d.World physic(){return physic;}
 
 
@@ -70,6 +74,7 @@ public class World {
 
         // Create TileMap
         tileSize = description.tileSize();
+        cameraZoom = description.cameraZoom();
 
         minX = description.minX();
         maxX = description.maxX();

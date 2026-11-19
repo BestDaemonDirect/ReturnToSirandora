@@ -5,8 +5,8 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.*;
 import com.badlogic.gdx.utils.Array;
-
 import com.badlogic.gdx.utils.ObjectSet;
+
 import com.bestdaemon.returntosirandora.character.ability.Ability;
 import com.bestdaemon.returntosirandora.character.effects.Effect;
 import com.bestdaemon.returntosirandora.character.systems.HealthSystem;
@@ -29,6 +29,9 @@ public class Character extends Entity implements Listenable<Character.CharacterL
         public void onEffectUpdate(Effect effect, float deltaTime){}
         public void onEffectRemoved(Effect effect){}
     }
+
+    // Chase distance
+    public static final float CHASE_DISTANCE = 450f;
 
 
     // Meta

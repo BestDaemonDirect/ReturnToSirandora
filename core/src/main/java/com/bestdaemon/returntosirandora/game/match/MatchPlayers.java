@@ -66,78 +66,63 @@ public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener
     }
 
 
-    public MatchPlayers(CharacterDescription playerDescription, World world) {
+    public MatchPlayers(MatchMeta matchMeta, World world){
+
         this.world = world;
-
-
-        player = new Character(playerDescription, world, true);
+        this.player = new Character(matchMeta.playerDescription, world, true);
 
         killerSpawns.addAll(world.killerSpawns());
         survivalSpawns.addAll(world.survivalSpawns());
         protectorSpawns.addAll(world.protectorSpawns());
 
-        createSelection();
+        setToPlayers(matchMeta);
 
     }
 
 
-    private void createSelection() {
+
+
+    private void setToPlayers(MatchMeta matchMeta){
+        // Spawn characters
+        for (CharacterDescription description : matchMeta.npsDescriptions){
+
+            Character character = new NpsCharacter(description, world);
+            characters.add(character);
+
+            if (description.isKiller()){
+                spawn(character, killerSpawns);
+                killer = character;
+
+            } else if (description.isSurvival()){
+                spawn(character, survivalSpawns);
+            } else if (description.isProtector()){
+                spawn(character, protectorSpawns);
+            }
+        }
+
+        // Spawn player
         if (player.isKiller()){
-            killer = player;
             spawn(player, killerSpawns);
-            addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 4, survivalSpawns);
-            addRandomPlayers(CharacterDescription.CharacterRole.PROTECTOR, 1, protectorSpawns);
-        }
-
-        else if (player.isSurvival()){
+            killer = player;
+        } else if (player.isSurvival()){
             spawn(player, survivalSpawns);
-            addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 3, survivalSpawns);
-            addRandomPlayers(CharacterDescription.CharacterRole.KILLER, 1, killerSpawns);
-            addRandomPlayers(CharacterDescription.CharacterRole.PROTECTOR, 1, protectorSpawns);
-        } 
-
-        else if (player.isProtector()){
+        } else if (player.isProtector()){
             spawn(player, protectorSpawns);
-            addRandomPlayers(CharacterDescription.CharacterRole.SURVIVAL, 4, survivalSpawns);
-            addRandomPlayers(CharacterDescription.CharacterRole.KILLER, 1, killerSpawns);
-    
-        } else {
-            spawn(player, survivalSpawns);
         }
+
 
         if (killer == null){
             killer = new NpsCharacter(Characters.NULL_CHARACTER, world);
         }
 
-        // All character
+        // Register all characters in the World
         all.addAll(characters);
-        all.add(player);
+        all.addAll(player);
 
         world.setCharacters(all);
 
     }
 
-    private void addRandomPlayers(CharacterDescription.CharacterRole role, int amount, Array<Vector2> playerSp) {
-        Array<CharacterDescription> candidates = Characters.byRole(role);
-        candidates.shuffle();
-
-        int actualAmount = Math.min(amount, candidates.size);
-
-        for (int i = 0; i < actualAmount; i++) {
-            CharacterDescription description = candidates.get(i);
-
-            Character character = new NpsCharacter(description, world);
-
-
-            if (character.isKiller()) {
-                killer = character;
-            }
-
-            spawn(character, playerSp);
-
-            characters.add(character);
-        }
-    }
 
     private void spawn(Character character, Array<Vector2> playerSp) {
         if (playerSp.isEmpty()) {
