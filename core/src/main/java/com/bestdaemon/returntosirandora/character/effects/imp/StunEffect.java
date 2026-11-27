@@ -1,6 +1,6 @@
 package com.bestdaemon.returntosirandora.character.effects.imp;
 
-import com.bestdaemon.returntosirandora.character.Character;
+import com.bestdaemon.returntosirandora.character.CharacterContract;
 import com.bestdaemon.returntosirandora.character.effects.Effect;
 
 public class StunEffect extends Effect {
@@ -19,12 +19,12 @@ public class StunEffect extends Effect {
     }
 
     @Override
-    public void onApply(Character player) {
+    public void onApply(CharacterContract player) {
         player.setStun(true);
     }
 
     @Override
-    public void onRemove(Character player) {
+    public void onRemove(CharacterContract player) {
         player.setStun(false);
 
     }

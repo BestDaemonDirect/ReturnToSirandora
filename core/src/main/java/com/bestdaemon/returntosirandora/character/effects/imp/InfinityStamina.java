@@ -1,6 +1,6 @@
 package com.bestdaemon.returntosirandora.character.effects.imp;
 
-import com.bestdaemon.returntosirandora.character.Character;
+import com.bestdaemon.returntosirandora.character.CharacterContract;
 import com.bestdaemon.returntosirandora.character.effects.Effect;
 
 public class InfinityStamina extends Effect {
@@ -18,18 +18,18 @@ public class InfinityStamina extends Effect {
     }
 
     @Override
-    public void onUpdate(Character player, float deltaTime) {
+    public void onUpdate(CharacterContract player, float deltaTime) {
         player.getStaminaSystem().regenStamina(deltaTime);
     }
 
     @Override
-    public void onApply(Character player) {
+    public void onApply(CharacterContract player) {
         player.getStaminaSystem().setInfinity(true);
         player.getStaminaSystem().setExhausted(false);
     }
 
     @Override
-    public void onRemove(Character player) {
+    public void onRemove(CharacterContract player) {
         player.getStaminaSystem().setInfinity(false);
         
     }

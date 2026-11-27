@@ -1,5 +1,5 @@
 {
-"schemaVersion": 3,
+"schemaVersion": 7,
 "rootSourceEntityId": 1,
 "entities": [
 	{
@@ -28,6 +28,8 @@
 		"visibility": null,
 		"boundsFlags": null,
 		"dimensions": null,
+		"polygonVertices": null,
+		"polylineVertices": null,
 		"quadDeform": null,
 		"renderMaterial": null,
 		"assetRef": null,
@@ -38,7 +40,8 @@
 		"pointLight": null,
 		"surfaceLighting": null,
 		"coneLight": null,
-		"spatialHeight": null,
+		"spatialRepresentation": null,
+		"spatialFootprint": null,
 		"physicsBody": {
 			"type": 2,
 			"fixedRotation": true,
@@ -70,8 +73,7 @@
 				"categoryBits": 2,
 				"maskBits": 1,
 				"groupIndex": 0,
-				"enabled": true,
-				"spatialFootprint": false
+				"enabled": true
 			}
 		],
 		"gameObject": {}
@@ -110,6 +112,8 @@
 			"width": 26,
 			"height": 25
 		},
+		"polygonVertices": null,
+		"polylineVertices": null,
 		"quadDeform": null,
 		"renderMaterial": {
 			"shaderIdx": 0,
@@ -140,7 +144,8 @@
 		"pointLight": null,
 		"surfaceLighting": null,
 		"coneLight": null,
-		"spatialHeight": null,
+		"spatialRepresentation": null,
+		"spatialFootprint": null,
 		"physicsBody": null,
 		"physicsShapes": [],
 		"gameObject": null

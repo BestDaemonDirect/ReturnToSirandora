@@ -12,10 +12,9 @@ public class Options {
 
     public int fpsLimit = 120;
 
-    public float musicVolume = 0.7f;
+    public float musicVolume = 1.0f;
     public float sfxVolume = 1.0f;
 
-    public boolean debugEnabled = false;
 
     private Options() {}
 

@@ -29,7 +29,6 @@ public class DesktopLauncher {
         config.setWindowIcon("assets/icon16.png", "assets/icon32.png", "assets/icon64.png", "assets/icon128.png",
                 "assets/icon256.png");
 
-        GameApplication.DEBUG = Options.instance.debugEnabled;
         new Lwjgl3Application(new GameApplication(), config);
     }
 }

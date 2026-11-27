@@ -2,7 +2,7 @@ plugins {
     java
 }
 
-val pixscapeVersion = "0.2.5-SNAPSHOT"
+val pixscapeVersion = "0.2.5"
 val libgdxVersion = "1.13.5"
 
 dependencies {

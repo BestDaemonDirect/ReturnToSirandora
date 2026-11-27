@@ -21,8 +21,9 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.Scaling;
 
-import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.GameAssets;
+import com.bestdaemon.returntosirandora.character.Character;
+import com.bestdaemon.returntosirandora.character.CharacterContract;
 import com.bestdaemon.returntosirandora.character.effects.Effect;
 import com.bestdaemon.returntosirandora.game.gamemode.GameMode;
 import com.bestdaemon.returntosirandora.game.match.Match;
@@ -147,7 +148,7 @@ public class MatchUI {
         this.match = match;
         this.camera = camera;
 
-        Character player = match.getPlayers().getPlayer();
+        Character player = (Character) match.getPlayers().getPlayer();
 
         TextureAtlas uiAtlas = GameAssets.instance.getAtlas("ui");
 
@@ -246,7 +247,7 @@ public class MatchUI {
 
         player.addListener(new Character.CharacterListener(){
             @Override
-            public void onEffectAdded(Effect effect) {
+            public void onEffectAdded(CharacterContract character, Effect effect) {
                 TextureRegion region = uiAtlas.findRegion(effect.iconKey());
                 if (region == null){
                     region = uiAtlas.findRegion("EffectUnnamed");
@@ -302,7 +303,7 @@ public class MatchUI {
             }
 
             @Override
-            public void onEffectRemoved(Effect effect) {
+            public void onEffectRemoved(CharacterContract character, Effect effect) {
                 EffectRow row = effectRows.remove(effect);
                 if (row == null) return;
 
@@ -314,7 +315,7 @@ public class MatchUI {
             }
 
             @Override
-            public void onEffectUpdate(Effect effect, float deltaTime) {
+            public void onEffectUpdate(CharacterContract character, Effect effect, float deltaTime) {
                 EffectRow row = effectRows.get(effect);
                 if (row != null) {
                     row.label.setText(buildEffectText(effect));

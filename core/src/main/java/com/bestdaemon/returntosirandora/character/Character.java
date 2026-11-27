@@ -16,22 +16,19 @@ import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescrip
 import com.bestdaemon.returntosirandora.entities.CollisionCategory;
 import com.bestdaemon.returntosirandora.entities.Entity;
 import com.bestdaemon.returntosirandora.interfaces.Listenable;
-import com.bestdaemon.returntosirandora.world.World;
 
 
+import com.bestdaemon.returntosirandora.world.WorldContract;
 import games.pixscape.runtime.api.EntityRef;
 import games.pixscape.runtime.api.GameObjectInstance;
 
 
-public class Character extends Entity implements Listenable<Character.CharacterListener> {
+public class Character extends Entity implements Listenable<Character.CharacterListener>, CharacterContract {
     public static class CharacterListener {
-        public void onEffectAdded(Effect effect){}
-        public void onEffectUpdate(Effect effect, float deltaTime){}
-        public void onEffectRemoved(Effect effect){}
+        public void onEffectAdded(CharacterContract character, Effect effect){}
+        public void onEffectUpdate(CharacterContract character, Effect effect, float deltaTime){}
+        public void onEffectRemoved(CharacterContract character, Effect effect){}
     }
-
-    // Chase distance
-    public static final float CHASE_DISTANCE = 450f;
 
 
     // Meta
@@ -72,7 +69,7 @@ public class Character extends Entity implements Listenable<Character.CharacterL
     protected final Ability ability2;
 
     // World
-    protected World world;
+    protected WorldContract world;
 
     // Effects
     protected final Array<Effect> effects = new Array<>();
@@ -81,21 +78,20 @@ public class Character extends Entity implements Listenable<Character.CharacterL
     // Listeners
     protected final Array<CharacterListener> characterListeners = new Array<>();
 
-    public Character(CharacterDescription description, World world){
+    public Character(CharacterDescription description, WorldContract world){
         this(description, world, false);
     }
 
 
-    public Character(CharacterDescription description, World world, boolean isMain) {
+    public Character(CharacterDescription description, WorldContract world, boolean isMain) {
         this.isMain = isMain;
         this.world = world;
         this.description = description;
 
         // Physic body
-        GameObjectInstance instance = world.api().gameObjects().spawn("will", 0, 0);
+        GameObjectInstance instance = world.api().gameObjects().spawn("will", 0, 0, 1);
 
         EntityRef root = instance.root();
-        root.renderOrder().layerIndex(1);
 
         animationRef = instance.requireMember("playerAnimation");
         playerBody = world.api().physics().body(root);
@@ -118,7 +114,6 @@ public class Character extends Entity implements Listenable<Character.CharacterL
         // Ability
         ability1 = Ability.createAbility(description.ability1(), description.abilityClass1());
         ability2 = Ability.createAbility(description.ability2(), description.abilityClass2());
-
 
     }
 
@@ -145,10 +140,12 @@ public class Character extends Entity implements Listenable<Character.CharacterL
 
 
     // Animation
+    @Override
     public void setAnim(String animName){
         setAnim(animName, false);
     }
 
+    @Override
     public void setAnim(String animName, boolean ignoreAnim){
         this.ignoreAnim = ignoreAnim;
         if (animName.equals(currentAnim)) return;
@@ -159,26 +156,35 @@ public class Character extends Entity implements Listenable<Character.CharacterL
 
 
     // Description
+    @Override
     public CharacterDescription description(){
         return description;
     }
 
     // Abilities
+    @Override
     public Ability ability1(){
         return ability1;
     }
+
+    @Override
     public Ability ability2(){
         return ability2;
     }
 
 
     // Roles
+    @Override
     public boolean isKiller() {
         return description.isKiller();
     }
+
+    @Override
     public boolean isSurvival() {
         return description.isSurvival();
     }
+
+    @Override
     public boolean isProtector() {
         return description.isProtector();
     }
@@ -186,29 +192,59 @@ public class Character extends Entity implements Listenable<Character.CharacterL
 
 
     // Component
+    @Override
     public HealthSystem getHealthSystem(){
         return health;
     }
+
+    @Override
     public SpeedSystem getSpeedSystem(){
         return speed;
     }
+
+    @Override
     public StaminaSystem getStaminaSystem(){
         return stamina;
     }
 
 
     // Attributes
+    @Override
     public boolean isMain(){
         return isMain;
     }
 
-    public void setStun(boolean isStunned){
-        this.isStunned = isStunned;
-    }
+    @Override
     public boolean isStunned(){
         return isStunned;
     }
 
+    @Override
+    public boolean isGhost(){
+        return isGhost;
+    }
+
+    @Override
+    public boolean isMoving() {
+        return velocity.len2() > 0.05f;
+    }
+
+    @Override
+    public boolean canMoving(){
+        return !health.isDead() && !isStunned;
+    }
+
+    @Override
+    public boolean isSprint(){
+        return isSprint;
+    }
+
+    @Override
+    public void setStun(boolean isStunned){
+        this.isStunned = isStunned;
+    }
+
+    @Override
     public void setGhost(boolean isGhost){
         this.isGhost = isGhost;
 
@@ -224,9 +260,7 @@ public class Character extends Entity implements Listenable<Character.CharacterL
         fixture.setFilterData(filter);
     }
 
-    public boolean isGhost(){
-        return isGhost;
-    }
+
 
 
     // Listeners
@@ -243,6 +277,7 @@ public class Character extends Entity implements Listenable<Character.CharacterL
 
 
     // Effects
+    @Override
     public void addEffect(Effect effectItem){
         String group = effectItem.group();
 
@@ -262,7 +297,7 @@ public class Character extends Entity implements Listenable<Character.CharacterL
             effects.removeIndex(i);
 
             for (CharacterListener listener : characterListeners){
-                listener.onEffectRemoved(effect);
+                listener.onEffectRemoved(this, effect);
             }
         }
 
@@ -271,7 +306,7 @@ public class Character extends Entity implements Listenable<Character.CharacterL
         effectItem.onApply(this);
 
         for (CharacterListener listener : characterListeners){
-            listener.onEffectAdded(effectItem);
+            listener.onEffectAdded(this, effectItem);
         }
     }
 
@@ -285,7 +320,7 @@ public class Character extends Entity implements Listenable<Character.CharacterL
             effect.update(this, deltaTime);
 
             for (CharacterListener listener : characterListeners){
-                listener.onEffectUpdate(effect, deltaTime);
+                listener.onEffectUpdate(this, effect, deltaTime);
             }
 
             if (effect.isFinished()) {
@@ -295,7 +330,7 @@ public class Character extends Entity implements Listenable<Character.CharacterL
                 effects.removeIndex(i);
 
                 for (CharacterListener listener : characterListeners){
-                    listener.onEffectRemoved(effect);
+                    listener.onEffectRemoved(this, effect);
                 }
             }
         }
@@ -303,19 +338,9 @@ public class Character extends Entity implements Listenable<Character.CharacterL
 
 
 
-    public boolean isMoving() {
-        return velocity.len2() > 0.05f;
-    }
 
-    public boolean canMoving(){
-        return !health.isDead() && !isStunned;
-    }
 
-    public boolean isSprint(){
-        return isSprint;
-    }
-
-    private boolean pushingIntoWall(float dirX, float dirY) {
+    protected boolean pushingIntoWall(float dirX, float dirY) {
         Array<Contact> contacts = playerBody.getWorld().getContactList();
 
         for (int i = 0; i < contacts.size; i++) {
@@ -391,11 +416,7 @@ public class Character extends Entity implements Listenable<Character.CharacterL
 
 
         // flip
-        float scaleX = Math.abs(animationRef.transform().scaleX());
-        float scaleY = Math.abs(animationRef.transform().scaleY());
-
-        animationRef.transform().setScaleX(isFlipX ? scaleX : -scaleX);
-        animationRef.transform().setScaleY(isFlipY ? -scaleY : scaleY);
+        animationRef.sprite().setFlip(isFlipX, isFlipY);
     }
 
 

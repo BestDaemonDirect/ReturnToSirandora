@@ -13,7 +13,7 @@
     "portrait": "LouIcon",
 
     "render": {
-        "flipX": true,
+        "flipX": false,
         "flipY": false
     },
 
@@ -25,6 +25,7 @@
 
     "soundtracks": {
         "lastTheme": "0:lms",
+        "ability1Theme": "0:lms",
         "lmsThemes": {
             "lou:fred": "lou:fred"
         }

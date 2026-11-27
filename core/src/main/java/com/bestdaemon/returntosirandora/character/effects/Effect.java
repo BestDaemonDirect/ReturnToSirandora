@@ -1,6 +1,6 @@
 package com.bestdaemon.returntosirandora.character.effects;
 
-import com.bestdaemon.returntosirandora.character.Character;
+import com.bestdaemon.returntosirandora.character.CharacterContract;
 
 public class Effect {
     protected float timer;
@@ -45,7 +45,7 @@ public class Effect {
     }
 
 
-    public void update(Character player, float deltaTime){
+    public void update(CharacterContract player, float deltaTime){
         timer -= deltaTime;
         onUpdate(player, deltaTime);
 
@@ -54,7 +54,7 @@ public class Effect {
 
     public Effect copy(){return null;}
 
-    public void onUpdate(Character player, float deltaTime){}
-    public void onApply(Character player){}
-    public void onRemove(Character player){}
+    public void onUpdate(CharacterContract player, float deltaTime){}
+    public void onApply(CharacterContract player){}
+    public void onRemove(CharacterContract player){}
 }

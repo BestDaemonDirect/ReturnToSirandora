@@ -1,6 +1,6 @@
 package com.bestdaemon.returntosirandora.character.effects.imp;
 
-import com.bestdaemon.returntosirandora.character.Character;
+import com.bestdaemon.returntosirandora.character.CharacterContract;
 import com.bestdaemon.returntosirandora.character.effects.Effect;
 
 public class StaminaModifier extends Effect {
@@ -19,13 +19,13 @@ public class StaminaModifier extends Effect {
     }
 
     @Override
-    public void onApply(Character player) {
+    public void onApply(CharacterContract player) {
         player.getStaminaSystem().getStaminaDrainMod().multiply(drain);
         player.getStaminaSystem().getStaminaRegenMod().multiply(regen);
     }
 
     @Override
-    public void onRemove(Character player) {
+    public void onRemove(CharacterContract player) {
         player.getStaminaSystem().getStaminaDrainMod().reset();
         player.getStaminaSystem().getStaminaRegenMod().reset();
     }

@@ -8,7 +8,7 @@ import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescrip
 import com.bestdaemon.returntosirandora.screens.ScreenManager;
 import games.pixscape.runtime.engine.PixscapeEngine;
 
-public class MatchSession implements Match.MatchListener{
+public class MatchSession extends Match.MatchListener{
     public enum SessionState{
         EMPTY,
         PREPARED,

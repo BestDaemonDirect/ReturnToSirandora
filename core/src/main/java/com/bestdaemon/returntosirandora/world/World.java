@@ -19,9 +19,10 @@ import games.pixscape.runtime.api.EntityRef;
 import games.pixscape.runtime.api.PixscapeAPI;
 
 
-public class World {
+public class World implements WorldContract{
 
     // Main
+    private WorldDescription description;
     private com.badlogic.gdx.physics.box2d.World physic;
     private PixscapeAPI api;
 
@@ -34,54 +35,22 @@ public class World {
     // Characters
     private final Array<Character> characters = new Array<>();
 
-    // Objects
-    private final ObjectMap<String, TileBlock> tileDict = new ObjectMap<>();
-
-    private final SpatialHash<TileBlock> staticHash = new SpatialHash<>();
 
     // Size
     private float ppm; // Pixel per Meter
-
-    private float minX = 0;
-    private float maxX = 1000;
-
-    private float minY = 0;
-    private float maxY = 1000;
-
-    private float cameraZoom = 0.3f;
     private float tileSize = 0;
 
-    // Getter
-    public float minX(){return minX;}
-    public float maxX(){return maxX;}
 
-    public float minY(){return minY;}
-    public float maxY(){return maxY;}
-
-    public float cameraZoom(){return cameraZoom;}
-
-    public float ppm(){return ppm;}
-
-    public PixscapeAPI api(){return api;}
-
-    public com.badlogic.gdx.physics.box2d.World physic(){return physic;}
 
 
     public World(WorldDescription description, PixscapeAPI api) {
         this.api = api;
         this.ppm = api.physics().pixelsPerMeter();
         this.physic = api.physics().box2dWorld();
+        this.description = description;
 
         // Create TileMap
         tileSize = description.tileSize();
-        cameraZoom = description.cameraZoom();
-
-        minX = description.minX();
-        maxX = description.maxX();
-
-        minY = description.minY();
-        maxY = description.maxY();
-
 
         createSpawnpoints();
 
@@ -133,8 +102,8 @@ public class World {
                 };
 
                 if (tileBlock != null) {
-                    staticHash.putEntity(tileBlock);
-                    tileDict.put(tileBlock.getGroup(), tileBlock);
+                    //staticHash.putEntity(tileBlock);
+                    //tileDict.put(tileBlock.getGroup(), tileBlock);
                 }
 
             }
@@ -142,14 +111,43 @@ public class World {
     }
 
 
-    // Characters
-    public void setCharacters(Array<Character> characters){
-        this.characters.clear();
-        this.characters.addAll(characters);
+    // Getter
+    @Override
+    public float ppm(){
+        return ppm;
     }
 
-    public Array<Character> characters(){
-        return characters;
+    @Override
+    public PixscapeAPI api(){
+        return api;
+    }
+
+    @Override
+    public com.badlogic.gdx.physics.box2d.World worldBox2D(){
+        return physic;
+    }
+
+    @Override
+    public WorldDescription description(){
+        return description;
+    }
+
+    @Override
+    public Array<Character> characters() {
+        return new Array<>(characters);
+    }
+
+
+
+    // Characters
+    public void addCharacter(Character character) {
+        if (!characters.contains(character, true)) {
+            characters.add(character);
+        }
+    }
+
+    public void removeCharacter(Character character) {
+        characters.removeValue(character, true);
     }
 
 

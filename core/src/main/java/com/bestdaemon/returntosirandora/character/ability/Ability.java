@@ -1,7 +1,7 @@
 package com.bestdaemon.returntosirandora.character.ability;
 
 import com.badlogic.gdx.utils.Array;
-import com.bestdaemon.returntosirandora.character.Character;
+import com.bestdaemon.returntosirandora.character.CharacterContract;
 import com.bestdaemon.returntosirandora.descriptions.characters.AbilityDescription;
 import com.bestdaemon.returntosirandora.interfaces.Listenable;
 
@@ -20,10 +20,10 @@ public class Ability implements Listenable<Ability.AbilityListener> {
     }
 
     public static class AbilityListener {
-        public void onBegin(Character player){}
-        public void onUpdate(Character player, float deltaTime){}
-        public void onEnd(Character player){}
-        public void onCoolDown(Character player, float timer){}
+        public void onBegin(CharacterContract player){}
+        public void onUpdate(CharacterContract player, float deltaTime){}
+        public void onEnd(CharacterContract player){}
+        public void onCoolDown(CharacterContract player, float timer){}
     }
 
 
@@ -70,9 +70,10 @@ public class Ability implements Listenable<Ability.AbilityListener> {
     }
 
 
-    public void apply(Character player){
+    public void apply(CharacterContract player){
         if (ablState != AbilityState.READY || player.isStunned())
             return;
+
 
         ablState = AbilityState.ACTIVE;
 
@@ -88,17 +89,17 @@ public class Ability implements Listenable<Ability.AbilityListener> {
 
 
     // public methods
-    public void onBegin(Character player){
+    public void onBegin(CharacterContract player){
     }
 
-    public void onUpdate(Character player, float deltaTime){
+    public void onUpdate(CharacterContract player, float deltaTime){
     }
 
-    public void onRemove(Character player){
+    public void onRemove(CharacterContract player){
     }
 
 
-    public void update(Character player, float deltaTime){
+    public void update(CharacterContract player, float deltaTime){
         if (ablState == AbilityState.ACTIVE){
             for (AbilityListener listener : listeners){
                 listener.onUpdate(player, deltaTime);

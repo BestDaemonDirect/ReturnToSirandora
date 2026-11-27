@@ -9,6 +9,10 @@ public class MatchMeta {
     public CharacterDescription playerDescription;
     public Array<CharacterDescription> npsDescriptions = new Array<>();
 
+    public int killersAmount = 1;
+    public int survivalsAmount = 1;
+    public int protectorsAmount = 1;
+
     public float gameTime;
 
     public MatchMeta(){}

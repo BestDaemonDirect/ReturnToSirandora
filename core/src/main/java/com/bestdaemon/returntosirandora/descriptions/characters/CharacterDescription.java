@@ -48,10 +48,10 @@ public class CharacterDescription extends Description {
     private boolean chrFlipX, chrFlipY;
 
     // Attribute
-    private float chrHealth;
-    private float chrSpeed;
-    private float chrStamina;
-    private float chrStaminaDrain, chrStaminaRegen;
+    private final float chrHealth;
+    private final float chrSpeed;
+    private final float chrStamina;
+    private final float chrStaminaDrain, chrStaminaRegen;
 
     // Types
     private CharacterClass chrClass = CharacterClass.NONE;

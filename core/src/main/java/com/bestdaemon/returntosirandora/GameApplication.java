@@ -17,7 +17,6 @@ import games.pixscape.runtime.engine.PixscapeEngine;
 
 public class GameApplication extends Game {
     public static final String GAME_VERSION = "0.1.0";
-    public static boolean DEBUG = false;
 
     private PixscapeEngine engine;
     private ScreenManager screenManager;
@@ -58,6 +57,9 @@ public class GameApplication extends Game {
         FontManager.instance.getFont(FontManager.SIZE32);
         FontManager.instance.getFont(FontManager.SIZE64);
         FontManager.instance.getFont(FontManager.SIZE128);
+
+        // Sound
+        GameAssets.instance.registerSound("test-1", Path.sound("open.wav"));
 
         // World
         GameAssets.instance.registerMusic("fallen-garden", Path.music("world/fallen-garden.ogg"));

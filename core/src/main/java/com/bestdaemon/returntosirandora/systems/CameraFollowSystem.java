@@ -4,8 +4,7 @@ import com.artemis.BaseSystem;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.MathUtils;
 
-
-import com.bestdaemon.returntosirandora.entities.Entity;
+import com.bestdaemon.returntosirandora.entities.EntityContract;
 
 public class CameraFollowSystem extends BaseSystem {
     private static final float MIN_ZOOM = 0.3f;
@@ -21,7 +20,7 @@ public class CameraFollowSystem extends BaseSystem {
     private float minBorderY;
     private float maxBorderY;
 
-    private Entity target;
+    private EntityContract target;
 
 
     public CameraFollowSystem(OrthographicCamera camera){
@@ -46,7 +45,7 @@ public class CameraFollowSystem extends BaseSystem {
     }
 
 
-    public void setTarget(Entity target){
+    public void setTarget(EntityContract target){
         this.target = target;
     }
 

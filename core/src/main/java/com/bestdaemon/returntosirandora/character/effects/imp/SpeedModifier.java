@@ -1,6 +1,6 @@
 package com.bestdaemon.returntosirandora.character.effects.imp;
 
-import com.bestdaemon.returntosirandora.character.Character;
+import com.bestdaemon.returntosirandora.character.CharacterContract;
 import com.bestdaemon.returntosirandora.character.effects.Effect;
 
 public class SpeedModifier extends Effect {
@@ -19,7 +19,7 @@ public class SpeedModifier extends Effect {
     }
 
     @Override
-    public void onApply(Character player) {
+    public void onApply(CharacterContract player) {
         if (isPositive)
             player.getSpeedSystem().getSpeedMod().increase(speed);
         else
@@ -27,7 +27,7 @@ public class SpeedModifier extends Effect {
     }
 
     @Override
-    public void onRemove(Character player) {
+    public void onRemove(CharacterContract player) {
         if (isPositive)
             player.getSpeedSystem().getSpeedMod().decrease(speed);
         else

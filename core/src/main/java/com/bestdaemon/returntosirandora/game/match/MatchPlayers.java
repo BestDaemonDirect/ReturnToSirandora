@@ -6,7 +6,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 
 import com.bestdaemon.returntosirandora.character.Character;
-import com.bestdaemon.returntosirandora.character.NpsCharacter;
+import com.bestdaemon.returntosirandora.character.AICharacter;
 import com.bestdaemon.returntosirandora.content.Characters;
 
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
@@ -86,8 +86,9 @@ public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener
         // Spawn characters
         for (CharacterDescription description : matchMeta.npsDescriptions){
 
-            Character character = new NpsCharacter(description, world);
+            Character character = new AICharacter(description, world);
             characters.add(character);
+            world.addCharacter(character);
 
             if (description.isKiller()){
                 spawn(character, killerSpawns);
@@ -112,15 +113,14 @@ public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener
 
 
         if (killer == null){
-            killer = new NpsCharacter(Characters.NULL_CHARACTER, world);
+            killer = new AICharacter(Characters.NULL_CHARACTER, world);
         }
 
         // Register all characters in the World
+        world.addCharacter(player);
+
         all.addAll(characters);
         all.addAll(player);
-
-        world.setCharacters(all);
-
     }
 
 
@@ -217,16 +217,4 @@ public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener
     public Character getKiller(){
         return killer;
     }
-
-    public Array<Character> getAll(){
-        return all;
-    }
-
-    public Array<Character> getCharacters() {
-        return characters;
-    }
-
-
-
-    
 }

@@ -1,11 +1,10 @@
 package com.bestdaemon.utils;
 
 import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.math.Vector2;
 
 public class DistanceUtils {
-    public static float between(Vector2 first, Vector2 second) {
-        return first.dst(second);
+    public static float deltaAlpha(float delta){
+        return MathUtils.clamp(delta, 0f, 1f);
     }
 
 

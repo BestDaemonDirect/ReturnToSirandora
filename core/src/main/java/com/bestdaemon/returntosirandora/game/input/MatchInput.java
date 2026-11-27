@@ -2,11 +2,11 @@ package com.bestdaemon.returntosirandora.game.input;
 
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
-import com.bestdaemon.returntosirandora.character.Character;
+import com.bestdaemon.returntosirandora.character.CharacterContract;
 import com.bestdaemon.returntosirandora.game.match.Match;
 
 public class MatchInput extends InputAdapter{
-    private final Character player;
+    private final CharacterContract player;
 
 
     public MatchInput(Match match){

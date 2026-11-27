@@ -1,9 +1,8 @@
 package com.bestdaemon.returntosirandora.character.ability.dreadmatrix;
 
-import com.bestdaemon.returntosirandora.character.Character;
+import com.bestdaemon.returntosirandora.character.CharacterContract;
 import com.bestdaemon.returntosirandora.character.ability.Ability;
 import com.bestdaemon.returntosirandora.character.effects.Effects;
-import com.bestdaemon.returntosirandora.character.effects.imp.GhostEffect;
 import com.bestdaemon.returntosirandora.descriptions.characters.AbilityDescription;
 
 public class DreadMatrixAbility2 extends Ability {
@@ -12,17 +11,17 @@ public class DreadMatrixAbility2 extends Ability {
     }
 
     @Override
-    public void onBegin(Character player) {
+    public void onBegin(CharacterContract player) {
         player.addEffect(Effects.GHOST_EFFECT.copy());
     }
 
     @Override
-    public void onUpdate(Character player, float deltaTime) {
+    public void onUpdate(CharacterContract player, float deltaTime) {
         super.onUpdate(player, deltaTime);
     }
 
     @Override
-    public void onRemove(Character player) {
+    public void onRemove(CharacterContract player) {
         super.onRemove(player);
     }
 }

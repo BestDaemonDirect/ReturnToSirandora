@@ -11,7 +11,7 @@
 "gameObjectsDir": "gameobjects",
 "scenes": {
 	"MainScene": {
-		"sceneSchemaVersion": 3,
+		"sceneSchemaVersion": 8,
 		"name": "MainScene",
 		"file": "scene1.json",
 		"defaultHudScreenId": null,
@@ -42,11 +42,11 @@
 		}
 	},
 	"castle": {
-		"sceneSchemaVersion": 3,
+		"sceneSchemaVersion": 8,
 		"name": "castle",
 		"file": "scene2.json",
 		"defaultHudScreenId": null,
-		"nextEntityStableId": 130,
+		"nextEntityStableId": 132,
 		"runtimeParticleEffectPaths": [],
 		"runtimeGameObjectIds": [],
 		"physicsEnabled": true,

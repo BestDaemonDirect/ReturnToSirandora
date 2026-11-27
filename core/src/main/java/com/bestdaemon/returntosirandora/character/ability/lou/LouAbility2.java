@@ -1,6 +1,6 @@
 package com.bestdaemon.returntosirandora.character.ability.lou;
 
-import com.bestdaemon.returntosirandora.character.Character;
+import com.bestdaemon.returntosirandora.character.CharacterContract;
 import com.bestdaemon.returntosirandora.character.ability.Ability;
 import com.bestdaemon.returntosirandora.descriptions.characters.AbilityDescription;
 
@@ -10,17 +10,17 @@ public class LouAbility2 extends Ability {
     }
 
     @Override
-    public void onBegin(Character player) {
+    public void onBegin(CharacterContract player) {
         super.onBegin(player);
     }
 
     @Override
-    public void onUpdate(Character player, float deltaTime) {
+    public void onUpdate(CharacterContract player, float deltaTime) {
         super.onUpdate(player, deltaTime);
     }
 
     @Override
-    public void onRemove(Character player) {
+    public void onRemove(CharacterContract player) {
         super.onRemove(player);
     }
 }
