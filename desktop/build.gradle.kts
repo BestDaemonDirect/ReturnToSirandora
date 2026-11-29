@@ -3,18 +3,18 @@ plugins {
     application
 }
 
-val libgdxVersion = "1.13.5"
+val gdxVersion = providers.gradleProperty("gdxVersion").get()
 
 
 dependencies {
     implementation(project(":core"))
 
-    implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:$libgdxVersion")
+    implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion")
 
-    runtimeOnly("com.badlogicgames.gdx:gdx-platform:$libgdxVersion:natives-desktop")
-    runtimeOnly("com.badlogicgames.gdx:gdx-box2d-platform:$libgdxVersion:natives-desktop")
+    runtimeOnly("com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop")
+    runtimeOnly("com.badlogicgames.gdx:gdx-box2d-platform:$gdxVersion:natives-desktop")
 
-    implementation("com.badlogicgames.gdx:gdx-freetype-platform:$libgdxVersion:natives-desktop")
+    implementation("com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop")
 }
 
 application {

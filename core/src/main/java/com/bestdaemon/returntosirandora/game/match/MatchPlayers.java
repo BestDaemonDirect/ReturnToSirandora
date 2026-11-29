@@ -42,8 +42,6 @@ public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener
     public static class MatchMakingListener {
         public void onCreated(Character player, Array<Character> characters){}
 
-        public void onProcess(Array<Character> players, float deltaTime){}
-
         public void onPlayerDead(){}
         public void onProtectorDead(){}
         public void onSurvivalDead(){}
@@ -148,10 +146,6 @@ public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener
 
 
         // Match works
-        for (MatchMakingListener listener : listeners){
-            listener.onProcess(all, deltaTime );
-        }
-
         tempSurvivals.clear();
         tempProtectors.clear();
 

@@ -9,28 +9,15 @@
     "class": "TRICKSTER",
     "rarity": "COMMON",
 
-    "icon": "LouUI",
-    "portrait": "LouIcon",
 
-    "render": {
-        "flipX": false,
-        "flipY": false
-    },
+    "flipX": false,
+    "flipY": false,
 
 
     "animations": [
         {"name":  "testIdle", "atlasName":  "chrIdleND"},
         {"name":  "testWalk", "atlasName":  "chrWalkND"}
     ],
-
-    "soundtracks": {
-        "lastTheme": "0:lms",
-        "ability1Theme": "0:lms",
-        "lmsThemes": {
-            "lou:fred": "lou:fred"
-        }
-    },
-
 
 
     "abilities": {
@@ -54,11 +41,12 @@
     },
 
 
-
     "attribute": {
         "health": 700,
         "speed": 150,
-        "stamina": 100
+        "stamina": 100,
+        "staminaRegen": 25,
+        "staminaDrain": 15
     }
 
 }

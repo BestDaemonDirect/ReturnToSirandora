@@ -16,7 +16,7 @@ import com.bestdaemon.utils.Path;
 import games.pixscape.runtime.engine.PixscapeEngine;
 
 public class GameApplication extends Game {
-    public static final String GAME_VERSION = "0.1.0";
+    /// public static final String GAME_VERSION = "0.1.0";
 
     private PixscapeEngine engine;
     private ScreenManager screenManager;
@@ -36,9 +36,6 @@ public class GameApplication extends Game {
         screenManager = new ScreenManager(this, engine);
         screenManager.showGame();
 
-
-        // If ok - print this
-        Gdx.app.log("BestDaemonEngine", "Return to Sirandora " + GAME_VERSION);
     }
 
 
@@ -63,7 +60,7 @@ public class GameApplication extends Game {
 
         // World
         GameAssets.instance.registerMusic("fallen-garden", Path.music("world/fallen-garden.ogg"));
-        GameAssets.instance.registerMusic("final-castle", Path.music("world/castle.ogg"));
+        GameAssets.instance.registerMusic("castle", Path.music("world/castle.ogg"));
 
         // Chase
         GameAssets.instance.registerMusic("dreadmatrix:chase", Path.music("chase/dreadmatrix.ogg"));
@@ -75,7 +72,7 @@ public class GameApplication extends Game {
         // Lms
         GameAssets.instance.registerMusic("hank:dreadmatrix", Path.music("chase/catch-player.ogg"));
 
-        GameAssets.instance.registerMusic("0:lms", Path.music("lps/good-luck.ogg"));
+        GameAssets.instance.registerMusic("default:lms", Path.music("lps/good-luck.ogg"));
         GameAssets.instance.registerMusic("1:lms", Path.music("lps/flower-girl.ogg"));
 
         // Spritesheet
@@ -117,13 +114,12 @@ public class GameApplication extends Game {
         GameAssets.dispose();
         FontManager.instance.dispose();
 
+        screenManager.dispose();
+
         if (engine != null) {
             engine.dispose();
         }
 
-
-        // Finally quiting
-        Gdx.app.log("BestDaemonEngine", "Exit");
     }
 
 

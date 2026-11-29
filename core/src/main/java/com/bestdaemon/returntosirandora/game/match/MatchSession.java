@@ -2,6 +2,7 @@ package com.bestdaemon.returntosirandora.game.match;
 
 
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.Timer;
 import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.content.Worlds;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
@@ -17,8 +18,10 @@ public class MatchSession extends Match.MatchListener{
     }
 
     private static final float GC_DELAY = 5f;
-    private float timerGC = 0;
+    private static long SESSION_COUNT = 1;
 
+    private long sessionId;
+    private Timer.Task finishTask;
 
     private final PixscapeEngine engine;
     private final ScreenManager screenManager;
@@ -37,7 +40,20 @@ public class MatchSession extends Match.MatchListener{
 
     @Override
     public void onFinished() {
+        if (sessionState != SessionState.ACTIVE) {
+            return;
+        }
+
         sessionState = SessionState.FINISHED;
+
+        finishTask = Timer.schedule(new Timer.Task() {
+            @Override
+            public void run() {
+                screenManager.showMenu();
+                clearSession();
+            }
+        }, GC_DELAY);
+
     }
 
     /**
@@ -51,7 +67,7 @@ public class MatchSession extends Match.MatchListener{
 
        // Preparing
         sessionContext.worldDescription = Worlds.CASTLE;
-       sessionContext.playerDescription = Characters.LOU;
+       sessionContext.playerDescription = Characters.HANK;
        sessionContext.gameTime = 300f;
 
        if (sessionContext.playerDescription.isKiller()){
@@ -69,6 +85,7 @@ public class MatchSession extends Match.MatchListener{
        }
 
         sessionState = SessionState.PREPARED;
+        sessionId = MatchSession.SESSION_COUNT++;
 
     }
 
@@ -90,7 +107,7 @@ public class MatchSession extends Match.MatchListener{
 
 
     private void addNpc(CharacterDescription.CharacterRole role, int amount){
-        Array<CharacterDescription> candidates = new Array<>(Characters.byRole(role));
+        Array<CharacterDescription> candidates = Characters.byRole(role);
         candidates.shuffle();
 
         int actualAmount = Math.min(amount, candidates.size);
@@ -108,15 +125,6 @@ public class MatchSession extends Match.MatchListener{
         if (match != null && sessionState == SessionState.ACTIVE){
             match.update(deltaTime);
         }
-
-        if (sessionState == SessionState.FINISHED){
-            timerGC += deltaTime;
-
-            if (timerGC >= GC_DELAY){
-                screenManager.showMenu();
-                clearSession();
-            }
-        }
     }
 
 
@@ -126,6 +134,11 @@ public class MatchSession extends Match.MatchListener{
     private void clearSession(){
         if (sessionState == SessionState.EMPTY){
             return;
+        }
+
+        if (finishTask != null) {
+            finishTask.cancel();
+            finishTask = null;
         }
 
         if (match != null){
@@ -139,11 +152,15 @@ public class MatchSession extends Match.MatchListener{
         sessionContext.playerDescription = null;
         sessionContext.npsDescriptions.clear();
 
-        timerGC = 0;
         sessionState = SessionState.EMPTY;
 
     }
 
+
+    /// Returns session id
+    public long sessionId(){
+        return sessionId;
+    }
 
     /// May returns Match object or null
     public Match getMatch(){

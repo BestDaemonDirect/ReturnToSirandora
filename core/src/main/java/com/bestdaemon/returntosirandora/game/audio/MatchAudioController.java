@@ -3,94 +3,84 @@ package com.bestdaemon.returntosirandora.game.audio;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 
-import com.bestdaemon.returntosirandora.GameAssets;
 import com.bestdaemon.returntosirandora.character.CharacterContract;
-import com.bestdaemon.returntosirandora.game.audio.tracks.SoundEffect;
-import com.bestdaemon.returntosirandora.game.audio.tracks.Track;
+import com.bestdaemon.returntosirandora.game.audio.staff.SoundEffect;
+import com.bestdaemon.returntosirandora.game.audio.staff.Track;
 import com.bestdaemon.returntosirandora.game.match.Match;
 import com.bestdaemon.utils.DistanceUtils;
-import com.bestdaemon.utils.Logs;
 
 
 public class MatchAudioController {
     public enum ThemeState {
-        NORMAL,
+        DEFAULT,
         LAST_PERSON,
-        SAVE_PERSON
+        SAVE_PERSON,
+        ENDING
     }
 
     public static final float SOUND_DISTANCE = 575f;
     public static final float CHASE_DISTANCE = 650f;
 
+    public static final float FADE_I = 0.35f;
+    public static final float FADE_II = 0.55f;
 
-    private CharacterContract player;
-    private CharacterContract killer;
 
-    private ThemeState currentTheme = ThemeState.NORMAL;
+    private final CharacterContract player;
+    private final CharacterContract killer;
+
+    private ThemeState currentTheme;
 
     private final Array<SoundEffect> soundEffects = new Array<>();
 
-    private final Track customTrack;
     private final Track worldTrack;
     private final Track chaseTrack;
     private final Track lastTrack;
     private final Track saveTrack;
 
     public MatchAudioController(Match match){
-
         this.player = match.getPlayers().getPlayer();
         this.killer = match.getPlayers().getKiller();
 
-        customTrack = new Track(null);
+        currentTheme = ThemeState.DEFAULT;
 
-        worldTrack = new Track(GameAssets.instance.getMusic(match.getWorld().description().worldTheme()));
-        chaseTrack = new Track(GameAssets.instance.getMusic(killer.description().chaseTheme()));
+        // Tracks
+        worldTrack = new Track(match.getWorld().description().getId());
+        chaseTrack = new Track(killer.description().getId() + ":chase");
 
-        lastTrack = new Track(GameAssets.instance.getMusic(player.description().lastTheme()));
-        saveTrack = new Track(GameAssets.instance.getMusic(player.description().saveTheme()));
+        lastTrack = Track.empty().setMusic("default:lms");
+        saveTrack = Track.empty();
+
+        if (player.isProtector()){
+            saveTrack.setMusic(player.description().getId() + ":save");
+        }
+
     }
 
-    public void reload(Match match){
-        this.player = match.getPlayers().getPlayer();
-        this.killer = match.getPlayers().getKiller();
-
-        customTrack.setMusic(null);
-
-        worldTrack.setMusic(GameAssets.instance.getMusic(match.getWorld().description().worldTheme()));
-        chaseTrack.setMusic(GameAssets.instance.getMusic(killer.description().chaseTheme()));
-
-        lastTrack.setMusic(GameAssets.instance.getMusic(player.description().lastTheme()));
-        saveTrack.setMusic(GameAssets.instance.getMusic(player.description().saveTheme()));
-    }
 
     public void setState(ThemeState themeState){
+        if (currentTheme == ThemeState.ENDING){
+            return;
+        }
+
         currentTheme = themeState;
     }
 
-    public Track lastTrack(){return lastTrack;}
-    public Track customTrack(){return customTrack;}
+    public Track lastTrack(){
+        return lastTrack;
+    }
 
     public void addSound(SoundEffect soundEffect){
         soundEffects.add(soundEffect);
     }
 
-    public void stopAll(){
-        customTrack.stop();
-        saveTrack.stop();
-        lastTrack.stop();
-        chaseTrack.stop();
-        worldTrack.stop();
-
-
-    }
 
     public void update(float deltaTime){
         float distance = player.getPosition().dst(killer.getPosition());
         float targetVolume = DistanceUtils.proximity(distance, CHASE_DISTANCE);
-        float alpha = DistanceUtils.deltaAlpha(deltaTime * 1.5f);
+        float alpha = DistanceUtils.deltaAlpha(deltaTime * 3f);
+
 
         for (int i = soundEffects.size - 1; i >= 0; i--){
-            Logs.info(soundEffects.size + "");
             SoundEffect soundEffect = soundEffects.get(i);
 
             soundEffect.play();
@@ -102,14 +92,13 @@ public class MatchAudioController {
 
             boolean canDelete = soundEffect.update(deltaTime);
             float soundDistance = player.getPosition().dst(soundEffect.source);
-            float dx = soundEffect.source.x - player.getPosition().x;
+            float soundDirx = soundEffect.source.x - player.getPosition().x;
 
 
             soundEffect.volume = DistanceUtils.proximity(soundDistance, SOUND_DISTANCE);
-            soundEffect.pan = MathUtils.clamp(dx / SOUND_DISTANCE, -1f, 1f);
+            soundEffect.pan = MathUtils.clamp(soundDirx / SOUND_DISTANCE, -1f, 1f);
 
             soundEffect.updateSound();
-
 
             if (canDelete){
                 soundEffects.removeIndex(i);
@@ -117,36 +106,29 @@ public class MatchAudioController {
         }
 
 
-        if (customTrack.getMusic() != null){
-            customTrack.play();
-            customTrack.setVolume(1f);
-            customTrack.stopOtherMusic(lastTrack.getMusic());
-            customTrack.stopOtherMusic(chaseTrack.getMusic());
-            customTrack.stopOtherMusic(saveTrack.getMusic());
-            worldTrack.stop();
+        if (currentTheme == ThemeState.ENDING) {
+            lastTrack.fadeOut(deltaTime * FADE_II, true);
+            saveTrack.fadeOut(deltaTime * FADE_II, true);
+            chaseTrack.fadeOut(deltaTime * FADE_II, true);
+            worldTrack.fadeOut(deltaTime * FADE_II, true);
 
         } else if (currentTheme == ThemeState.SAVE_PERSON && player.isProtector()){
-            saveTrack.play();
-            saveTrack.setVolume(1f);
-            saveTrack.stopOtherMusic(customTrack.getMusic());
-            saveTrack.stopOtherMusic(lastTrack.getMusic());
-            saveTrack.stopOtherMusic(chaseTrack.getMusic());
-            worldTrack.stop();
+            saveTrack.play().fadeIn(deltaTime * FADE_I);
+            lastTrack.fadeOut(deltaTime * FADE_I, true);
+            chaseTrack.fadeOut(deltaTime * FADE_I, true);
+            worldTrack.fadeOut(deltaTime * FADE_I, true);
 
         } else if (currentTheme == ThemeState.LAST_PERSON){
-            lastTrack.play();
-            lastTrack.setVolume(1f);
-            lastTrack.stopOtherMusic(customTrack.getMusic());
-            lastTrack.stopOtherMusic(saveTrack.getMusic());
-            lastTrack.stopOtherMusic(chaseTrack.getMusic());
-            worldTrack.stop();
+            lastTrack.play().fadeIn(deltaTime * FADE_I);
+            saveTrack.fadeOut(deltaTime * FADE_I, true);
+            chaseTrack.fadeOut(deltaTime * FADE_I, true);
+            worldTrack.fadeOut(deltaTime * FADE_I, true);
 
         } else {
             worldTrack.play();
             chaseTrack.play();
-            chaseTrack.stopOtherMusic(customTrack.getMusic());
-            chaseTrack.stopOtherMusic(saveTrack.getMusic());
-            chaseTrack.stopOtherMusic(lastTrack.getMusic());
+            saveTrack.fadeOut(deltaTime * FADE_I, true);
+            lastTrack.fadeOut(deltaTime * FADE_I, true);
 
             if (!player.isKiller()){
 
@@ -156,7 +138,7 @@ public class MatchAudioController {
                 chaseTrack.setVolume();
                 worldTrack.setVolume();
             } else {
-                chaseTrack.setVolume(1f);
+                chaseTrack.fadeIn(deltaTime * FADE_II);
                 worldTrack.setVolume(0f);
             }
         }

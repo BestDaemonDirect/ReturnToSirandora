@@ -30,6 +30,7 @@ public class Match {
         gameMode.addListener(new GameMode.GameModeListener(){
             @Override
             public void onEnded(GameMode gameMode) {
+                // Better call after 5 second
                 if (listener != null){
                     listener.onFinished();
                 }

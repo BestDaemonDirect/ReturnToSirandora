@@ -16,17 +16,6 @@ public class CharacterDescription extends Description {
     // TitleDescription
     private String chrTitle;
 
-    // Soundtracks
-    private String chrSaveThemeId = "saveMusicId";
-    private String chrChaseThemeId = "chaseMusicId";
-    private String chrAbility1ThemeId = "ability1MusicId";
-    private String chrAbility2ThemeId = "ability2MusicId";
-    private String chrLmsThemeId = "lastMusicId";
-
-    // icon
-    private String chrIconId;
-    private String chrPortraitId;
-
     // Skins
     private final Array<CharacterSkinDescription> chrSkins = new Array<>();
 
@@ -37,6 +26,7 @@ public class CharacterDescription extends Description {
 
     private String chrAbilityClass1;
     private String chrAbilityClass2;
+
 
     // Info
     private String chrId;
@@ -109,37 +99,13 @@ public class CharacterDescription extends Description {
         chrRarity = Utils.getEnum(jsonMeta.getStr("rarity"), CharacterRarity.class, CharacterRarity.COMMON);
 
         // Assets
-        chrPortraitId = jsonMeta.getStr("portrait");
-        chrIconId = jsonMeta.getStr("icon");
-
-
         readSkinsListDict(jsonMeta.getValue("skins"));
         readAbilities(jsonMeta.getValue("abilities"));
 
-
-        // Soundtracks
-        JsonValue soundtracksValue = jsonMeta.getValue("soundtracks");
-        if (soundtracksValue == null){
-            Logs.warning("CharacterDescription","soundtracks is empty: " + chrId);
-            soundtracksValue = new JsonValue(JsonValue.ValueType.object);
-        }
-
-        chrAbility1ThemeId = soundtracksValue.getString("ability1Theme", "ability1MusicId");
-        chrAbility2ThemeId = soundtracksValue.getString("ability2Theme", "ability2MusicId");
-        chrChaseThemeId = soundtracksValue.getString("chaseTheme", "chaseMusicId");
-        chrSaveThemeId = soundtracksValue.getString("saveTheme", "saveMusicId");
-        chrLmsThemeId = soundtracksValue.getString("lastTheme", "lastMusicId");
-
-  
         // Render
-        JsonValue renderValue = jsonMeta.getValue("render");
-        if (renderValue == null) {
-            Logs.warning("CharacterDescription", "render is empty: " + chrId);
-            renderValue = new JsonValue(JsonValue.ValueType.object);
-        }
+        chrFlipY = jsonMeta.getBool("flipX");
+        chrFlipY = jsonMeta.getBool("flipY");
 
-        chrFlipX = renderValue.getBoolean("flipX", false);
-        chrFlipY = renderValue.getBoolean("flipY", false);
 
         // Attribute
         JsonValue attrValue = jsonMeta.getValue("attribute");
@@ -233,17 +199,7 @@ public class CharacterDescription extends Description {
     public CharacterRole getRole() {return chrRole;}
     public CharacterRarity getRarity() {return chrRarity;}
 
-    // Assets
-    public String iconId(){return chrIconId;}
-    public String portraitId(){return chrPortraitId;}
 
-
-    // Soundtracks
-    public String ability1Theme(){return chrAbility1ThemeId;}
-    public String ability2Theme(){return chrAbility2ThemeId;}
-    public String chaseTheme() {return chrChaseThemeId;}
-    public String saveTheme(){return chrSaveThemeId;}
-    public String lastTheme(){ return chrLmsThemeId;}
 
     // Skins
     public Array<CharacterSkinDescription> skins() {return chrSkins;}

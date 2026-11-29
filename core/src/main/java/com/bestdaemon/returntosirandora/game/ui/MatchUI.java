@@ -161,10 +161,8 @@ public class MatchUI {
 
 
         // Player Hud
-        TextureRegion playerIconRegion = uiAtlas.findRegion(player.description().iconId());
-        if (playerIconRegion == null){
-            playerIconRegion = uiAtlas.findRegion("UnnamedUI");
-        }
+        TextureRegion playerIconRegion = uiAtlas.findRegion("UnnamedUI");
+
 
         Image playerIconImage = new Image(playerIconRegion);
 

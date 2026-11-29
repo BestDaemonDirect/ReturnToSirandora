@@ -2,16 +2,15 @@ plugins {
     java
 }
 
-val pixscapeVersion = "0.2.5"
-val libgdxVersion = "1.13.5"
+val gdxVersion = providers.gradleProperty("gdxVersion").get()
+val pixscapeVersion = providers.gradleProperty("pixscapeVersion").get()
 
 dependencies {
     // Libgdx
-    implementation("com.badlogicgames.gdx:gdx:$libgdxVersion")
-    implementation("com.badlogicgames.gdx:gdx-freetype:$libgdxVersion")
-    implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:$libgdxVersion")
-    implementation("com.badlogicgames.gdx:gdx-box2d:${libgdxVersion}")
-    runtimeOnly("com.badlogicgames.gdx:gdx-platform:$libgdxVersion:natives-desktop")
+    implementation("com.badlogicgames.gdx:gdx:$gdxVersion")
+    implementation("com.badlogicgames.gdx:gdx-freetype:$gdxVersion")
+    implementation("com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion")
+    implementation("com.badlogicgames.gdx:gdx-box2d:$gdxVersion")
 
     // Pixscape
     implementation("games.pixscape:pixscape-runtime:$pixscapeVersion")

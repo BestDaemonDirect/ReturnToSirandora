@@ -1,4 +1,4 @@
-package com.bestdaemon.returntosirandora.game.audio.tracks;
+package com.bestdaemon.returntosirandora.game.audio.staff;
 
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.math.MathUtils;

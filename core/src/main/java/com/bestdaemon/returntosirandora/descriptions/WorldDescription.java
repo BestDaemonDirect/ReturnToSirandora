@@ -6,12 +6,10 @@ import com.bestdaemon.utils.JsonUtils;
 public class WorldDescription extends Description {
     private String mapId;
 
-    private String worldThemeId = "worldMusicId";
-
-    private float minX, minY;
-    private float maxX, maxY;
-    private float tileSize;
-    private float cameraZoom;
+    private final float minX, minY;
+    private final float maxX, maxY;
+    private final float tileSize;
+    private final float cameraZoom;
 
 
     public WorldDescription() {
@@ -45,8 +43,6 @@ public class WorldDescription extends Description {
         minY = jsonMeta.getFloat("minY", 0);
         maxY = jsonMeta.getFloat("maxY", 1000);
 
-        worldThemeId = jsonMeta.getStr("worldTheme", "worldMusicId");
-
     }
 
     public float minX(){return minX;}
@@ -61,9 +57,4 @@ public class WorldDescription extends Description {
     public String getId() {
         return mapId;
     }
-
-    public String worldTheme() {
-        return worldThemeId;
-    }
-
 }
