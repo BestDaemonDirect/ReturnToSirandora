@@ -4,67 +4,43 @@ import com.bestdaemon.returntosirandora.descriptions.Description;
 
 public class AbilityDescription extends Description {
 
-    private String iconKey;
-
-
-    private final String abilityName;
-    private final String abilityDesc;
+    private String ablId;
+    private String classPath;
 
     private final float coolDown;
     private final float timeOut;
 
     public static final AbilityDescription NULL_ABILITY = new AbilityDescription();
 
-    public static final String DEFAULT_CLASS = "com.bestdaemon.returntosirandora.character.ability.Ability";
-
     public AbilityDescription(){
         super(true);
-
-        abilityName = "Null";
-        abilityDesc = "...";
 
         coolDown = 99;
         timeOut = 1;
     }
 
-    public AbilityDescription(String abilityName, String abilityDesc, String iconKey, float coolDown, float timeOut){
+    public AbilityDescription(String ablId, String classPath, float coolDown, float timeOut){
         super(false);
 
-        this.abilityName = abilityName;
-        this.abilityDesc = abilityDesc;
-
-        this.iconKey = iconKey;
+        this.ablId = ablId;
+        this.classPath = classPath;
         this.coolDown = coolDown;
         this.timeOut = timeOut;
     }
 
-
-
-    public String iconKey() {
-        return iconKey;
+    public String getId(){
+        return ablId;
     }
 
-    public String getName() {
-        return abilityName;
-    }
-    public String getDesc() {
-        return abilityDesc;
+    public String classPath(){
+        return classPath;
     }
 
     public float coolDown() {
         return coolDown;
     }
-    public float timeOut(){return timeOut;}
 
-    @Override
-    public String toString() {
-        return "<" + abilityName + ">";
+    public float timeOut(){
+        return timeOut;
     }
-
-
-    public enum AbilityType{
-        BUTTON,
-        COMBAT
-    }
-
 }

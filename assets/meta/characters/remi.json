@@ -1,55 +1,24 @@
 {
     "chrId": "remi",
 
-    "title": "Take That!",
-    "name": "Remi",
-    "desc": "remi",
-
     "type": "SURVIVAL",
     "class": "TRICKSTER",
     "rarity": "RARE",
 
-    "icon": "RemiUI",
-    "portrait": "RemiIcon",
+    "skins": [
+        {"name": "Original Remi", "cost": 250},
+        {"name": "Elegant Remi", "cost": 1500},
+        {"name": "Karate Girl Remi", "cost": 1500}
+    ],
 
-    "render": {
-        "offsetX": 32,
-        "offsetY": 2,
-
-        "width": 128,
-        "height": 128,
-
-        "flipX": true,
-        "flipY": false
-    },
+    "abilities": [],
 
 
-
-    "soundtracks": {
-        "lastTheme": "1:lms",
-    },
-
-    "abilities": {
-        "ability1": {
-            "name": "Catch me!",
-            "desc": "...",
-            "icon": "abilityRemi0",
-            "coolDown": 10
-        },
-
-        "ability2": {
-            "name": "Dirty trick",
-            "desc": "...",
-            "icon": "abilityRemi1",
-            "coolDown": 15
-        }
-    },
+    "chr.health": 900,
+    "chr.speed": 145.0,
+    "chr.stamina": 180,
+    "chr.staminaRegen": 25,
+    "chr.staminaDrain": 11.5
 
 
-   
-    "attribute": {
-        "health": 900,
-        "speed": 700,
-        "stamina": 180
-    }
 }

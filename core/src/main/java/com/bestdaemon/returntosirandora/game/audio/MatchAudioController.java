@@ -44,7 +44,7 @@ public class MatchAudioController {
         currentTheme = ThemeState.DEFAULT;
 
         // Tracks
-        worldTrack = new Track(match.getWorld().description().getId());
+        worldTrack = new Track(match.getWorld().description().musicId());
         chaseTrack = new Track(killer.description().getId() + ":chase");
 
         lastTrack = Track.empty().setMusic("default:lms");

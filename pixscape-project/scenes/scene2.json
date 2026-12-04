@@ -2,21 +2,25 @@
 "metadata": { "version": 1 },
 "componentIdentifiers": {
 	"games.pixscape.runtime.component.TiledMapLayerComponent": "TiledMapLayerComponent",
-	"games.pixscape.runtime.component.spatial.SpatialBlocksComponent": "SpatialBlocksComponent",
-	"games.pixscape.runtime.component.CustomPropertiesComponent": "CustomPropertiesComponent",
-	"games.pixscape.runtime.component.EntityIndexComponent": "EntityIndexComponent",
-	"games.pixscape.runtime.component.LayerParallaxComponent": "LayerParallaxComponent",
-	"games.pixscape.runtime.component.VisibilityComponent": "VisibilityComponent",
 	"games.pixscape.runtime.component.PixscapeTagComponent": "PixscapeTagComponent",
+	"games.pixscape.runtime.component.LayerParallaxComponent": "LayerParallaxComponent",
+	"games.pixscape.runtime.component.DimensionsComponent": "DimensionsComponent",
 	"games.pixscape.runtime.component.TiledMapComponent": "TiledMapComponent",
 	"games.pixscape.runtime.component.GameObjectComponent": "GameObjectComponent",
 	"games.pixscape.runtime.component.physics.PhysicsShapesComponent": "PhysicsShapesComponent",
-	"games.pixscape.runtime.component.TiledLayerComponent": "TiledLayerComponent",
+	"games.pixscape.runtime.component.AABBComponent": "AABBComponent",
 	"games.pixscape.runtime.component.LayerComponent": "LayerComponent",
+	"games.pixscape.runtime.component.PixscapeIdentityComponent": "PixscapeIdentityComponent",
+	"games.pixscape.runtime.component.CustomPropertiesComponent": "CustomPropertiesComponent",
+	"games.pixscape.runtime.component.EntityIndexComponent": "EntityIndexComponent",
+	"games.pixscape.runtime.component.PolygonComponent": "PolygonComponent",
+	"games.pixscape.runtime.component.VisibilityComponent": "VisibilityComponent",
+	"games.pixscape.runtime.component.TiledLayerComponent": "TiledLayerComponent",
 	"games.pixscape.runtime.component.TransformComponent": "TransformComponent",
 	"games.pixscape.runtime.component.GameObjectMemberComponent": "GameObjectMemberComponent",
-	"games.pixscape.runtime.component.PixscapeIdentityComponent": "PixscapeIdentityComponent",
 	"games.pixscape.runtime.component.physics.PhysicsBodyComponent": "PhysicsBodyComponent",
+	"games.pixscape.runtime.component.spatial.SpatialBlocksComponent": "SpatialBlocksComponent",
+	"games.pixscape.runtime.component.OrientedBoundsComponent": "OrientedBoundsComponent",
 	"games.pixscape.runtime.component.LayerNameComponent": "LayerNameComponent"
 },
 "entities": {
@@ -220,6 +224,11 @@
 					{
 						"physicsShapeId": 31,
 						"geometry": { "offsetX": 8, "offsetY": 16, "halfWidth": 8, "halfHeight": 0.05 }
+					},
+					{
+						"physicsShapeId": 32,
+						"geometry": { "offsetX": 2.642167, "offsetY": 13.70829 },
+						"categoryBits": 2
 					}
 				]
 			},
@@ -250,6 +259,41 @@
 				}
 			}
 		}
+	},
+	"13": {
+		"archetype": 15,
+		"components": {
+			"EntityIndexComponent": { "layerIndex": 1, "zIndex": 1 },
+			"GameObjectMemberComponent": { "parentStableId": 131 },
+			"PixscapeIdentityComponent": { "stableId": 132, "name": "Object Layer" },
+			"TiledMapLayerComponent": { "kind": "OBJECT" }
+		}
+	},
+	"14": {
+		"archetype": 19,
+		"components": {
+			"AABBComponent": { "minX": 228.53995, "minY": 227.75, "maxX": 313.23996, "maxY": 319.71002 },
+			"DimensionsComponent": { "width": 84.70001, "height": 91.96001 },
+			"EntityIndexComponent": { "layerIndex": 1 },
+			"GameObjectMemberComponent": { "parentStableId": 132 },
+			"OrientedBoundsComponent": { "cx": 270.88995, "cy": 273.73, "ux": 1, "vx": 0, "vy": 1, "hx": 42.350006, "hy": 45.980003 },
+			"PixscapeIdentityComponent": { "stableId": 133, "name": "Rectangle" },
+			"TransformComponent": { "x": 228.53995, "y": 227.75002 }
+		}
+	},
+	"15": {
+		"archetype": 21,
+		"components": {
+			"AABBComponent": { "minX": 351.84015, "minY": 135.29907, "maxX": 478.32184, "maxY": 311.2322 },
+			"DimensionsComponent": { "width": 126.48166, "height": 175.93314 },
+			"EntityIndexComponent": { "layerIndex": 1, "zIndex": 1 },
+			"GameObjectMemberComponent": { "parentStableId": 132 },
+			"OrientedBoundsComponent": { "cx": 415.081, "cy": 223.26564, "ux": 1, "vx": 0, "vy": 1, "hx": 63.24083, "hy": 87.96657 },
+			"PixscapeIdentityComponent": { "stableId": 134, "name": "Polygon" },
+			"PolygonComponent": {
+				"vertices": [ 382.27185, 308.37924, 448.84116, 311.2322, 478.32184, 192.35846, 386.0758, 135.29907, 351.84018, 238.00598 ]
+			}
+		}
 	}
 },
 "archetypes": {
@@ -271,6 +315,16 @@
 		"PixscapeIdentityComponent",
 		"VisibilityComponent"
 	],
+	"19": [
+		"EntityIndexComponent",
+		"TransformComponent",
+		"GameObjectMemberComponent",
+		"PixscapeIdentityComponent",
+		"DimensionsComponent",
+		"OrientedBoundsComponent",
+		"AABBComponent",
+		"VisibilityComponent"
+	],
 	"4": [
 		"EntityIndexComponent",
 		"TransformComponent",
@@ -290,6 +344,27 @@
 		"VisibilityComponent",
 		"SpatialBlocksComponent",
 		"PhysicsShapesComponent"
+	],
+	"21": [
+		"EntityIndexComponent",
+		"TransformComponent",
+		"GameObjectMemberComponent",
+		"PixscapeIdentityComponent",
+		"DimensionsComponent",
+		"OrientedBoundsComponent",
+		"AABBComponent",
+		"PolygonComponent",
+		"VisibilityComponent"
+	],
+	"15": [
+		"EntityIndexComponent",
+		"TransformComponent",
+		"TiledMapLayerComponent",
+		"GameObjectComponent",
+		"GameObjectMemberComponent",
+		"PixscapeIdentityComponent",
+		"LayerParallaxComponent",
+		"VisibilityComponent"
 	]
 }
 }

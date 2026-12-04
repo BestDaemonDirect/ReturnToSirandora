@@ -2,38 +2,47 @@ package com.bestdaemon.returntosirandora.content;
 
 import java.util.HashMap;
 
+import com.badlogic.gdx.files.FileHandle;
 import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
 import com.bestdaemon.utils.Logs;
 import com.bestdaemon.utils.Path;
 
 public class Worlds {
-    public static WorldDescription FALLEN_GARDEN;
-    public static WorldDescription CASTLE;
 
-    // Main
+    public static final WorldDescription NULL_WORLD = new WorldDescription();
+
     private static final HashMap<String, WorldDescription> WORLDS = new HashMap<>();
-    private static final WorldDescription NULL_WORLD = new WorldDescription();
 
     public static void init() {
-        FALLEN_GARDEN = register(new WorldDescription(Path.meta("maps/fallen-garden.json")));
-        CASTLE = register(new WorldDescription(Path.meta("maps/castle.json")));
+        FileHandle directory = Path.meta("maps");
+
+        if (!directory.exists() || !directory.isDirectory()) {
+            Logs.warning("Characters directory not found: " + directory.path());
+            return;
+        }
+
+        for (FileHandle file : directory.list()) {
+            if (file.isDirectory() || !file.extension().equalsIgnoreCase("json")) {
+                continue;
+            }
+
+            register(new WorldDescription(file));
+        }
     }
 
-    private static WorldDescription register(WorldDescription world) {
+    private static void register(WorldDescription world) {
         if (world.isNull()){
             Logs.warning(world + " is null! Check meta.");
-            return world;
+            return;
         }
 
         if (WORLDS.containsKey(world.getId())){
             Logs.warning(world + " already exists.");
-            return world;
+            return;
         }
 
 
         WORLDS.put(world.getId(), world);
-
-        return world;
     }
 
     public static WorldDescription get(String mapId) {

@@ -1,17 +1,18 @@
-package com.bestdaemon.returntosirandora.character.ability.lou;
+package com.bestdaemon.rtsmods.character.ability.dreadmatrix;
 
 import com.bestdaemon.returntosirandora.character.CharacterContract;
 import com.bestdaemon.returntosirandora.character.ability.Ability;
+import com.bestdaemon.returntosirandora.character.effects.Effects;
 import com.bestdaemon.returntosirandora.descriptions.characters.AbilityDescription;
 
-public class LouAbility2 extends Ability {
-    public LouAbility2(AbilityDescription description){
+public class DreadMatrixAbility2 extends Ability {
+    public DreadMatrixAbility2(AbilityDescription description){
         super(description);
     }
 
     @Override
     public void onBegin(CharacterContract player) {
-        super.onBegin(player);
+        player.addEffect(Effects.GHOST_EFFECT.copy());
     }
 
     @Override
@@ -24,4 +25,3 @@ public class LouAbility2 extends Ability {
         super.onRemove(player);
     }
 }
-

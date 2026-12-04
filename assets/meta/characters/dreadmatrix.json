@@ -1,80 +1,37 @@
 {
     "chrId": "dreadmatrix",
 
-    "title": "The Fallen Angel",
-    "name": "Dread Matrix",
-    "desc": "Mat4x4",
 
     "type": "KILLER",
     "class": "AMBUSHER",
     "rarity": "LEGENDARY",
 
-    "render": {
-        "offsetX": 32,
-        "offsetY": 2,
-
-        "width": 128,
-        "height": 128,
-
-        "flipX": true,
-        "flipY": false
-    },
-
-
-
-    "soundtracks": {
-        "chaseTheme": "dreadmatrix:chase",
-        "lastTheme": "dreadmatrix:chase",
-        "lmsThemes": {
-            "hank:dreadmatrix": "hank:dreadmatrix"
-        }
-    },
-
-    "icon": "DreadMatrixUI",
-    "portrait": "DreadMatrixIcon",
-
     "skins": [
-        {
-            "name":  "White Noise Matrix",
-            "cost": 1500
-        },
-
-        {
-            "name": "Vertex Matrix Man",
-            "cost": 3000
-        },
-        {
-            "name": "Void Matrix",
-            "cost": 500
-        }
+        {"name": "Infernal Matrix", "cost": 250},
+        {"name": "Primordial Matrix", "cost": 1500},
+        {"name": "Dread Vertex", "cost": 2500}
     ],
 
-    "abilities": {
-        "abilityClass2": "com.bestdaemon.returntosirandora.character.ability.dreadmatrix.DreadMatrixAbility2",
-        "ability1": {
-            "name": "Sinful Earth",
-            "desc": "...",
-            "icon": "abilityDreadMatrix0",
+
+    "abilities": [
+        {
+            "class": "com.bestdaemon.rtsmods.character.ability.dreadmatrix.DreadMatrixAbility1",
             "coolDown": 15,
             "timeOut": 2
         },
 
-        "ability2": {
-            "name": "No Math",
-            "desc": "...",
-            "icon": "abilityDreadMatrix1",
-            "coolDown": 30,
+        {
+            "class": "com.bestdaemon.rtsmods.character.ability.dreadmatrix.DreadMatrixAbility2",
+            "coolDown": 5,
             "timeOut": 7
         }
-    },
+    ],
 
 
-    "attribute": {
-        "chaseDistance": 1000,
-        "health": 3500,
-        "speed": 350,
-        "stamina": 150,
-        "staminaRegen": 30,
-        "staminaDrain": 25
-    }
+    "chr.health": 3500,
+    "chr.speed": 150,
+    "chr.stamina": 150,
+    "chr.staminaRegen": 30,
+    "chr.staminaDrain": 25
+
 }

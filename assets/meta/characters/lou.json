@@ -1,52 +1,38 @@
 {
     "chrId": "lou",
 
-    "title": "Smart and Fast",
-    "name": "Lou",
-    "desc": "Lou",
 
     "type": "SURVIVAL",
     "class": "TRICKSTER",
     "rarity": "COMMON",
 
-
-    "flipX": false,
-    "flipY": false,
-
-
-    "animations": [
-        {"name":  "testIdle", "atlasName":  "chrIdleND"},
-        {"name":  "testWalk", "atlasName":  "chrWalkND"}
+    "skins": [
+        {"name": "Cosinus Lou", "cost": 250},
+        {"name": "Turbo Racer Lou", "cost": 2500},
+        {"name": "Scarlet Turbo Racer Lou", "cost": 2500}
     ],
 
 
-    "abilities": {
-        "abilityClass1": "com.bestdaemon.returntosirandora.character.ability.lou.LouAbility1",
-
-        "ability1": {
-            "name": "Turbo mode",
-            "desc": "...",
-            "icon": "abilityLou0",
-            "coolDown": 8,
-            "timeOut": 5
+    "abilities": [
+        {
+            "class": "com.bestdaemon.rtsmods.character.ability.lou.LouAbility1",
+            "timeOut": 3.5,
+            "coolDown": 17.0
         },
-
-        "ability2": {
-            "name": "Ecology",
-            "desc": "...",
-            "icon": "abilityLou1",
-            "coolDown": 3,
-            "timeOut": 5
+        {
+            "class": "com.bestdaemon.rtsmods.character.ability.lou.LouAbility2",
+            "timeOut": 1,
+            "coolDown": 14
         }
-    },
+    ],
 
 
-    "attribute": {
-        "health": 700,
-        "speed": 150,
-        "stamina": 100,
-        "staminaRegen": 25,
-        "staminaDrain": 15
-    }
+
+    "chr.health": 700,
+    "chr.speed": 150,
+    "chr.stamina": 100,
+    "chr.staminaRegen": 25,
+    "chr.staminaDrain": 15
+
 
 }

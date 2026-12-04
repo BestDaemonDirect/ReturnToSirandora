@@ -9,8 +9,3 @@ Soon:
 Match better state
 
 
-
-better movement and stamina protected API for AI
-ghost mode fix
-blockMovement mode add
-

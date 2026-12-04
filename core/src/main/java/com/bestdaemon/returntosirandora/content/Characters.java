@@ -2,99 +2,48 @@ package com.bestdaemon.returntosirandora.content;
 
 import java.util.HashMap;
 
+import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 import com.bestdaemon.utils.Logs;
 import com.bestdaemon.utils.Path;
 
 public class Characters {
-        // Proto
-        public static CharacterDescription A_PROTO;
 
-        // Killers
-        public static CharacterDescription FRED;
-        public static CharacterDescription DREADMATRIX;
-        public static CharacterDescription DOLL;
-        public static CharacterDescription PERLIN;
-        public static CharacterDescription XOR;
-        public static CharacterDescription TREVOR;
-        public static CharacterDescription PROJECTILE;
-        public static CharacterDescription GILBERT;
-        public static CharacterDescription MASKY;
-        public static CharacterDescription LORD_GEOMETRICAL;
-        public static CharacterDescription LORD_FRAG;
-        public static CharacterDescription LORD_ALGOL;
-        public static CharacterDescription FRAUGSTER;
-        public static CharacterDescription NULLEAN;
-        public static CharacterDescription ULT_H;
-        public static CharacterDescription REDIS;
-        public static CharacterDescription LEX_ULTRA_MAN;
-        public static CharacterDescription MARTHA;
-
-
-        // Survivals
-        public static CharacterDescription LOU;
-        public static CharacterDescription WILL;
-        public static CharacterDescription REMI;
-        public static CharacterDescription SUMMON;
-        public static CharacterDescription LUMI;
-        public static CharacterDescription MAVEN;
-        public static CharacterDescription GRADLE;
-        public static CharacterDescription GROK;
-        public static CharacterDescription JULIAN;
-        public static CharacterDescription DJIKSTRA;
-        public static CharacterDescription OMNIREST;
-        public static CharacterDescription AMPLIY;
-        public static CharacterDescription BESTSHOT;
-        public static CharacterDescription ALLY;
-        public static CharacterDescription STEVE;
-      
-
-        // Protectors
-        public static CharacterDescription HANK;
-        public static CharacterDescription DEIMOS;
-        public static CharacterDescription ROSEMARY;
-        public static CharacterDescription SYLVESTR;
-        public static CharacterDescription GOCHAWADEN;
-        public static CharacterDescription RICOH;
-        public static CharacterDescription GOODWIN;
-        public static CharacterDescription DESERTER;
-        public static CharacterDescription MAGICMAG;
-
-        // Main
         public static final CharacterDescription NULL_CHARACTER = new CharacterDescription();
+
         private static final HashMap<String, CharacterDescription> CHARACTERS = new HashMap<>();
 
         public static void init() {
-                A_PROTO = register(new CharacterDescription(Path.meta("characters/Aproto.json")));
+                FileHandle directory = Path.meta("characters");
 
-                FRED = register(new CharacterDescription(Path.meta("characters/fred.json")));
-                DREADMATRIX = register(new CharacterDescription(Path.meta("characters/dreadmatrix.json")));
+                if (!directory.exists() || !directory.isDirectory()) {
+                        Logs.warning("Characters directory not found: " + directory.path());
+                        return;
+                }
 
-                LOU = register(new CharacterDescription(Path.meta("characters/lou.json")));
-                WILL = register(new CharacterDescription(Path.meta("characters/will.json")));
-                REMI = register(new CharacterDescription(Path.meta("characters/remi.json")));
-                SUMMON = register(new CharacterDescription(Path.meta("characters/summon.json")));
+                for (FileHandle file : directory.list()) {
+                        if (file.isDirectory() || !file.extension().equalsIgnoreCase("json")) {
+                                continue;
+                        }
 
-                HANK = register(new CharacterDescription(Path.meta("characters/hank.json")));
-
-                
+                        register(new CharacterDescription(file));
+                }
 
         }
 
-        private static CharacterDescription register(CharacterDescription character) {
+        private static void register(CharacterDescription character) {
                 if (character.isNull()) {
-                        Logs.warning(character.getName() + " is NULL, check metadata.");
-                        return character;
+                        Logs.warning("Character Null, check metadata.");
+                        return;
                 }
 
                 if (CHARACTERS.containsKey(character.getId())) {
                         Logs.warning(character.getId() + " already exists");
-                        return character;
+                        return;
                 }
 
                 CHARACTERS.put(character.getId(), character);
-                return character;
         }
 
 

@@ -1,54 +1,22 @@
 {
     "chrId": "will",
 
-    "title": "Like a Wind",
-    "name": "Will",
-    "desc": "Will",
-
     "type": "SURVIVAL",
     "class": "TRICKSTER",
     "rarity": "RARE",
 
-    "icon": "WillUI",
-    "portrait": "WillIcon",
+    "skins": [
+        {"name": "Wandered Will", "cost": 250},
+        {"name": "Ill", "cost": 1500},
+        {"name": "Gill", "cost": 1500}
+    ],
 
-    "render": {
-        "offsetX": 32,
-        "offsetY": 2,
+    "abilities": [],
 
-        "width": 128,
-        "height": 128,
+    "chr.health": 1200,
+    "chr.speed": 145.5,
+    "chr.stamina": 200,
+    "chr.staminaRegen": 25,
+    "chr.staminaDrain": 35
 
-        "flipX": true,
-        "flipY": false
-    },
-
-    "iconUI": "chrRayan",
-
-    "soundtracks": {
-        "lastTheme": "0:lms",
-        "lmsThemes": {}
-    },
-
-    "abilities": {
-        "ability1": {
-            "name": "Go on!",
-            "desc": "...",
-            "icon": "abilityWill0",
-            "coolDown": 17
-        },
-        "ability2": {
-            "name": "Go sparky!",
-            "desc": "...",
-            "icon": "abilityWill1",
-            "coolDown": 15
-        }
-    },
-
-
-    "attribute": {
-        "health": 1200,
-        "speed": 300,
-        "stamina": 200
-    }
 }

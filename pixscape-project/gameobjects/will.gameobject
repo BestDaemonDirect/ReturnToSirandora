@@ -70,8 +70,8 @@
 				"friction": 0,
 				"restitution": 0,
 				"sensor": false,
-				"categoryBits": 2,
-				"maskBits": 1,
+				"categoryBits": 4,
+				"maskBits": 3,
 				"groupIndex": 0,
 				"enabled": true
 			}
@@ -135,7 +135,7 @@
 			"fps": 12,
 			"playing": true,
 			"loop": true,
-			"stateTime": 7756.996965073515,
+			"stateTime": 8548.02653754945,
 			"frame": 0,
 			"currentClip": "default"
 		},

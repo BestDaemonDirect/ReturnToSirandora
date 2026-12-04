@@ -3,25 +3,25 @@ size: 448, 448
 format: RGBA8888
 filter: Nearest, Nearest
 repeat: none
-RemiUI
+remiUI
     xy: 0, 256
     size: 48, 48
-WillUI
+willUI
     xy: 48, 256
     size: 48, 48
-LouUI
+louUI
     xy: 96, 256
     size: 48, 48
-SummonUI
+summonUI
     xy: 144, 256
     size: 48, 48
-HankUI
+hankUI
     xy: 0, 304
     size: 48, 48
-DreadMatrixUI
+dreadmatrixUI
     xy: 48, 304
     size: 48, 48
-FredUI
+fredUI
     xy: 96, 304
     size: 48, 48
 UnnamedUI
@@ -117,46 +117,46 @@ abilityUndefined
 abilityBorder
     xy: 192, 0
     size: 64, 64
-abilityDreadMatrix0
+dreadmatrixA0
     xy: 0, 0
     size: 64, 64
-abilityDreadMatrix1
+dreadmatrixA1
     xy: 64, 0
     size: 64, 64
-abilityRemi0
+remiA0
     xy: 384, 64
     size: 64, 64
-abilityRemi1
+remiA1
     xy: 384, 64
     size: 64, 64
-abilityWill0
+willA0
     xy: 256, 64
     size: 64, 64
-abilityWill1
+willA1
     xy: 320, 64
     size: 64, 64
-abilityHank0
+hankA0
     xy: 128, 64
     size: 64, 64
-abilityHank1
+hankA1
     xy: 192, 64
     size: 64, 64
-abilityLou0
+louA0
     xy: 256, 0
     size: 64, 64
-abilityLou1
+louA1
     xy: 320, 0
     size: 64, 64
-abilityFred0
+fredA0
     xy: 0, 64
     size: 64, 64
-abilityFred1
+fredA1
     xy: 64, 64
     size: 64, 64
-abilitySummon0
+summonA0
     xy: 384, 0
     size: 64, 64
-abilitySummon1
+summonA1
     xy: 384, 0
     size: 64, 64
 EffectSpeed

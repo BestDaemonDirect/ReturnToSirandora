@@ -1,4 +1,4 @@
-package com.bestdaemon.returntosirandora.character.ability.dreadmatrix;
+package com.bestdaemon.rtsmods.character.ability.dreadmatrix;
 
 import com.bestdaemon.returntosirandora.character.CharacterContract;
 import com.bestdaemon.returntosirandora.character.ability.Ability;
@@ -8,6 +8,8 @@ public class DreadMatrixAbility1 extends Ability {
     public DreadMatrixAbility1(AbilityDescription description){
         super(description);
     }
+
+
 
     @Override
     public void onBegin(CharacterContract player) {

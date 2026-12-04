@@ -148,7 +148,7 @@ public class MatchUI {
         this.match = match;
         this.camera = camera;
 
-        Character player = (Character) match.getPlayers().getPlayer();
+        Character player = match.getPlayers().getPlayer();
 
         TextureAtlas uiAtlas = GameAssets.instance.getAtlas("ui");
 
@@ -161,7 +161,11 @@ public class MatchUI {
 
 
         // Player Hud
-        TextureRegion playerIconRegion = uiAtlas.findRegion("UnnamedUI");
+        TextureRegion playerIconRegion = uiAtlas.findRegion(player.description().getId() + "UI");
+        if (playerIconRegion == null){
+            playerIconRegion = uiAtlas.findRegion("UnnamedUI");
+        }
+
 
 
         Image playerIconImage = new Image(playerIconRegion);

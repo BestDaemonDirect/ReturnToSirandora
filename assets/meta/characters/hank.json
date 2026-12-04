@@ -1,59 +1,21 @@
 {
     "chrId": "hank",
 
-    "title": "Big Friend",
-    "name": "Hank",
-    "desc": "hank",
-
     "type": "PROTECTOR",
     "class": "TANK",
     "rarity": "COMMON",
 
-    "icon": "HankUI",
-    "portrait": "HankIcon",
+    "skins": [
+        {"name": "Tan Hank", "cost": 250}
+    ],
 
-    "render": {
-        "offsetX": 32,
-        "offsetY": 2,
-
-        "width": 128,
-        "height": 128,
-
-        "flipX": true,
-        "flipY": false
-    },
-
-    "soundtracks": {
-        "saveTheme": "hank:save",
-        "lastTheme": "0:lms",
-        "lmsThemes": {
-            "hank:dreadmatrix": "hank:dreadmatrix"
-        }
-    },
+    "abilities": [],
 
 
+    "chr.health": 3200,
+    "chr.speed": 120,
+    "chr.stamina": 500,
+    "chr.staminaRegen": 45,
+    "chr.staminaDrain": 45
 
-    "abilities": {
-        "ability1": {
-            "name": "Come on!!!",
-            "desc": "...",
-            "icon": "abilityHank0",
-            "coolDown": 15
-        },
-
-        "ability2": {
-            "name": "Bodyguard",
-            "desc": "...",
-            "icon": "abilityHank1",
-            "coolDown": 25
-        }
-    },
-
-
-
-    "attribute": {
-        "health": 3200,
-        "speed": 450,
-        "stamina": 500
-    }
 }

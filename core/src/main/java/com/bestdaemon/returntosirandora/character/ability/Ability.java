@@ -21,9 +21,9 @@ public class Ability implements Listenable<Ability.AbilityListener> {
 
     public static class AbilityListener {
         public void onBegin(CharacterContract player){}
-        public void onUpdate(CharacterContract player, float deltaTime){}
+        public void onUpdate(CharacterContract player, float timeOutTimer){}
         public void onEnd(CharacterContract player){}
-        public void onCoolDown(CharacterContract player, float timer){}
+        public void onCoolDown(CharacterContract player, float coolDownTimer){}
     }
 
 
@@ -40,16 +40,6 @@ public class Ability implements Listenable<Ability.AbilityListener> {
 
     protected Array<AbilityListener> listeners = new Array<>();
 
-    public static Ability createAbility(AbilityDescription description, String className){
-        try{
-            Class<?> clazz = Class.forName(className);
-
-            return (Ability) clazz.getDeclaredConstructor(AbilityDescription.class).newInstance(description);
-        } catch(Exception exc){
-            throw new RuntimeException("Failed to load Ability: " + className, exc);
-        }
-    }
-
 
     public Ability(AbilityDescription description){
         this.description = description;
@@ -59,20 +49,12 @@ public class Ability implements Listenable<Ability.AbilityListener> {
 
     }
 
-    @Override
-    public void addListener(AbilityListener listener){
-        listeners.add(listener);
-    }
-
-    @Override
-    public void removeListener(AbilityListener listener){
-        listeners.removeValue(listener, true);
-    }
 
 
     public void apply(CharacterContract player){
-        if (ablState != AbilityState.READY || player.isStunned())
+        if (ablState != AbilityState.READY){
             return;
+        }
 
 
         ablState = AbilityState.ACTIVE;
@@ -89,20 +71,15 @@ public class Ability implements Listenable<Ability.AbilityListener> {
 
 
     // public methods
-    public void onBegin(CharacterContract player){
-    }
-
-    public void onUpdate(CharacterContract player, float deltaTime){
-    }
-
-    public void onRemove(CharacterContract player){
-    }
+    public void onBegin(CharacterContract player){}
+    public void onUpdate(CharacterContract player, float deltaTime){}
+    public void onRemove(CharacterContract player){}
 
 
     public void update(CharacterContract player, float deltaTime){
         if (ablState == AbilityState.ACTIVE){
             for (AbilityListener listener : listeners){
-                listener.onUpdate(player, deltaTime);
+                listener.onUpdate(player, ablTimeOutTimer);
             }
 
             ablTimeOutTimer -= deltaTime;
@@ -160,6 +137,14 @@ public class Ability implements Listenable<Ability.AbilityListener> {
         return ablState == AbilityState.COOLDOWN;
     }
 
+    public boolean isReady(){
+        return ablState == AbilityState.READY;
+    }
+
+    public boolean isEnded(){
+        return ablState == AbilityState.END;
+    }
+
     public AbilityDescription description(){
         return description;
     }
@@ -167,9 +152,15 @@ public class Ability implements Listenable<Ability.AbilityListener> {
     public float coolDownTimer(){return ablCoolDownTimer;}
     public float timeOutTimer(){return ablTimeOutTimer;}
 
-    public float coolDown(){
-        return coolDown;
+
+    @Override
+    public void addListener(AbilityListener listener){
+        listeners.add(listener);
     }
-    public float timeOut(){return timeOut;}
+
+    @Override
+    public void removeListener(AbilityListener listener){
+        listeners.removeValue(listener, true);
+    }
 
 }

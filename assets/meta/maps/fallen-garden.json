@@ -1,6 +1,11 @@
 {
     "mapId": "fallen-garden",
-    "tmx": "test.tmx",
-    "worldTheme": "world/fallen-garden"
+    "cameraZoom": 0.35,
+
+    "minX": 0,
+    "maxX": 1600,
+
+    "minY": 0,
+    "maxY": 1600
 
 }

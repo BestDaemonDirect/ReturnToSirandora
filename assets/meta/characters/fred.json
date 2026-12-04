@@ -1,69 +1,26 @@
 {
     "chrId": "fred",
 
-    "title": "Bloodlust",
-    "name": "Fred",
-    "desc": "Bloodman",
-
     "type": "KILLER",
     "class": "ASSASIN",
     "rarity": "COMMON",
 
-    "render": {
-        "offsetX": 32,
-        "offsetY": 2,
-
-        "width": 128,
-        "height": 128,
-
-        "flipX": true,
-        "flipY": false
-    },
-
-    "soundtracks": {
-        "chaseTheme": "fred:chase",
-        "lastTheme": "fred:chase",
-        "lmsThemes": {
-            "lou:fred": "lou:fred"
-        }
-    },
-
-    "icon": "FredUI",
-    "portrait": "FredIcon",
 
     "skins": [
-        {
-            "name": "Bloodsucker Fred",
-            "cost": 1500
-        },
-        {
-            "name": "Corazon Fred",
-            "cost": 3000
-        }
+        {"name": "Partygoer Fred", "cost": 1500},
+        {"name": "Bloody Fred", "cost": 1500}
     ],
 
-    "abilities": {
-        "ability1": {
-            "name": "Fear and Trembling",
-            "desc": "...",
-            "icon": "abilityFred0",
-            "coolDown": 20
-        },
-
-        "ability2": {
-            "name": "Bloodbending style",
-            "desc": "...",
-            "icon": "abilityFred1",
-            "coolDown": 25
-        }
-    },
 
 
+    "abilities": [],
 
-    "attribute": {
-        "chaseDistance": 300,
-        "health": 3000,
-        "speed": 130,
-        "stamina": 200
-    }
+
+    "chr.health": 3000,
+    "chr.speed": 130,
+    "chr.stamina": 200,
+    "chr.staminaRegen": 25,
+    "chr.staminaDrain": 15
+
+
 }

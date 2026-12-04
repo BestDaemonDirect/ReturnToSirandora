@@ -2,11 +2,11 @@ package com.bestdaemon.returntosirandora.game.input;
 
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
-import com.bestdaemon.returntosirandora.character.CharacterContract;
+import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.game.match.Match;
 
 public class MatchInput extends InputAdapter{
-    private final CharacterContract player;
+    private final Character player;
 
 
     public MatchInput(Match match){
@@ -15,18 +15,23 @@ public class MatchInput extends InputAdapter{
 
     @Override
     public boolean keyDown(int keycode) {
-        if (player.getHealthSystem().isLost())
-            return false;
-
-        // Ability 1
-        if (keycode == Input.Keys.Q && !player.ability2().isWorking() && player.ability1().isButton()){
-            player.ability1().apply(player);
+        if (keycode == Input.Keys.NUM_1 && player.abilityManager().canApply(0)){
+            player.abilityManager().apply(0);
             return true;
         }
 
-        // Ability 2
-        else if (keycode == Input.Keys.E && !player.ability1().isWorking() && player.ability2().isButton()){
-            player.ability2().apply(player);
+        else if (keycode == Input.Keys.NUM_2 && player.abilityManager().canApply(1)){
+            player.abilityManager().apply(1);
+            return true;
+        }
+
+        else if (keycode == Input.Keys.NUM_3 && player.abilityManager().canApply(2)){
+            player.abilityManager().apply(2);
+            return true;
+        }
+
+        else if (keycode == Input.Keys.NUM_4 && player.abilityManager().canApply(3)){
+            player.abilityManager().apply(3);
             return true;
         }
 

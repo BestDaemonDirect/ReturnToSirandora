@@ -6,6 +6,7 @@ public interface EntityContract {
     float getX();
     float getY();
 
+    Vector2 getVelocity();
     Vector2 getPosition();
     void setPosition(Vector2 position);
 }

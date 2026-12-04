@@ -94,13 +94,13 @@ public class Joystick extends Table implements Styleable<Joystick.JoystickStyle>
     @Override
     public void draw(Batch batch, float parentAlpha) {
         if (style.background != null){
-            batch.setColor(1, 1, 1, style.backgroundAlpha);
+            batch.setColor(1, 1, 1, style.backgroundAlpha * parentAlpha);
 
             style.background.draw(batch, getX(), getY(), getWidth(), getHeight());
         }
 
         if (style.knob != null) {
-            batch.setColor(1, 1, 1, style.knobAlpha);
+            batch.setColor(1, 1, 1, style.knobAlpha * parentAlpha);
 
             float knobWidth = getWidth() / 2.4f;
             float knobHeight = getHeight() / 2.4f;

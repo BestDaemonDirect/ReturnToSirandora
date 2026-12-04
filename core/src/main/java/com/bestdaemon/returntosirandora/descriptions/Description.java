@@ -3,7 +3,7 @@ package com.bestdaemon.returntosirandora.descriptions;
 
 
 public abstract class Description {
-    protected boolean isNull = false;
+    protected boolean isNull;
 
     public Description(){
         isNull = true;

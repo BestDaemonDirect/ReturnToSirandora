@@ -21,16 +21,16 @@ public class SpeedModifier extends Effect {
     @Override
     public void onApply(CharacterContract player) {
         if (isPositive)
-            player.getSpeedSystem().getSpeedMod().increase(speed);
+            player.speedMod().increase(speed);
         else
-            player.getSpeedSystem().getSpeedMod().decrease(speed);
+            player.speedMod().decrease(speed);
     }
 
     @Override
     public void onRemove(CharacterContract player) {
         if (isPositive)
-            player.getSpeedSystem().getSpeedMod().decrease(speed);
+            player.speedMod().decrease(speed);
         else
-            player.getSpeedSystem().getSpeedMod().increase(speed);
+            player.speedMod().increase(speed);
     }
 }

@@ -9,9 +9,6 @@ import com.badlogic.gdx.utils.ObjectMap;
 
 
 import com.bestdaemon.returntosirandora.descriptions.WorldDescription;
-import com.bestdaemon.returntosirandora.entities.tiles.FastTile;
-import com.bestdaemon.returntosirandora.entities.tiles.SlowTile;
-import com.bestdaemon.returntosirandora.entities.tiles.TileBlock;
 import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.utils.Logs;
 
@@ -26,7 +23,6 @@ public class World implements WorldContract{
     private com.badlogic.gdx.physics.box2d.World physic;
     private PixscapeAPI api;
 
-
     // Spawn points
     private final Array<Vector2> protectorSpawns = new Array<>();
     private final Array<Vector2> survivalSpawns = new Array<>();
@@ -35,22 +31,14 @@ public class World implements WorldContract{
     // Characters
     private final Array<Character> characters = new Array<>();
 
-
     // Size
     private float ppm; // Pixel per Meter
-    private float tileSize = 0;
-
-
-
 
     public World(WorldDescription description, PixscapeAPI api) {
         this.api = api;
         this.ppm = api.physics().pixelsPerMeter();
         this.physic = api.physics().box2dWorld();
         this.description = description;
-
-        // Create TileMap
-        tileSize = description.tileSize();
 
         createSpawnpoints();
 
@@ -69,46 +57,6 @@ public class World implements WorldContract{
         }
     }
 
-
-
-    /// Get Tiles
-    private void createTiles() {
-
-        TiledMapTileLayer layer = null;
-
-        if (layer == null) return;
-
-        for (int x = 0; x < layer.getWidth(); x++) {
-            for (int y = 0; y < layer.getHeight(); y++) {
-                TiledMapTileLayer.Cell cell = layer.getCell(x, y);
-
-                if (cell == null)
-                    continue;
-
-                TiledMapTile tile = cell.getTile();
-
-                if (tile == null)
-                    continue;
-
-                // Make Tile
-                MapProperties properties = tile.getProperties();
-
-                String blockType = properties.get("blockType", "null", String.class);
-
-                TileBlock tileBlock = switch (blockType) {
-                    case "fast" -> new FastTile(x * tileSize, y * tileSize, tileSize, tileSize);
-                    case "slow" -> new SlowTile(x * tileSize, y * tileSize, tileSize, tileSize);
-                    default -> null;
-                };
-
-                if (tileBlock != null) {
-                    //staticHash.putEntity(tileBlock);
-                    //tileDict.put(tileBlock.getGroup(), tileBlock);
-                }
-
-            }
-        }
-    }
 
 
     // Getter

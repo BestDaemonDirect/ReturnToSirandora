@@ -3,6 +3,7 @@ package com.bestdaemon.returntosirandora.character.systems;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
+import com.bestdaemon.returntosirandora.character.CharacterSettings;
 import com.bestdaemon.returntosirandora.interfaces.Listenable;
 
 public class HealthSystem implements Listenable<HealthSystem.HealthListener> {
@@ -18,12 +19,7 @@ public class HealthSystem implements Listenable<HealthSystem.HealthListener> {
 
         public void onDamageHit(float damage){}
         public void onHealing(float heal){}
-        public void onReturn(){}
     }
-
-    // attr
-    public static final float LOW_HP_SPEED = 0.55f;
-
     private float health;
     private final float healthMax;
     private boolean isInvincible;
@@ -79,16 +75,6 @@ public class HealthSystem implements Listenable<HealthSystem.HealthListener> {
         health = MathUtils.clamp(amount, 0, healthMax);
     }
 
-    public void returnToLive(float health){
-        currentState = State.NORMAL;
-
-        this.health = health;
-
-        for (HealthListener listener : listeners){
-            listener.onReturn();
-        }
-    }
-
 
     public void damage(float amount){
         if (isLost() || isInvincible) return;
@@ -115,7 +101,7 @@ public class HealthSystem implements Listenable<HealthSystem.HealthListener> {
         float speed = 1f;
 
         if (currentState == State.LOW_HEALTH){
-            speed *= LOW_HP_SPEED;
+            speed *= CharacterSettings.LOW_HP_MULTIPLIER;
         }
 
         return speed;

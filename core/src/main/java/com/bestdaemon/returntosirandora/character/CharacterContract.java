@@ -1,18 +1,18 @@
 package com.bestdaemon.returntosirandora.character;
 
-import com.bestdaemon.returntosirandora.character.ability.Ability;
 import com.bestdaemon.returntosirandora.character.effects.Effect;
 import com.bestdaemon.returntosirandora.character.systems.HealthSystem;
-import com.bestdaemon.returntosirandora.character.systems.SpeedSystem;
+import com.bestdaemon.returntosirandora.character.systems.PercentSystem;
 import com.bestdaemon.returntosirandora.character.systems.StaminaSystem;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 import com.bestdaemon.returntosirandora.entities.EntityContract;
+import com.bestdaemon.returntosirandora.graphics.CharacterView;
+import com.bestdaemon.returntosirandora.world.WorldContract;
 
 public interface CharacterContract extends EntityContract {
-    void setAnim(String animName);
-    void setAnim(String animName, boolean ignoreAnim);
-
     CharacterDescription description();
+    WorldContract world();
+    CharacterView view();
 
     boolean isKiller();
     boolean isSurvival();
@@ -25,15 +25,19 @@ public interface CharacterContract extends EntityContract {
     boolean isMoving();
     boolean canMoving();
 
+    float speed();
+    float currentSpeed();
+    PercentSystem speedMod();
+
+    void stop();
+    void move(float x, float y);
+    void sprint(boolean isShift);
+
     void setStun(boolean isStunned);
     void setGhost(boolean isGhost);
 
     void addEffect(Effect effect);
 
     HealthSystem getHealthSystem();
-    SpeedSystem getSpeedSystem();
     StaminaSystem getStaminaSystem();
-
-    Ability ability1();
-    Ability ability2();
 }

@@ -7,70 +7,42 @@ import com.badlogic.gdx.utils.JsonValue;
 
 import com.bestdaemon.returntosirandora.descriptions.Description;
 import com.bestdaemon.utils.JsonUtils;
-import com.bestdaemon.utils.Logs;
 import com.bestdaemon.utils.Utils;
 
 
 public class CharacterDescription extends Description {
 
-    // TitleDescription
-    private String chrTitle;
-
     // Skins
     private final Array<CharacterSkinDescription> chrSkins = new Array<>();
 
-
     // Ability
-    private AbilityDescription chrAbility1 = AbilityDescription.NULL_ABILITY;
-    private AbilityDescription chrAbility2 = AbilityDescription.NULL_ABILITY;
-
-    private String chrAbilityClass1;
-    private String chrAbilityClass2;
-
+    private final Array<AbilityDescription> chrAbilities = new Array<>();
 
     // Info
     private String chrId;
-    private String chrName;
-    private String chrDesc;
-
-
-    // Render
-    private boolean chrFlipX, chrFlipY;
 
     // Attribute
     private final float chrHealth;
     private final float chrSpeed;
     private final float chrStamina;
-    private final float chrStaminaDrain, chrStaminaRegen;
+    private final float chrStaminaDrain;
+    private final float chrStaminaRegen;
 
     // Types
     private CharacterClass chrClass = CharacterClass.NONE;
     private CharacterRole chrRole = CharacterRole.NONE;
-    private CharacterRarity chrRarity = CharacterRarity.COMMON;
+    private CharacterRarity chrRarity = CharacterRarity.DEFAULT;
 
     public CharacterDescription() {
         super(true);
-
-        chrName = "Null Character";
-        chrDesc = "...";
 
         chrHealth = 100;
         chrSpeed = 100;
         chrStamina = 100;
         chrStaminaDrain = 25;
         chrStaminaRegen = 15;
-
     }
 
-    public CharacterDescription(String stubId) {
-        this();
-
-        isNull = false;
-
-        chrId = stubId;
-        chrName = chrDesc = stubId.toUpperCase();
-
-    }
 
     public CharacterDescription(FileHandle jsonMetaPath) {
         super(false);
@@ -80,54 +52,37 @@ public class CharacterDescription extends Description {
         // Basic
         chrId = jsonMeta.getStr("chrId");
 
-        // If null then null!
         if (chrId == null){
             isNull = true;
-
         }
 
-        // TitleDescription
-        chrTitle = jsonMeta.getStr("title");
-
-        // Names
-        chrName = jsonMeta.getStr("name", chrId);
-        chrDesc = jsonMeta.getStr("desc");
 
         // Role - Class - Rarity
         chrRole = Utils.getEnum(jsonMeta.getStr("type"), CharacterRole.class, CharacterRole.NONE);
         chrClass = Utils.getEnum(jsonMeta.getStr("class"), CharacterClass.class, CharacterClass.NONE);
-        chrRarity = Utils.getEnum(jsonMeta.getStr("rarity"), CharacterRarity.class, CharacterRarity.COMMON);
+        chrRarity = Utils.getEnum(jsonMeta.getStr("rarity"), CharacterRarity.class, CharacterRarity.DEFAULT);
 
         // Assets
-        readSkinsListDict(jsonMeta.getValue("skins"));
-        readAbilities(jsonMeta.getValue("abilities"));
-
-        // Render
-        chrFlipY = jsonMeta.getBool("flipX");
-        chrFlipY = jsonMeta.getBool("flipY");
+        createAbilities(jsonMeta.getValue("abilities"));
 
 
         // Attribute
-        JsonValue attrValue = jsonMeta.getValue("attribute");
-        if (attrValue == null) {
-            Logs.warning("CharacterDescription","attribute is empty: " + chrId);
-            attrValue = new JsonValue(JsonValue.ValueType.object);
-        }
-
-        chrHealth = attrValue.getInt("health", 1000);
-        chrSpeed = attrValue.getFloat("speed", 100);
-        chrStamina = attrValue.getInt("stamina", 100);
-        chrStaminaDrain = attrValue.getInt("staminaDrain", 25);
-        chrStaminaRegen = attrValue.getInt("staminaRegen", 15);
+        chrHealth = jsonMeta.getInt("chr.health", 1000);
+        chrSpeed = jsonMeta.getFloat("chr.speed", 100);
+        chrStamina = jsonMeta.getInt("chr.stamina", 100);
+        chrStaminaDrain = jsonMeta.getInt("chr.staminaDrain", 25);
+        chrStaminaRegen = jsonMeta.getInt("chr.staminaRegen", 15);
 
     }
 
 
 
     // Skins
+    /**
     private void readSkinsListDict(JsonValue value){
-        if (value == null || !value.isArray()) return;
-
+        if (value == null || !value.isArray() || isNull){
+            return;
+        }
 
         for (JsonValue skins : value){
             if (!skins.isObject())
@@ -138,35 +93,31 @@ public class CharacterDescription extends Description {
 
             chrSkins.add(new CharacterSkinDescription(name, "none", cost));
         }
-    }
+    }*/
 
     // Abilities
-    private void readAbilities(JsonValue value) {
-        if (value == null || !value.isObject()) return;
-
-
-        chrAbility1 = readAbility(value.get("ability1"));
-        chrAbility2 = readAbility(value.get("ability2"));
-
-        chrAbilityClass1 = value.getString("abilityClass1", AbilityDescription.DEFAULT_CLASS);
-        chrAbilityClass2 = value.getString("abilityClass2", AbilityDescription.DEFAULT_CLASS);
-    }
-
-    private AbilityDescription readAbility(JsonValue ability) {
-        if (ability == null || !ability.isObject()) {
-            return AbilityDescription.NULL_ABILITY;
+    private void createAbilities(JsonValue abilities){
+        if (abilities == null || !abilities.isArray() || isNull){
+            return;
         }
 
-        String name = ability.getString("name", "Unnamed");
-        String desc = ability.getString("desc", null);
-        String iconKey = ability.getString("icon", null);
-        float coolDown = ability.getFloat("coolDown", 99);
-        float timeOut = ability.getFloat("timeOut", 1);
+        int counter = 0;
 
-        return new AbilityDescription(name, desc, iconKey, coolDown, timeOut);
+        for (JsonValue ability : abilities){
+            if (!ability.isObject()) continue;
+
+            counter++;
+
+            String ablId = chrId + counter;
+            String classPath = ability.getString("class", null);
+
+            float timeOut = ability.getFloat("timeOut", 1f);
+            float coolDown = ability.getFloat("coolDown", 99f);
+
+            chrAbilities.add(new AbilityDescription(ablId, classPath, coolDown, timeOut));
+
+        }
     }
-
-
 
 
     // Roles
@@ -175,16 +126,10 @@ public class CharacterDescription extends Description {
     public boolean isProtector() {return chrRole == CharacterRole.PROTECTOR;}
 
 
-    // Meta
-    public String getId() {return chrId;}
-    public String getName() {return chrName;}
-    public String getDesc() {return chrDesc;}
-
-
-    // Render
-    public boolean getInversedFlipX(){return chrFlipX;}
-    public boolean getInversedFlipY(){return chrFlipY;}
-
+    // Id
+    public String getId() {
+        return chrId;
+    }
 
 
     // Attribute
@@ -202,22 +147,20 @@ public class CharacterDescription extends Description {
 
 
     // Skins
-    public Array<CharacterSkinDescription> skins() {return chrSkins;}
+    public Array<CharacterSkinDescription> skins() {
+        return chrSkins;
+    }
 
-
-    // TitleDescription
-    public String getTitle() {return chrTitle;}
 
     // Ability
-    public String abilityClass1(){return chrAbilityClass1;}
-    public String abilityClass2(){return chrAbilityClass2;}
-    public AbilityDescription ability1() {return chrAbility1;}
-    public AbilityDescription ability2() {return chrAbility2;}
+    public Array<AbilityDescription> abilities(){
+        return chrAbilities;
+    }
 
 
     @Override
     public String toString() {
-        return "<" + chrName + " - " + chrId + ">";
+        return "<" + chrId + ">";
     }
 
     public enum CharacterClass {
@@ -234,8 +177,9 @@ public class CharacterDescription extends Description {
     }
 
     public enum CharacterRarity{
-        COMMON,
+        DEFAULT,
         RARE,
+        SUPERRARE,
         EPIC,
         LEGENDARY
     }

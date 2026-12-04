@@ -2,9 +2,8 @@ package com.bestdaemon.returntosirandora.entities;
 
 public class CollisionCategory {
     public static final short WALL = 1;
-    public static final short PLAYER = 2;
-    public static final short RAGDOLL = 4;
+    public static final short ZONE = 2;
+    public static final short PLAYER = 4;
     public static final short GHOST = 8;
-    public static final short WALL_GHOST = 16;
-
+    public static final short RAGDOLL = 16;
 }

@@ -66,8 +66,8 @@ public class MatchSession extends Match.MatchListener{
        }
 
        // Preparing
-        sessionContext.worldDescription = Worlds.CASTLE;
-       sessionContext.playerDescription = Characters.HANK;
+        sessionContext.worldDescription = Worlds.get("castle");
+       sessionContext.playerDescription = Characters.get("lou");
        sessionContext.gameTime = 300f;
 
        if (sessionContext.playerDescription.isKiller()){

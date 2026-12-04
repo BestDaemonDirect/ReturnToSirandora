@@ -1,56 +1,22 @@
 {
     "chrId": "summon",
 
-    "title": "I am the Leader!",
-    "name": "Summon",
-    "desc": "Summon",
-
     "type": "SURVIVAL",
     "class": "CONTROLLER",
     "rarity": "EPIC",
 
-    "icon": "SummonUI",
-    "portrait": "SummonIcon",
 
-    "render": {
-        "offsetX": 32,
-        "offsetY": 2,
+    "skins": [
+        {"name": "Monarch Summon", "cost": 1500}
+    ],
 
-        "width": 128,
-        "height": 128,
-
-        "flipX": true,
-        "flipY": false
-    },
-
-    "iconUI": "chrSummon",
-
-    "soundtracks": {
-        "lastTheme": "0:lms",
-        "lmsThemes": {}
-    },
-
-    "abilities": {
-        "ability1":{
-            "name": "My eyes everywhere",
-            "desc": "...",
-            "icon": "abilitySummon0",
-            "coolDown": 20
-        },
-        "ability2": {
-            "name": "Stun gun",
-            "desc": "...",
-            "icon": "abilitySummon1",
-            "coolDown": 10
-        }
-    },
+    "abilities": [],
 
 
-
-    "attribute": {
-        "health": "1300",
-        "speed": 200,
-        "stamina": 200
-    }
+    "chr.health": 1300,
+    "chr.speed": 130,
+    "chr.stamina": 200,
+    "chr.staminaRegen": 15,
+    "chr.staminaDrain": 25
 
 }

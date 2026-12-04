@@ -67,13 +67,11 @@ public class GameApplication extends Game {
         GameAssets.instance.registerMusic("fred:chase", Path.music("chase/fred.ogg"));
 
         // Protector save him\her
-        GameAssets.instance.registerMusic("hank:save", Path.music("psh/hank.ogg"));
+        GameAssets.instance.registerMusic("hank:save", Path.music("lps/good-luck.ogg"));
 
         // Lms
-        GameAssets.instance.registerMusic("hank:dreadmatrix", Path.music("chase/catch-player.ogg"));
-
-        GameAssets.instance.registerMusic("default:lms", Path.music("lps/good-luck.ogg"));
-        GameAssets.instance.registerMusic("1:lms", Path.music("lps/flower-girl.ogg"));
+        GameAssets.instance.registerMusic("hank:dreadmatrix", Path.music("chase/hank-dreadmatrix.ogg"));
+        GameAssets.instance.registerMusic("default:lms", Path.music("lps/default.ogg"));
 
         // Spritesheet
         GameAssets.instance.registerAtlas("ui", Path.images("ui.atlas"));

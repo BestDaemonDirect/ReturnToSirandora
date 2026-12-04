@@ -1,9 +1,7 @@
 {
     "mapId": "castle",
-    "tmx": "test2.tmx",
-    "worldTheme": "final-castle",
+    "musicId": "fallen-garden",
 
-    "tileSize": 16.0,
     "cameraZoom": 0.35,
 
     "minX": 0,
