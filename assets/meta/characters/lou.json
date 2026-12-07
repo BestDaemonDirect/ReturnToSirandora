@@ -4,7 +4,7 @@
 
     "type": "SURVIVAL",
     "class": "TRICKSTER",
-    "rarity": "COMMON",
+    "rarity": "DEFAULT",
 
     "skins": [
         {"name": "Cosinus Lou", "cost": 250},

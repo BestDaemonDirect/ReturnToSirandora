@@ -4,7 +4,7 @@ import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.math.MathUtils;
 import com.bestdaemon.returntosirandora.GameAssets;
-import com.bestdaemon.returntosirandora.game.Options;
+import com.bestdaemon.returntosirandora.game.config.Options;
 
 public class AudioManager {
     public static final AudioManager instance = new AudioManager();

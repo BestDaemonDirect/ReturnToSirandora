@@ -1,3 +1,21 @@
+# RTS-P07-12-26
+
+- **Added `game/config` package** — introduced a centralized package for game configuration and player-related data management.
+
+- **Added `Options`** — introduced a class for storing and managing game settings, including graphics, audio, and input configurations.
+
+- **Added `Savable`** — introduced a base class for configuration and data persistence, providing reusable JSON-based loading and saving functionality.
+
+- **Added `PlayerProfile`** — introduced a player profile responsible for storing account-related data, including currency, selected characters, and character progression data.
+
+- **Added `CharacterOptions`** — introduced a class for managing character-related configuration and gameplay constants.
+
+- **Removed CharacterSettings** — replaced it with CharacterOptions, which is now used to manage character-related settings.
+
+- **Implemented local data directory creation** — configuration and profile classes automatically create the `ReturnToSirandora` directory for storing local game data.
+
+- **Prepared configuration infrastructure** — although these classes are not yet integrated into all gameplay systems, they are fully functional and ready for future integration.
+<br>
 # RTS-P04-12-26
 
 - **Added `AbilityManager`** — replaced the previous approach of managing two separate `Ability` objects with a centralized manager. Characters can now dynamically initialize anywhere from 0 to 4 abilities, allowing more flexible ability configurations.

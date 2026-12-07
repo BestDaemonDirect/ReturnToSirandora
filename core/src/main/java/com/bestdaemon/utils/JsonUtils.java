@@ -7,31 +7,29 @@ import com.badlogic.gdx.utils.JsonValue;
 import com.badlogic.gdx.utils.JsonWriter.OutputType;
 
 public class JsonUtils {
-    private static final String CHARSET = "UTF-8";
     private final JsonValue root;
 
-    // Safe and Load
-    private static Json getJson() {
-        Json json = new Json();
-        json.setOutputType(OutputType.json);
+    private static final Json JSON = new Json();
 
-        return json;
+    static {
+        JSON.setOutputType(OutputType.json);
+        JSON.setUsePrototypes(false);
+        JSON.setIgnoreUnknownFields(true);
     }
 
+
     public static void toJson(Object object, Class<?> type, FileHandle file) {
-        Json json = getJson();
+        Json json = JSON;
 
         String contents = json.prettyPrint(json.toJson(object, type), 40);
         
         file.parent().mkdirs();
-        file.writeString(contents, false, CHARSET);
+        file.writeString(contents, false, "UTF-8");
 
     }
 
     public static <T> T fromJson(Class<T> type, FileHandle file) {
-        Json json = getJson();
-
-        return json.fromJson(type, file.readString(CHARSET));
+        return JSON.fromJson(type, file.readString("UTF-8"));
     }
 
 

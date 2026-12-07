@@ -3,7 +3,7 @@
 
     "type": "PROTECTOR",
     "class": "TANK",
-    "rarity": "COMMON",
+    "rarity": "DEFAULT",
 
     "skins": [
         {"name": "Tan Hank", "cost": 250}

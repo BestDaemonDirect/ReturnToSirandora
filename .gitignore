@@ -4,6 +4,9 @@
 # Ignore Gradle build output directory
 build
 
+# Game local data
+ReturnToSirandora/
+
 # Backup files
 *.bak
 *.json.bak

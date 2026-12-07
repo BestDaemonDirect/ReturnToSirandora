@@ -8,6 +8,8 @@ import com.badlogic.gdx.graphics.GL30;
 import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.content.Titles;
 import com.bestdaemon.returntosirandora.content.Worlds;
+import com.bestdaemon.returntosirandora.game.config.CharacterOptions;
+import com.bestdaemon.returntosirandora.game.config.PlayerProfile;
 import com.bestdaemon.returntosirandora.screens.ScreenManager;
 
 import com.bestdaemon.returntosirandora.ui.utils.FontManager;
@@ -16,7 +18,9 @@ import com.bestdaemon.utils.Path;
 import games.pixscape.runtime.engine.PixscapeEngine;
 
 public class GameApplication extends Game {
-    /// public static final String GAME_VERSION = "0.1.0";
+    public static final String GAME_VERSION = "0.1.0";
+    public static boolean SPECIAL_OPTIONS = false;
+    public static final float WIN_SCALE = 0.65f;
 
     private PixscapeEngine engine;
     private ScreenManager screenManager;
@@ -24,10 +28,12 @@ public class GameApplication extends Game {
     @Override
     public void create() {
 
-        // Init all content
         initAllContent();
 
-        engine = new PixscapeEngine();
+        CharacterOptions.instance.load();
+        PlayerProfile.instance.load();
+
+        engine = new PixscapeEngine().setAssetManager(GameAssets.instance.getAssetManager());
 
         FileHandle projectJson = Gdx.files.internal(PixscapeEngine.RUNTIME_DIR_NAME + "/bestdaemongame.json");
 
@@ -109,14 +115,15 @@ public class GameApplication extends Game {
     public void dispose() {
         super.dispose();
 
-        GameAssets.dispose();
-        FontManager.instance.dispose();
-
         screenManager.dispose();
+
+        FontManager.instance.dispose();
 
         if (engine != null) {
             engine.dispose();
         }
+
+        GameAssets.dispose();
 
     }
 

@@ -16,6 +16,7 @@ import com.bestdaemon.returntosirandora.character.systems.StaminaSystem;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
 import com.bestdaemon.returntosirandora.entities.CollisionCategory;
 import com.bestdaemon.returntosirandora.entities.Entity;
+import com.bestdaemon.returntosirandora.game.config.CharacterOptions;
 import com.bestdaemon.returntosirandora.graphics.CharacterView;
 import com.bestdaemon.returntosirandora.interfaces.Listenable;
 import com.bestdaemon.returntosirandora.world.WorldContract;
@@ -374,13 +375,15 @@ public class Character extends Entity implements Listenable<Character.CharacterL
 
         isSprint = wantsSprint && isMoving() && !stamina.isExhausted();
 
-        float targetSpeed = isSprint ? (speed * CharacterSettings.SPRINT_MULTIPLIER) : speed;
+        float targetSpeed = isSprint ? (speed * CharacterOptions.instance.sprint_multiplier) : speed;
 
         targetSpeed *= speedMod.getPercent();
         targetSpeed *= health.getSpeedPercept();
 
         currentSpeed = MathUtils.lerp(currentSpeed, targetSpeed, deltaTime * 3.5f);
-        currentSpeed = MathUtils.clamp(currentSpeed, CharacterSettings.MIN_SPEED_LIMIT, CharacterSettings.MAX_SPEED_LIMIT);
+        currentSpeed = MathUtils.clamp(currentSpeed,
+                CharacterOptions.instance.min_speed_limit,
+                CharacterOptions.instance.max_speed_limit);
 
         velocity.scl(currentSpeed);
         playerBody.setLinearVelocity(velocity.x / world.ppm(), velocity.y / world.ppm());

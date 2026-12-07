@@ -1,9 +1,10 @@
 {
 "format": "pixscape.tileset-profiles",
-"version": 2,
+"version": 3,
 "tilesets": [
 	{
 		"tilesetId": 124,
+		"properties": {},
 		"logicalPath": "tiles/tiletest",
 		"tileWidth": 16,
 		"tileHeight": 16,

@@ -1,11 +1,13 @@
 package com.bestdaemon.returntosirandora.game.match;
 
 
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Timer;
 import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.content.Worlds;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
+import com.bestdaemon.returntosirandora.game.config.PlayerProfile;
 import com.bestdaemon.returntosirandora.screens.ScreenManager;
 import games.pixscape.runtime.engine.PixscapeEngine;
 
@@ -65,9 +67,18 @@ public class MatchSession extends Match.MatchListener{
            return;
        }
 
-       // Preparing
-        sessionContext.worldDescription = Worlds.get("castle");
-       sessionContext.playerDescription = Characters.get("lou");
+        //int random = MathUtils.random(2);
+
+        //String characterId = switch (random) {
+        //    case 0 -> PlayerProfile.instance.killerId;
+        //    case 1 -> PlayerProfile.instance.survivalId;
+        //    default -> PlayerProfile.instance.protectorId;
+        //};
+
+        //sessionContext.playerDescription = Characters.get(characterId);
+
+       sessionContext.worldDescription = Worlds.get("castle");
+       sessionContext.playerDescription = Characters.get("hank");
        sessionContext.gameTime = 300f;
 
        if (sessionContext.playerDescription.isKiller()){

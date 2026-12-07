@@ -38,6 +38,7 @@ public class GameAssets {
         DEFAULT.dispose();
     }
 
+
     public GameAssets(){
         // Best collections
         musicSnapshot = new ObjectMap<>();
@@ -46,6 +47,10 @@ public class GameAssets {
 
         assetManager = new AssetManager();
 
+    }
+
+    public AssetManager getAssetManager(){
+        return assetManager;
     }
 
     public void finishAllWork(){

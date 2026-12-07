@@ -2,8 +2,8 @@ package com.bestdaemon.returntosirandora.character.ability;
 
 import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.character.CharacterContract;
-import com.bestdaemon.returntosirandora.character.CharacterSettings;
 import com.bestdaemon.returntosirandora.descriptions.characters.AbilityDescription;
+import com.bestdaemon.returntosirandora.game.config.CharacterOptions;
 import com.bestdaemon.returntosirandora.interfaces.Listenable;
 import com.bestdaemon.utils.Logs;
 
@@ -33,8 +33,8 @@ public class AbilityManager implements Listenable<AbilityManager.AbilityManagerL
     }
 
     private void registerAbility(AbilityDescription description){
-        if (abilities.size > CharacterSettings.MAXIMUM_ABILITIES){
-            Logs.warning(registerTag, CharacterSettings.MAXIMUM_ABILITIES + " is limit!");
+        if (abilities.size > CharacterOptions.instance.max_abilities){
+            Logs.warning(registerTag, CharacterOptions.instance.max_abilities + " is limit!");
             return;
         }
 

@@ -1,7 +1,7 @@
 package com.bestdaemon.returntosirandora.character.systems;
 
 import com.badlogic.gdx.math.MathUtils;
-import com.bestdaemon.returntosirandora.character.CharacterSettings;
+import com.bestdaemon.returntosirandora.game.config.CharacterOptions;
 
 public class StaminaSystem {
 
@@ -53,8 +53,8 @@ public class StaminaSystem {
             regenStamina(deltaTime);
         }
 
-        if (isExhausted && stamina >= staminaMax * CharacterSettings.EXHAUSTED_RECOVERY_THRESHOLD) {
-            staminaRegenMod.increase(CharacterSettings.EXHAUSTED_MULTIPLIER);
+        if (isExhausted && stamina >= staminaMax * CharacterOptions.instance.exhausted_recovery_threshold) {
+            staminaRegenMod.increase(CharacterOptions.instance.exhausted_regen_multiplier);
             isExhausted = false;
         }
 
@@ -69,11 +69,11 @@ public class StaminaSystem {
         stamina -= currentStaminaDrain * deltaTime;
         stamina = Math.max(stamina, 0f);
 
-        staminaTimer = CharacterSettings.STAMINA_DELAY;
+        staminaTimer = CharacterOptions.instance.stamina_regen_timer;
 
         if (stamina <= 0f) {
             if (!isExhausted){
-                staminaRegenMod.decrease(CharacterSettings.EXHAUSTED_MULTIPLIER);
+                staminaRegenMod.decrease(CharacterOptions.instance.exhausted_regen_multiplier);
 
                 isExhausted = true;
             }

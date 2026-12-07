@@ -42,14 +42,14 @@
 		"coneLight": null,
 		"spatialRepresentation": null,
 		"spatialFootprint": {
-			"localOffsetXPx": 0,
-			"localOffsetYPx": 0,
-			"radiusPx": 8,
+			"localOffsetXPx": 12.507885,
+			"localOffsetYPx": 1.5009441,
+			"radiusPx": 11.168659,
 			"altitude": 0
 		},
 		"physicsBody": {
 			"type": 2,
-			"fixedRotation": false,
+			"fixedRotation": true,
 			"bullet": false,
 			"allowSleep": true,
 			"awake": true,
@@ -75,8 +75,8 @@
 				"friction": 0.2,
 				"restitution": 0,
 				"sensor": false,
-				"categoryBits": 1,
-				"maskBits": -1,
+				"categoryBits": 4,
+				"maskBits": 19,
 				"groupIndex": 0,
 				"enabled": true
 			}
@@ -140,7 +140,7 @@
 			"fps": 12,
 			"playing": true,
 			"loop": true,
-			"stateTime": 8632.894302933011,
+			"stateTime": 8734.983129092492,
 			"frame": 0,
 			"currentClip": "default"
 		},
@@ -229,8 +229,8 @@
 							"height": 1,
 							"x": 0.14664581,
 							"y": 0,
-							"pivotX": 0,
-							"pivotY": 0
+							"pivotX": 8.005047,
+							"pivotY": 0.8338585
 						}
 					}
 				}

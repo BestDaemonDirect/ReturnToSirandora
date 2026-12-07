@@ -4,7 +4,7 @@
 
     "type": "KILLER",
     "class": "AMBUSHER",
-    "rarity": "LEGENDARY",
+    "rarity": "EPIC",
 
     "skins": [
         {"name": "Infernal Matrix", "cost": 250},

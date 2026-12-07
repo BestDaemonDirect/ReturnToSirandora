@@ -1,10 +1,17 @@
 
 
-MatchAudioController - контреллер который занимается обработкой звуков и трэков
+{
 
+    "characters": {
+        "fred": {
+            "unlocked": false
+        },
 
-NORMAL - играет трэк мира и приближение противника 
-SAVE_PERSON - проигрывается 
+        "trevor": {
+            "unlocked": false
+        }
+    }
+}
 
 
 

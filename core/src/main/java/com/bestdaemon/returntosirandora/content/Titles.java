@@ -30,14 +30,7 @@ public class Titles {
 
         // Characters
         for (CharacterDescription character : Characters.all()) {
-            String titleName = character.getTitle();
-
-            if (titleName == null || titleName.isBlank()) {
-                Logs.warning(character + " title is null! Check meta.");
-                continue;
-            }
-
-            register(new TitleDescription(titleName, character.getId()));
+            register(new TitleDescription("Ignore this", character.getId() + ":title"));
         }
     }
 

@@ -3,7 +3,7 @@ package com.bestdaemon.returntosirandora.character.systems;
 
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
-import com.bestdaemon.returntosirandora.character.CharacterSettings;
+import com.bestdaemon.returntosirandora.game.config.CharacterOptions;
 import com.bestdaemon.returntosirandora.interfaces.Listenable;
 
 public class HealthSystem implements Listenable<HealthSystem.HealthListener> {
@@ -101,7 +101,7 @@ public class HealthSystem implements Listenable<HealthSystem.HealthListener> {
         float speed = 1f;
 
         if (currentState == State.LOW_HEALTH){
-            speed *= CharacterSettings.LOW_HP_MULTIPLIER;
+            speed *= CharacterOptions.instance.low_hp_multiplier;
         }
 
         return speed;
