@@ -1,5 +1,6 @@
 {
     "chrId": "hank",
+    "forPixscape": true,
 
     "type": "PROTECTOR",
     "class": "TANK",

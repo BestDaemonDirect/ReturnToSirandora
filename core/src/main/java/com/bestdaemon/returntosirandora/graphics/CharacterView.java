@@ -1,15 +1,19 @@
 package com.bestdaemon.returntosirandora.graphics;
 
 import com.bestdaemon.returntosirandora.character.CharacterContract;
-import games.pixscape.runtime.api.GameObjectInstance;
+import games.pixscape.runtime.api.EntityRef;
 
 public class CharacterView extends EntityView {
     private final CharacterContract player;
     private boolean isLocked;
 
-    public CharacterView(GameObjectInstance instance, CharacterContract player) {
-        super(instance, player, "playerAnimation");
+    private final String chrAnimId;
+
+    public CharacterView(EntityRef entityRef, CharacterContract player, String chrAnimId) {
+        super(entityRef, player);
+
         this.player = player;
+        this.chrAnimId = chrAnimId;
     }
 
 
@@ -21,9 +25,25 @@ public class CharacterView extends EntityView {
         super.play(animName);
     }
 
+    @Override
+    public void play(String animName, String clipName, boolean isLoop){
+        if (isLocked){
+            return;
+        }
+
+        super.play(animName, clipName, isLoop);
+    }
+
+
+
     public void playLocked(String animName) {
         isLocked = true;
         super.play(animName);
+    }
+
+    public void playLocked(String animName, String clipName, boolean isLoop){
+        isLocked = true;
+        super.play(animName, clipName, isLoop);
     }
 
     public void unlock() {
@@ -37,15 +57,16 @@ public class CharacterView extends EntityView {
     @Override
     public void update() {
         super.update();
+        String chrId = chrAnimId;
 
         if (player.getHealthSystem().isDead()) {
             isLocked = false;
-            play("chrDead");
+            play(chrId + "-dead", EntityView.CLIP_NAME, false);
             return;
         }
 
         if (player.isStunned()) {
-            play("chrStun");
+            play(chrId + "-stun");
             return;
         }
 
@@ -58,11 +79,11 @@ public class CharacterView extends EntityView {
 
         String base;
         if (!player.isMoving()) {
-            base = "chrIdle";
+            base = chrId + "-idle";
         } else if (player.isSprint()) {
-            base = "chrRun";
+            base = chrId + "-run";
         } else {
-            base = "chrWalk";
+            base = chrId + "-walk";
         }
 
         play(base + suffix);

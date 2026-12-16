@@ -16,4 +16,13 @@ public class MatchMeta {
     public float gameTime;
 
     public MatchMeta(){}
+
+    public static class MatchResultMeta{
+        public enum Winner{
+            SURVIVORS,
+            KILLERS
+        }
+
+        public Winner winner;
+    }
 }

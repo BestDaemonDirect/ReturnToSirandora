@@ -1,0 +1,404 @@
+{
+"animations": [
+	{
+		"assetId": 238,
+		"name": "basic-chr-idle",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 1,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 0, "flipX": false }
+		]
+	},
+	{
+		"assetId": 239,
+		"name": "basic-chr-walk",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 240,
+		"name": "basic-chr-run",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 8,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 7, "flipX": false }
+		]
+	},
+	{
+		"assetId": 241,
+		"name": "basic-chr-stun",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 242,
+		"name": "basic-chr-dead",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 253,
+		"name": "dreadmatrix-idle",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 1,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 0, "flipX": false }
+		]
+	},
+	{
+		"assetId": 254,
+		"name": "dreadmatrix-walk",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 255,
+		"name": "dreadmatrix-run",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 256,
+		"name": "dreadmatrix-stun",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 5,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 4, "flipX": false }
+		]
+	},
+	{
+		"assetId": 257,
+		"name": "dreadmatrix-dead",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 3,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 2, "flipX": false }
+		]
+	},
+	{
+		"assetId": 258,
+		"name": "fred-idle",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 259,
+		"name": "fred-walk",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 260,
+		"name": "fred-run",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 261,
+		"name": "fred-stun",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 2,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 1, "flipX": false }
+		]
+	},
+	{
+		"assetId": 262,
+		"name": "fred-dead",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 263,
+		"name": "will-idle",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 1,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 0, "flipX": false }
+		]
+	},
+	{
+		"assetId": 264,
+		"name": "will-walk",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 265,
+		"name": "will-run",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 266,
+		"name": "will-stun",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 267,
+		"name": "will-dead",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 3,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 2, "flipX": false }
+		]
+	},
+	{
+		"assetId": 268,
+		"name": "lou-idle",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 1,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 0, "flipX": false }
+		]
+	},
+	{
+		"assetId": 269,
+		"name": "lou-walk",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 270,
+		"name": "lou-run",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 271,
+		"name": "lou-stun",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 272,
+		"name": "lou-dead",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 3,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 2, "flipX": false }
+		]
+	},
+	{
+		"assetId": 273,
+		"name": "hank-idle",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 1,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 0, "flipX": false }
+		]
+	},
+	{
+		"assetId": 274,
+		"name": "hank-walk",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 275,
+		"name": "hank-run",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 276,
+		"name": "hank-stun",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 277,
+		"name": "hank-dead",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 3,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 2, "flipX": false }
+		]
+	},
+	{
+		"assetId": 278,
+		"name": "remi-idle",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 1,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 0, "flipX": false }
+		]
+	},
+	{
+		"assetId": 279,
+		"name": "remi-walk",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 280,
+		"name": "remi-run",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 281,
+		"name": "remi-stun",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 282,
+		"name": "remi-dead",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 3,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 2, "flipX": false }
+		]
+	},
+	{
+		"assetId": 283,
+		"name": "summon-idle",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 1,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 0, "flipX": false }
+		]
+	},
+	{
+		"assetId": 284,
+		"name": "summon-walk",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 285,
+		"name": "summon-run",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 286,
+		"name": "summon-stun",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 4,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 3, "flipX": false }
+		]
+	},
+	{
+		"assetId": 287,
+		"name": "summon-dead",
+		"fps": 12.0,
+		"currentClip": "default",
+		"frameCount": 3,
+		"clips": [
+			{ "name": "default", "start": 0, "end": 2, "flipX": false }
+		]
+	}
+]
+}

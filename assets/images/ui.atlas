@@ -83,10 +83,10 @@ ButtonOver
     size: 96, 32
 SmallButtonUp
     xy: 112, 368
-    size: 32, 48
+    size: 50, 32
 SmallButtonOver
     xy: 112, 416
-    size: 32, 48
+    size: 50, 32
 RangeV
     xy: 362, 192
     size: 6, 96

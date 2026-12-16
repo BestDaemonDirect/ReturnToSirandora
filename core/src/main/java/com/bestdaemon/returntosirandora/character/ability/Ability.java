@@ -19,11 +19,18 @@ public class Ability implements Listenable<Ability.AbilityListener> {
         END
     }
 
-    public static class AbilityListener {
-        public void onBegin(CharacterContract player){}
-        public void onUpdate(CharacterContract player, float timeOutTimer){}
-        public void onEnd(CharacterContract player){}
-        public void onCoolDown(CharacterContract player, float coolDownTimer){}
+    public interface AbilityListener {
+        void onBegin(CharacterContract player);
+        void onUpdate(CharacterContract player, float timeOutTimer);
+        void onEnd(CharacterContract player);
+        void onCoolDown(CharacterContract player, float coolDownTimer);
+
+        class Adapter implements AbilityListener{
+            @Override public void onBegin(CharacterContract player){}
+            @Override public void onUpdate(CharacterContract player, float timeOutTimer){}
+            @Override public void onEnd(CharacterContract player){}
+            @Override public void onCoolDown(CharacterContract player, float coolDownTimer) {}
+        }
     }
 
 

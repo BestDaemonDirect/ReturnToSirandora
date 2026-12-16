@@ -1,0 +1,69 @@
+spritesheet.png
+size: 512, 512
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+hank-idle
+    xy: 0, 160
+    size: 32, 32
+    index: 0
+hank-walk
+    xy: 32, 160
+    size: 32, 32
+    index: 0
+hank-walk
+    xy: 64, 160
+    size: 32, 32
+    index: 1
+hank-walk
+    xy: 96, 160
+    size: 32, 32
+    index: 2
+hank-walk
+    xy: 0, 160
+    size: 32, 32
+    index: 3
+hank-run
+    xy: 32, 160
+    size: 32, 32
+    index: 0
+hank-run
+    xy: 64, 160
+    size: 32, 32
+    index: 1
+hank-run
+    xy: 96, 160
+    size: 32, 32
+    index: 2
+hank-run
+    xy: 0, 160
+    size: 32, 32
+    index: 3
+hank-stun
+    xy: 288, 160
+    size: 32, 32
+    index: 0
+hank-stun
+    xy: 320, 160
+    size: 32, 32
+    index: 1
+hank-stun
+    xy: 352, 160
+    size: 32, 32
+    index: 2
+hank-stun
+    xy: 384, 160
+    size: 32, 32
+    index: 3
+hank-dead
+    xy: 416, 160
+    size: 32, 32
+    index: 0
+hank-dead
+    xy: 448, 160
+    size: 32, 32
+    index: 1
+hank-dead
+    xy: 480, 160
+    size: 32, 32
+    index: 2

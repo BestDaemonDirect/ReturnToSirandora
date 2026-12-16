@@ -28,7 +28,7 @@ public class WorldDescription extends Description {
         JsonUtils jsonMeta = new JsonUtils(jsonMetaPath);
 
         mapId = jsonMeta.getStr("mapId");
-        musicId = jsonMeta.getStr("musicId", "worldMusicId");
+        musicId = jsonMeta.getStr("musicId");
 
         if (mapId == null){
             isNull = true;

@@ -1,0 +1,41 @@
+{
+  "icons": [
+    {"iconId": "old-rts-icon-algol-2026"},
+    {"iconId": "old-rts-icon-dreadmatrix-2026"},
+    {"iconId": "old-rts-icon-fred-2026"},
+    {"iconId": "old-rts-icon-gilbert-2026"},
+    {"iconId": "old-rts-icon-nullean-2026"},
+    {"iconId": "old-rts-icon-projectile-2026"},
+    {"iconId": "old-rts-icon-fraugster-2026"},
+    {"iconId": "old-rts-icon-redis-and-ulth-2026"},
+    {"iconId": "old-rts-icon-trevor-2026"},
+    {"iconId": "old-rts-icon-ulth-2026"},
+    {"iconId": "old-rts-icon-xor-2026"},
+    {"iconId": "old-rts-icon-summon-2026"},
+
+    {"iconId": "old-rts-icon-error-2026"},
+
+    {"iconId": "old-rts-icon-ghost-2026"},
+    {"iconId": "old-rts-icon-speedUp-2026"},
+    {"iconId": "old-rts-icon-speedDown-2026"},
+
+    {"iconId": "old-rts-icon-will-a0-2026"},
+    {"iconId": "old-rts-icon-will-a1-2026"},
+    {"iconId": "old-rts-icon-lou-a0-2026"},
+    {"iconId": "old-rts-icon-lou-a1-2026"},
+
+    {"iconId": "rts-basic-icon"},
+    {"iconId": "rts-untouched-icon"},
+    {"iconId": "rts-last-chance-icon"},
+    {"iconId": "rts-caper-man-icon"},
+    {"iconId": "rts-newbie-icon"},
+
+    {"iconId": "rts-icon"},
+    {"iconId": "rts-mainer-icon"},
+    {"iconId": "rts-demo-tester-icon"},
+
+    {"iconId": "rts-shop-icon-1"},
+    {"iconId": "rts-shop-icon-2"},
+    {"iconId": "rts-shop-icon-3"}
+  ]
+}

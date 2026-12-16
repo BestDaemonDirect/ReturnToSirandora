@@ -1,0 +1,77 @@
+spritesheet.png
+size: 512, 512
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+fred-idle
+  xy: 0, 64
+  size: 32, 32
+  index: 0
+fred-idle
+  xy: 32, 64
+  size: 32, 32
+  index: 1
+fred-idle
+  xy: 64, 64
+  size: 32, 32
+  index: 2
+fred-idle
+  xy: 96, 64
+  size: 32, 32
+  index: 3
+fred-walk
+  xy: 0, 64
+  size: 32, 32
+  index: 0
+fred-walk
+  xy: 32, 64
+  size: 32, 32
+  index: 1
+fred-walk
+  xy: 64, 64
+  size: 32, 32
+  index: 2
+fred-walk
+  xy: 96, 64
+  size: 32, 32
+  index: 3
+fred-run
+  xy: 128, 64
+  size: 32, 32
+  index: 0
+fred-run
+  xy: 160, 64
+  size: 32, 32
+  index: 1
+fred-run
+  xy: 192, 64
+  size: 32, 32
+  index: 2
+fred-run
+  xy: 224, 64
+  size: 32, 32
+  index: 3
+fred-stun
+  xy: 256, 64
+  size: 32, 32
+  index: 0
+fred-stun
+  xy: 288, 64
+  size: 32, 32
+  index: 1
+fred-dead
+  xy: 320, 64
+  size: 32, 32
+  index: 0
+fred-dead
+  xy: 352, 64
+  size: 32, 32
+  index: 1
+fred-dead
+  xy: 384, 64
+  size: 32, 32
+  index: 2
+fred-dead
+  xy: 416, 64
+  size: 32, 32
+  index: 3

@@ -1,4 +1,45 @@
-# RTS-P07-12-26
+# RTS-P16-12-26
+
+- **Added new methods to `Character`** — introduced `wantsMoving(boolean)` and `getHealthSystem().kill()` as new public methods.
+
+- **Refactored `Character` methods** — changed `stop()`, `move()`, and `sprint(boolean)` from public to protected, restricting direct access and allowing subclasses to manage these operations internally.
+
+- **Refactored listener architecture** — converted all `Listenable` listeners into interfaces and introduced corresponding `Adapter` classes with empty method implementations, allowing developers to override only the callbacks they need.
+
+- **Completely redesigned `MatchPlayers`** — significantly reworked player lifecycle and death handling. When a player dies, their character disappears and is replaced by a ghost with its own spawn point and associated state. This provides a cleaner separation between living players and their ghost representations.
+
+- **Introduced static `MatchPlayer` listener architecture** — redesigned match-related callbacks around the static `MatchPlayer` class, making player events easier to access and handle from external systems.
+
+- **Added new `MatchPlayer` listeners:**
+    - `onPlayerDead` — called when a player dies.
+    - `onSurvivalDead` — called when a survivor dies.
+    - `onProtectorDead` — called when a protector dies.
+    - `onBecomeGhost` — called when a player transitions into ghost mode.
+    - `onAllSurvivorsDead` — called when all survivors have been eliminated.
+
+- **Extended `GameModeListener`** — introduced `onSetTime` to notify external systems about timer changes.
+
+- **Added dynamic timer manipulation to `GameMode`** — introduced `addTime()`, `subTime()`, and `setTime()`. Timer changes now transition smoothly according to the configured change speed instead of being applied instantly.
+
+- **Added match result sound effects** — `GameModeListener.onEnded(gm, winner)` now drives result-related audio:
+    - `Winner.SURVIVORS` → plays `survivals-wins`.
+    - `Winner.KILLERS` → plays `killers-wins`.
+
+- **Added player death sound effects** — plays `survival-killed` when a player dies.
+
+- **Improved external system integration** — the redesigned listeners provide a much cleaner and more convenient way for external systems such as audio, graphics, camera controllers, and other gameplay components to react to match events without tightly coupling themselves to match logic.
+
+- **Improved content directory handling** — updated `content/Characters` and `content/Worlds` to provide more informative output when encountering null or missing data.
+
+- **Added content/Usernames** — introduced a new class that maintains a collection of predefined usernames used to generate names for NPCs.
+
+- **Updated `MatchAudioController` world theme selection** — `WORLD_THEME` now prioritizes the `musicId` defined in the world description. If `musicId` is null, it falls back to using the world's ID.
+
+- **Fixed audio track switching** — resolved several bugs in `audio/staff/Track` related to music transitions and track state management.
+
+- **Refactored match-related classes** — changed most match-dependent classes to be initialized only once and reused across different match sessions. Their internal state is now updated when the active session changes, reducing unnecessary object creation and improving lifecycle management.
+
+<h1>RTS-P07-12-26</h1>  
 
 - **Added `game/config` package** — introduced a centralized package for game configuration and player-related data management.
 
@@ -10,13 +51,13 @@
 
 - **Added `CharacterOptions`** — introduced a class for managing character-related configuration and gameplay constants.
 
-- **Removed CharacterSettings** — replaced it with CharacterOptions, which is now used to manage character-related settings.
+- **Removed `CharacterSettings`** — replaced it with CharacterOptions, which is now used to manage character-related settings.
 
-- **Implemented local data directory creation** — configuration and profile classes automatically create the `ReturnToSirandora` directory for storing local game data.
+- **Implemented local data directory creation** — configuration and profile classes automatically create the `ReturnToSirandora/` directory for storing local game data.
 
 - **Prepared configuration infrastructure** — although these classes are not yet integrated into all gameplay systems, they are fully functional and ready for future integration.
-<br>
-# RTS-P04-12-26
+
+<h1>RTS-P04-12-26</h1> 
 
 - **Added `AbilityManager`** — replaced the previous approach of managing two separate `Ability` objects with a centralized manager. Characters can now dynamically initialize anywhere from 0 to 4 abilities, allowing more flexible ability configurations.
 

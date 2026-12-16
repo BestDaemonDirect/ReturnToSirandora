@@ -28,7 +28,6 @@ public class Track {
 
 
 
-
     // Music
     public Track setNull(){
         music = null;
@@ -41,6 +40,7 @@ public class Track {
 
     public Track setMusic(Music music){
         this.music = music;
+        setVolume();
         return this;
     }
 

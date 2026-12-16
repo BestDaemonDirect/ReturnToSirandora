@@ -27,10 +27,16 @@ import games.pixscape.runtime.api.GameObjectInstance;
 
 
 public class Character extends Entity implements Listenable<Character.CharacterListener>, CharacterContract {
-    public static class CharacterListener {
-        public void onEffectAdded(CharacterContract character, Effect effect){}
-        public void onEffectUpdate(CharacterContract character, Effect effect, float deltaTime){}
-        public void onEffectRemoved(CharacterContract character, Effect effect){}
+    public interface CharacterListener {
+        void onEffectAdded(CharacterContract character, Effect effect);
+        void onEffectUpdate(CharacterContract character, Effect effect, float deltaTime);
+        void onEffectRemoved(CharacterContract character, Effect effect);
+
+        class Adapter implements CharacterListener {
+            @Override public void onEffectAdded(CharacterContract c, Effect e) {}
+            @Override public void onEffectUpdate(CharacterContract c, Effect e, float dt) {}
+            @Override public void onEffectRemoved(CharacterContract c, Effect e) {}
+        }
     }
 
 
@@ -38,6 +44,7 @@ public class Character extends Entity implements Listenable<Character.CharacterL
     protected final CharacterDescription description;
 
     // Animation and physic
+    protected GameObjectInstance goInstance;
     protected CharacterView characterView;
     protected Body playerBody;
 
@@ -55,6 +62,7 @@ public class Character extends Entity implements Listenable<Character.CharacterL
     private boolean wantsSprint;
 
     // Properties
+    protected boolean wantsMoving = true;
     protected boolean isStunned;
     protected boolean isGhost;
     protected boolean isMain;
@@ -83,16 +91,6 @@ public class Character extends Entity implements Listenable<Character.CharacterL
         this.world = world;
         this.description = description;
 
-
-        // Physic body
-        GameObjectInstance instance = world.api().gameObjects().spawn("will", 0, 0, 1);
-
-        EntityRef root = instance.root();
-
-        characterView = new CharacterView(instance, this);
-        playerBody = world.api().physics().body(root);
-
-
         // Components
         speed = description.getSpeed();
 
@@ -105,6 +103,26 @@ public class Character extends Entity implements Listenable<Character.CharacterL
         health = new HealthSystem(description.getHealth());
 
         ablManager = new AbilityManager(this);
+
+
+
+        // Physic body
+        String pixSprId = "basic-chr";
+
+        if (description.forPixscape()){
+            pixSprId = description.getId();
+        }
+
+       goInstance = world
+                .api()
+                .gameObjects()
+                .spawn(pixSprId, 0, 0, 1);
+
+        EntityRef root = goInstance.root();
+
+        characterView = new CharacterView(goInstance.requireMember("playerAnimation"), this, pixSprId);
+        playerBody = world.api().physics().body(root);
+
     }
 
     @Override
@@ -200,28 +218,18 @@ public class Character extends Entity implements Listenable<Character.CharacterL
     }
 
     @Override
-    public void stop() {
-        velocity.setZero();
-    }
-
-    @Override
-    public void move(float x, float y) {
-        velocity.set(x, y);
-    }
-
-    @Override
-    public void sprint(boolean isShift) {
-        wantsSprint = isShift;
-    }
-
-    @Override
     public boolean isMoving() {
         return velocity.len2() > 0.05f;
     }
 
     @Override
     public boolean canMoving(){
-        return !health.isDead() && !isStunned;
+        return !health.isDead() && !isStunned && wantsMoving;
+    }
+
+    @Override
+    public void wantsMoving(boolean wantsMoving) {
+        this.wantsMoving = wantsMoving;
     }
 
     @Override
@@ -278,6 +286,19 @@ public class Character extends Entity implements Listenable<Character.CharacterL
     @Override
     public void removeListener(CharacterListener listener){
         characterListeners.removeValue(listener, true);
+    }
+
+    // Movement
+    protected void stop() {
+        velocity.setZero();
+    }
+
+    protected void move(float x, float y) {
+        velocity.set(x, y);
+    }
+
+    protected void sprint(boolean isShift) {
+        wantsSprint = isShift;
     }
 
 
@@ -408,6 +429,10 @@ public class Character extends Entity implements Listenable<Character.CharacterL
         }
 
         controlPlayer(deltaTime);
+    }
+
+    public void dispose(){
+        goInstance.despawn();
     }
 
 }

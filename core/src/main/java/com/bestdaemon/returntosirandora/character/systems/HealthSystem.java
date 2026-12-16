@@ -10,16 +10,22 @@ public class HealthSystem implements Listenable<HealthSystem.HealthListener> {
     public enum State{
         NORMAL,
         LOW_HEALTH,
-        DEAD,
-        GHOST
+        DEAD
     }
 
-    public static class HealthListener {
-        public void onPlayerDead(){}
+    public interface HealthListener {
+        void onPlayerDead();
+        void onDamageHit(float damage);
+        void onHealing(float heal);
 
-        public void onDamageHit(float damage){}
-        public void onHealing(float heal){}
+        class Adapter implements HealthListener{
+            @Override public void onPlayerDead() {}
+            @Override public void onDamageHit(float damage) {}
+            @Override public void onHealing(float heal) {}
+        }
     }
+
+
     private float health;
     private final float healthMax;
     private boolean isInvincible;
@@ -50,9 +56,11 @@ public class HealthSystem implements Listenable<HealthSystem.HealthListener> {
 
     // Main logic
     public void control(float deltaTime){
-        if (isLost()) return;
+        if (isDead() || isInvincible){
+            return;
+        }
 
-        //
+        // 0. Control
         if (health <= 0){
 
             currentState = State.DEAD;
@@ -70,14 +78,16 @@ public class HealthSystem implements Listenable<HealthSystem.HealthListener> {
         }
     }
 
+    public void kill(){
+        setHealth(0);
+    }
 
     public void setHealth(float amount){
         health = MathUtils.clamp(amount, 0, healthMax);
     }
 
-
     public void damage(float amount){
-        if (isLost() || isInvincible) return;
+        if (isDead() || isInvincible) return;
 
         health = Math.max(health - amount, 0f);
 
@@ -87,7 +97,7 @@ public class HealthSystem implements Listenable<HealthSystem.HealthListener> {
     }
 
     public void heal(float amount){
-        if (isLost() || isInvincible) return;
+        if (isDead() || isInvincible) return;
 
         health = Math.min(health + amount, healthMax);
 
@@ -111,6 +121,7 @@ public class HealthSystem implements Listenable<HealthSystem.HealthListener> {
     public float health(){
         return health;
     }
+
     public float healthMax(){
         return healthMax;
     }
@@ -123,21 +134,12 @@ public class HealthSystem implements Listenable<HealthSystem.HealthListener> {
         return isInvincible;
     }
 
-
     public boolean isInjured(){
         return currentState == State.LOW_HEALTH;
     }
 
-    public boolean isLost(){
-        return currentState == State.DEAD || currentState == State.GHOST;
-    }
-
     public boolean isDead(){
         return currentState == State.DEAD;
-    }
-
-    public boolean isGhost(){
-        return currentState == State.GHOST;
     }
 
     public State getState(){

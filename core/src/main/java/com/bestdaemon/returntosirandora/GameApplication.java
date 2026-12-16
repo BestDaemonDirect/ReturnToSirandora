@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.GL30;
 
 import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.content.Titles;
+import com.bestdaemon.returntosirandora.content.Usernames;
 import com.bestdaemon.returntosirandora.content.Worlds;
 import com.bestdaemon.returntosirandora.game.config.CharacterOptions;
 import com.bestdaemon.returntosirandora.game.config.PlayerProfile;
@@ -35,18 +36,20 @@ public class GameApplication extends Game {
 
         engine = new PixscapeEngine().setAssetManager(GameAssets.instance.getAssetManager());
 
-        FileHandle projectJson = Gdx.files.internal(PixscapeEngine.RUNTIME_DIR_NAME + "/bestdaemongame.json");
+        FileHandle projectJson = Gdx.files.internal(PixscapeEngine.RUNTIME_DIR_NAME + "/project.json");
 
         engine.loadProject(projectJson.parent().parent());
 
         screenManager = new ScreenManager(this, engine);
         screenManager.showGame();
+        //screenManager.showMenu();
 
     }
 
 
     private void initAllContent(){
         Characters.init();
+        Usernames.init();
         Titles.init();
         Worlds.init();
 
@@ -62,7 +65,9 @@ public class GameApplication extends Game {
         FontManager.instance.getFont(FontManager.SIZE128);
 
         // Sound
-        GameAssets.instance.registerSound("test-1", Path.sound("open.wav"));
+        GameAssets.instance.registerSound("killers-wins", Path.sound("game/killers-wins.wav"));
+        GameAssets.instance.registerSound("survivors-wins", Path.sound("game/survivors-wins.wav"));
+        GameAssets.instance.registerSound("survival-killed", Path.sound("game/survival-killed.wav"));
 
         // World
         GameAssets.instance.registerMusic("fallen-garden", Path.music("world/fallen-garden.ogg"));
@@ -77,6 +82,8 @@ public class GameApplication extends Game {
 
         // Lms
         GameAssets.instance.registerMusic("hank:dreadmatrix", Path.music("chase/hank-dreadmatrix.ogg"));
+        GameAssets.instance.registerMusic("remi:lms", Path.music("lps/flower-girl.ogg"));
+
         GameAssets.instance.registerMusic("default:lms", Path.music("lps/default.ogg"));
 
         // Spritesheet

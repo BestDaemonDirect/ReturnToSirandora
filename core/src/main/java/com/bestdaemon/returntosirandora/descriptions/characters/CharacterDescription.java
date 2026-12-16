@@ -20,6 +20,7 @@ public class CharacterDescription extends Description {
 
     // Info
     private String chrId;
+    private boolean forPixscape;
 
     // Attribute
     private final float chrHealth;
@@ -30,7 +31,7 @@ public class CharacterDescription extends Description {
 
     // Types
     private CharacterClass chrClass = CharacterClass.NONE;
-    private CharacterRole chrRole = CharacterRole.NONE;
+    private CharacterRole chrRole = CharacterRole.KILLER;
     private CharacterRarity chrRarity = CharacterRarity.DEFAULT;
 
     public CharacterDescription() {
@@ -51,6 +52,7 @@ public class CharacterDescription extends Description {
 
         // Basic
         chrId = jsonMeta.getStr("chrId");
+        forPixscape = jsonMeta.getBool("forPixscape", false);
 
         if (chrId == null){
             isNull = true;
@@ -58,7 +60,7 @@ public class CharacterDescription extends Description {
 
 
         // Role - Class - Rarity
-        chrRole = Utils.getEnum(jsonMeta.getStr("type"), CharacterRole.class, CharacterRole.NONE);
+        chrRole = Utils.getEnum(jsonMeta.getStr("type"), CharacterRole.class, CharacterRole.KILLER);
         chrClass = Utils.getEnum(jsonMeta.getStr("class"), CharacterClass.class, CharacterClass.NONE);
         chrRarity = Utils.getEnum(jsonMeta.getStr("rarity"), CharacterRarity.class, CharacterRarity.DEFAULT);
 
@@ -133,6 +135,10 @@ public class CharacterDescription extends Description {
 
 
     // Attribute
+    public boolean forPixscape(){
+        return forPixscape;
+    }
+
     public float getHealth() {return chrHealth;}
     public float getSpeed() {return chrSpeed;}
     public float getStamina() {return chrStamina;}
@@ -185,7 +191,6 @@ public class CharacterDescription extends Description {
     }
 
     public enum CharacterRole{
-        NONE,
         SURVIVAL,
         KILLER,
         PROTECTOR

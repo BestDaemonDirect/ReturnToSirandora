@@ -1,0 +1,69 @@
+spritesheet.png
+size: 512, 512
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+summon-idle
+    xy: 0, 320
+    size: 32, 32
+    index: 0
+summon-walk
+    xy: 32, 320
+    size: 32, 32
+    index: 0
+summon-walk
+    xy: 64, 320
+    size: 32, 32
+    index: 1
+summon-walk
+    xy: 96, 320
+    size: 32, 32
+    index: 2
+summon-walk
+    xy: 0, 320
+    size: 32, 32
+    index: 3
+summon-run
+    xy: 32, 320
+    size: 32, 32
+    index: 0
+summon-run
+    xy: 64, 320
+    size: 32, 32
+    index: 1
+summon-run
+    xy: 96, 320
+    size: 32, 32
+    index: 2
+summon-run
+    xy: 0, 320
+    size: 32, 32
+    index: 3
+summon-stun
+    xy: 320, 320
+    size: 32, 32
+    index: 0
+summon-stun
+    xy: 352, 320
+    size: 32, 32
+    index: 1
+summon-stun
+    xy: 384, 320
+    size: 32, 32
+    index: 2
+summon-stun
+    xy: 416, 320
+    size: 32, 32
+    index: 3
+summon-dead
+    xy: 448, 320
+    size: 32, 32
+    index: 0
+summon-dead
+    xy: 480, 320
+    size: 32, 32
+    index: 1
+summon-dead
+    xy: 0, 352
+    size: 32, 32
+    index: 2

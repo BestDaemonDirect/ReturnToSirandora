@@ -8,9 +8,14 @@ import com.bestdaemon.returntosirandora.interfaces.Listenable;
 import com.bestdaemon.utils.Logs;
 
 public class AbilityManager implements Listenable<AbilityManager.AbilityManagerListener> {
-    public static class AbilityManagerListener{
-        public void onApply(Ability ability){}
-        public void onRemove(Ability ability){}
+    public interface AbilityManagerListener{
+        void onApply(Ability ability);
+        void onRemove(Ability ability);
+
+        class Adapter implements AbilityManagerListener{
+            @Override public void onApply(Ability ability) {}
+            @Override public void onRemove(Ability ability) {}
+        }
     }
 
     private final Array<Ability> abilities = new Array<>();
@@ -63,7 +68,7 @@ public class AbilityManager implements Listenable<AbilityManager.AbilityManagerL
             return;
         }
 
-        if (player.isStunned() || player.getHealthSystem().isLost()){
+        if (player.isStunned() || player.getHealthSystem().isDead()){
             return;
         }
 

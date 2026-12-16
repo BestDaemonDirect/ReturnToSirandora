@@ -1,5 +1,6 @@
 {
     "chrId": "fred",
+    "forPixscape": true,
 
     "type": "KILLER",
     "class": "ASSASIN",
@@ -13,7 +14,13 @@
 
 
 
-    "abilities": [],
+    "abilities": [
+        {
+            "class": "com.bestdaemon.rtsmods.character.ability.fred.FredAbility1",
+            "timeOut": 2.5,
+            "coolDown": 10
+        }
+    ],
 
 
     "chr.health": 3000,

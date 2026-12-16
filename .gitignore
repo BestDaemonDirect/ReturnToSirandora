@@ -5,7 +5,7 @@
 build
 
 # Game local data
-ReturnToSirandora/
+/ReturnToSirandora/
 
 # Backup files
 *.bak

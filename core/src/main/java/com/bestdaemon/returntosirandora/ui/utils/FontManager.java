@@ -1,16 +1,18 @@
 package com.bestdaemon.returntosirandora.ui.utils;
 
-import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.IntMap;
 
+///import com.badlogic.gdx.utils.ObjectMap;
 import com.bestdaemon.utils.Path;
 
 public class FontManager implements Disposable {
     private final FreeTypeFontGenerator generator;
+
+    /// private final ObjectMap<String, FreeTypeFontGenerator> generatorsCache = new ObjectMap<>();
     private final IntMap<BitmapFont> fontCache = new IntMap<>();
 
     public static final int SIZE2 = 2;
@@ -21,12 +23,11 @@ public class FontManager implements Disposable {
     public static final int SIZE64 = 64;
     public static final int SIZE128 = 128;
 
-    public static final FontManager instance = new FontManager(Path.font("PixelFont.ttf"));
+    public static final FontManager instance = new FontManager();
 
-    private FontManager(FileHandle fontPath){
-        generator = new FreeTypeFontGenerator(fontPath);
+    private FontManager(){
+        generator = new FreeTypeFontGenerator(Path.font("PixelFont.ttf"));
     }
-
 
 
     public BitmapFont getFont(int size){

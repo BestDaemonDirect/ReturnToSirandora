@@ -27,6 +27,7 @@ public class World implements WorldContract{
     private final Array<Vector2> protectorSpawns = new Array<>();
     private final Array<Vector2> survivalSpawns = new Array<>();
     private final Array<Vector2> killerSpawns = new Array<>();
+    private final Array<Vector2> ghostSpawns = new Array<>();
 
     // Characters
     private final Array<Character> characters = new Array<>();
@@ -52,6 +53,7 @@ public class World implements WorldContract{
                 case 0 -> survivalSpawns.add(point.transform().xy());
                 case 1 -> killerSpawns.add(point.transform().xy());
                 case 2 -> protectorSpawns.add(point.transform().xy());
+                case 3 -> ghostSpawns.add(point.transform().xy());
                 default -> Logs.warning("role is not defined: " + point.stableId());
             }
         }
@@ -100,13 +102,17 @@ public class World implements WorldContract{
 
 
     // Spawn points
+    public Array<Vector2> ghostSpawns(){
+        return new Array<>(ghostSpawns);
+    }
+
     public Array<Vector2> survivalSpawns(){
-        return survivalSpawns;
+        return new Array<>(survivalSpawns);
     }
     public Array<Vector2> protectorSpawns(){
-        return protectorSpawns;
+        return new Array<>(protectorSpawns);
     }
     public Array<Vector2> killerSpawns(){
-        return killerSpawns;
+        return new Array<>(killerSpawns);
     }
 }

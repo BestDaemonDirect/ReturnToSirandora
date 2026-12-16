@@ -1,0 +1,91 @@
+spritesheet.png
+size: 512, 512
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+basic-chr-idle
+    xy: 0, 0
+    size: 32, 32
+    index: 0
+basic-chr-walk
+    xy: 0, 0
+    size: 32, 32
+    index: 0
+basic-chr-walk
+    xy: 32, 0
+    size: 32, 32
+    index: 1
+basic-chr-walk
+    xy: 64, 0
+    size: 32, 32
+    index: 2
+basic-chr-walk
+    xy: 96, 0
+    size: 32, 32
+    index: 3
+basic-chr-run
+    xy: 128, 0
+    size: 32, 32
+    index: 0
+basic-chr-run
+    xy: 160, 0
+    size: 32, 32
+    index: 1
+basic-chr-run
+    xy: 192, 0
+    size: 32, 32
+    index: 2
+basic-chr-run
+    xy: 224, 0
+    size: 32, 32
+    index: 3
+basic-chr-run
+    xy: 256, 0
+    size: 32, 32
+    index: 4
+basic-chr-run
+    xy: 288, 0
+    size: 32, 32
+    index: 5
+basic-chr-run
+    xy: 320, 0
+    size: 32, 32
+    index: 6
+basic-chr-run
+    xy: 352, 0
+    size: 32, 32
+    index: 7
+basic-chr-stun
+    xy: 384, 0
+    size: 32, 32
+    index: 0
+basic-chr-stun
+    xy: 416, 0
+    size: 32, 32
+    index: 1
+basic-chr-stun
+    xy: 448, 0
+    size: 32, 32
+    index: 2
+basic-chr-stun
+    xy: 480, 0
+    size: 32, 32
+    index: 3
+basic-chr-dead
+    xy: 0, 32
+    size: 32, 32
+    index: 0
+basic-chr-dead
+    xy: 32, 32
+    size: 32, 32
+    index: 1
+basic-chr-dead
+    xy: 64, 32
+    size: 32, 32
+    index: 2
+basic-chr-dead
+    xy: 96, 32
+    size: 32, 32
+    index: 3
+
+

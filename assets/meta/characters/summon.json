@@ -1,5 +1,6 @@
 {
     "chrId": "summon",
+    "forPixscape": true,
 
     "type": "SURVIVAL",
     "class": "CONTROLLER",

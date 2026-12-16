@@ -1,0 +1,69 @@
+spritesheet.png
+size: 512, 512
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+lou-idle
+    xy: 0, 128
+    size: 32, 32
+    index: 0
+lou-walk
+    xy: 32, 128
+    size: 32, 32
+    index: 0
+lou-walk
+    xy: 64, 128
+    size: 32, 32
+    index: 1
+lou-walk
+    xy: 96, 128
+    size: 32, 32
+    index: 2
+lou-walk
+    xy: 0, 128
+    size: 32, 32
+    index: 3
+lou-run
+    xy: 32, 128
+    size: 32, 32
+    index: 0
+lou-run
+    xy: 64, 128
+    size: 32, 32
+    index: 1
+lou-run
+    xy: 96, 128
+    size: 32, 32
+    index: 2
+lou-run
+    xy: 0, 128
+    size: 32, 32
+    index: 3
+lou-stun
+    xy: 288, 128
+    size: 32, 32
+    index: 0
+lou-stun
+    xy: 320, 128
+    size: 32, 32
+    index: 1
+lou-stun
+    xy: 352, 128
+    size: 32, 32
+    index: 2
+lou-stun
+    xy: 384, 128
+    size: 32, 32
+    index: 3
+lou-dead
+    xy: 416, 128
+    size: 32, 32
+    index: 0
+lou-dead
+    xy: 448, 128
+    size: 32, 32
+    index: 1
+lou-dead
+    xy: 480, 128
+    size: 32, 32
+    index: 2

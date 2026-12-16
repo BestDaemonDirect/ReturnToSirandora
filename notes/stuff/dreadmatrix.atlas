@@ -1,0 +1,73 @@
+spritesheet.png
+size: 512, 512
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+dreadmatrix-idle
+    xy: 0, 96
+    size: 32, 32
+    index: 0
+dreadmatrix-walk
+    xy: 0, 96
+    size: 32, 32
+    index: 0
+dreadmatrix-walk
+    xy: 32, 96
+    size: 32, 32
+    index: 1
+dreadmatrix-walk
+    xy: 64, 96
+    size: 32, 32
+    index: 2
+dreadmatrix-walk
+    xy: 96, 96
+    size: 32, 32
+    index: 3
+dreadmatrix-run
+    xy: 0, 96
+    size: 32, 32
+    index: 0
+dreadmatrix-run
+    xy: 32, 96
+    size: 32, 32
+    index: 1
+dreadmatrix-run
+    xy: 64, 96
+    size: 32, 32
+    index: 2
+dreadmatrix-run
+    xy: 96, 96
+    size: 32, 32
+    index: 3
+dreadmatrix-stun
+    xy: 256, 96
+    size: 32, 32
+    index: 0
+dreadmatrix-stun
+    xy: 288, 96
+    size: 32, 32
+    index: 1
+dreadmatrix-stun
+    xy: 320, 96
+    size: 32, 32
+    index: 2
+dreadmatrix-stun
+    xy: 352, 96
+    size: 32, 32
+    index: 3
+dreadmatrix-stun
+    xy: 386, 96
+    size: 32, 32
+    index: 4
+dreadmatrix-dead
+    xy: 384, 96
+    size: 32, 32
+    index: 0
+dreadmatrix-dead
+    xy: 416, 96
+    size: 32, 32
+    index: 1
+dreadmatrix-dead
+    xy: 448, 96
+    size: 32, 32
+    index: 2

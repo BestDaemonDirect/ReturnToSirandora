@@ -7,15 +7,15 @@ import com.bestdaemon.returntosirandora.character.CharacterContract;
 import com.bestdaemon.returntosirandora.game.audio.staff.SoundEffect;
 import com.bestdaemon.returntosirandora.game.audio.staff.Track;
 import com.bestdaemon.returntosirandora.game.match.Match;
+import com.bestdaemon.returntosirandora.interfaces.MatchReloadable;
 import com.bestdaemon.utils.DistanceUtils;
 
 
-public class MatchAudioController {
+public class MatchAudioController implements MatchReloadable {
     public enum ThemeState {
         DEFAULT,
         LAST_PERSON,
-        SAVE_PERSON,
-        ENDING
+        SAVE_PERSON
     }
 
     public static final float SOUND_DISTANCE = 575f;
@@ -25,10 +25,12 @@ public class MatchAudioController {
     public static final float FADE_II = 0.55f;
 
 
-    private final CharacterContract player;
-    private final CharacterContract killer;
+    private boolean isDumpMusic;
 
-    private ThemeState currentTheme;
+    private CharacterContract player;
+    private CharacterContract killer;
+
+    private ThemeState currentTheme = ThemeState.DEFAULT;
 
     private final Array<SoundEffect> soundEffects = new Array<>();
 
@@ -37,31 +39,59 @@ public class MatchAudioController {
     private final Track lastTrack;
     private final Track saveTrack;
 
-    public MatchAudioController(Match match){
+    public MatchAudioController(){
+        worldTrack = Track.empty();
+        chaseTrack = Track.empty();
+
+        lastTrack = Track.empty();
+        saveTrack = Track.empty();
+    }
+
+    @Override
+    public void reload(Match match){
+        if (match == null || match.getPlayers() == null) {
+            player = null;
+            killer = null;
+            return;
+        }
+
         this.player = match.getPlayers().getPlayer();
         this.killer = match.getPlayers().getKiller();
 
-        currentTheme = ThemeState.DEFAULT;
-
         // Tracks
-        worldTrack = new Track(match.getWorld().description().musicId());
-        chaseTrack = new Track(killer.description().getId() + ":chase");
+        String worldThemeId = match.getWorld().description().musicId();
 
-        lastTrack = Track.empty().setMusic("default:lms");
-        saveTrack = Track.empty();
+        if (worldThemeId == null){
+            worldThemeId = match.getWorld().description().getId();
+        }
+
+        worldTrack.setMusic(worldThemeId);
+        chaseTrack.setMusic(killer.description().getId() + ":chase");
+
+        lastTrack.setMusic("default:lms");
 
         if (player.isProtector()){
             saveTrack.setMusic(player.description().getId() + ":save");
         }
+    }
 
+    public void stopAll(){
+        saveTrack.stop();
+        lastTrack.stop();
+        chaseTrack.stop();
+        worldTrack.stop();
+    }
+
+    public void setDumpMusic(boolean isDumpMusic){
+        this.isDumpMusic = isDumpMusic;
+    }
+
+    public boolean isDumpMusic(){
+        return isDumpMusic;
     }
 
 
     public void setState(ThemeState themeState){
-        if (currentTheme == ThemeState.ENDING){
-            return;
-        }
-
         currentTheme = themeState;
     }
 
@@ -75,6 +105,10 @@ public class MatchAudioController {
 
 
     public void update(float deltaTime){
+        if (player == null || killer == null){
+            return;
+        }
+
         float distance = player.getPosition().dst(killer.getPosition());
         float targetVolume = DistanceUtils.proximity(distance, CHASE_DISTANCE);
         float alpha = DistanceUtils.deltaAlpha(deltaTime * 3f);
@@ -106,7 +140,7 @@ public class MatchAudioController {
         }
 
 
-        if (currentTheme == ThemeState.ENDING) {
+        if (isDumpMusic) {
             lastTrack.fadeOut(deltaTime * FADE_II, true);
             saveTrack.fadeOut(deltaTime * FADE_II, true);
             chaseTrack.fadeOut(deltaTime * FADE_II, true);

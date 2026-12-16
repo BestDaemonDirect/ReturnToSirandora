@@ -1,17 +1,14 @@
 package com.bestdaemon.returntosirandora.game.match;
 
 
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
-import com.badlogic.gdx.utils.Timer;
 import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.content.Worlds;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
-import com.bestdaemon.returntosirandora.game.config.PlayerProfile;
 import com.bestdaemon.returntosirandora.screens.ScreenManager;
 import games.pixscape.runtime.engine.PixscapeEngine;
 
-public class MatchSession extends Match.MatchListener{
+public class MatchSession implements Match.MatchListener{
     public enum SessionState{
         EMPTY,
         PREPARED,
@@ -20,10 +17,10 @@ public class MatchSession extends Match.MatchListener{
     }
 
     private static final float GC_DELAY = 5f;
-    private static long SESSION_COUNT = 1;
+    private static long SESSION_COUNTER = 0;
 
-    private long sessionId;
-    private Timer.Task finishTask;
+    private long sessionId = ++SESSION_COUNTER;
+    private float timerClear = 0f;
 
     private final PixscapeEngine engine;
     private final ScreenManager screenManager;
@@ -47,15 +44,6 @@ public class MatchSession extends Match.MatchListener{
         }
 
         sessionState = SessionState.FINISHED;
-
-        finishTask = Timer.schedule(new Timer.Task() {
-            @Override
-            public void run() {
-                screenManager.showMenu();
-                clearSession();
-            }
-        }, GC_DELAY);
-
     }
 
     /**
@@ -96,7 +84,7 @@ public class MatchSession extends Match.MatchListener{
        }
 
         sessionState = SessionState.PREPARED;
-        sessionId = MatchSession.SESSION_COUNT++;
+        sessionId = MatchSession.SESSION_COUNTER++;
 
     }
 
@@ -119,6 +107,10 @@ public class MatchSession extends Match.MatchListener{
 
     private void addNpc(CharacterDescription.CharacterRole role, int amount){
         Array<CharacterDescription> candidates = Characters.byRole(role);
+
+        // Don't spawn the player's character as an NPC
+        candidates.removeValue(sessionContext.playerDescription, true);
+
         candidates.shuffle();
 
         int actualAmount = Math.min(amount, candidates.size);
@@ -136,20 +128,27 @@ public class MatchSession extends Match.MatchListener{
         if (match != null && sessionState == SessionState.ACTIVE){
             match.update(deltaTime);
         }
+
+        if (sessionState == SessionState.FINISHED){
+            timerClear += deltaTime;
+
+            if (timerClear >= GC_DELAY){
+                timerClear = 0f;
+                screenManager.showMenu();
+                clearSession();
+
+            }
+
+        }
     }
 
 
     /**
      *  Clear all data from session, after calling game session is empty
      * */
-    private void clearSession(){
+    public void clearSession(){
         if (sessionState == SessionState.EMPTY){
             return;
-        }
-
-        if (finishTask != null) {
-            finishTask.cancel();
-            finishTask = null;
         }
 
         if (match != null){

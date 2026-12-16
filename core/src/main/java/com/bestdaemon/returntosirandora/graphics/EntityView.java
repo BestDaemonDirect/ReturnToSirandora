@@ -1,34 +1,38 @@
 package com.bestdaemon.returntosirandora.graphics;
 
 import com.bestdaemon.returntosirandora.entities.EntityContract;
-import games.pixscape.runtime.api.AnimationFacade;
 import games.pixscape.runtime.api.EntityRef;
-import games.pixscape.runtime.api.GameObjectInstance;
 
 public class EntityView {
-    private boolean isFlipX;
-    private boolean isFlipY;
+    public static final String CLIP_NAME = "default";
+
+    protected boolean isFlipX;
+    protected boolean isFlipY;
 
     private String currentAnim;
 
-    private final EntityRef animation;
+    protected final EntityRef animation;
     private final EntityContract entity;
 
-    public EntityView(GameObjectInstance instance, EntityContract entity, String nameTag){
-        animation = instance.requireMember(nameTag);
+    public EntityView(EntityRef entityRef, EntityContract entity){
+        this.animation = entityRef;
         this.entity = entity;
 
     }
 
     public void play(String animName){
-        if (animName.equals(currentAnim)){
+        play(animName, CLIP_NAME, true);
+    }
+
+    public void play(String animName, String clipName, boolean isLoop){
+        if (!animation.animation().hasAnimation(animName, clipName) || animName.equals(currentAnim)){
             return;
         }
 
         currentAnim = animName;
-        animation.animation().play(animName, "default");
+        animation.animation().setLoop(isLoop);
+        animation.animation().play(animName, clipName);
     }
-
 
     public void update(){
         if (entity.getVelocity().x < 0){

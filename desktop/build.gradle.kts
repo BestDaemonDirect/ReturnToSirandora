@@ -3,6 +3,14 @@ plugins {
     application
 }
 
+sourceSets {
+    main {
+        resources {
+            srcDir(rootProject.file("assets"))
+        }
+    }
+}
+
 val gdxVersion = providers.gradleProperty("gdxVersion").get()
 
 

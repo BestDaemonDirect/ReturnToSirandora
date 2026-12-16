@@ -1,0 +1,71 @@
+spritesheet.png
+size: 512, 512
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+remi-idle
+    xy: 0, 192
+    size: 32, 32
+    index: 0
+remi-walk
+    xy: 32, 192
+    size: 32, 32
+    index: 0
+remi-walk
+    xy: 64, 192
+    size: 32, 32
+    index: 1
+remi-walk
+    xy: 96, 192
+    size: 32, 32
+    index: 2
+remi-walk
+    xy: 0, 192
+    size: 32, 32
+    index: 3
+remi-run
+    xy: 32, 192
+    size: 32, 32
+    index: 0
+remi-run
+    xy: 64, 192
+    size: 32, 32
+    index: 1
+remi-run
+    xy: 96, 192
+    size: 32, 32
+    index: 2
+remi-run
+    xy: 0, 192
+    size: 32, 32
+    index: 3
+remi-stun
+    xy: 416, 192
+    size: 32, 32
+    index: 0
+remi-stun
+    xy: 448, 192
+    size: 32, 32
+    index: 1
+remi-stun
+    xy: 480, 192
+    size: 32, 32
+    index: 2
+remi-stun
+    xy: 0, 224
+    size: 32, 32
+    index: 3
+remi-dead
+    xy: 32, 224
+    size: 32, 32
+    index: 0
+remi-dead
+    xy: 64, 224
+    size: 32, 32
+    index: 1
+remi-dead
+    xy: 96, 224
+    size: 32, 32
+    index: 2
+
+

@@ -29,10 +29,7 @@ public interface CharacterContract extends EntityContract {
     float currentSpeed();
     PercentSystem speedMod();
 
-    void stop();
-    void move(float x, float y);
-    void sprint(boolean isShift);
-
+    void wantsMoving(boolean wantsMoving);
     void setStun(boolean isStunned);
     void setGhost(boolean isGhost);
 

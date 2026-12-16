@@ -27,8 +27,12 @@ public class SoundEffect {
     public float volume = 1f;
     public float pan = 0f;
 
+    public SoundEffect(String soundId, float duration){
+        this(soundId, SoundOrigin.LOCAL, duration, null);
+    }
+
     public SoundEffect(String soundId, float duration, Vector2 source){
-        this(soundId, SoundOrigin.LOCAL, duration, source);
+        this(soundId, SoundOrigin.DISTANCE, duration, source);
     }
 
     public SoundEffect(String soundId, SoundOrigin originType, float duration, Vector2 source){
@@ -39,17 +43,6 @@ public class SoundEffect {
         this.soundTimer = duration;
     }
 
-    public SoundEffect(Sound sound, float duration, Vector2 source){
-        this(sound, SoundOrigin.LOCAL, duration, source);
-    }
-
-    public SoundEffect(Sound sound, SoundOrigin originType, float duration, Vector2 source){
-        this.sound = sound;
-        this.source = source;
-        this.originType = originType;
-
-        this.soundTimer = duration;
-    }
 
     public SoundEffect pitch(float pitch){
         this.pitch = pitch;

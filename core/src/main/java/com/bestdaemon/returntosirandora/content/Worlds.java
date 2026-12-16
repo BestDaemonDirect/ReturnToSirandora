@@ -17,7 +17,7 @@ public class Worlds {
         FileHandle directory = Path.meta("maps");
 
         if (!directory.exists() || !directory.isDirectory()) {
-            Logs.warning("Characters directory not found: " + directory.path());
+            Logs.warning("Worlds", "Worlds directory not found: " + directory.path());
             return;
         }
 
@@ -26,18 +26,22 @@ public class Worlds {
                 continue;
             }
 
-            register(new WorldDescription(file));
+            register(file);
         }
+
+        Logs.info("Worlds", "Loaded " + WORLDS.size() + " worlds.");
     }
 
-    private static void register(WorldDescription world) {
+    private static void register(FileHandle file) {
+        WorldDescription world = new WorldDescription(file);
+
         if (world.isNull()){
-            Logs.warning(world + " is null! Check meta.");
+            Logs.warning("Worlds", "Id is Null: " + file.path());
             return;
         }
 
         if (WORLDS.containsKey(world.getId())){
-            Logs.warning(world + " already exists.");
+            Logs.warning("Worlds", world + " already exists.");
             return;
         }
 

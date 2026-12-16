@@ -18,7 +18,7 @@ public class Characters {
                 FileHandle directory = Path.meta("characters");
 
                 if (!directory.exists() || !directory.isDirectory()) {
-                        Logs.warning("Characters directory not found: " + directory.path());
+                        Logs.warning("Characters", "Characters directory not found: " + directory.path());
                         return;
                 }
 
@@ -27,19 +27,24 @@ public class Characters {
                                 continue;
                         }
 
-                        register(new CharacterDescription(file));
+                        register(file);
                 }
+
+
+                Logs.info("Characters", "Loaded " + CHARACTERS.size() + " characters.");
 
         }
 
-        private static void register(CharacterDescription character) {
+        private static void register(FileHandle file) {
+                CharacterDescription character = new CharacterDescription(file);
+
                 if (character.isNull()) {
-                        Logs.warning("Character Null, check metadata.");
+                        Logs.warning("Characters", "Id is Null: " + file.path());
                         return;
                 }
 
                 if (CHARACTERS.containsKey(character.getId())) {
-                        Logs.warning(character.getId() + " already exists");
+                        Logs.warning("Characters", character.getId() + " already exists");
                         return;
                 }
 
@@ -63,7 +68,7 @@ public class Characters {
 
                 for (CharacterDescription chr : CHARACTERS.values()) {
                         if (chr.getRole() == chrRole) {
-                        filtered.add(chr);
+                                filtered.add(chr);
                         }
                 }
 
