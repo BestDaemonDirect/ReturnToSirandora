@@ -1,5 +1,5 @@
 ui.png
-size: 448, 448
+size: 448, 592
 format: RGBA8888
 filter: Nearest, Nearest
 repeat: none
@@ -34,13 +34,16 @@ EffectBorder
     xy: 160, 192
     size: 32, 32
 EffectTable
-    xy: 288, 320
-    size: 128, 34
-Crossed
+    xy: 287, 320
+    size: 97, 34
+CoolDown
     xy: 0, 128
     size: 64, 64
-Blocked
+Locked
     xy: 64, 128
+    size: 64, 64
+Active
+    xy: 128, 128
     size: 64, 64
 HealthBar
     xy: 0, 240
@@ -101,7 +104,7 @@ Knob2
     size: 22, 22
 TimerBackground
     xy: 288, 144
-    size: 96, 32
+    size: 96, 36
 CheckBox1
     xy: 288, 192
     size: 32, 32
@@ -195,3 +198,12 @@ EffectInvincible
 EffectShield
     xy: 224, 288
     size: 32, 32
+DreadMatrixPortrait
+    xy: 0, 448
+    size: 144, 144
+FredPortrait
+    xy: 144, 448
+    size: 144, 144
+LouPortrait
+    xy: 288, 448
+    size: 144, 144

@@ -21,10 +21,7 @@ public class MatchAudioController implements MatchReloadable {
     public static final float SOUND_DISTANCE = 575f;
     public static final float CHASE_DISTANCE = 650f;
 
-    public static final float FADE_I = 0.35f;
-    public static final float FADE_II = 0.55f;
-
-
+    private float speedDump = 1f;
     private boolean isDumpMusic;
 
     private CharacterContract player;
@@ -49,7 +46,7 @@ public class MatchAudioController implements MatchReloadable {
 
     @Override
     public void reload(Match match){
-        if (match == null || match.getPlayers() == null) {
+        if (match == null) {
             player = null;
             killer = null;
             return;
@@ -70,16 +67,29 @@ public class MatchAudioController implements MatchReloadable {
 
         lastTrack.setMusic("default:lms");
 
-        if (player.isProtector()){
+        if (player.description().isProtector()){
             saveTrack.setMusic(player.description().getId() + ":save");
         }
     }
 
-    public void stopAll(){
+    public void detach() {
         saveTrack.stop();
         lastTrack.stop();
         chaseTrack.stop();
         worldTrack.stop();
+
+        player = null;
+        killer = null;
+
+        currentTheme = ThemeState.DEFAULT;
+        isDumpMusic = false;
+
+        soundEffects.clear();
+    }
+
+
+    public void setSpeedDump(float speedDump){
+        this.speedDump = speedDump;
     }
 
     public void setDumpMusic(boolean isDumpMusic){
@@ -111,7 +121,7 @@ public class MatchAudioController implements MatchReloadable {
 
         float distance = player.getPosition().dst(killer.getPosition());
         float targetVolume = DistanceUtils.proximity(distance, CHASE_DISTANCE);
-        float alpha = DistanceUtils.deltaAlpha(deltaTime * 3f);
+        float alpha = MathUtils.clamp(deltaTime * 3, 0, 1);
 
 
         for (int i = soundEffects.size - 1; i >= 0; i--){
@@ -141,30 +151,30 @@ public class MatchAudioController implements MatchReloadable {
 
 
         if (isDumpMusic) {
-            lastTrack.fadeOut(deltaTime * FADE_II, true);
-            saveTrack.fadeOut(deltaTime * FADE_II, true);
-            chaseTrack.fadeOut(deltaTime * FADE_II, true);
-            worldTrack.fadeOut(deltaTime * FADE_II, true);
+            lastTrack.fadeOut(deltaTime * speedDump, true);
+            saveTrack.fadeOut(deltaTime * speedDump, true);
+            chaseTrack.fadeOut(deltaTime * speedDump, true);
+            worldTrack.fadeOut(deltaTime * speedDump, true);
 
-        } else if (currentTheme == ThemeState.SAVE_PERSON && player.isProtector()){
-            saveTrack.play().fadeIn(deltaTime * FADE_I);
-            lastTrack.fadeOut(deltaTime * FADE_I, true);
-            chaseTrack.fadeOut(deltaTime * FADE_I, true);
-            worldTrack.fadeOut(deltaTime * FADE_I, true);
+        } else if (currentTheme == ThemeState.SAVE_PERSON && player.description().isProtector()){
+            saveTrack.play().fadeIn(deltaTime * speedDump);
+            lastTrack.fadeOut(deltaTime * speedDump, true);
+            chaseTrack.fadeOut(deltaTime * speedDump, true);
+            worldTrack.fadeOut(deltaTime * speedDump, true);
 
         } else if (currentTheme == ThemeState.LAST_PERSON){
-            lastTrack.play().fadeIn(deltaTime * FADE_I);
-            saveTrack.fadeOut(deltaTime * FADE_I, true);
-            chaseTrack.fadeOut(deltaTime * FADE_I, true);
-            worldTrack.fadeOut(deltaTime * FADE_I, true);
+            lastTrack.play().fadeIn(deltaTime * speedDump);
+            saveTrack.fadeOut(deltaTime * speedDump, true);
+            chaseTrack.fadeOut(deltaTime * speedDump, true);
+            worldTrack.fadeOut(deltaTime * speedDump, true);
 
         } else {
             worldTrack.play();
             chaseTrack.play();
-            saveTrack.fadeOut(deltaTime * FADE_I, true);
-            lastTrack.fadeOut(deltaTime * FADE_I, true);
+            saveTrack.fadeOut(deltaTime * speedDump, true);
+            lastTrack.fadeOut(deltaTime * speedDump, true);
 
-            if (!player.isKiller()){
+            if (!player.description().isKiller()){
 
                 chaseTrack.volume = MathUtils.lerp(chaseTrack.volume, targetVolume, alpha);
                 worldTrack.volume = MathUtils.lerp(worldTrack.volume, 1f - targetVolume, alpha);
@@ -172,7 +182,7 @@ public class MatchAudioController implements MatchReloadable {
                 chaseTrack.setVolume();
                 worldTrack.setVolume();
             } else {
-                chaseTrack.fadeIn(deltaTime * FADE_II);
+                chaseTrack.fadeIn(deltaTime * speedDump);
                 worldTrack.setVolume(0f);
             }
         }

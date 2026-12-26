@@ -56,7 +56,7 @@
 		"doSleep": true,
 		"physicsParallaxX": "NaN",
 		"physicsParallaxY": "NaN",
-		"nextPhysicsShapeId": 39,
+		"nextPhysicsShapeId": 40,
 		"lightingEnabled": true,
 		"ambientMulR": 1,
 		"ambientMulG": 1,
@@ -84,5 +84,9 @@
 },
 "currentSceneName": "castle",
 "glSamples": 0,
+"sceneAtlasMinFilter": "Nearest",
+"sceneAtlasMagFilter": "Nearest",
+"hudAtlasMinFilter": "Linear",
+"hudAtlasMagFilter": "Linear",
 "projectKind": "pixscape-runtime-project"
 }

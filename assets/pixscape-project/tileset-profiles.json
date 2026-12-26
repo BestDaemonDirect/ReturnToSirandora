@@ -3,6 +3,237 @@
 "version": 3,
 "tilesets": [
 	{
+		"tilesetId": 349,
+		"properties": {},
+		"logicalPath": "tiles/better-tiles",
+		"tileWidth": 16,
+		"tileHeight": 16,
+		"referenceCellWidth": 16,
+		"referenceCellHeight": 16,
+		"projection": "orthogonal",
+		"anchor": "top-center",
+		"offsetX": 0,
+		"offsetY": 0,
+		"renderSize": "native",
+		"tileAssetIds": [ 350, 351, 354, 355, 356, 357, 359, 363, 369, 370, 371, 372, 373, 378, 379, 380, 381, 382, 383, 384, 385 ],
+		"tiles": [
+			{
+				"assetId": 350,
+				"localId": 0,
+				"properties": {}
+			},
+			{
+				"assetId": 351,
+				"localId": 1,
+				"properties": {}
+			},
+			{
+				"assetId": 354,
+				"localId": 4,
+				"properties": {}
+			},
+			{
+				"assetId": 355,
+				"localId": 5,
+				"properties": {}
+			},
+			{
+				"assetId": 356,
+				"localId": 6,
+				"properties": {}
+			},
+			{
+				"assetId": 357,
+				"localId": 7,
+				"properties": {}
+			},
+			{
+				"assetId": 359,
+				"localId": 9,
+				"properties": {}
+			},
+			{
+				"assetId": 363,
+				"localId": 13,
+				"properties": {}
+			},
+			{
+				"assetId": 369,
+				"localId": 19,
+				"properties": {}
+			},
+			{
+				"assetId": 370,
+				"localId": 20,
+				"properties": {}
+			},
+			{
+				"assetId": 371,
+				"localId": 21,
+				"properties": {}
+			},
+			{
+				"assetId": 372,
+				"localId": 22,
+				"properties": {}
+			},
+			{
+				"assetId": 373,
+				"localId": 23,
+				"properties": {}
+			},
+			{
+				"assetId": 378,
+				"localId": 28,
+				"properties": {}
+			},
+			{
+				"assetId": 379,
+				"localId": 29,
+				"properties": {}
+			},
+			{
+				"assetId": 380,
+				"localId": 30,
+				"properties": {}
+			},
+			{
+				"assetId": 381,
+				"localId": 31,
+				"properties": {}
+			},
+			{
+				"assetId": 382,
+				"localId": 32,
+				"properties": {}
+			},
+			{
+				"assetId": 383,
+				"localId": 33,
+				"properties": {}
+			},
+			{
+				"assetId": 384,
+				"localId": 34,
+				"properties": {}
+			},
+			{
+				"assetId": 385,
+				"localId": 35,
+				"properties": {}
+			}
+		],
+		"normalMaps": []
+	},
+	{
+		"tilesetId": 390,
+		"properties": {},
+		"logicalPath": "tiles/brick-tiles",
+		"tileWidth": 16,
+		"tileHeight": 16,
+		"referenceCellWidth": 16,
+		"referenceCellHeight": 16,
+		"projection": "orthogonal",
+		"anchor": "top-center",
+		"offsetX": 0,
+		"offsetY": 0,
+		"renderSize": "native",
+		"tileAssetIds": [ 393, 394, 395, 396, 397, 398, 400, 404, 408, 411, 412, 413, 414, 416, 421, 422, 425, 426 ],
+		"tiles": [
+			{
+				"assetId": 393,
+				"localId": 2,
+				"properties": {}
+			},
+			{
+				"assetId": 394,
+				"localId": 3,
+				"properties": {}
+			},
+			{
+				"assetId": 395,
+				"localId": 4,
+				"properties": {}
+			},
+			{
+				"assetId": 396,
+				"localId": 5,
+				"properties": {}
+			},
+			{
+				"assetId": 397,
+				"localId": 6,
+				"properties": {}
+			},
+			{
+				"assetId": 398,
+				"localId": 7,
+				"properties": {}
+			},
+			{
+				"assetId": 400,
+				"localId": 9,
+				"properties": {}
+			},
+			{
+				"assetId": 404,
+				"localId": 13,
+				"properties": {}
+			},
+			{
+				"assetId": 408,
+				"localId": 17,
+				"properties": {}
+			},
+			{
+				"assetId": 411,
+				"localId": 20,
+				"properties": {}
+			},
+			{
+				"assetId": 412,
+				"localId": 21,
+				"properties": {}
+			},
+			{
+				"assetId": 413,
+				"localId": 22,
+				"properties": {}
+			},
+			{
+				"assetId": 414,
+				"localId": 23,
+				"properties": {}
+			},
+			{
+				"assetId": 416,
+				"localId": 25,
+				"properties": {}
+			},
+			{
+				"assetId": 421,
+				"localId": 30,
+				"properties": {}
+			},
+			{
+				"assetId": 422,
+				"localId": 31,
+				"properties": {}
+			},
+			{
+				"assetId": 425,
+				"localId": 34,
+				"properties": {}
+			},
+			{
+				"assetId": 426,
+				"localId": 35,
+				"properties": {}
+			}
+		],
+		"normalMaps": []
+	},
+	{
 		"tilesetId": 124,
 		"properties": {},
 		"logicalPath": "tiles/tiletest",

@@ -8,13 +8,13 @@ public class PlayerProfile extends Savable<PlayerProfile>{
     public static PlayerProfile instance = new PlayerProfile();
 
     public static class CharacterData{
-        public int trophies = 0;
+        public int level_points = 0;
         public boolean isUnlocked = false;
-        public boolean isBlocked = false;
     }
 
 
     public int rts_coins = 0;
+    public String username = "MainPlayer";
 
     public String killerId;
     public String survivalId;
@@ -30,11 +30,13 @@ public class PlayerProfile extends Savable<PlayerProfile>{
                 if (description.isKiller())
                     killerId = description.getId();
 
-                else if (description.isSurvival())
+                else if (description.isSurvival()){
                     survivalId = description.getId();
+                }
 
                 else if (description.isProtector())
                     protectorId = description.getId();
+
 
                 data.isUnlocked = true;
             }
@@ -62,6 +64,7 @@ public class PlayerProfile extends Savable<PlayerProfile>{
     @Override
     protected void loadData(PlayerProfile data) {
         rts_coins = data.rts_coins;
+        username = data.username;
 
         killerId = data.killerId;
         survivalId = data.survivalId;

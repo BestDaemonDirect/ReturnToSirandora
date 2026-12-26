@@ -3,9 +3,7 @@ package com.bestdaemon.utils;
 import com.badlogic.gdx.math.MathUtils;
 
 public class DistanceUtils {
-    public static float deltaAlpha(float delta){
-        return MathUtils.clamp(delta, 0f, 1f);
-    }
+    private DistanceUtils(){}
 
 
     public static float normalized(float distance, float maxDistance) {

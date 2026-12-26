@@ -2,28 +2,29 @@ package com.bestdaemon.returntosirandora.game.match;
 
 
 import com.badlogic.gdx.utils.Array;
+import games.pixscape.runtime.engine.PixscapeEngine;
+
 import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.content.Worlds;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
-import com.bestdaemon.returntosirandora.screens.ScreenManager;
-import games.pixscape.runtime.engine.PixscapeEngine;
+import com.bestdaemon.returntosirandora.game.config.PlayerProfile;
 
-public class MatchSession implements Match.MatchListener{
+
+
+
+public class MatchSession{
     public enum SessionState{
         EMPTY,
         PREPARED,
-        ACTIVE,
-        FINISHED
+        ACTIVE
     }
 
-    private static final float GC_DELAY = 5f;
     private static long SESSION_COUNTER = 0;
 
-    private long sessionId = ++SESSION_COUNTER;
-    private float timerClear = 0f;
+    private long sessionId = 0;
+    private long currentId = -1;
 
     private final PixscapeEngine engine;
-    private final ScreenManager screenManager;
 
     private final MatchMeta sessionContext = new MatchMeta();
     private SessionState sessionState = SessionState.EMPTY;
@@ -31,43 +32,27 @@ public class MatchSession implements Match.MatchListener{
     private Match match;
 
 
-    public MatchSession(PixscapeEngine engine, ScreenManager screenManager){
+    public MatchSession(PixscapeEngine engine){
         this.engine = engine;
-        this.screenManager = screenManager;
     }
 
 
-    @Override
-    public void onFinished() {
-        if (sessionState != SessionState.ACTIVE) {
-            return;
+
+    public boolean initSession(){
+        // Session already initialized for this ID
+        if (sessionId == currentId) {
+            return false;
         }
 
-        sessionState = SessionState.FINISHED;
-    }
+        if (sessionState != SessionState.EMPTY) {
+            return false;
+        }
 
-    /**
-     * Creates a Content Session object if the session has been cleared,
-     * while the class itself remains in the game's global context but is not being updated.
-     */
-    public void initSession(){
-       if (sessionState != SessionState.EMPTY){
-           return;
-       }
-
-        //int random = MathUtils.random(2);
-
-        //String characterId = switch (random) {
-        //    case 0 -> PlayerProfile.instance.killerId;
-        //    case 1 -> PlayerProfile.instance.survivalId;
-        //    default -> PlayerProfile.instance.protectorId;
-        //};
-
-        //sessionContext.playerDescription = Characters.get(characterId);
+        currentId = sessionId;
 
        sessionContext.worldDescription = Worlds.get("castle");
-       sessionContext.playerDescription = Characters.get("hank");
-       sessionContext.gameTime = 300f;
+       sessionContext.playerDescription = Characters.get(PlayerProfile.instance.currentChrId);
+       sessionContext.gameTime = 120f;
 
        if (sessionContext.playerDescription.isKiller()){
            addNpc(CharacterDescription.CharacterRole.SURVIVAL, 4);
@@ -84,22 +69,17 @@ public class MatchSession implements Match.MatchListener{
        }
 
         sessionState = SessionState.PREPARED;
-        sessionId = MatchSession.SESSION_COUNTER++;
 
+       return true;
     }
 
 
-    /**
-     *  Creates and starts Match object
-     */
     public void createAndStart(){
         if (sessionState != SessionState.PREPARED || match != null){
             return;
         }
 
         match = new Match(engine.api(), sessionContext);
-        match.setListener(this);
-
         sessionState = SessionState.ACTIVE;
     }
 
@@ -121,38 +101,20 @@ public class MatchSession implements Match.MatchListener{
     }
 
 
-    /**
-     * Working while sessionState is Active
-     */
+
     public void update(float deltaTime){
         if (match != null && sessionState == SessionState.ACTIVE){
             match.update(deltaTime);
         }
-
-        if (sessionState == SessionState.FINISHED){
-            timerClear += deltaTime;
-
-            if (timerClear >= GC_DELAY){
-                timerClear = 0f;
-                screenManager.showMenu();
-                clearSession();
-
-            }
-
-        }
     }
 
 
-    /**
-     *  Clear all data from session, after calling game session is empty
-     * */
     public void clearSession(){
         if (sessionState == SessionState.EMPTY){
             return;
         }
 
         if (match != null){
-            match.setListener(null);
             match.dispose();
             match = null;
         }
@@ -163,29 +125,23 @@ public class MatchSession implements Match.MatchListener{
         sessionContext.npsDescriptions.clear();
 
         sessionState = SessionState.EMPTY;
+        sessionId = ++SESSION_COUNTER;
 
     }
 
 
-    /// Returns session id
     public long sessionId(){
         return sessionId;
     }
 
-    /// May returns Match object or null
     public Match getMatch(){
         return match;
     }
 
-    /// Returns MatchMeta object
     public MatchMeta getMeta(){
         return sessionContext;
     }
 
-    /// Returns SessionState enum
-    public SessionState getState(){
-        return sessionState;
-    }
 
 
 }

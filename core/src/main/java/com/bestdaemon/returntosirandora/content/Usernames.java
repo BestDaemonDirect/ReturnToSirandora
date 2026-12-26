@@ -9,10 +9,10 @@ import com.bestdaemon.utils.Logs;
 import com.bestdaemon.utils.Path;
 
 public class Usernames {
+    private static int LIMIT_LENGTH;
 
     private static final Array<String> USERNAMES = new Array<>();
     private static final Array<String> AVAILABLE = new Array<>();
-    private static final Array<String> USED = new Array<>();
 
     public static void init(){
         FileHandle file = Path.meta("usernames.json");
@@ -24,6 +24,7 @@ public class Usernames {
 
         JsonUtils jsonMeta = new JsonUtils(file);
         JsonValue usernames = jsonMeta.getValue("usernames");
+        LIMIT_LENGTH = jsonMeta.getInt("length", 25);
 
         if (usernames == null || !usernames.isArray()) {
             Logs.warning("Usernames", "Invalid usernames.json format.");
@@ -33,19 +34,30 @@ public class Usernames {
         USERNAMES.clear();
 
         for (JsonValue value : usernames) {
-            if (value.isString() && !value.asString().isBlank()) {
+            if (!value.isString()) continue;
+
+            String username = value.asString();
+
+            if (!username.isBlank() && isNotBigger(username)) {
                 USERNAMES.add(value.asString());
             }
         }
 
-        clear();
+        reset();
 
         Logs.info("Usernames", "Loaded " + USERNAMES.size + " usernames.");
     }
 
+    public static float limitLength(){
+        return LIMIT_LENGTH;
+    }
 
     public static boolean hasInUsernames(String username){
-        return USERNAMES.contains(username, true);
+        return USERNAMES.contains(username, false);
+    }
+
+    public static boolean isNotBigger(String username){
+        return username.length() <= LIMIT_LENGTH;
     }
 
     public static String generateUsername() {
@@ -55,15 +67,11 @@ public class Usernames {
 
         int index = MathUtils.random(AVAILABLE.size - 1);
 
-        String username = AVAILABLE.removeIndex(index);
-        USED.add(username);
-
-        return username;
+        return AVAILABLE.removeIndex(index);
     }
 
-    public static void clear() {
+    public static void reset() {
         AVAILABLE.clear();
         AVAILABLE.addAll(USERNAMES);
-        USED.clear();
     }
 }

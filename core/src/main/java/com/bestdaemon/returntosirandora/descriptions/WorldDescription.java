@@ -6,6 +6,7 @@ import com.bestdaemon.utils.JsonUtils;
 public class WorldDescription extends Description {
     private String mapId;
     private String musicId;
+    private String sceneId;
 
     private final float minX, minY;
     private final float maxX, maxY;
@@ -29,6 +30,7 @@ public class WorldDescription extends Description {
 
         mapId = jsonMeta.getStr("mapId");
         musicId = jsonMeta.getStr("musicId");
+        sceneId = jsonMeta.getStr("sceneId");
 
         if (mapId == null){
             isNull = true;
@@ -55,11 +57,19 @@ public class WorldDescription extends Description {
         return cameraZoom;
     }
 
+    public String sceneId(){
+        return sceneId;
+    }
+
     public String musicId(){
         return musicId;
     }
 
     public String getId() {
         return mapId;
+    }
+
+    public String toString(){
+        return String.format("<%s:%s>", getClass().getSimpleName(), mapId);
     }
 }

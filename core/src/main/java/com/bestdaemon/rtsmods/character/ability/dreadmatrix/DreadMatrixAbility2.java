@@ -17,11 +17,11 @@ public class DreadMatrixAbility2 extends Ability {
 
     @Override
     public void onUpdate(CharacterContract player, float deltaTime) {
-        super.onUpdate(player, deltaTime);
+
     }
 
     @Override
     public void onRemove(CharacterContract player) {
-        super.onRemove(player);
+
     }
 }

@@ -10,66 +10,58 @@ import com.bestdaemon.returntosirandora.character.Character;
 import com.bestdaemon.returntosirandora.character.AICharacter;
 import com.bestdaemon.returntosirandora.content.Usernames;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
+import com.bestdaemon.returntosirandora.game.config.PlayerProfile;
 import com.bestdaemon.returntosirandora.interfaces.Listenable;
 import com.bestdaemon.returntosirandora.world.World;
 
 public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener> {
     public interface MatchMakingListener {
         void onCreated(Array<MatchPlayer> players);
-        void onPlayerDead(MatchPlayer player);
-        void onSurvivorDead(MatchPlayer survivor);
-        void onProtectorDead(MatchPlayer protector);
-        void onBecomeGhost(MatchPlayer ghost);
-        void onAllSurvivorsDead(Array<MatchPlayer> killers);
-        void onTwoPlayerStanding(MatchPlayer survivor, MatchPlayer protector, Array<MatchPlayer> killers);
-        void onLastPlayerStanding(MatchPlayer lastPlayer, Array<MatchPlayer> killers);
+        void onPlayerDead(MatchPlayer player, MatchFlags f);
+        void onSurvivorDead(MatchPlayer survivor, MatchFlags f);
+        void onProtectorDead(MatchPlayer protector, MatchFlags f);
+        void onBecomeGhost(MatchPlayer ghost, MatchFlags f);
+        void onAllSurvivorsDead(Array<MatchPlayer> killers, MatchFlags f);
+        void onTwoPlayerStanding(MatchPlayer survivor, MatchPlayer protector, Array<MatchPlayer> killers, MatchFlags f);
+        void onLastPlayerStanding(MatchPlayer lastPlayer, Array<MatchPlayer> killers, MatchFlags f);
 
         class Adapter implements MatchMakingListener{
             @Override public void onCreated(Array<MatchPlayer> players) {}
-            @Override public void onPlayerDead(MatchPlayer player) {}
-            @Override public void onSurvivorDead(MatchPlayer survivor){}
-            @Override public void onProtectorDead(MatchPlayer protector){}
-            @Override public void onBecomeGhost(MatchPlayer ghost){}
-            @Override public void onAllSurvivorsDead(Array<MatchPlayer> killers){}
-            @Override public void onTwoPlayerStanding(MatchPlayer survivor, MatchPlayer protector, Array<MatchPlayer> killers) {}
-            @Override public void onLastPlayerStanding(MatchPlayer lastPlayer, Array<MatchPlayer> killers) {}
+            @Override public void onPlayerDead(MatchPlayer player, MatchFlags f) {}
+            @Override public void onSurvivorDead(MatchPlayer survivor, MatchFlags f){}
+            @Override public void onProtectorDead(MatchPlayer protector, MatchFlags f){}
+            @Override public void onBecomeGhost(MatchPlayer ghost, MatchFlags f){}
+            @Override public void onAllSurvivorsDead(Array<MatchPlayer> killers, MatchFlags f){}
+            @Override public void onTwoPlayerStanding(MatchPlayer survivor, MatchPlayer protector,
+                                                      Array<MatchPlayer> killers, MatchFlags f) {}
+            @Override public void onLastPlayerStanding(MatchPlayer lastPlayer, Array<MatchPlayer> killers, MatchFlags f) {}
         }
     }
 
     public static class MatchPlayer{
         private final String name;
-        private final World world;
-        private final CharacterDescription description;
 
-        private final boolean isMain;
         private boolean isGhost;
-
         public Character character;
 
 
         private MatchPlayer(Character character){
-            this.name = Usernames.generateUsername();
-
-            this.character = character;
-            this.description = character.description();
-
-            this.isMain = character.isMain();
-            this.world = (World) character.world();
+            this(character, Usernames.generateUsername());
         }
 
         private MatchPlayer(Character character, String name){
             this.name = name;
 
             this.character = character;
-            this.description = character.description();
-
-            this.isMain = character.isMain();
-            this.world = (World) character.world();
         }
 
 
         private void becomeGhost() {
             isGhost = true;
+
+            boolean isMain = character.isMain();
+            World world = (World) character.world();
+            CharacterDescription description = character.description();
 
             character.dispose();
             character = isMain
@@ -87,21 +79,35 @@ public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener
             if (playerSp.isEmpty()) {
                 return;
             }
-
-            int index = MathUtils.random(playerSp.size - 1);
-
-            Vector2 point = playerSp.removeIndex(index);
+            
+            Vector2 point = playerSp.removeIndex(MathUtils.random(playerSp.size - 1));
 
             character.setPosition(point);
         }
 
-
+        public boolean isGhost(){return isGhost;}
         public String name(){return name;}
 
     }
 
+    public static class MatchFlags{
+        private boolean isCreated;
+        private boolean isLastStanding;
+        private boolean isTwoStanding;
+        private boolean isAllDead;
+
+        private MatchFlags(){}
+
+        public boolean isCreated(){return isCreated;}
+        public boolean isLastStanding(){return isLastStanding;}
+        public boolean isTwoStanding(){return isTwoStanding;}
+        public boolean isAllDead(){return isAllDead;}
+    }
+
 
     ///
+    private final World world;
+    private final MatchFlags matchFlags;
     private static final float TIME_TO_DESTROY = 5f;
 
     ///
@@ -117,13 +123,11 @@ public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener
     // Listeners
     private final Array<MatchMakingListener> listeners = new Array<>();
 
-    private boolean isCreated;
-    private boolean isLastStanding;
-    private boolean isTwoStanding;
-    private boolean isAllDead;
-
 
     public MatchPlayers(MatchMeta matchMeta, World world){
+        this.world = world;
+        this.matchFlags = new MatchFlags();
+
         Array<Vector2> surSp = world.survivalSpawns();
         Array<Vector2> kilSp = world.killerSpawns();
         Array<Vector2> proSp = world.protectorSpawns();
@@ -152,17 +156,17 @@ public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener
 
         // Spawn player
         Character player = new Character(matchMeta.playerDescription, world, true);
-        MatchPlayer matchPlayer = new MatchPlayer(player, "MainPlayer");
+        MatchPlayer matchPlayer = new MatchPlayer(player, PlayerProfile.instance.username);
 
         /// Add killer to match
-        if (player.isKiller()){
+        if (player.description().isKiller()){
             matchPlayer.spawn(kilSp);
             killers.add(matchPlayer);
 
-        } else if (player.isSurvival()){
+        } else if (player.description().isSurvival()){
             matchPlayer.spawn(surSp);
 
-        } else if (player.isProtector()){
+        } else if (player.description().isProtector()){
             matchPlayer.spawn(proSp);
         }
 
@@ -171,6 +175,11 @@ public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener
     }
 
 
+    void makeAllInvincible(){
+        for (MatchPlayer player : allPlayers){
+            player.character.getHealthSystem().setInvincible(true);
+        }
+    }
 
 
 
@@ -179,12 +188,12 @@ public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener
             deathTimers.put(player, 0f);
 
             for (MatchMakingListener listener : listeners) {
-                listener.onPlayerDead(player);
+                listener.onPlayerDead(player, matchFlags);
 
-                if (player.character.isSurvival()){
-                    listener.onSurvivorDead(player);
-                } else if (player.character.isProtector()){
-                    listener.onProtectorDead(player);
+                if (player.character.description().isSurvival()){
+                    listener.onSurvivorDead(player, matchFlags);
+                } else if (player.character.description().isProtector()){
+                    listener.onProtectorDead(player, matchFlags);
                 }
             }
         }
@@ -194,12 +203,13 @@ public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener
 
         if (time >= TIME_TO_DESTROY) {
             deathTimers.remove(player);
+            world.removeCharacter(player.character);
 
             player.becomeGhost();
             player.spawn(ghostSp);
 
             for (MatchMakingListener listener : listeners){
-                listener.onBecomeGhost(player);
+                listener.onBecomeGhost(player, matchFlags);
             }
         }
     }
@@ -207,8 +217,8 @@ public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener
 
     public void update(float deltaTime){
         // 1. Call onCreated
-        if (!isCreated){
-            isCreated = true;
+        if (!matchFlags.isCreated){
+            matchFlags.isCreated = true;
             for (MatchMakingListener listener : listeners){
                 listener.onCreated(allPlayers);
             }
@@ -236,10 +246,10 @@ public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener
             }
 
             // Temp
-            if (player.character.isSurvival()) {
+            if (player.character.description().isSurvival()) {
                 tempSurvivals.add(player);
 
-            } else if (player.character.isProtector()) {
+            } else if (player.character.description().isProtector()) {
                 tempProtectors.add(player);
             }
         }
@@ -249,21 +259,21 @@ public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener
         int alive = tempProtectors.size + tempSurvivals.size;
 
         if (tempSurvivals.size == 1 && tempProtectors.size == 1){
-            if (!isTwoStanding){
-                isTwoStanding = true;
+            if (!matchFlags.isTwoStanding){
+                matchFlags.isTwoStanding = true;
 
                 MatchPlayer survival = tempSurvivals.first();
                 MatchPlayer protector = tempProtectors.first();
 
                 for (MatchMakingListener listener : listeners){
-                    listener.onTwoPlayerStanding(survival, protector, killers);
+                    listener.onTwoPlayerStanding(survival, protector, killers, matchFlags);
                 }
             }
 
         }
         else if (alive == 1){
-            if (!isLastStanding){
-                isLastStanding = true;
+            if (!matchFlags.isLastStanding){
+                matchFlags.isLastStanding = true;
 
                 MatchPlayer lastPlayer;
 
@@ -274,35 +284,43 @@ public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener
                 }
 
                 for (MatchMakingListener listener : listeners){
-                    listener.onLastPlayerStanding(lastPlayer, killers);
+                    listener.onLastPlayerStanding(lastPlayer, killers, matchFlags);
                 }
             }
         } else if (alive == 0){
-            if (!isAllDead){
-                isAllDead = true;
+            if (!matchFlags.isAllDead){
+                matchFlags.isAllDead = true;
 
                 for (MatchMakingListener listener : listeners){
-                    listener.onAllSurvivorsDead(killers);
+                    listener.onAllSurvivorsDead(killers, matchFlags);
                 }
             }
         }
 
     }
 
-    public Character getCharacter(int index){
+
+    public MatchPlayer getMatchPlayer(int index){
         if (0 > index || index > allPlayers.size){
             return null;
         }
+        return allPlayers.get(index);
+    }
 
-        MatchPlayer player = allPlayers.get(index);
+    public MatchPlayer getMatchMainPlayer(){
+        return getMatchPlayer(5);
+    }
 
+    public Character getCharacter(int index){
+        MatchPlayer player = getMatchPlayer(index);
         return player != null ? player.character : null;
     }
 
-
     public Character getPlayer() {
-        return getCharacter(5);
+        MatchPlayer player = getMatchMainPlayer();
+        return player != null ? player.character : null;
     }
+
 
     public Character getKiller() {
         for (MatchPlayer killer : killers) {
@@ -310,9 +328,9 @@ public class MatchPlayers implements Listenable<MatchPlayers.MatchMakingListener
                 return killer.character;
             }
         }
-
         return null;
     }
+
 
 
     @Override

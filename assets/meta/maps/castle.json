@@ -1,5 +1,7 @@
 {
     "mapId": "castle",
+    "sceneId": "castle",
+    "musicId": "fallen-garden",
 
     "cameraZoom": 0.35,
 

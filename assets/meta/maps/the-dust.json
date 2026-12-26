@@ -1,0 +1,13 @@
+{
+  "mapId": "the-dust",
+  "sceneId": "castle",
+  "musicId": "fallen-garden",
+
+  "cameraZoom": 0.35,
+
+  "minX": 0,
+  "maxX": 1600,
+
+  "minY": 0,
+  "maxY": 1600
+}

@@ -1,4 +1,44 @@
-# RTS-P16-12-26
+# RTS-A29-12-26
+
+- **Completely redesigned `GameAssets`** — transformed it into a centralized static asset manager, eliminating the need for instance creation and providing a unified interface for resource management.
+
+- **Added new asset registration methods:**
+  - `registerTexture(String, String)` — registers textures.
+  - `registerMusic(String, String)` — registers music tracks.
+  - `registerSound(String, String)` — registers sound effects.
+  - `registerAtlas(String, String)` — registers texture atlases.
+
+- **Added new asset retrieval methods:**
+  - `getTexture(String)` — retrieves registered textures.
+  - `getAtlas(String)` — retrieves registered texture atlases.
+  - `getSound(String)` — retrieves registered sound effects.
+  - `getMusic(String)` — retrieves registered music tracks.
+
+- **Added new asset destruction methods:**
+  - `destroyTexture(String)` — disposes of registered textures.
+  - `destroyMusic(String)` — disposes of registered music tracks.
+  - `destroySound(String)` — disposes of registered sound effects.
+  - `destroyAtlas(String)` — disposes of registered texture atlases.
+- **Completely reorganized the UI package** — moved all UI-related components from `game/ui/` to the new root-level `ui/` package. 
+Introduced a clearer package structure, separating reusable utilities into `utils/`, UI styles into `styles/`, and keeping HUD components and future menu tabs in the root package. This reorganization also includes numerous improvements and refinements across the UI system that are too extensive to detail individually.
+
+- **Improved and automated `MatchSession`** — fixed session lifecycle management and automated several session-related processes, making match transitions and session handling more reliable.
+
+- **Added new graphics classes:**
+  - `PlayerNameRenderer` — handles rendering player names above characters.
+  - `ScreenFade` — provides a simple screen transition effect with fade-in and fade-out support.
+
+- **Extended `MatchReloadable`** — introduced `detach()` as a safer alternative to hide-like methods, allowing components to properly detach themselves from the active match session without unnecessary lifecycle complications.
+
+- **Introduced `character/combat/CombatSystem`** — added a new combat architecture consisting of several classes:
+  - `Shapes` — provides hitbox outlines and shape definitions.
+  - `CombatAttack` — serves as a parent class for custom attack implementations, allowing different attack types and behaviors to be created through inheritance.
+  - `CombatSystem` — manages combat attacks and related gameplay interactions.
+
+- **Improved combat extensibility** — although the current `CombatSystem` is still relatively lightweight and lacks advanced attack descriptions and complex mechanics, it already provides sufficient functionality to create custom combat classes and register them through character metadata. This establishes a foundation for expanding character-specific combat abilities and mechanics in the future.
+- **Preparing for the first Alpha release** — the game is undergoing final development and refinement ahead of its first public Alpha release. Current efforts are focused on improving stability, polishing the UI, refining gameplay systems, and preparing the initial playable build.
+
+<h1>RTS-A16-12-26</h1>
 
 - **Added new methods to `Character`** — introduced `wantsMoving(boolean)` and `getHealthSystem().kill()` as new public methods.
 
@@ -39,7 +79,7 @@
 
 - **Refactored match-related classes** — changed most match-dependent classes to be initialized only once and reused across different match sessions. Their internal state is now updated when the active session changes, reducing unnecessary object creation and improving lifecycle management.
 
-<h1>RTS-P07-12-26</h1>  
+<h1>RTS-A07-12-26</h1>  
 
 - **Added `game/config` package** — introduced a centralized package for game configuration and player-related data management.
 
@@ -57,7 +97,7 @@
 
 - **Prepared configuration infrastructure** — although these classes are not yet integrated into all gameplay systems, they are fully functional and ready for future integration.
 
-<h1>RTS-P04-12-26</h1> 
+<h1>RTS-A04-12-26</h1> 
 
 - **Added `AbilityManager`** — replaced the previous approach of managing two separate `Ability` objects with a centralized manager. Characters can now dynamically initialize anywhere from 0 to 4 abilities, allowing more flexible ability configurations.
 

@@ -54,6 +54,8 @@ public class GameMode implements Listenable<GameMode.GameModeListener> {
     }
 
     public void update(float deltaTime){
+        if (gmState == GameModeState.ENDED) return;
+
         if (gmState == GameModeState.BEGIN) {
             gmState = GameModeState.UPDATE;
 
@@ -64,10 +66,7 @@ public class GameMode implements Listenable<GameMode.GameModeListener> {
             return;
         }
 
-        if (gmState != GameModeState.UPDATE){
-            return;
-        }
-
+        // Calc
         if (isWorking && MathUtils.isZero(pending)) {
             gmTimer -= deltaTime;
         }
@@ -102,6 +101,9 @@ public class GameMode implements Listenable<GameMode.GameModeListener> {
         }
     }
 
+    public boolean isBegin(){return gmState == GameModeState.BEGIN;}
+    public boolean isUpdate(){return gmState == GameModeState.UPDATE;}
+    public boolean isEnded(){return gmState == GameModeState.ENDED;}
 
     public void setWork(boolean isWorking){
         this.isWorking = isWorking;

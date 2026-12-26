@@ -1,18 +1,20 @@
+
 plugins {
     java
     application
 }
 
+val gdxVersion = providers.gradleProperty("gdxVersion").get()
+
+val assetsDir = rootProject.layout.projectDirectory.dir("assets")
+
 sourceSets {
     main {
         resources {
-            srcDir(rootProject.file("assets"))
+            srcDir(assetsDir)
         }
     }
 }
-
-val gdxVersion = providers.gradleProperty("gdxVersion").get()
-
 
 dependencies {
     implementation(project(":core"))
@@ -22,25 +24,33 @@ dependencies {
     runtimeOnly("com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop")
     runtimeOnly("com.badlogicgames.gdx:gdx-box2d-platform:$gdxVersion:natives-desktop")
 
-    implementation("com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop")
+    runtimeOnly("com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop")
 }
 
 application {
     mainClass.set("com.bestdaemon.returntosirandora.DesktopLauncher")
 }
 
+tasks.named<JavaExec>("run") {
+    workingDir = rootProject.projectDir
+}
+
 tasks.jar {
     archiveFileName.set("ReturnToSirandora.jar")
-
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
-    dependsOn(configurations.runtimeClasspath)
+    val resourcesPath = sourceSets.main.get().output.resourcesDir!!.toPath()
+    exclude { it.file.toPath().startsWith(resourcesPath) }
 
-    from(
+    from(assetsDir) {
+        into("assets")
+    }
+
+    from({
         configurations.runtimeClasspath.get().map {
             if (it.isDirectory) it else zipTree(it)
         }
-    )
+    })
 
     exclude(
         "META-INF/INDEX.LIST",
@@ -50,8 +60,6 @@ tasks.jar {
     )
 
     manifest {
-        attributes(
-            "Main-Class" to application.mainClass.get()
-        )
+        attributes("Main-Class" to application.mainClass.get())
     }
 }

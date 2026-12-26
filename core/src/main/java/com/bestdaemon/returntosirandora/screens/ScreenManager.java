@@ -33,7 +33,7 @@ public class ScreenManager {
         engine.setPreRenderSystemCustomizer(builder -> builder.with(cameraSystem));
 
 
-        matchSession = new MatchSession(engine, this);
+        matchSession = new MatchSession(engine);
         currentScreen = game.getScreen();
     }
 

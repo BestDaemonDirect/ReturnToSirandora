@@ -44,7 +44,7 @@
 		"spatialFootprint": null,
 		"physicsBody": {
 			"type": 2,
-			"fixedRotation": false,
+			"fixedRotation": true,
 			"bullet": false,
 			"allowSleep": true,
 			"awake": true,
@@ -135,8 +135,8 @@
 			"fps": 12,
 			"playing": true,
 			"loop": true,
-			"stateTime": 2.3679028982296586,
-			"frame": 0,
+			"stateTime": 13.119021452497691,
+			"frame": 1,
 			"currentClip": "default"
 		},
 		"shaderParams": null,

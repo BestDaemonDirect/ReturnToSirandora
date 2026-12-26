@@ -6,7 +6,7 @@ import com.bestdaemon.returntosirandora.descriptions.characters.AbilityDescripti
 import com.bestdaemon.returntosirandora.interfaces.Listenable;
 
 
-public class Ability implements Listenable<Ability.AbilityListener> {
+public abstract class Ability implements Listenable<Ability.AbilityListener> {
     public enum InputType{
         BUTTON,
         COMBAT
@@ -78,9 +78,9 @@ public class Ability implements Listenable<Ability.AbilityListener> {
 
 
     // public methods
-    public void onBegin(CharacterContract player){}
-    public void onUpdate(CharacterContract player, float deltaTime){}
-    public void onRemove(CharacterContract player){}
+    abstract public void onBegin(CharacterContract player);
+    abstract public void onUpdate(CharacterContract player, float deltaTime);
+    abstract public void onRemove(CharacterContract player);
 
 
     public void update(CharacterContract player, float deltaTime){

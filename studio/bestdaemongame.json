@@ -5,7 +5,7 @@
 "projectKind": "pixscape-studio-project",
 "previewTarget": "DESKTOP",
 "version": "1",
-"exportRootPathDir": "C:/Users/User/IdeaProjects/RTS/assets/pixscape-project",
+"exportRootPathDir": "C:\\Users\\User\\IdeaProjects\\RTS\\assets",
 "scenes": {
 	"MainScene": {
 		"sceneSchemaVersion": 8,
@@ -58,7 +58,7 @@
 		"doSleep": true,
 		"physicsParallaxX": "NaN",
 		"physicsParallaxY": "NaN",
-		"nextPhysicsShapeId": 39,
+		"nextPhysicsShapeId": 40,
 		"lightingEnabled": true,
 		"ambientMulR": 1,
 		"ambientMulG": 1,
@@ -92,6 +92,10 @@
 "currentSceneName": "castle",
 "nextSceneIndex": 7,
 "glSamples": 0,
+"sceneAtlasMinFilter": "Nearest",
+"sceneAtlasMagFilter": "Nearest",
+"hudAtlasMinFilter": "Linear",
+"hudAtlasMagFilter": "Linear",
 "previewWidth": 1920,
 "previewHeight": 1200,
 "previewLandscape": true

@@ -44,7 +44,7 @@ public class AbilityManager implements Listenable<AbilityManager.AbilityManagerL
         }
 
         if (description.classPath() == null){
-            Logs.warning(registerTag, "Incorrect classPath");
+            Logs.warning(registerTag, "classPath is Null");
             return;
         }
 

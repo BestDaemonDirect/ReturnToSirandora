@@ -12,6 +12,9 @@ public class OSUtils {
     }
 
 
+    private OSUtils(){}
+
+
     public static boolean isWindows(){
         return CurrentOS.startsWith("windows");
     }

@@ -1,5 +1,6 @@
 package com.bestdaemon.returntosirandora.character;
 
+import com.badlogic.gdx.physics.box2d.Body;
 import com.bestdaemon.returntosirandora.character.effects.Effect;
 import com.bestdaemon.returntosirandora.character.systems.HealthSystem;
 import com.bestdaemon.returntosirandora.character.systems.PercentSystem;
@@ -13,10 +14,7 @@ public interface CharacterContract extends EntityContract {
     CharacterDescription description();
     WorldContract world();
     CharacterView view();
-
-    boolean isKiller();
-    boolean isSurvival();
-    boolean isProtector();
+    Body body();
 
     boolean isMain();
     boolean isGhost();

@@ -30,7 +30,7 @@ public class Options extends Savable<Options> {
     public int fpsLimit = 120;
 
     public float musicVolume = 1.0f;
-    public float sfxVolume = 1.0f;
+    public float sfxVolume = 0.75f;
 
     private Options() {}
 

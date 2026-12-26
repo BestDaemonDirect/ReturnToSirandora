@@ -1,6 +1,6 @@
 {
     "chrId": "lou",
-    "forPixscape": true,
+    "exists": true,
 
 
     "type": "SURVIVAL",
@@ -19,11 +19,6 @@
             "class": "com.bestdaemon.rtsmods.character.ability.lou.LouAbility1",
             "timeOut": 3.5,
             "coolDown": 17.0
-        },
-        {
-            "class": "com.bestdaemon.rtsmods.character.ability.lou.LouAbility2",
-            "timeOut": 1,
-            "coolDown": 14
         }
     ],
 

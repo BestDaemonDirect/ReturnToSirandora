@@ -36,7 +36,7 @@ public class SoundEffect {
     }
 
     public SoundEffect(String soundId, SoundOrigin originType, float duration, Vector2 source){
-        this.sound = GameAssets.instance.getSound(soundId);
+        this.sound = GameAssets.getSound(soundId);
         this.source = source;
         this.originType = originType;
 

@@ -64,10 +64,6 @@ public class CameraFollowSystem extends BaseSystem {
 
     @Override
     protected void processSystem() {
-        if (target == null){
-            return;
-        }
-
         float halfWidth = camera.viewportWidth * camera.zoom / 2f;
         float halfHeight = camera.viewportHeight * camera.zoom / 2f;
 

@@ -11,18 +11,14 @@ public class FredAbility1 extends Ability {
 
     @Override
     public void onBegin(CharacterContract player) {
-        super.onBegin(player);
         player.view().setColor(1, 0, 0, 1);
     }
 
     @Override
-    public void onUpdate(CharacterContract player, float deltaTime) {
-        super.onUpdate(player, deltaTime);
-    }
+    public void onUpdate(CharacterContract player, float deltaTime) {}
 
     @Override
     public void onRemove(CharacterContract player) {
-        super.onRemove(player);
         player.view().setColor(1, 1, 1, 1);
     }
 }

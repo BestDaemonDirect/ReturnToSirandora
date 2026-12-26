@@ -6,7 +6,7 @@ import com.bestdaemon.returntosirandora.game.audio.AudioManager;
 
 public class Track {
     private Music music;
-    public float volume = 0f;
+    public float volume;
 
 
     public static Track empty() {
@@ -18,7 +18,7 @@ public class Track {
     }
 
     public Track(String musicId){
-        this(GameAssets.instance.getMusic(musicId));
+        this(GameAssets.getMusic(musicId));
     }
 
     public Track(Music music){
@@ -29,13 +29,8 @@ public class Track {
 
 
     // Music
-    public Track setNull(){
-        music = null;
-        return this;
-    }
-
     public Track setMusic(String musicId){
-        return setMusic(GameAssets.instance.getMusic(musicId));
+        return setMusic(GameAssets.getMusic(musicId));
     }
 
     public Track setMusic(Music music){
@@ -43,11 +38,6 @@ public class Track {
         setVolume();
         return this;
     }
-
-    public Music getMusic(){
-        return music;
-    }
-
 
 
 

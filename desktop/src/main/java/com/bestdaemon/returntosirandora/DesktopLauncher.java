@@ -5,12 +5,9 @@ import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import com.bestdaemon.returntosirandora.game.config.Options;
 
-import java.util.Arrays;
 
 public class DesktopLauncher {
     public static void main(String[] args) {
-        GameApplication.SPECIAL_OPTIONS = Arrays.asList(args).contains("special-options");
-
 
         Options.instance.load();
 

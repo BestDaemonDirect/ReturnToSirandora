@@ -4,20 +4,12 @@ import com.bestdaemon.returntosirandora.descriptions.Description;
 
 public class AbilityDescription extends Description {
 
-    private String ablId;
-    private String classPath;
+    private final String ablId;
+    private final String classPath;
 
     private final float coolDown;
     private final float timeOut;
 
-    public static final AbilityDescription NULL_ABILITY = new AbilityDescription();
-
-    public AbilityDescription(){
-        super(true);
-
-        coolDown = 99;
-        timeOut = 1;
-    }
 
     public AbilityDescription(String ablId, String classPath, float coolDown, float timeOut){
         super(false);
@@ -42,5 +34,10 @@ public class AbilityDescription extends Description {
 
     public float timeOut(){
         return timeOut;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("<%s:%s>", getClass().getSimpleName(), ablId);
     }
 }

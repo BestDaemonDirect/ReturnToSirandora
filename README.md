@@ -1,7 +1,7 @@
 <h1 align="center">Return to Sirandora</h1>
 
 <p align="center">
-  <img src="notes/return-to-sirandora.png" alt="Return to Sirandora" width="800">
+  <img src="notes/pic/return-to-sirandora.png" alt="Return to Sirandora" width="800">
 </p>
 
 <p align="center">
@@ -65,7 +65,7 @@ The release date is tentative and may change depending on development progress.
 ---
 
 <p align="center">
-  <img src="notes/bestdaemonlogo.png" alt="BestDaemon" width="200">
+  <img src="notes/pic/bestdaemonlogo.png" alt="BestDaemon" width="200">
   <br><br>
   <strong>Return to Sirandora</strong>
   <br>

@@ -7,7 +7,6 @@ import com.badlogic.gdx.utils.JsonValue;
 
 import com.bestdaemon.returntosirandora.descriptions.Description;
 import com.bestdaemon.utils.JsonUtils;
-import com.bestdaemon.utils.Utils;
 
 
 public class CharacterDescription extends Description {
@@ -18,9 +17,12 @@ public class CharacterDescription extends Description {
     // Ability
     private final Array<AbilityDescription> chrAbilities = new Array<>();
 
+    // Combat
+    private CombatDescription chrCombat = new CombatDescription();
+
     // Info
     private String chrId;
-    private boolean forPixscape;
+    private boolean exists;
 
     // Attribute
     private final float chrHealth;
@@ -52,7 +54,7 @@ public class CharacterDescription extends Description {
 
         // Basic
         chrId = jsonMeta.getStr("chrId");
-        forPixscape = jsonMeta.getBool("forPixscape", false);
+        exists = jsonMeta.getBool("exists", false);
 
         if (chrId == null){
             isNull = true;
@@ -60,11 +62,12 @@ public class CharacterDescription extends Description {
 
 
         // Role - Class - Rarity
-        chrRole = Utils.getEnum(jsonMeta.getStr("type"), CharacterRole.class, CharacterRole.KILLER);
-        chrClass = Utils.getEnum(jsonMeta.getStr("class"), CharacterClass.class, CharacterClass.NONE);
-        chrRarity = Utils.getEnum(jsonMeta.getStr("rarity"), CharacterRarity.class, CharacterRarity.DEFAULT);
+        chrRole = getEnum(jsonMeta.getStr("type"), CharacterRole.class, CharacterRole.KILLER);
+        chrClass = getEnum(jsonMeta.getStr("class"), CharacterClass.class, CharacterClass.NONE);
+        chrRarity = getEnum(jsonMeta.getStr("rarity"), CharacterRarity.class, CharacterRarity.DEFAULT);
 
-        // Assets
+        // Content
+        createCombat(jsonMeta.getValue("combat"));
         createAbilities(jsonMeta.getValue("abilities"));
 
 
@@ -97,6 +100,21 @@ public class CharacterDescription extends Description {
         }
     }*/
 
+
+    // Combat
+    private void createCombat(JsonValue combat){
+        if (combat == null || !combat.isObject() || isNull){
+            return;
+        }
+
+        String comId = chrId + ":combat";
+        String classPath = combat.getString("class", null);
+        float coolDown = combat.getFloat("coolDown", 0.5f);
+
+        chrCombat = new CombatDescription(comId, classPath, coolDown);
+
+    }
+
     // Abilities
     private void createAbilities(JsonValue abilities){
         if (abilities == null || !abilities.isArray() || isNull){
@@ -110,7 +128,7 @@ public class CharacterDescription extends Description {
 
             counter++;
 
-            String ablId = chrId + counter;
+            String ablId = chrId + ":ability-" + counter;
             String classPath = ability.getString("class", null);
 
             float timeOut = ability.getFloat("timeOut", 1f);
@@ -135,8 +153,8 @@ public class CharacterDescription extends Description {
 
 
     // Attribute
-    public boolean forPixscape(){
-        return forPixscape;
+    public boolean exists(){
+        return exists;
     }
 
     public float getHealth() {return chrHealth;}
@@ -163,10 +181,15 @@ public class CharacterDescription extends Description {
         return chrAbilities;
     }
 
+    // Combat
+    public CombatDescription combat(){
+        return chrCombat;
+    }
+
 
     @Override
     public String toString() {
-        return "<" + chrId + ">";
+        return String.format("<%s:%s>", getClass().getSimpleName(), chrId);
     }
 
     public enum CharacterClass {

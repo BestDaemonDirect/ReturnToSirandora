@@ -5,6 +5,7 @@ import java.util.HashMap;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
 import com.bestdaemon.returntosirandora.descriptions.characters.CharacterDescription;
+import com.bestdaemon.utils.JarUtils;
 import com.bestdaemon.utils.Logs;
 import com.bestdaemon.utils.Path;
 
@@ -17,12 +18,8 @@ public class Characters {
         public static void init() {
                 FileHandle directory = Path.meta("characters");
 
-                if (!directory.exists() || !directory.isDirectory()) {
-                        Logs.warning("Characters", "Characters directory not found: " + directory.path());
-                        return;
-                }
 
-                for (FileHandle file : directory.list()) {
+                for (FileHandle file : JarUtils.list(directory)) {
                         if (file.isDirectory() || !file.extension().equalsIgnoreCase("json")) {
                                 continue;
                         }

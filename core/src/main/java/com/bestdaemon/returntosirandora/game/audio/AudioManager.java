@@ -3,7 +3,6 @@ package com.bestdaemon.returntosirandora.game.audio;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.math.MathUtils;
-import com.bestdaemon.returntosirandora.GameAssets;
 import com.bestdaemon.returntosirandora.game.config.Options;
 
 public class AudioManager {
@@ -62,11 +61,6 @@ public class AudioManager {
 
 
     /// Play music
-    public void play(String musicId){
-        play(GameAssets.instance.getMusic(musicId));
-    }
-
-
     public void play(Music music){
         if (music == null || music.isPlaying()){
             return;
@@ -80,10 +74,6 @@ public class AudioManager {
     }
 
     /// Pause
-    public void pause(String musicId){
-        pause(GameAssets.instance.getMusic(musicId));
-    }
-
     public void pause(Music music){
         if (music == null || !music.isPlaying()){
             return;
@@ -94,10 +84,6 @@ public class AudioManager {
 
 
     /// Stop
-    public void stop(String musicId){
-        stop(GameAssets.instance.getMusic(musicId));
-    }
-
     public void stop(Music music){
         if (music == null) {
             return;
@@ -107,10 +93,6 @@ public class AudioManager {
     }
 
     /// SetVolume
-    public void setVolume(float volume, String musicId){
-        setVolume(volume, GameAssets.instance.getMusic(musicId));
-    }
-
     public void setVolume(float volume, Music music){
         if (music == null) {
             return;

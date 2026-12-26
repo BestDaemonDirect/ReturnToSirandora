@@ -1,6 +1,6 @@
 {
     "chrId": "dreadmatrix",
-    "forPixscape": true,
+    "exists": true,
 
 
     "type": "KILLER",
@@ -13,14 +13,13 @@
         {"name": "Dread Vertex", "cost": 2500}
     ],
 
+    "combat": {
+        "coolDown": 0.6,
+        "class": "com.bestdaemon.rtsmods.character.combat.DreadMatrixCombat"
+    },
+
 
     "abilities": [
-        {
-            "class": "com.bestdaemon.rtsmods.character.ability.dreadmatrix.DreadMatrixAbility1",
-            "coolDown": 15,
-            "timeOut": 2
-        },
-
         {
             "class": "com.bestdaemon.rtsmods.character.ability.dreadmatrix.DreadMatrixAbility2",
             "coolDown": 5,

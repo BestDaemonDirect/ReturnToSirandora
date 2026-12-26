@@ -9,6 +9,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectSet;
 
 import com.bestdaemon.returntosirandora.character.ability.AbilityManager;
+import com.bestdaemon.returntosirandora.character.combat.CombatSystem;
 import com.bestdaemon.returntosirandora.character.effects.Effect;
 import com.bestdaemon.returntosirandora.character.systems.HealthSystem;
 import com.bestdaemon.returntosirandora.character.systems.PercentSystem;
@@ -39,7 +40,6 @@ public class Character extends Entity implements Listenable<Character.CharacterL
         }
     }
 
-
     // Meta
     protected final CharacterDescription description;
 
@@ -50,6 +50,9 @@ public class Character extends Entity implements Listenable<Character.CharacterL
 
     // Health
     protected final HealthSystem health;
+
+    // Combat
+    protected final CombatSystem combat;
 
     // Speed
     private final PercentSystem speedMod = new PercentSystem();
@@ -101,6 +104,7 @@ public class Character extends Entity implements Listenable<Character.CharacterL
         );
 
         health = new HealthSystem(description.getHealth());
+        combat = new CombatSystem(this);
 
         ablManager = new AbilityManager(this);
 
@@ -109,7 +113,7 @@ public class Character extends Entity implements Listenable<Character.CharacterL
         // Physic body
         String pixSprId = "basic-chr";
 
-        if (description.forPixscape()){
+        if (description.exists()){
             pixSprId = description.getId();
         }
 
@@ -123,6 +127,11 @@ public class Character extends Entity implements Listenable<Character.CharacterL
         characterView = new CharacterView(goInstance.requireMember("playerAnimation"), this, pixSprId);
         playerBody = world.api().physics().body(root);
 
+    }
+
+    @Override
+    public Body body() {
+        return playerBody;
     }
 
     @Override
@@ -170,28 +179,15 @@ public class Character extends Entity implements Listenable<Character.CharacterL
     }
 
 
-    // Roles
-    @Override
-    public boolean isKiller() {
-        return description.isKiller();
-    }
 
-    @Override
-    public boolean isSurvival() {
-        return description.isSurvival();
-    }
-
-    @Override
-    public boolean isProtector() {
-        return description.isProtector();
-    }
-
-
-
-    // Component
+    // Systems
     @Override
     public HealthSystem getHealthSystem(){
         return health;
+    }
+
+    public CombatSystem getCombatSystem(){
+        return combat;
     }
 
 
@@ -409,6 +405,8 @@ public class Character extends Entity implements Listenable<Character.CharacterL
         velocity.scl(currentSpeed);
         playerBody.setLinearVelocity(velocity.x / world.ppm(), velocity.y / world.ppm());
 
+
+        combat.control(deltaTime);
         health.control(deltaTime);
 
         stamina.control(deltaTime);
@@ -422,6 +420,7 @@ public class Character extends Entity implements Listenable<Character.CharacterL
         ablManager.update(deltaTime);
 
         controlEffects(deltaTime);
+
 
         stop();
         if (canMoving()){
