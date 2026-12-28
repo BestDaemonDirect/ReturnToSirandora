@@ -8,6 +8,8 @@ public class WorldDescription extends Description {
     private String musicId;
     private String sceneId;
 
+    private int activeLayer;
+
     private final float minX, minY;
     private final float maxX, maxY;
     private final float cameraZoom;
@@ -16,6 +18,7 @@ public class WorldDescription extends Description {
     public WorldDescription() {
         super(true);
 
+        activeLayer = 0;
         minX = minY = 0;
         maxX = maxY = 1000;
 
@@ -37,6 +40,7 @@ public class WorldDescription extends Description {
         }
 
         cameraZoom = jsonMeta.getFloat("cameraZoom", 0.3f);
+        activeLayer = jsonMeta.getInt("activeLayer", 0);
 
         minX = jsonMeta.getFloat("minX", 0);
         maxX = jsonMeta.getFloat("maxX", 1000);
@@ -52,6 +56,9 @@ public class WorldDescription extends Description {
     public float minY(){return minY;}
     public float maxY(){return maxY;}
 
+    public int activeLayer(){
+        return activeLayer;
+    }
 
     public float cameraZoom(){
         return cameraZoom;

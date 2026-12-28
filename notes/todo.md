@@ -1,15 +1,14 @@
 
 Next alpha: [
-    Ghost-spectator, GameModeCounter, BetterUI, LinearCameraTarget,
-    CombatAbilitySystem, BetterCombatSystem, MatchAudioDistanceFix, BetterNPC
+    Ghost-spectator, 
+    GameModeCounter, 
+    BetterUI, 
+    LinearCameraTarget,
+    CombatAbilitySystem, 
+    BetterCombatSystem, 
+    BetterNPC,
+    Overlays(Options)
 ]
-
-
-
-Make playable map
-JPackage (Exe, Jar)
-
-
 
 
    

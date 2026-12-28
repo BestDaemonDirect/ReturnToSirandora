@@ -5,17 +5,13 @@ import com.bestdaemon.returntosirandora.character.effects.Effect;
 
 public class StunEffect extends Effect {
     public StunEffect(float duration) {
-        this(duration, "Stun Effect", 0);
-    }
-
-    public StunEffect(float duration, String fullName, int priority){
-        super(duration, "stun-effect", fullName, "EffectStun", priority);
+        super(duration);
     }
 
 
     @Override
     public Effect copy() {
-        return new StunEffect(duration, fullName, priority);
+        return new StunEffect(duration).info(group, fullName, iconKey, priority);
     }
 
     @Override

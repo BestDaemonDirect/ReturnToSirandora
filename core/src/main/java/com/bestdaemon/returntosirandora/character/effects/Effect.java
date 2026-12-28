@@ -12,21 +12,20 @@ public class Effect {
     protected String group;
 
     public Effect(float duration){
-        this(duration, "base-effect", "Base Effect", null, 0);
-    }
-
-    public Effect(float duration, String group){
-        this(duration, group, "Unnamed", null, 0);
-    }
-
-    public Effect(float duration, String group, String fullName, String iconKey, int priority){
         this.duration = duration;
         this.timer = duration;
-        this.group = group;
+        this.group = "base-effect";
+        this.fullName = "Base Effect";
+    }
 
+
+    @SuppressWarnings("unchecked")
+    public <T extends Effect> T info(String group, String fullName, String iconKey, int priority){
+        this.group = group;
         this.fullName = fullName;
         this.iconKey = iconKey;
         this.priority = priority;
+        return (T) this;
     }
 
     public boolean isFinished() {

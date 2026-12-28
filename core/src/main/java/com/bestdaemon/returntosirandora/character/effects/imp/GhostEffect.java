@@ -5,12 +5,12 @@ import com.bestdaemon.returntosirandora.character.effects.Effect;
 
 public class GhostEffect extends Effect {
     public GhostEffect(float duration){
-        super(duration, "ghost-effect", "Ghost Effect", "EffectGhost", 0);
+        super(duration);
     }
 
     @Override
     public Effect copy() {
-        return new GhostEffect(duration);
+        return new GhostEffect(duration).info(group, fullName, iconKey, priority);
     }
 
     @Override

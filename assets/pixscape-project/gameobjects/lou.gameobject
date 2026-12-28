@@ -41,7 +41,12 @@
 		"surfaceLighting": null,
 		"coneLight": null,
 		"spatialRepresentation": null,
-		"spatialFootprint": null,
+		"spatialFootprint": {
+			"localOffsetXPx": 0,
+			"localOffsetYPx": 0,
+			"radiusPx": 8,
+			"altitude": 0
+		},
 		"physicsBody": {
 			"type": 2,
 			"fixedRotation": true,
@@ -57,12 +62,12 @@
 				"localShapeId": 1,
 				"geometry": {
 					"shapeType": 0,
-					"offsetX": 0.1486788,
-					"offsetY": 0.13550146,
+					"offsetX": 0.14524427,
+					"offsetY": 0.12027916,
 					"angleDegrees": 0,
 					"radius": 0.5,
-					"halfWidth": 0.13669585,
-					"halfHeight": 0.12910166,
+					"halfWidth": 0.06271685,
+					"halfHeight": 0.11407187,
 					"polygonVertices": [],
 					"polygonVertexCount": 0
 				},
@@ -127,6 +132,12 @@
 			"rgba": -1
 		},
 		"animation": {
+			"reference": {
+				"width": 32,
+				"height": 32,
+				"x": 16,
+				"y": 16
+			},
 			"animationAssetIds": {
 				"items": [ 268, 272, 269, 271, 270, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ],
 				"size": 5,
@@ -135,7 +146,7 @@
 			"fps": 12,
 			"playing": true,
 			"loop": true,
-			"stateTime": 43.985851022647694,
+			"stateTime": 218.14157665870152,
 			"frame": 0,
 			"currentClip": "default"
 		},
@@ -184,8 +195,8 @@
 					"268": {
 						"default": {
 							"class": "games.pixscape.runtime.spatial.ActorSpatialRectangleData",
-							"width": 1,
-							"height": 1,
+							"width": 1.00125,
+							"height": 1.0184375,
 							"x": 0,
 							"y": 0,
 							"pivotX": 0,
@@ -203,7 +214,9 @@
 							"pivotY": 0
 						}
 					}
-				}
+				},
+				"referenceAssetId": 268,
+				"referenceClip": "default"
 			}
 		},
 		"spatialFootprint": null,

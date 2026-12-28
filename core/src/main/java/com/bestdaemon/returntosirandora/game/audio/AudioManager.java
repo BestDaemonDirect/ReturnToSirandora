@@ -49,6 +49,14 @@ public class AudioManager {
         return sound.play(Options.instance.sfxVolume);
     }
 
+    public long playSound(Sound sound, float pitch){
+        return playSound(sound, 1f, pitch, 0f);
+    }
+
+    public long playSound(Sound sound, float pitch, float pan){
+        return playSound(sound, 1f, pitch, pan);
+    }
+
 
     public long playSound(Sound sound, float volume, float pitch, float pan){
         if (sound == null){

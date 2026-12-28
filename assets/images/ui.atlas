@@ -120,10 +120,10 @@ abilityUndefined
 abilityBorder
     xy: 192, 0
     size: 64, 64
-dreadmatrixA0
+dreadmatrixA1
     xy: 0, 0
     size: 64, 64
-dreadmatrixA1
+dreadmatrixA0
     xy: 64, 0
     size: 64, 64
 remiA0
@@ -150,10 +150,10 @@ louA0
 louA1
     xy: 320, 0
     size: 64, 64
-fredA0
+fredA1
     xy: 0, 64
     size: 64, 64
-fredA1
+fredA0
     xy: 64, 64
     size: 64, 64
 summonA0

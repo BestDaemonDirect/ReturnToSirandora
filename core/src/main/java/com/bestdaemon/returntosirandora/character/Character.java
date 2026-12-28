@@ -120,7 +120,7 @@ public class Character extends Entity implements Listenable<Character.CharacterL
        goInstance = world
                 .api()
                 .gameObjects()
-                .spawn(pixSprId, 0, 0, 1);
+                .spawn(pixSprId, 0, 0, world.description().activeLayer());
 
         EntityRef root = goInstance.root();
 

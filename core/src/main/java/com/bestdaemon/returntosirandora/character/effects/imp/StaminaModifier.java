@@ -3,30 +3,35 @@ package com.bestdaemon.returntosirandora.character.effects.imp;
 import com.bestdaemon.returntosirandora.character.CharacterContract;
 import com.bestdaemon.returntosirandora.character.effects.Effect;
 
-public class StaminaModifier extends Effect {
-    public float drain;
-    public float regen;
-
-    public StaminaModifier(float duration, float drain, float regen){
-        super(duration, "modBetterStamina");
-        this.drain = drain;
-        this.regen = regen;
+public class StaminaModifier extends SpeedModifier {
+    public StaminaModifier(float duration, float coefficient, boolean isPositive){
+        super(duration, coefficient, isPositive);
     }
 
     @Override
     public Effect copy() {
-        return null;
+        return new StaminaModifier(duration, coefficient, isPositive).info(group, fullName, iconKey, priority);
     }
 
     @Override
     public void onApply(CharacterContract player) {
-        player.getStaminaSystem().getStaminaDrainMod().multiply(drain);
-        player.getStaminaSystem().getStaminaRegenMod().multiply(regen);
+        if (isPositive){
+            player.getStaminaSystem().getStaminaRegenMod().increase(coefficient);
+            player.getStaminaSystem().getStaminaDrainMod().decrease(coefficient);
+        } else {
+            player.getStaminaSystem().getStaminaRegenMod().decrease(coefficient);
+            player.getStaminaSystem().getStaminaDrainMod().increase(coefficient);
+        }
     }
 
     @Override
     public void onRemove(CharacterContract player) {
-        player.getStaminaSystem().getStaminaDrainMod().reset();
-        player.getStaminaSystem().getStaminaRegenMod().reset();
+        if (isPositive){
+            player.getStaminaSystem().getStaminaRegenMod().decrease(coefficient);
+            player.getStaminaSystem().getStaminaDrainMod().increase(coefficient);
+        } else {
+            player.getStaminaSystem().getStaminaRegenMod().increase(coefficient);
+            player.getStaminaSystem().getStaminaDrainMod().decrease(coefficient);
+        }
     }
 }

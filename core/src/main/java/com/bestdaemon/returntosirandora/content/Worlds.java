@@ -45,6 +45,10 @@ public class Worlds {
         WORLDS.put(world.getId(), world);
     }
 
+    public static boolean isLoaded() {
+        return !WORLDS.isEmpty();
+    }
+
     public static WorldDescription get(String mapId) {
         return WORLDS.getOrDefault(mapId, NULL_WORLD);
     }

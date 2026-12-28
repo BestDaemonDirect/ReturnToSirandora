@@ -1,4 +1,21 @@
-# RTS-A29-12-26
+# RTS-A30-12-26
+
+### Added
+- Added a new sound effect when selecting a character in `MenuScreen`.
+
+### Changed
+- Updated character icons.
+- Updated ability icons.
+- Updated the `Castle` map.
+- Reworked the effects description.
+- Reworked Lou's ability: using it now grants two effects.
+
+### Fixed
+- Fixed the transition between `chaseTrack` and `worldTrack` in the `DEFAULT` state of `MatchAudioController`.
+- Improved smooth music fading based on the distance between the player and the killer.
+- Prevented chase and world music from overlapping excessively.
+
+<h1>RTS-PRE-A27-12-26</h1> 
 
 - **Completely redesigned `GameAssets`** — transformed it into a centralized static asset manager, eliminating the need for instance creation and providing a unified interface for resource management.
 
@@ -38,7 +55,7 @@ Introduced a clearer package structure, separating reusable utilities into `util
 - **Improved combat extensibility** — although the current `CombatSystem` is still relatively lightweight and lacks advanced attack descriptions and complex mechanics, it already provides sufficient functionality to create custom combat classes and register them through character metadata. This establishes a foundation for expanding character-specific combat abilities and mechanics in the future.
 - **Preparing for the first Alpha release** — the game is undergoing final development and refinement ahead of its first public Alpha release. Current efforts are focused on improving stability, polishing the UI, refining gameplay systems, and preparing the initial playable build.
 
-<h1>RTS-A16-12-26</h1>
+<h1>RTS-PRE-A16-12-26</h1>
 
 - **Added new methods to `Character`** — introduced `wantsMoving(boolean)` and `getHealthSystem().kill()` as new public methods.
 
@@ -79,7 +96,7 @@ Introduced a clearer package structure, separating reusable utilities into `util
 
 - **Refactored match-related classes** — changed most match-dependent classes to be initialized only once and reused across different match sessions. Their internal state is now updated when the active session changes, reducing unnecessary object creation and improving lifecycle management.
 
-<h1>RTS-A07-12-26</h1>  
+<h1>RTS-PRE-A07-12-26</h1>  
 
 - **Added `game/config` package** — introduced a centralized package for game configuration and player-related data management.
 
@@ -97,7 +114,7 @@ Introduced a clearer package structure, separating reusable utilities into `util
 
 - **Prepared configuration infrastructure** — although these classes are not yet integrated into all gameplay systems, they are fully functional and ready for future integration.
 
-<h1>RTS-A04-12-26</h1> 
+<h1>RTS-PRE-A04-12-26</h1> 
 
 - **Added `AbilityManager`** — replaced the previous approach of managing two separate `Ability` objects with a centralized manager. Characters can now dynamically initialize anywhere from 0 to 4 abilities, allowing more flexible ability configurations.
 

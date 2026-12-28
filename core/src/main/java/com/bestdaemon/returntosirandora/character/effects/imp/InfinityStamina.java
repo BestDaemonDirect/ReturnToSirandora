@@ -5,16 +5,13 @@ import com.bestdaemon.returntosirandora.character.effects.Effect;
 
 public class InfinityStamina extends Effect {
     public InfinityStamina(float duration){
-        this(duration, "Infinity Stamina", 0);
+        super(duration);
     }
 
-    public InfinityStamina(float duration, String fullName, int priority){
-        super(duration, "infinity-stamina", fullName, "EffectInfinityStamina", priority);
-    }
 
     @Override
     public Effect copy() {
-        return new InfinityStamina(duration, fullName, priority);
+        return new InfinityStamina(duration).info(group, fullName, iconKey, priority);
     }
 
     @Override

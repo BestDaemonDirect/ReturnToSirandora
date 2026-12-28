@@ -18,8 +18,11 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
+
 import com.bestdaemon.returntosirandora.GameAssets;
+import com.bestdaemon.returntosirandora.content.Characters;
 import com.bestdaemon.returntosirandora.content.Usernames;
+import com.bestdaemon.returntosirandora.content.Worlds;
 import com.bestdaemon.returntosirandora.game.audio.AudioManager;
 import com.bestdaemon.returntosirandora.game.audio.staff.Track;
 import com.bestdaemon.returntosirandora.game.config.PlayerProfile;
@@ -32,6 +35,10 @@ public class MenuScreen extends BaseScreen {
     private static final String EMPTY_NAME_ERROR = "Enter your name";
     private static final String LONG_NAME_ERROR = "Name must be %d characters or less";
     private static final String TAKEN_NAME_ERROR = "Name is taken, choose another";
+
+    private static final String WORLDS_ERROR = "Worlds are not loaded";
+    private static final String CHARACTERS_ERROR = "Characters are not loaded";
+    private static final String ALL_CONTENT_ERROR = "All content are not loaded";
 
     private static final float PORTRAIT_SIZE = StyleSizes.PORTRAIT_SIZE * 1.25f;
     private static final float PORTRAIT_PAD = 32f;
@@ -129,7 +136,11 @@ public class MenuScreen extends BaseScreen {
         if (leaving) return;
 
         String username = nameField.getText().trim();
-        String error = getNameError(username);
+
+        String error = getContentError();
+
+        if (error == null) error = getNameError(username);
+
 
         if (error != null) {
             errorLabel.setText(error);
@@ -137,6 +148,14 @@ public class MenuScreen extends BaseScreen {
             return;
         }
 
+        float pitch;
+        if (characterId.equals("lou")){
+            pitch = MathUtils.random(1.0f, 1.2f);
+        } else {
+            pitch = MathUtils.random(0.75f, 0.85f);
+        }
+
+        AudioManager.instance.playSound(GameAssets.getSound("select"), pitch);
 
         PlayerProfile.instance.currentChrId = characterId;
         PlayerProfile.instance.username = username;
@@ -145,6 +164,17 @@ public class MenuScreen extends BaseScreen {
         leaving = true;
         disableInput();
         fade.fadeOut(FADE_DURATION, screenManager::showGame);
+    }
+
+    private String getContentError() {
+        boolean noWorlds = !Worlds.isLoaded();
+        boolean noCharacters = !Characters.isLoaded();
+
+        if (noWorlds && noCharacters) return ALL_CONTENT_ERROR;
+        if (noWorlds) return WORLDS_ERROR;
+        if (noCharacters) return CHARACTERS_ERROR;
+
+        return null;
     }
 
     private String getNameError(String username) {
@@ -202,7 +232,7 @@ public class MenuScreen extends BaseScreen {
                 super.enter(event, x, y, pointer, fromActor);
 
                 if (pointer == -1 && fromActor != event.getListenerActor()) {
-                    AudioManager.instance.playSound(GameAssets.getSound("hover"));
+                    AudioManager.instance.playSound(GameAssets.getSound("hover"), MathUtils.random(0.9f, 1.1f));
                 }
             }
         };

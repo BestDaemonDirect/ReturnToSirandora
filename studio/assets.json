@@ -1,6 +1,6 @@
 {
 "version": 4,
-"nextId": 431,
+"nextId": 553,
 "assets": [
 	{
 		"id": 124,
@@ -1486,19 +1486,19 @@
 		}
 	},
 	{
-		"id": 349,
+		"id": 492,
 		"type": "tileset",
 		"logicalPath": "tiles/better-tiles",
-		"sourceRelPath": "orig/tiles/better-tiles/better-tiles__a349.png",
+		"sourceRelPath": "orig/tiles/better-tiles/better-tiles__a492.png",
 		"scope": "USER",
 		"properties": {
 			"values": {}
 		},
-		"imageWidth": 64,
+		"imageWidth": 96,
 		"imageHeight": 160,
 		"tileWidth": 16,
 		"tileHeight": 16,
-		"columns": 4,
+		"columns": 6,
 		"rows": 10,
 		"spacing": 0,
 		"margin": 0,
@@ -1513,12 +1513,12 @@
 		"renderSize": "native"
 	},
 	{
-		"id": 350,
+		"id": 493,
 		"type": "tile",
 		"logicalPath": "tiles/better-tiles/0",
-		"sourceRelPath": "orig/tiles/better-tiles/0__a350.png",
+		"sourceRelPath": "orig/tiles/better-tiles/0__a493.png",
 		"scope": "USER",
-		"tilesetId": 349,
+		"tilesetId": 492,
 		"sheetIndex": 0,
 		"properties": {
 			"values": {}
@@ -1529,12 +1529,12 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 351,
+		"id": 494,
 		"type": "tile",
 		"logicalPath": "tiles/better-tiles/1",
-		"sourceRelPath": "orig/tiles/better-tiles/1__a351.png",
+		"sourceRelPath": "orig/tiles/better-tiles/1__a494.png",
 		"scope": "USER",
-		"tilesetId": 349,
+		"tilesetId": 492,
 		"sheetIndex": 1,
 		"properties": {
 			"values": {}
@@ -1545,12 +1545,12 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 352,
+		"id": 495,
 		"type": "tile",
 		"logicalPath": "tiles/better-tiles/2",
-		"sourceRelPath": "orig/tiles/better-tiles/2__a352.png",
+		"sourceRelPath": "orig/tiles/better-tiles/2__a495.png",
 		"scope": "USER",
-		"tilesetId": 349,
+		"tilesetId": 492,
 		"sheetIndex": 2,
 		"properties": {
 			"values": {}
@@ -1561,12 +1561,12 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 353,
+		"id": 496,
 		"type": "tile",
 		"logicalPath": "tiles/better-tiles/3",
-		"sourceRelPath": "orig/tiles/better-tiles/3__a353.png",
+		"sourceRelPath": "orig/tiles/better-tiles/3__a496.png",
 		"scope": "USER",
-		"tilesetId": 349,
+		"tilesetId": 492,
 		"sheetIndex": 3,
 		"properties": {
 			"values": {}
@@ -1577,680 +1577,45 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 354,
+		"id": 497,
 		"type": "tile",
 		"logicalPath": "tiles/better-tiles/4",
-		"sourceRelPath": "orig/tiles/better-tiles/4__a354.png",
+		"sourceRelPath": "orig/tiles/better-tiles/4__a497.png",
 		"scope": "USER",
-		"tilesetId": 349,
+		"tilesetId": 492,
 		"sheetIndex": 4,
 		"properties": {
 			"values": {}
 		},
-		"cellX": 0,
-		"cellY": 1,
-		"importSourceKey": "cell:0:1",
+		"cellX": 4,
+		"cellY": 0,
+		"importSourceKey": "cell:4:0",
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 355,
+		"id": 498,
 		"type": "tile",
 		"logicalPath": "tiles/better-tiles/5",
-		"sourceRelPath": "orig/tiles/better-tiles/5__a355.png",
+		"sourceRelPath": "orig/tiles/better-tiles/5__a498.png",
 		"scope": "USER",
-		"tilesetId": 349,
+		"tilesetId": 492,
 		"sheetIndex": 5,
 		"properties": {
 			"values": {}
 		},
-		"cellX": 1,
-		"cellY": 1,
-		"importSourceKey": "cell:1:1",
+		"cellX": 5,
+		"cellY": 0,
+		"importSourceKey": "cell:5:0",
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 356,
+		"id": 499,
 		"type": "tile",
 		"logicalPath": "tiles/better-tiles/6",
-		"sourceRelPath": "orig/tiles/better-tiles/6__a356.png",
+		"sourceRelPath": "orig/tiles/better-tiles/6__a499.png",
 		"scope": "USER",
-		"tilesetId": 349,
+		"tilesetId": 492,
 		"sheetIndex": 6,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 2,
-		"cellY": 1,
-		"importSourceKey": "cell:2:1",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 357,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/7",
-		"sourceRelPath": "orig/tiles/better-tiles/7__a357.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 7,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 3,
-		"cellY": 1,
-		"importSourceKey": "cell:3:1",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 358,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/8",
-		"sourceRelPath": "orig/tiles/better-tiles/8__a358.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 8,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 0,
-		"cellY": 2,
-		"importSourceKey": "cell:0:2",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 359,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/9",
-		"sourceRelPath": "orig/tiles/better-tiles/9__a359.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 9,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 1,
-		"cellY": 2,
-		"importSourceKey": "cell:1:2",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 360,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/10",
-		"sourceRelPath": "orig/tiles/better-tiles/10__a360.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 10,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 2,
-		"cellY": 2,
-		"importSourceKey": "cell:2:2",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 361,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/11",
-		"sourceRelPath": "orig/tiles/better-tiles/11__a361.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 11,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 3,
-		"cellY": 2,
-		"importSourceKey": "cell:3:2",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 362,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/12",
-		"sourceRelPath": "orig/tiles/better-tiles/12__a362.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 12,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 0,
-		"cellY": 3,
-		"importSourceKey": "cell:0:3",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 363,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/13",
-		"sourceRelPath": "orig/tiles/better-tiles/13__a363.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 13,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 1,
-		"cellY": 3,
-		"importSourceKey": "cell:1:3",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 364,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/14",
-		"sourceRelPath": "orig/tiles/better-tiles/14__a364.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 14,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 2,
-		"cellY": 3,
-		"importSourceKey": "cell:2:3",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 365,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/15",
-		"sourceRelPath": "orig/tiles/better-tiles/15__a365.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 15,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 3,
-		"cellY": 3,
-		"importSourceKey": "cell:3:3",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 366,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/16",
-		"sourceRelPath": "orig/tiles/better-tiles/16__a366.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 16,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 0,
-		"cellY": 4,
-		"importSourceKey": "cell:0:4",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 367,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/17",
-		"sourceRelPath": "orig/tiles/better-tiles/17__a367.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 17,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 1,
-		"cellY": 4,
-		"importSourceKey": "cell:1:4",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 368,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/18",
-		"sourceRelPath": "orig/tiles/better-tiles/18__a368.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 18,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 2,
-		"cellY": 4,
-		"importSourceKey": "cell:2:4",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 369,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/19",
-		"sourceRelPath": "orig/tiles/better-tiles/19__a369.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 19,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 3,
-		"cellY": 4,
-		"importSourceKey": "cell:3:4",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 370,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/20",
-		"sourceRelPath": "orig/tiles/better-tiles/20__a370.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 20,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 0,
-		"cellY": 5,
-		"importSourceKey": "cell:0:5",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 371,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/21",
-		"sourceRelPath": "orig/tiles/better-tiles/21__a371.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 21,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 1,
-		"cellY": 5,
-		"importSourceKey": "cell:1:5",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 372,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/22",
-		"sourceRelPath": "orig/tiles/better-tiles/22__a372.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 22,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 2,
-		"cellY": 5,
-		"importSourceKey": "cell:2:5",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 373,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/23",
-		"sourceRelPath": "orig/tiles/better-tiles/23__a373.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 23,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 3,
-		"cellY": 5,
-		"importSourceKey": "cell:3:5",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 374,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/24",
-		"sourceRelPath": "orig/tiles/better-tiles/24__a374.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 24,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 0,
-		"cellY": 6,
-		"importSourceKey": "cell:0:6",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 375,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/25",
-		"sourceRelPath": "orig/tiles/better-tiles/25__a375.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 25,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 1,
-		"cellY": 6,
-		"importSourceKey": "cell:1:6",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 376,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/26",
-		"sourceRelPath": "orig/tiles/better-tiles/26__a376.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 26,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 2,
-		"cellY": 6,
-		"importSourceKey": "cell:2:6",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 377,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/27",
-		"sourceRelPath": "orig/tiles/better-tiles/27__a377.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 27,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 3,
-		"cellY": 6,
-		"importSourceKey": "cell:3:6",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 378,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/28",
-		"sourceRelPath": "orig/tiles/better-tiles/28__a378.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 28,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 0,
-		"cellY": 7,
-		"importSourceKey": "cell:0:7",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 379,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/29",
-		"sourceRelPath": "orig/tiles/better-tiles/29__a379.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 29,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 1,
-		"cellY": 7,
-		"importSourceKey": "cell:1:7",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 380,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/30",
-		"sourceRelPath": "orig/tiles/better-tiles/30__a380.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 30,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 2,
-		"cellY": 7,
-		"importSourceKey": "cell:2:7",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 381,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/31",
-		"sourceRelPath": "orig/tiles/better-tiles/31__a381.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 31,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 3,
-		"cellY": 7,
-		"importSourceKey": "cell:3:7",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 382,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/32",
-		"sourceRelPath": "orig/tiles/better-tiles/32__a382.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 32,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 0,
-		"cellY": 8,
-		"importSourceKey": "cell:0:8",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 383,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/33",
-		"sourceRelPath": "orig/tiles/better-tiles/33__a383.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 33,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 1,
-		"cellY": 8,
-		"importSourceKey": "cell:1:8",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 384,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/34",
-		"sourceRelPath": "orig/tiles/better-tiles/34__a384.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 34,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 2,
-		"cellY": 8,
-		"importSourceKey": "cell:2:8",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 385,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/35",
-		"sourceRelPath": "orig/tiles/better-tiles/35__a385.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 35,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 3,
-		"cellY": 8,
-		"importSourceKey": "cell:3:8",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 386,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/36",
-		"sourceRelPath": "orig/tiles/better-tiles/36__a386.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 36,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 0,
-		"cellY": 9,
-		"importSourceKey": "cell:0:9",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 387,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/37",
-		"sourceRelPath": "orig/tiles/better-tiles/37__a387.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 37,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 1,
-		"cellY": 9,
-		"importSourceKey": "cell:1:9",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 388,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/38",
-		"sourceRelPath": "orig/tiles/better-tiles/38__a388.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 38,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 2,
-		"cellY": 9,
-		"importSourceKey": "cell:2:9",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 389,
-		"type": "tile",
-		"logicalPath": "tiles/better-tiles/39",
-		"sourceRelPath": "orig/tiles/better-tiles/39__a389.png",
-		"scope": "USER",
-		"tilesetId": 349,
-		"sheetIndex": 39,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 3,
-		"cellY": 9,
-		"importSourceKey": "cell:3:9",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 390,
-		"type": "tileset",
-		"logicalPath": "tiles/brick-tiles",
-		"sourceRelPath": "orig/tiles/brick-tiles/brick-tiles__a390.png",
-		"scope": "USER",
-		"properties": {
-			"values": {}
-		},
-		"imageWidth": 64,
-		"imageHeight": 160,
-		"tileWidth": 16,
-		"tileHeight": 16,
-		"columns": 4,
-		"rows": 10,
-		"spacing": 0,
-		"margin": 0,
-		"importSourceUri": "file:/C:/Users/User/IdeaProjects/RTS/notes/pic/brick-tiles.png",
-		"importKind": "grid",
-		"referenceCellWidth": 16,
-		"referenceCellHeight": 16,
-		"projection": "orthogonal",
-		"anchor": "top-center",
-		"offsetX": 0,
-		"offsetY": 0,
-		"renderSize": "native"
-	},
-	{
-		"id": 391,
-		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/0",
-		"sourceRelPath": "orig/tiles/brick-tiles/0__a391.png",
-		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 0,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 0,
-		"cellY": 0,
-		"importSourceKey": "cell:0:0",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 392,
-		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/1",
-		"sourceRelPath": "orig/tiles/brick-tiles/1__a392.png",
-		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 1,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 1,
-		"cellY": 0,
-		"importSourceKey": "cell:1:0",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 393,
-		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/2",
-		"sourceRelPath": "orig/tiles/brick-tiles/2__a393.png",
-		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 2,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 2,
-		"cellY": 0,
-		"importSourceKey": "cell:2:0",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 394,
-		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/3",
-		"sourceRelPath": "orig/tiles/brick-tiles/3__a394.png",
-		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 3,
-		"properties": {
-			"values": {}
-		},
-		"cellX": 3,
-		"cellY": 0,
-		"importSourceKey": "cell:3:0",
-		"normalSourceRelPath": null
-	},
-	{
-		"id": 395,
-		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/4",
-		"sourceRelPath": "orig/tiles/brick-tiles/4__a395.png",
-		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 4,
 		"properties": {
 			"values": {}
 		},
@@ -2260,13 +1625,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 396,
+		"id": 500,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/5",
-		"sourceRelPath": "orig/tiles/brick-tiles/5__a396.png",
+		"logicalPath": "tiles/better-tiles/7",
+		"sourceRelPath": "orig/tiles/better-tiles/7__a500.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 5,
+		"tilesetId": 492,
+		"sheetIndex": 7,
 		"properties": {
 			"values": {}
 		},
@@ -2276,13 +1641,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 397,
+		"id": 501,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/6",
-		"sourceRelPath": "orig/tiles/brick-tiles/6__a397.png",
+		"logicalPath": "tiles/better-tiles/8",
+		"sourceRelPath": "orig/tiles/better-tiles/8__a501.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 6,
+		"tilesetId": 492,
+		"sheetIndex": 8,
 		"properties": {
 			"values": {}
 		},
@@ -2292,13 +1657,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 398,
+		"id": 502,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/7",
-		"sourceRelPath": "orig/tiles/brick-tiles/7__a398.png",
+		"logicalPath": "tiles/better-tiles/9",
+		"sourceRelPath": "orig/tiles/better-tiles/9__a502.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 7,
+		"tilesetId": 492,
+		"sheetIndex": 9,
 		"properties": {
 			"values": {}
 		},
@@ -2308,13 +1673,45 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 399,
+		"id": 503,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/8",
-		"sourceRelPath": "orig/tiles/brick-tiles/8__a399.png",
+		"logicalPath": "tiles/better-tiles/10",
+		"sourceRelPath": "orig/tiles/better-tiles/10__a503.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 8,
+		"tilesetId": 492,
+		"sheetIndex": 10,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 4,
+		"cellY": 1,
+		"importSourceKey": "cell:4:1",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 504,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/11",
+		"sourceRelPath": "orig/tiles/better-tiles/11__a504.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 11,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 5,
+		"cellY": 1,
+		"importSourceKey": "cell:5:1",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 505,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/12",
+		"sourceRelPath": "orig/tiles/better-tiles/12__a505.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 12,
 		"properties": {
 			"values": {}
 		},
@@ -2324,13 +1721,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 400,
+		"id": 506,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/9",
-		"sourceRelPath": "orig/tiles/brick-tiles/9__a400.png",
+		"logicalPath": "tiles/better-tiles/13",
+		"sourceRelPath": "orig/tiles/better-tiles/13__a506.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 9,
+		"tilesetId": 492,
+		"sheetIndex": 13,
 		"properties": {
 			"values": {}
 		},
@@ -2340,13 +1737,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 401,
+		"id": 507,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/10",
-		"sourceRelPath": "orig/tiles/brick-tiles/10__a401.png",
+		"logicalPath": "tiles/better-tiles/14",
+		"sourceRelPath": "orig/tiles/better-tiles/14__a507.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 10,
+		"tilesetId": 492,
+		"sheetIndex": 14,
 		"properties": {
 			"values": {}
 		},
@@ -2356,13 +1753,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 402,
+		"id": 508,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/11",
-		"sourceRelPath": "orig/tiles/brick-tiles/11__a402.png",
+		"logicalPath": "tiles/better-tiles/15",
+		"sourceRelPath": "orig/tiles/better-tiles/15__a508.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 11,
+		"tilesetId": 492,
+		"sheetIndex": 15,
 		"properties": {
 			"values": {}
 		},
@@ -2372,13 +1769,45 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 403,
+		"id": 509,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/12",
-		"sourceRelPath": "orig/tiles/brick-tiles/12__a403.png",
+		"logicalPath": "tiles/better-tiles/16",
+		"sourceRelPath": "orig/tiles/better-tiles/16__a509.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 12,
+		"tilesetId": 492,
+		"sheetIndex": 16,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 4,
+		"cellY": 2,
+		"importSourceKey": "cell:4:2",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 510,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/17",
+		"sourceRelPath": "orig/tiles/better-tiles/17__a510.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 17,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 5,
+		"cellY": 2,
+		"importSourceKey": "cell:5:2",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 511,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/18",
+		"sourceRelPath": "orig/tiles/better-tiles/18__a511.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 18,
 		"properties": {
 			"values": {}
 		},
@@ -2388,13 +1817,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 404,
+		"id": 512,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/13",
-		"sourceRelPath": "orig/tiles/brick-tiles/13__a404.png",
+		"logicalPath": "tiles/better-tiles/19",
+		"sourceRelPath": "orig/tiles/better-tiles/19__a512.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 13,
+		"tilesetId": 492,
+		"sheetIndex": 19,
 		"properties": {
 			"values": {}
 		},
@@ -2404,13 +1833,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 405,
+		"id": 513,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/14",
-		"sourceRelPath": "orig/tiles/brick-tiles/14__a405.png",
+		"logicalPath": "tiles/better-tiles/20",
+		"sourceRelPath": "orig/tiles/better-tiles/20__a513.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 14,
+		"tilesetId": 492,
+		"sheetIndex": 20,
 		"properties": {
 			"values": {}
 		},
@@ -2420,13 +1849,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 406,
+		"id": 514,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/15",
-		"sourceRelPath": "orig/tiles/brick-tiles/15__a406.png",
+		"logicalPath": "tiles/better-tiles/21",
+		"sourceRelPath": "orig/tiles/better-tiles/21__a514.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 15,
+		"tilesetId": 492,
+		"sheetIndex": 21,
 		"properties": {
 			"values": {}
 		},
@@ -2436,13 +1865,45 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 407,
+		"id": 515,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/16",
-		"sourceRelPath": "orig/tiles/brick-tiles/16__a407.png",
+		"logicalPath": "tiles/better-tiles/22",
+		"sourceRelPath": "orig/tiles/better-tiles/22__a515.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 16,
+		"tilesetId": 492,
+		"sheetIndex": 22,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 4,
+		"cellY": 3,
+		"importSourceKey": "cell:4:3",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 516,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/23",
+		"sourceRelPath": "orig/tiles/better-tiles/23__a516.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 23,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 5,
+		"cellY": 3,
+		"importSourceKey": "cell:5:3",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 517,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/24",
+		"sourceRelPath": "orig/tiles/better-tiles/24__a517.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 24,
 		"properties": {
 			"values": {}
 		},
@@ -2452,13 +1913,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 408,
+		"id": 518,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/17",
-		"sourceRelPath": "orig/tiles/brick-tiles/17__a408.png",
+		"logicalPath": "tiles/better-tiles/25",
+		"sourceRelPath": "orig/tiles/better-tiles/25__a518.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 17,
+		"tilesetId": 492,
+		"sheetIndex": 25,
 		"properties": {
 			"values": {}
 		},
@@ -2468,13 +1929,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 409,
+		"id": 519,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/18",
-		"sourceRelPath": "orig/tiles/brick-tiles/18__a409.png",
+		"logicalPath": "tiles/better-tiles/26",
+		"sourceRelPath": "orig/tiles/better-tiles/26__a519.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 18,
+		"tilesetId": 492,
+		"sheetIndex": 26,
 		"properties": {
 			"values": {}
 		},
@@ -2484,13 +1945,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 410,
+		"id": 520,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/19",
-		"sourceRelPath": "orig/tiles/brick-tiles/19__a410.png",
+		"logicalPath": "tiles/better-tiles/27",
+		"sourceRelPath": "orig/tiles/better-tiles/27__a520.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 19,
+		"tilesetId": 492,
+		"sheetIndex": 27,
 		"properties": {
 			"values": {}
 		},
@@ -2500,13 +1961,45 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 411,
+		"id": 521,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/20",
-		"sourceRelPath": "orig/tiles/brick-tiles/20__a411.png",
+		"logicalPath": "tiles/better-tiles/28",
+		"sourceRelPath": "orig/tiles/better-tiles/28__a521.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 20,
+		"tilesetId": 492,
+		"sheetIndex": 28,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 4,
+		"cellY": 4,
+		"importSourceKey": "cell:4:4",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 522,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/29",
+		"sourceRelPath": "orig/tiles/better-tiles/29__a522.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 29,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 5,
+		"cellY": 4,
+		"importSourceKey": "cell:5:4",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 523,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/30",
+		"sourceRelPath": "orig/tiles/better-tiles/30__a523.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 30,
 		"properties": {
 			"values": {}
 		},
@@ -2516,13 +2009,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 412,
+		"id": 524,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/21",
-		"sourceRelPath": "orig/tiles/brick-tiles/21__a412.png",
+		"logicalPath": "tiles/better-tiles/31",
+		"sourceRelPath": "orig/tiles/better-tiles/31__a524.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 21,
+		"tilesetId": 492,
+		"sheetIndex": 31,
 		"properties": {
 			"values": {}
 		},
@@ -2532,13 +2025,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 413,
+		"id": 525,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/22",
-		"sourceRelPath": "orig/tiles/brick-tiles/22__a413.png",
+		"logicalPath": "tiles/better-tiles/32",
+		"sourceRelPath": "orig/tiles/better-tiles/32__a525.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 22,
+		"tilesetId": 492,
+		"sheetIndex": 32,
 		"properties": {
 			"values": {}
 		},
@@ -2548,13 +2041,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 414,
+		"id": 526,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/23",
-		"sourceRelPath": "orig/tiles/brick-tiles/23__a414.png",
+		"logicalPath": "tiles/better-tiles/33",
+		"sourceRelPath": "orig/tiles/better-tiles/33__a526.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 23,
+		"tilesetId": 492,
+		"sheetIndex": 33,
 		"properties": {
 			"values": {}
 		},
@@ -2564,13 +2057,45 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 415,
+		"id": 527,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/24",
-		"sourceRelPath": "orig/tiles/brick-tiles/24__a415.png",
+		"logicalPath": "tiles/better-tiles/34",
+		"sourceRelPath": "orig/tiles/better-tiles/34__a527.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 24,
+		"tilesetId": 492,
+		"sheetIndex": 34,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 4,
+		"cellY": 5,
+		"importSourceKey": "cell:4:5",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 528,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/35",
+		"sourceRelPath": "orig/tiles/better-tiles/35__a528.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 35,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 5,
+		"cellY": 5,
+		"importSourceKey": "cell:5:5",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 529,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/36",
+		"sourceRelPath": "orig/tiles/better-tiles/36__a529.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 36,
 		"properties": {
 			"values": {}
 		},
@@ -2580,13 +2105,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 416,
+		"id": 530,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/25",
-		"sourceRelPath": "orig/tiles/brick-tiles/25__a416.png",
+		"logicalPath": "tiles/better-tiles/37",
+		"sourceRelPath": "orig/tiles/better-tiles/37__a530.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 25,
+		"tilesetId": 492,
+		"sheetIndex": 37,
 		"properties": {
 			"values": {}
 		},
@@ -2596,13 +2121,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 417,
+		"id": 531,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/26",
-		"sourceRelPath": "orig/tiles/brick-tiles/26__a417.png",
+		"logicalPath": "tiles/better-tiles/38",
+		"sourceRelPath": "orig/tiles/better-tiles/38__a531.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 26,
+		"tilesetId": 492,
+		"sheetIndex": 38,
 		"properties": {
 			"values": {}
 		},
@@ -2612,13 +2137,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 418,
+		"id": 532,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/27",
-		"sourceRelPath": "orig/tiles/brick-tiles/27__a418.png",
+		"logicalPath": "tiles/better-tiles/39",
+		"sourceRelPath": "orig/tiles/better-tiles/39__a532.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 27,
+		"tilesetId": 492,
+		"sheetIndex": 39,
 		"properties": {
 			"values": {}
 		},
@@ -2628,13 +2153,45 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 419,
+		"id": 533,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/28",
-		"sourceRelPath": "orig/tiles/brick-tiles/28__a419.png",
+		"logicalPath": "tiles/better-tiles/40",
+		"sourceRelPath": "orig/tiles/better-tiles/40__a533.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 28,
+		"tilesetId": 492,
+		"sheetIndex": 40,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 4,
+		"cellY": 6,
+		"importSourceKey": "cell:4:6",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 534,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/41",
+		"sourceRelPath": "orig/tiles/better-tiles/41__a534.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 41,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 5,
+		"cellY": 6,
+		"importSourceKey": "cell:5:6",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 535,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/42",
+		"sourceRelPath": "orig/tiles/better-tiles/42__a535.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 42,
 		"properties": {
 			"values": {}
 		},
@@ -2644,13 +2201,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 420,
+		"id": 536,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/29",
-		"sourceRelPath": "orig/tiles/brick-tiles/29__a420.png",
+		"logicalPath": "tiles/better-tiles/43",
+		"sourceRelPath": "orig/tiles/better-tiles/43__a536.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 29,
+		"tilesetId": 492,
+		"sheetIndex": 43,
 		"properties": {
 			"values": {}
 		},
@@ -2660,13 +2217,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 421,
+		"id": 537,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/30",
-		"sourceRelPath": "orig/tiles/brick-tiles/30__a421.png",
+		"logicalPath": "tiles/better-tiles/44",
+		"sourceRelPath": "orig/tiles/better-tiles/44__a537.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 30,
+		"tilesetId": 492,
+		"sheetIndex": 44,
 		"properties": {
 			"values": {}
 		},
@@ -2676,13 +2233,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 422,
+		"id": 538,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/31",
-		"sourceRelPath": "orig/tiles/brick-tiles/31__a422.png",
+		"logicalPath": "tiles/better-tiles/45",
+		"sourceRelPath": "orig/tiles/better-tiles/45__a538.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 31,
+		"tilesetId": 492,
+		"sheetIndex": 45,
 		"properties": {
 			"values": {}
 		},
@@ -2692,13 +2249,45 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 423,
+		"id": 539,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/32",
-		"sourceRelPath": "orig/tiles/brick-tiles/32__a423.png",
+		"logicalPath": "tiles/better-tiles/46",
+		"sourceRelPath": "orig/tiles/better-tiles/46__a539.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 32,
+		"tilesetId": 492,
+		"sheetIndex": 46,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 4,
+		"cellY": 7,
+		"importSourceKey": "cell:4:7",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 540,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/47",
+		"sourceRelPath": "orig/tiles/better-tiles/47__a540.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 47,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 5,
+		"cellY": 7,
+		"importSourceKey": "cell:5:7",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 541,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/48",
+		"sourceRelPath": "orig/tiles/better-tiles/48__a541.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 48,
 		"properties": {
 			"values": {}
 		},
@@ -2708,13 +2297,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 424,
+		"id": 542,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/33",
-		"sourceRelPath": "orig/tiles/brick-tiles/33__a424.png",
+		"logicalPath": "tiles/better-tiles/49",
+		"sourceRelPath": "orig/tiles/better-tiles/49__a542.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 33,
+		"tilesetId": 492,
+		"sheetIndex": 49,
 		"properties": {
 			"values": {}
 		},
@@ -2724,13 +2313,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 425,
+		"id": 543,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/34",
-		"sourceRelPath": "orig/tiles/brick-tiles/34__a425.png",
+		"logicalPath": "tiles/better-tiles/50",
+		"sourceRelPath": "orig/tiles/better-tiles/50__a543.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 34,
+		"tilesetId": 492,
+		"sheetIndex": 50,
 		"properties": {
 			"values": {}
 		},
@@ -2740,13 +2329,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 426,
+		"id": 544,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/35",
-		"sourceRelPath": "orig/tiles/brick-tiles/35__a426.png",
+		"logicalPath": "tiles/better-tiles/51",
+		"sourceRelPath": "orig/tiles/better-tiles/51__a544.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 35,
+		"tilesetId": 492,
+		"sheetIndex": 51,
 		"properties": {
 			"values": {}
 		},
@@ -2756,13 +2345,45 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 427,
+		"id": 545,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/36",
-		"sourceRelPath": "orig/tiles/brick-tiles/36__a427.png",
+		"logicalPath": "tiles/better-tiles/52",
+		"sourceRelPath": "orig/tiles/better-tiles/52__a545.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 36,
+		"tilesetId": 492,
+		"sheetIndex": 52,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 4,
+		"cellY": 8,
+		"importSourceKey": "cell:4:8",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 546,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/53",
+		"sourceRelPath": "orig/tiles/better-tiles/53__a546.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 53,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 5,
+		"cellY": 8,
+		"importSourceKey": "cell:5:8",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 547,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/54",
+		"sourceRelPath": "orig/tiles/better-tiles/54__a547.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 54,
 		"properties": {
 			"values": {}
 		},
@@ -2772,13 +2393,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 428,
+		"id": 548,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/37",
-		"sourceRelPath": "orig/tiles/brick-tiles/37__a428.png",
+		"logicalPath": "tiles/better-tiles/55",
+		"sourceRelPath": "orig/tiles/better-tiles/55__a548.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 37,
+		"tilesetId": 492,
+		"sheetIndex": 55,
 		"properties": {
 			"values": {}
 		},
@@ -2788,13 +2409,13 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 429,
+		"id": 549,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/38",
-		"sourceRelPath": "orig/tiles/brick-tiles/38__a429.png",
+		"logicalPath": "tiles/better-tiles/56",
+		"sourceRelPath": "orig/tiles/better-tiles/56__a549.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 38,
+		"tilesetId": 492,
+		"sheetIndex": 56,
 		"properties": {
 			"values": {}
 		},
@@ -2804,19 +2425,51 @@
 		"normalSourceRelPath": null
 	},
 	{
-		"id": 430,
+		"id": 550,
 		"type": "tile",
-		"logicalPath": "tiles/brick-tiles/39",
-		"sourceRelPath": "orig/tiles/brick-tiles/39__a430.png",
+		"logicalPath": "tiles/better-tiles/57",
+		"sourceRelPath": "orig/tiles/better-tiles/57__a550.png",
 		"scope": "USER",
-		"tilesetId": 390,
-		"sheetIndex": 39,
+		"tilesetId": 492,
+		"sheetIndex": 57,
 		"properties": {
 			"values": {}
 		},
 		"cellX": 3,
 		"cellY": 9,
 		"importSourceKey": "cell:3:9",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 551,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/58",
+		"sourceRelPath": "orig/tiles/better-tiles/58__a551.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 58,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 4,
+		"cellY": 9,
+		"importSourceKey": "cell:4:9",
+		"normalSourceRelPath": null
+	},
+	{
+		"id": 552,
+		"type": "tile",
+		"logicalPath": "tiles/better-tiles/59",
+		"sourceRelPath": "orig/tiles/better-tiles/59__a552.png",
+		"scope": "USER",
+		"tilesetId": 492,
+		"sheetIndex": 59,
+		"properties": {
+			"values": {}
+		},
+		"cellX": 5,
+		"cellY": 9,
+		"importSourceKey": "cell:5:9",
 		"normalSourceRelPath": null
 	}
 ]

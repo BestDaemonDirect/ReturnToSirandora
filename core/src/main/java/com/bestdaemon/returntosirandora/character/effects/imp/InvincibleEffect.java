@@ -10,7 +10,7 @@ public class InvincibleEffect extends Effect {
 
     @Override
     public Effect copy() {
-        return new InvincibleEffect(duration);
+        return new InvincibleEffect(duration).info(group, fullName, iconKey, priority);
     }
 
     @Override

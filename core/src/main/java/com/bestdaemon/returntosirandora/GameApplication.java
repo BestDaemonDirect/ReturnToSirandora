@@ -23,22 +23,6 @@ public class GameApplication extends Game {
 
     @Override
     public void create() {
-        init();
-
-        CharacterOptions.instance.load();
-        PlayerProfile.instance.load();
-
-        engine = new PixscapeEngine().setAssetManager(GameAssets.getInstance());
-        engine.loadProject(Gdx.files.internal("assets"));
-
-        screenManager = new ScreenManager(this, engine);
-        screenManager.showSplash();
-
-
-    }
-
-
-    private void init(){
         Characters.init();
         Usernames.init();
         Worlds.init();
@@ -51,11 +35,18 @@ public class GameApplication extends Game {
 
         GameAssets.fastFinish();
 
+        CharacterOptions.instance.load();
+        PlayerProfile.instance.load();
+
+        engine = new PixscapeEngine().setAssetManager(GameAssets.getInstance());
+        engine.loadProject(Path.root());
+
+        screenManager = new ScreenManager(this, engine);
+        screenManager.showSplash();
+        //screenManager.showGame();
+
+
     }
-
-
-
-
 
     @Override
     public void resize(int width, int height) {

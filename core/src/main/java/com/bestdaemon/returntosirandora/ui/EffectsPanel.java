@@ -19,15 +19,17 @@ import com.bestdaemon.returntosirandora.ui.styles.StyleLabels;
 
 public class EffectsPanel extends Table implements Character.CharacterListener {
 
+    private static final float TEXT_WIDTH = 256;
+
     private static class Row {
         final Group wrapper;
         final Table table;
-        final Label label;
+        final Label timer;
 
-        Row(Group wrapper, Table table, Label label) {
+        Row(Group wrapper, Table table, Label timer) {
             this.wrapper = wrapper;
             this.table = table;
-            this.label = label;
+            this.timer = timer;
         }
     }
 
@@ -62,16 +64,24 @@ public class EffectsPanel extends Table implements Character.CharacterListener {
         iconBorder.setColor(1, 1, 1, 0.7f);
         icon.setColor(1, 1, 1, 0.7f);
 
-        Label label = new Label(buildText(effect), StyleLabels.font16);
-        label.setAlignment(Align.left);
-        label.setEllipsis(true);
+        Label name = new Label(effect.fullName(), StyleLabels.font16);
+        name.setAlignment(Align.left);
+        name.setEllipsis(true);
+
+        Label timer = new Label(buildTime(effect), StyleLabels.font16);
+        timer.setAlignment(Align.left);
 
         Image textBackground = new Image(atlas.findRegion("EffectTable"));
         textBackground.setScaling(Scaling.stretch);
         textBackground.setColor(1, 1, 1, 0.7f);
 
         Table labelTable = new Table();
-        labelTable.add(label).width(256 - 24).padLeft(16).left();
+        labelTable.pad(0, 16, 0, 16);
+
+        labelTable.left();
+        labelTable.add(name).expandX().fillX().minWidth(0).prefWidth(0);
+        labelTable.row();
+        labelTable.add(timer).left().padTop(2);
 
         Stack iconStack = new Stack();
         iconStack.add(icon);
@@ -84,7 +94,7 @@ public class EffectsPanel extends Table implements Character.CharacterListener {
         Table row = new Table();
         row.left();
         row.add(iconStack).size(64).padRight(6);
-        row.add(textStack).size(256, 64);
+        row.add(textStack).size(TEXT_WIDTH, 64);
         row.pack();
 
         Group wrapper = new Group();
@@ -96,7 +106,7 @@ public class EffectsPanel extends Table implements Character.CharacterListener {
         row.addAction(Actions.moveTo(0, 0, 0.3f, Interpolation.pow2Out));
         wrapper.addAction(Actions.fadeIn(0.3f));
 
-        rows.put(effect, new Row(wrapper, row, label));
+        rows.put(effect, new Row(wrapper, row, timer));
         group.addActor(wrapper);
         group.invalidateHierarchy();
     }
@@ -113,10 +123,10 @@ public class EffectsPanel extends Table implements Character.CharacterListener {
 
     public void onEffectUpdate(CharacterContract character, Effect effect, float deltaTime) {
         Row row = rows.get(effect);
-        if (row != null) row.label.setText(buildText(effect));
+        if (row != null) row.timer.setText(buildTime(effect));
     }
 
-    private String buildText(Effect effect) {
-        return String.format("%s: %.1f", effect.fullName(), effect.timer());
+    private String buildTime(Effect effect) {
+        return String.format("%.1f", Math.max(0, effect.timer()));
     }
 }

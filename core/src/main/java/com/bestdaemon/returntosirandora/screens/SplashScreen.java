@@ -121,19 +121,18 @@ public class SplashScreen extends BaseScreen {
         GameAssets.registerSound("killers-wins", Path.sound("game/killers-wins.wav"));
         GameAssets.registerSound("survivors-wins", Path.sound("game/survivors-wins.wav"));
         GameAssets.registerSound("survival-killed", Path.sound("game/survival-killed.wav"));
+
+        GameAssets.registerSound("select", Path.sound("select.ogg"));
         GameAssets.registerSound("hover", Path.sound("hover.ogg"));
     }
 
     private void registerMusic() {
         GameAssets.registerMusic("menu", Path.music("menu.ogg"));
         GameAssets.registerMusic("fallen-garden", Path.music("world/fallen-garden.ogg"));
-        GameAssets.registerMusic("castle", Path.music("world/castle.ogg"));
 
         GameAssets.registerMusic("dreadmatrix:chase", Path.music("chase/dreadmatrix.ogg"));
         GameAssets.registerMusic("fred:chase", Path.music("chase/fred.ogg"));
 
-        GameAssets.registerMusic("hank:dreadmatrix", Path.music("lms/hank-dreadmatrix.ogg"));
-        GameAssets.registerMusic("hank:save", Path.music("lms/hank-save.ogg"));
         GameAssets.registerMusic("default:lms", Path.music("lms/default.ogg"));
     }
 }

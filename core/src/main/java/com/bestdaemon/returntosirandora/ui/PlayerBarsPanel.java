@@ -16,6 +16,7 @@ import com.bestdaemon.returntosirandora.ui.utils.IndicatorBar;
 
 public class PlayerBarsPanel extends Table {
     private static final float LOW_THRESHOLD = 0.35f;
+    private static final float UI_SCALE = 1.2f;
 
     private Character player;
 
@@ -33,29 +34,31 @@ public class PlayerBarsPanel extends Table {
         IndicatorBar.IndicatorBarStyle staminaStyle = new IndicatorBar.IndicatorBarStyle();
         staminaStyle.colorBefore = StyleColors.BLUE;
         staminaStyle.progressBar = new TextureRegionDrawable(atlas.findRegion("StaminaBar"));
-        staminaStyle.padding = 4f;
-        staminaStyle.knobWidth = 5f;
+        staminaStyle.padding = 4f * UI_SCALE;
+        staminaStyle.knobWidth = 5f * UI_SCALE;
+
 
         IndicatorBar.IndicatorBarStyle healthStyle = new IndicatorBar.IndicatorBarStyle();
         healthStyle.colorBefore = StyleColors.GREEN;
         healthStyle.progressBar = new TextureRegionDrawable(atlas.findRegion("HealthBar"));
-        healthStyle.padding = 4f;
-        healthStyle.knobWidth = 5f;
+        healthStyle.padding = 4f * UI_SCALE;
+        healthStyle.knobWidth = 5f * UI_SCALE;
 
         healthBar = new IndicatorBar(healthStyle);
         staminaBar = new IndicatorBar(staminaStyle);
 
         healthRow = new BarRow(healthBar, atlas.findRegion("ModHp"),
-                atlas.findRegion("ModHpLow"), 420, 32);
+                atlas.findRegion("ModHpLow"), 420 * UI_SCALE, 32 * UI_SCALE);
 
         staminaRow = new BarRow(staminaBar, atlas.findRegion("ModStamina"),
-                atlas.findRegion("ModStaminaLow"), 420, 32);
+                atlas.findRegion("ModStaminaLow"), 420 * UI_SCALE, 32 * UI_SCALE);
 
         Table column = new Table();
-        column.add(healthRow).size(healthRow.getWidth(), healthRow.getHeight()).left().padBottom(16).row();
+        column.add(healthRow).size(healthRow.getWidth(), healthRow.getHeight())
+                .left().padBottom(16 * UI_SCALE).row();
         column.add(staminaRow).size(staminaRow.getWidth(), staminaRow.getHeight()).left();
 
-        add(playerIcon).size(96, 96).padRight(16).center();
+        add(playerIcon).size(96 * UI_SCALE).padRight(16 * UI_SCALE).center();
         add(column);
         pack();
     }
@@ -99,9 +102,9 @@ public class PlayerBarsPanel extends Table {
 
 
     private static class BarRow extends Group {
-        private static final float ICON = 32f;
-        private static final float GAP = 10f;
-        private static final float SHAKE_POWER = 3f;
+        private static final float ICON = 32f * UI_SCALE;
+        private static final float GAP = 10f * UI_SCALE;
+        private static final float SHAKE_POWER = 3f * UI_SCALE;
 
         final IndicatorBar bar;
         private final Image icon;

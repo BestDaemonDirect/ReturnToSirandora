@@ -18,7 +18,6 @@ public class Characters {
         public static void init() {
                 FileHandle directory = Path.meta("characters");
 
-
                 for (FileHandle file : JarUtils.list(directory)) {
                         if (file.isDirectory() || !file.extension().equalsIgnoreCase("json")) {
                                 continue;
@@ -46,6 +45,11 @@ public class Characters {
                 }
 
                 CHARACTERS.put(character.getId(), character);
+        }
+
+
+        public static boolean isLoaded() {
+                return !CHARACTERS.isEmpty();
         }
 
 

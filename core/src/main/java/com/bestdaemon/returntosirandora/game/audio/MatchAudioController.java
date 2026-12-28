@@ -18,11 +18,14 @@ public class MatchAudioController implements MatchReloadable {
         SAVE_PERSON
     }
 
-    public static final float SOUND_DISTANCE = 575f;
-    public static final float CHASE_DISTANCE = 650f;
+    private static final float SOUND_DISTANCE = 300f;
+    private static final float CHASE_DISTANCE = 350f;
+    private static final float CHASE_EXIT_DISTANCE = 425f;
+    private static final float DEFAULT_FADE = 0.25f;
 
     private float speedDump = 1f;
     private boolean isDumpMusic;
+    private boolean isChasing;
 
     private CharacterContract player;
     private CharacterContract killer;
@@ -120,9 +123,6 @@ public class MatchAudioController implements MatchReloadable {
         }
 
         float distance = player.getPosition().dst(killer.getPosition());
-        float targetVolume = DistanceUtils.proximity(distance, CHASE_DISTANCE);
-        float alpha = MathUtils.clamp(deltaTime * 3, 0, 1);
-
 
         for (int i = soundEffects.size - 1; i >= 0; i--){
             SoundEffect soundEffect = soundEffects.get(i);
@@ -169,22 +169,29 @@ public class MatchAudioController implements MatchReloadable {
             worldTrack.fadeOut(deltaTime * speedDump, true);
 
         } else {
-            worldTrack.play();
-            chaseTrack.play();
             saveTrack.fadeOut(deltaTime * speedDump, true);
             lastTrack.fadeOut(deltaTime * speedDump, true);
 
-            if (!player.description().isKiller()){
-
-                chaseTrack.volume = MathUtils.lerp(chaseTrack.volume, targetVolume, alpha);
-                worldTrack.volume = MathUtils.lerp(worldTrack.volume, 1f - targetVolume, alpha);
-
-                chaseTrack.setVolume();
-                worldTrack.setVolume();
-            } else {
-                chaseTrack.fadeIn(deltaTime * speedDump);
-                worldTrack.setVolume(0f);
+            if (player.description().isKiller()){
+                chaseTrack.play().fadeIn(deltaTime * speedDump);
+                worldTrack.fadeOut(deltaTime * speedDump, true);
+                return;
             }
+
+            if (distance <= CHASE_DISTANCE) {
+                isChasing = true;
+            } else if (distance >= CHASE_EXIT_DISTANCE) {
+                isChasing = false;
+            }
+
+            if (isChasing) {
+                worldTrack.fadeOut(deltaTime * DEFAULT_FADE);
+                chaseTrack.play().fadeIn(deltaTime * DEFAULT_FADE);
+            } else {
+                chaseTrack.fadeOut(deltaTime * DEFAULT_FADE);
+                worldTrack.play().fadeIn(deltaTime * DEFAULT_FADE);
+            }
+
         }
     }
 }

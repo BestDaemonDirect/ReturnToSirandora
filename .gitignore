@@ -5,8 +5,6 @@
 build
 
 # Game local data
-/game/
-
 /ReturnToSirandora/
 /desktop/ReturnToSirandora/
 
@@ -42,6 +40,10 @@ bin/
 hs_err_pid*
 replay_pid*
 
+
+# Zip
+*.zip
+*.rar
 
 
 # OS

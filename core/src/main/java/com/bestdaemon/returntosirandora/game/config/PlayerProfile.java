@@ -16,6 +16,7 @@ public class PlayerProfile extends Savable<PlayerProfile>{
     public int rts_coins = 0;
     public String username = "MainPlayer";
 
+    public String currentChrId;
     public String killerId;
     public String survivalId;
     public String protectorId;
@@ -31,6 +32,7 @@ public class PlayerProfile extends Savable<PlayerProfile>{
                     killerId = description.getId();
 
                 else if (description.isSurvival()){
+                    currentChrId = description.getId();
                     survivalId = description.getId();
                 }
 
@@ -66,6 +68,7 @@ public class PlayerProfile extends Savable<PlayerProfile>{
         rts_coins = data.rts_coins;
         username = data.username;
 
+        currentChrId = data.currentChrId;
         killerId = data.killerId;
         survivalId = data.survivalId;
         protectorId = data.protectorId;
