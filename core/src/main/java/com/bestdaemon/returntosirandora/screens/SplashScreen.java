@@ -2,6 +2,8 @@ package com.bestdaemon.returntosirandora.screens;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -11,6 +13,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import com.bestdaemon.returntosirandora.GameAssets;
 import com.bestdaemon.returntosirandora.graphics.ScreenFade;
 import com.bestdaemon.returntosirandora.ui.styles.StyleSizes;
+import com.bestdaemon.returntosirandora.ui.utils.FontManager;
 import com.bestdaemon.utils.Path;
 
 public class SplashScreen extends BaseScreen {
@@ -25,11 +28,14 @@ public class SplashScreen extends BaseScreen {
     private static final float BAR_WIDTH = 300f;
     private static final float BAR_HEIGHT = 12f;
     private static final float BAR_Y = 60f;
+    private static final float TEXT_GAP = 8f;
 
     private final Viewport viewport = new ExtendViewport(StyleSizes.DESK_W, StyleSizes.DESK_H);
     private final SpriteBatch batch = new SpriteBatch();
     private final ScreenFade fade = new ScreenFade();
+    private final GlyphLayout percentLayout = new GlyphLayout();
     private final Texture logo;
+    private final BitmapFont font;
 
     private float elapsedTime;
     private float progress;
@@ -38,6 +44,8 @@ public class SplashScreen extends BaseScreen {
     public SplashScreen(ScreenManager screenManager) {
         super(screenManager);
         logo = GameAssets.getTexture("logo");
+
+        font = FontManager.getFont(FontManager.SIZE16);
     }
 
     @Override
@@ -74,6 +82,7 @@ public class SplashScreen extends BaseScreen {
         batch.begin();
         drawLogo();
         drawProgressBar();
+        drawProgressText();
         batch.end();
 
         fade.render();
@@ -115,6 +124,18 @@ public class SplashScreen extends BaseScreen {
 
         batch.setColor(Color.WHITE);
         batch.draw(GameAssets.DEFAULT, x, BAR_Y, BAR_WIDTH * progress, BAR_HEIGHT);
+    }
+
+    private void drawProgressText() {
+        if (font == null) return;
+
+        int percent = MathUtils.clamp((int) (progress * 100f), 0, 100);
+        percentLayout.setText(font, percent + "%");
+
+        float x = (viewport.getWorldWidth() - percentLayout.width) / 2f;
+        float y = BAR_Y + BAR_HEIGHT + TEXT_GAP + percentLayout.height;
+
+        font.draw(batch, percentLayout, x, y);
     }
 
     private void registerSounds() {
