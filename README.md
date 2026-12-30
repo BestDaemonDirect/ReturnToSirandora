@@ -1,7 +1,7 @@
 # Return to Sirandora
 
 <p align="center">
-  <img src="notes/pic/return-to-sirandora.png" alt="Return to Sirandora" width="800">
+  <img src="notes/img/return-to-sirandora.png" alt="Return to Sirandora" width="800">
 </p>
 
 <p align="center">
@@ -62,50 +62,14 @@ The release date is tentative and may change depending on development progress.
 - **LibGDX**: game framework
 - **Pixscape**: game engine built on top of LibGDX
 
-## Third-Party Assets and Credits
+## Third-Party Materials
 
-Return to Sirandora currently uses third-party assets created by other authors. These materials are not original creations of BestDaemon.
-
-The following assets are used in the project:
-
-### Sprites and Fonts
-
-- **Original project:** [Delver Engine](https://github.com/Interrupt/delverengine/)
-- **Source repository:** [github.com/Interrupt/delverengine](https://github.com/Interrupt/delverengine/)
-- **Assets used:** Sprites and fonts.
-
-The Delver Engine source code is distributed under the zlib license. However, this license does not automatically cover the original game assets. The specific licensing terms of the sprites and fonts used in Return to Sirandora must be respected separately.
-
-### Music
-
-- **Source:** [WorldWideHorror (YouTube)](https://www.youtube.com/@WWH_Offical)
-- **Project directory:** `assets/music/`
-- **Assets used:** Music tracks originating from WorldWideHorror videos.
-
-### Sound Effects
-
-- **Source:** DieOfDeath
-- **Project directory:** `assets/sound/game/`
-- **Assets used:** Sound effects originating from DieOfDeath.
-
-### Copyright and Licensing Notice
-
-All third-party assets remain the property of their respective authors and copyright holders.
-
-Third-party assets are **NOT covered by the Return to Sirandora LICENSE**. They remain subject to their respective licenses, copyright terms, and usage restrictions.
-
-Their inclusion in this repository does not imply ownership or grant permission to copy, modify, redistribute, or commercially exploit them.
-
-Some third-party materials are currently used for development and testing purposes and may be replaced before the final release.
-
-For licensing information or permission to use these materials, please refer to their respective authors and copyright holders.
-
-Copyright holders who have concerns regarding the use of their materials in this project may contact BestDaemonDirect through this repository.
+This project uses third-party assets and resources. See [THIRD_PARTY.md](THIRD_PARTY.md) for credits and licensing information.
 
 ---
 
 <p align="center">
-  <img src="notes/pic/bestdaemonlogo.png" alt="BestDaemon" width="200">
+  <img src="notes/img/bestdaemonlogo.png" alt="BestDaemon" width="200">
   <br><br>
   <strong>Return to Sirandora</strong>
   <br>

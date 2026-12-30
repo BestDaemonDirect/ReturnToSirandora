@@ -62,7 +62,7 @@ tasks.jar {
 }
 
 
-tasks.register<Exec>("packageDesktop") {
+tasks.register<Exec>("packageWindows") {
     group = "distribution"
     description = "Create desktop application"
     dependsOn(tasks.jar)
@@ -71,6 +71,10 @@ tasks.register<Exec>("packageDesktop") {
     val appVer = providers.gradleProperty("appVersion").get()
     val appVendor = providers.gradleProperty("appVendor").get()
     val packageType = providers.gradleProperty("packageType").getOrElse("app-image")
+
+    val appDescription = providers.gradleProperty("appDescription").getOrElse("")
+    val iconPath = providers.gradleProperty("appIcon").get()
+    val iconFile = rootProject.file(iconPath)
 
     val osName = System.getProperty("os.name").lowercase()
     val isWindows = osName.startsWith("windows")
@@ -96,6 +100,8 @@ tasks.register<Exec>("packageDesktop") {
         "--name", appName,
         "--app-version", appVer,
         "--vendor", appVendor,
+        "--description", appDescription,
+        "--icon", iconFile.absolutePath,
         "--input", inputDir.absolutePath,
         "--main-jar", jarFile.name,
         "--main-class", application.mainClass.get(),
